@@ -8,9 +8,9 @@ This file is the shared working state of ChatGPT and Claude. Read it from main b
 
 - [Design strategy](docs/DESIGN_STRATEGY.md) documented: original concepts, phase-specific MEB hardware research, adaptive performance/graphics proposal, classroom features and roadmap. Technical options and benchmark targets remain proposals; no runtime work completed.
 - Repository initialized for curriculum-driven ESL browser games.
-- Engine v0.1.0 implemented on AG-003 branch, PR #1 open; no approved curriculum dataset.
+- Engine v0.1.0 merged via PR #1; no approved curriculum dataset.
 - No live site deployed.
-- AG-003 / AG-008 claimed by ChatGPT, implementation in review (see checkpoint below).
+- AG-003 / AG-008 completed and merged; AG-005 skiing demo claimed by ChatGPT.
 - Claude access and automatic orchestration have not been configured or verified.
 
 ## Standing division of responsibilities (owner directive, 2026-12-20)
@@ -27,18 +27,18 @@ This file is the shared working state of ChatGPT and Claude. Read it from main b
 |---|---|---|---|---|---|
 | AG-001 | Import and review technical game-platform audit | Proposed | — | — | docs/; owner approval |
 | AG-002 | Define curriculum schema, unit mapping and approval workflow | Proposed | Claude (planned) | — | curriculum/; teacher-approved sources |
-| AG-003 | Select architecture and prototype browser game engine | Review | ChatGPT (explicit owner request) | chatgpt/AG-003-engine | design/ and engine/; AG-001 review |
+| AG-003 | Select architecture and prototype browser game engine | Done | ChatGPT (explicit owner request) | chatgpt/AG-003-engine | design/ and engine/; AG-001 review |
 | AG-004 | Design original reusable character and animation pipeline | Proposed | ChatGPT (planned) | — | assets/ and tools/; performance targets |
-| AG-005 | Build first curriculum-driven playable game template | Proposed | Claude + ChatGPT (assets) | — | games/; curriculum and engine decisions |
+| AG-005 | Build first curriculum-driven playable game template | In progress | ChatGPT (explicit owner request) | chatgpt/AG-005-ski | games/; curriculum and engine decisions |
 | AG-006 | Test mobile, smartboard and low-end hardware; static hosting | Proposed | — | — | tests/ and deployment docs; playable prototype |
 | AG-007 | Research remaining board variants and build standalone diagnostic benchmark | Proposed | Claude + ChatGPT (research) | — | docs/ and diagnostics/; design strategy |
-| AG-008 | Implement shared quality manager, capability detection and rendering fallbacks | Review | ChatGPT (explicit owner request) | chatgpt/AG-003-engine | engine/; AG-003, AG-007, asset contracts with ChatGPT |
+| AG-008 | Implement shared quality manager, capability detection and rendering fallbacks | Done | ChatGPT (explicit owner request) | chatgpt/AG-003-engine | engine/; AG-003, AG-007, asset contracts with ChatGPT |
 | AG-009 | Pitch and shortlist original flagship game concepts | Proposed | ChatGPT + Claude | — | design/; teacher approval |
 
-## Active claim: AG-003 / AG-008 — browser engine foundation
+## Completed claim: AG-003 / AG-008 — browser engine foundation
 
 - Owner: ChatGPT (owner explicitly requested engine development; exception to standing integration assignment for this task)
-- Status: Review
+- Status: Done (merged)
 - Branch: chatgpt/AG-003-engine
 - Base commit: 86c33dc50956d9a7e6985a7b1ce6657127edd3f8
 - Claimed at (UTC): 2026-12-20T19:57:10Z
@@ -46,11 +46,21 @@ This file is the shared working state of ChatGPT and Claude. Read it from main b
 - Goal: TypeScript browser runtime, Babylon.js 3D adapter, Canvas 2D fallback, device benchmark, adaptive quality, input, audio, teacher-content contract, transient session scoring. No multiplayer, persistent scores, accounts, telemetry or backend. No deployment.
 - Last checkpoint (UTC): 2026-12-20T20:07:20Z
 - Latest pushed commit: f2bf0011527043a4afbb3c14c77149437bf3cd0a (CI runner compatibility only; engine implementation unchanged)
-- PR: https://github.com/topgun1111/Ai-Games/pull/1 (open; not merged)
+- PR: https://github.com/topgun1111/Ai-Games/pull/1 (merged, owner authorized)
 - Changes: 27 files, TypeScript fixed-step runtime, Babylon/Canvas adapters, local diagnostic benchmark, touch/keyboard/audio, approved/demo content schema, transient scores, responsive original procedural reference scene, GLB/image loaders, docs, CI.
 - Tests: 11 unit tests, TypeScript + Vite production build, five local Chromium smoke tests (Canvas completion, fallback with score retained, diagnostics, Babylon software WebGL test-only, mobile touch) passed. CI runs 50673654741 and 50673667329 both passed npm ci, unit tests and production build; browser installation failed because ubuntu-latest resolved to unsupported Ubuntu 26.04. Pinned Ubuntu 24.04 and removed redundant branch push trigger; replacement PR run [50673983745](https://github.com/topgun1111/Ai-Games/actions/runs/50673983745) completed successfully: 11 unit tests, production build, Chromium install and all five browser tests passed.
-- Known limits: no physical smartboard or real GPU performance verification; sample art not production quality; production GLB decode not end-to-end verified; Rust Server Advanced 0.2.11 static extension allowlist blocks .glb and some future asset types, server change requires separate authorization. No deploy or merge.
+- Known limits: no physical smartboard or real GPU performance verification; sample art not production quality; production GLB decode not end-to-end verified; Rust Server Advanced 0.2.11 static extension allowlist blocks .glb and some future asset types, server change requires separate authorization. No deployment; merged after owner authorization.
 - Next: review PR/CI; owner authorizes merge; collect Phase I/II/III real-board diagnostics; coordinate production art asset manifest and teacher-approved curriculum with Claude.
+
+## Active claim: AG-005 — Alpine Word Run
+
+- Owner: ChatGPT (owner explicitly asked to implement skiing demo and merge engine)
+- Status: In progress
+- Branch: chatgpt/AG-005-ski
+- Base commit: b714ce5639d2adb7b97c792717bf2a86d3545acd
+- Claimed at (UTC): 2026-12-20
+- Scope: games/ski/, tests/, Vite entry, docs/SKI.md; shared engine adapters only if necessary.
+- Goal: original real-time 3D downhill skiing with three meaning gates, steer via touch/mouse/keyboard, equivalent Canvas fallback, session score only, demo vocabulary explicitly unapproved. Build and verify; merge after passing checks under owner's authorization. Separate Rust server asset support task authorized.
 
 ## Claim and checkpoint record template
 
