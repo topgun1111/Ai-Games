@@ -14,13 +14,14 @@ Create an attractive, original, curriculum-aligned ESL browser game site for pri
 - Agents may review each other's work and propose changes but must not assume ownership outside their scope without explicit task agreement. Record requests and handoffs in COORDINATION.md. This is a responsibility assignment, not an active task claim or automatic Claude connection.
 
 ## Start every work session
-1. Refresh the repository and inspect main, open pull requests, relevant files, this document, and COORDINATION.md. Read any relevant project design and audit documents that are present.
+1. Refresh the repository and inspect main, open pull requests, relevant files, this document, and COORDINATION.md. Read [docs/DESIGN_STRATEGY.md](docs/DESIGN_STRATEGY.md) for the owner-requested design brief, original game concepts and performance strategy; also read other relevant audit documents.
 2. Identify the task the owner actually requested. Check existing claims, dependencies, blockers and recent commits before modifying files.
 3. Reserve a task in COORDINATION.md on main before changing its files. Record owner (ChatGPT, Claude or human), unique task ID, branch, file/directory scope, UTC timestamp, base commit and intended outcome. Update using the latest file SHA or a fast-forward commit; on conflict re-read and reconcile, never overwrite someone else's claim.
 4. Work on a short-lived task branch (e.g. chatgpt/AG-001 or claude/AG-002) from current main. Work in separate scopes; if tasks overlap, coordinate through the ledger or an issue before editing.
 5. If a claim looks stale, record the concern and request handoff or owner approval; never assume a silent agent has abandoned work.
 
 ## Implementation
+- Proactively propose original game concepts together; prioritize word-intensive learning and include sentence/grammar mechanics. Design visually ambitious games with scalable asset/rendering tiers. Keep PC/mobile/classroom input modes separate from graphics quality; do not assume a smartboard model from browser hints. See the design strategy for proposed benchmarks and fallback requirements.
 - Prefer a static browser frontend with TypeScript/JavaScript, Canvas/WebGL and a suitable game framework (Phaser is a candidate, not an approved final decision). Use standard web formats such as JSON, WebP, PNG, glTF/GLB and compressed audio. Blender can generate original models, rigs and sprites when available. Choose tools based on performance and maintenance.
 - Consider a lightweight optional PHP/SQLite or other backend only when features require it. The user's Rust web server should be able to serve built static assets; verify MIME types, caching, range requests and deployment compatibility. Do not modify the separate server repository without authorization.
 - Aim for mobile-first and smartboard-friendly UX on Windows/Pardus; support touch, mouse, keyboard, responsive layouts, reduced motion, sound controls and clear feedback.
