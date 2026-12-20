@@ -4,5 +4,5 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"], "strict": true,
     "noEmit": true, "skipLibCheck": true, "isolatedModules": true
   },
-  "include": ["engine/**/*.ts", "demos/**/*.ts", "diagnostics/**/*.ts", "tests/**/*.ts", "vite.config.ts", "playwright.config.ts"]
+  "include": ["engine/**/*.ts","games/**/*.ts", "demos/**/*.ts", "diagnostics/**/*.ts", "tests/**/*.ts", "vite.config.ts", "playwright.config.ts"]
 }
