@@ -8,6 +8,8 @@ Follow the same task reservation, branch, testing, checkpoint, and handoff proto
 
 The teacher's latest explicit request governs task scope. Record unresolved questions and verify work before marking it complete.
 
+Read [docs/DESIGN_STRATEGY.md](docs/DESIGN_STRATEGY.md) before planning architecture or gameplay. Coordinate game concepts, graphics tiers, benchmark work and interfaces with ChatGPT.
+
 ## Your assigned responsibility
 
 The owner assigned Claude backend development and technical integration. ChatGPT leads graphics and visual asset production. Coordinate asset and interface contracts through COORDINATION.md; do not duplicate or replace ChatGPT's artwork without agreement. See AGENTS.md for the complete scope.
