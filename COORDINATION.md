@@ -1,11 +1,12 @@
 # AI Games — live coordination ledger
 
-Last updated: 2026-12-20 (initial setup)
+Last updated: 2026-12-20 (design strategy recorded)
 
 This file is the shared working state of ChatGPT and Claude. Read it from main before each task and refresh before writing. See AGENTS.md for the binding project workflow. Only the ledger/claim changes go directly to main as needed for visibility; implementation uses task branches.
 
 ## Current project state
 
+- [Design strategy](docs/DESIGN_STRATEGY.md) documented: original concepts, phase-specific MEB hardware research, adaptive performance/graphics proposal, classroom features and roadmap. Technical options and benchmark targets remain proposals; no runtime work completed.
 - Repository initialized for curriculum-driven ESL browser games.
 - No game engine or curriculum dataset implemented.
 - No live site deployed.
@@ -30,6 +31,9 @@ This file is the shared working state of ChatGPT and Claude. Read it from main b
 | AG-004 | Design original reusable character and animation pipeline | Proposed | ChatGPT (planned) | — | assets/ and tools/; performance targets |
 | AG-005 | Build first curriculum-driven playable game template | Proposed | Claude + ChatGPT (assets) | — | games/; curriculum and engine decisions |
 | AG-006 | Test mobile, smartboard and low-end hardware; static hosting | Proposed | — | — | tests/ and deployment docs; playable prototype |
+| AG-007 | Research remaining board variants and build standalone diagnostic benchmark | Proposed | Claude + ChatGPT (research) | — | docs/ and diagnostics/; design strategy |
+| AG-008 | Implement shared quality manager, capability detection and rendering fallbacks | Proposed | Claude (planned) | — | engine/; AG-003, AG-007, asset contracts with ChatGPT |
+| AG-009 | Pitch and shortlist original flagship game concepts | Proposed | ChatGPT + Claude | — | design/; teacher approval |
 
 ## Claim and checkpoint record template
 
@@ -62,8 +66,9 @@ Copy this section for each active task; update only your own task record unless 
 | 2026-12-20 | Target browser, mobile and school smartboard compatibility; prioritize original assets. | Design direction |
 | 2026-12-20 | GitHub is the shared source of truth; task ownership and checkpoint records govern independent agent work. | Initial workflow |
 | 2026-12-20 | Engine, backend and deployment choices remain open pending audit review and owner direction. | Open |
-
 | 2026-12-20 | ChatGPT owns graphics; Claude owns backend and technical integration. | Owner directive |
+| 2026-12-20 | Prioritize premium original graphics and adaptive compatibility for PC, phones and older MEB boards; focus on vocabulary and extend to sentences/grammar. | Owner direction |
+| 2026-12-20 | Pre-rendered 2.5D primary candidate, optional real-time 3D, shared quality system and classroom mode. | Proposed strategy |
 
 ## Handoff log
 
