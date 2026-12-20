@@ -5,6 +5,14 @@ These instructions apply to ChatGPT, Claude, and any human or automated contribu
 ## Project objective
 Create an attractive, original, curriculum-aligned ESL browser game site for primary school learners in Türkiye (initially grades 2–4). The teacher/project owner chooses and approves vocabulary, grammar, units, outcomes and teaching methodology. Separate approved curriculum data from reusable game mechanics so a game can serve several units. Never invent official curriculum content or mark unverified content approved.
 
+## Standing division of responsibilities (owner directive, 2026-12-20)
+
+- **ChatGPT — graphics and visual production:** original art direction, characters, environments, sprites, Blender models/rigs/animation, VFX, visual UI artwork, texture and asset optimization, asset manifests and licensing records. Own visual assets and art-production tools. Supply preview images and engine-ready exports with agreed dimensions, naming, animation states, pivots and formats.
+- **Claude — backend and technical integration:** server, APIs, data schema and storage, curriculum data integration, game services, gameplay/frontend code integration and deployment tooling when authorized. Own non-art implementation. Use ChatGPT's asset exports rather than replacing them without coordination.
+- **Teacher/project owner:** curriculum approval, gameplay/visual direction, major decisions and deployment permission.
+- **Shared boundary:** agree on asset manifests, game animation states, interface contracts, performance budgets and UI behavior before parallel work. ChatGPT owns visual design and asset production; Claude owns wiring assets into functioning games and backend/application code. The website frontend/gameplay integration assignment is a working default, not a requirement to implement a backend for static games; clarify with the owner when needed.
+- Agents may review each other's work and propose changes but must not assume ownership outside their scope without explicit task agreement. Record requests and handoffs in COORDINATION.md. This is a responsibility assignment, not an active task claim or automatic Claude connection.
+
 ## Start every work session
 1. Refresh the repository and inspect main, open pull requests, relevant files, this document, and COORDINATION.md. Read any relevant project design and audit documents that are present.
 2. Identify the task the owner actually requested. Check existing claims, dependencies, blockers and recent commits before modifying files.
