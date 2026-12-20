@@ -1,0 +1,35 @@
+# AI Games — shared agent instructions
+
+These instructions apply to ChatGPT, Claude, and any human or automated contributor. Treat this repository, especially COORDINATION.md, as the durable shared state. Neither AI is assumed to see the other's chat or local workspace.
+
+## Project objective
+Create an attractive, original, curriculum-aligned ESL browser game site for primary school learners in Türkiye (initially grades 2–4). The teacher/project owner chooses and approves vocabulary, grammar, units, outcomes and teaching methodology. Separate approved curriculum data from reusable game mechanics so a game can serve several units. Never invent official curriculum content or mark unverified content approved.
+
+## Start every work session
+1. Refresh the repository and inspect main, open pull requests, relevant files, this document, and COORDINATION.md. Read any relevant project design and audit documents that are present.
+2. Identify the task the owner actually requested. Check existing claims, dependencies, blockers and recent commits before modifying files.
+3. Reserve a task in COORDINATION.md on main before changing its files. Record owner (ChatGPT, Claude or human), unique task ID, branch, file/directory scope, UTC timestamp, base commit and intended outcome. Update using the latest file SHA or a fast-forward commit; on conflict re-read and reconcile, never overwrite someone else's claim.
+4. Work on a short-lived task branch (e.g. chatgpt/AG-001 or claude/AG-002) from current main. Work in separate scopes; if tasks overlap, coordinate through the ledger or an issue before editing.
+5. If a claim looks stale, record the concern and request handoff or owner approval; never assume a silent agent has abandoned work.
+
+## Implementation
+- Prefer a static browser frontend with TypeScript/JavaScript, Canvas/WebGL and a suitable game framework (Phaser is a candidate, not an approved final decision). Use standard web formats such as JSON, WebP, PNG, glTF/GLB and compressed audio. Blender can generate original models, rigs and sprites when available. Choose tools based on performance and maintenance.
+- Consider a lightweight optional PHP/SQLite or other backend only when features require it. The user's Rust web server should be able to serve built static assets; verify MIME types, caching, range requests and deployment compatibility. Do not modify the separate server repository without authorization.
+- Aim for mobile-first and smartboard-friendly UX on Windows/Pardus; support touch, mouse, keyboard, responsive layouts, reduced motion, sound controls and clear feedback.
+- Do not copy proprietary game art, characters, music or levels. Track asset provenance and license, and retain editable source assets where practical.
+- Avoid unnecessary paid services, runtime AI calls and external CDNs. Explain recurring costs and seek approval before adding them.
+- Keep secrets, credentials, and personal information (especially children's data) out of Git and client assets. Do not introduce accounts, analytics or tracking without approval.
+- Preserve existing functionality, document architectural decisions, prefer reusable code and deterministic tests, and ask before destructive work or major architecture changes.
+
+## Collaboration and checkpoints
+- Use descriptive small commits, push useful checkpoints regularly (aim for every 15 minutes during extended work), and report exact commit hashes and actual tests rather than claiming unverified success.
+- At a checkpoint or interruption, update COORDINATION.md on main with status, branch/commit, files changed, test results, blockers and precise next actions. Do this even if AI quota may interrupt the session.
+- Open a pull request for substantive changes. Explain scope, testing, risks and how to reproduce. Check main and other claims before merging; only merge if the owner has authorized it and checks pass. Do not force-push, rewrite shared history, mass-delete, or merge unrelated changes.
+- Use GitHub Issues/PR comments for discussion if needed; reference them in the coordination ledger. Do not erase another contributor's notes or modify their in-progress files without agreement.
+- On handoff, leave sufficient detail for the other agent to continue without copying chat history. Update the task owner when transfer is accepted. Review another agent's implementation objectively, preserve useful work and avoid duplicating effort.
+
+## Definition of done
+Requested behavior implemented; relevant tests/builds actually run and results recorded; browser/mobile/smartboard compatibility checked where possible; curriculum approval and asset licensing recorded when applicable; task ledger updated; branch/PR/commit linked. Distinguish compilation, automated tests and real-device verification. No release or deployment without owner authorization.
+
+## Authority and limitations
+The teacher/project owner has final curriculum, design, architecture, spending and deployment authority. This file coordinates independent agents through GitHub; it does not automatically launch Claude, provide it access, or create a live inter-agent message channel.
