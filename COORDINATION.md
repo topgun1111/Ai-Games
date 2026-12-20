@@ -10,7 +10,7 @@ This file is the shared working state of ChatGPT and Claude. Read it from main b
 - Repository initialized for curriculum-driven ESL browser games.
 - Engine v0.1.0 merged via PR #1; no approved curriculum dataset.
 - No live site deployed.
-- AG-003 / AG-008 completed and merged; AG-005 skiing demo claimed by ChatGPT.
+- AG-003 / AG-008 completed and merged; AG-005 skiing demo implemented and under CI review.
 - Claude access and automatic orchestration have not been configured or verified.
 
 ## Standing division of responsibilities (owner directive, 2026-12-20)
@@ -29,7 +29,7 @@ This file is the shared working state of ChatGPT and Claude. Read it from main b
 | AG-002 | Define curriculum schema, unit mapping and approval workflow | Proposed | Claude (planned) | — | curriculum/; teacher-approved sources |
 | AG-003 | Select architecture and prototype browser game engine | Done | ChatGPT (explicit owner request) | chatgpt/AG-003-engine | design/ and engine/; AG-001 review |
 | AG-004 | Design original reusable character and animation pipeline | Proposed | ChatGPT (planned) | — | assets/ and tools/; performance targets |
-| AG-005 | Build first curriculum-driven playable game template | In progress | ChatGPT (explicit owner request) | chatgpt/AG-005-ski | games/; curriculum and engine decisions |
+| AG-005 | Build first curriculum-driven playable game template | Review | ChatGPT (explicit owner request) | chatgpt/AG-005-ski | games/; curriculum and engine decisions |
 | AG-006 | Test mobile, smartboard and low-end hardware; static hosting | Proposed | — | — | tests/ and deployment docs; playable prototype |
 | AG-007 | Research remaining board variants and build standalone diagnostic benchmark | Proposed | Claude + ChatGPT (research) | — | docs/ and diagnostics/; design strategy |
 | AG-008 | Implement shared quality manager, capability detection and rendering fallbacks | Done | ChatGPT (explicit owner request) | chatgpt/AG-003-engine | engine/; AG-003, AG-007, asset contracts with ChatGPT |
@@ -55,12 +55,16 @@ This file is the shared working state of ChatGPT and Claude. Read it from main b
 ## Active claim: AG-005 — Alpine Word Run
 
 - Owner: ChatGPT (owner explicitly asked to implement skiing demo and merge engine)
-- Status: In progress
+- Status: Review
 - Branch: chatgpt/AG-005-ski
 - Base commit: b714ce5639d2adb7b97c792717bf2a86d3545acd
 - Claimed at (UTC): 2026-12-20
 - Scope: games/ski/, tests/, Vite entry, docs/SKI.md; shared engine adapters only if necessary.
 - Goal: original real-time 3D downhill skiing with three meaning gates, steer via touch/mouse/keyboard, equivalent Canvas fallback, session score only, demo vocabulary explicitly unapproved. Build and verify; merge after passing checks under owner's authorization. Separate Rust server asset support task authorized.
+- Latest checkpoint: 2026-12-20; commit ce1b317edcd35e3922531fdd51a87ab99b9ed2ee. PR [#2](https://github.com/topgun1111/Ai-Games/pull/2), [CI](https://github.com/topgun1111/Ai-Games/actions/runs/50675508186).
+- Implemented shared session-based downhill skiing, 3D Babylon renderer, Canvas 2.5D, steer by touch/keyboard, speed settings, audio, pause, session score, and deterministic PHP/HTML export script. Local 15 unit tests, original 5 browser tests, updated 3 skiing browser tests, production build and extracted ZIP nested deployment smoke passed (score 100, no failed requests).
+- Rust Advanced 0.2.12 public game asset MIME support pushed as 69bf2c65758c0c7f87c983a926102db76793c7e4; [release workflow](https://github.com/topgun1111/android-web-server/actions/runs/50675451288) in progress. Existing private-path guards retained. New routing/HTTP tests pass. Two Unix socket tests excluded locally due sandbox permissions; real PHP interpreter unavailable.
+- Limits: demo vocabulary is not curriculum approved; stylized procedural graphics, no Blender assets; real MEB Phase II and phone GPU performance not yet verified. No live site deployment. Next: merge after successful CI, collect hardware benchmark and replace demo pack with approved curriculum.
 
 ## Claim and checkpoint record template
 
