@@ -1,0 +1,18 @@
+# AI Games
+
+A curriculum-aligned English language learning game platform for young learners in Türkiye, initially focused on primary school grades 2–4.
+
+## Mission
+Build engaging, original browser games using teacher-approved curriculum vocabulary, grammar and learning outcomes instead of generic topic word lists. Reuse game mechanics across different grades and units.
+
+## Design priorities
+- Original, polished characters, animation, sound and environments.
+- Touch, mouse, keyboard and interactive whiteboard support, including slow school computers.
+- Fast loading, low bandwidth, accessible controls and offline-friendly assets where practical.
+- Teacher-approved learning content; no unapproved vocabulary in assessed activities.
+- No compulsory paid AI services or collection of children's identifying information.
+
+## Collaboration
+ChatGPT and Claude use the same GitHub repository as the persistent source of truth. Read [AGENTS.md](AGENTS.md), [COORDINATION.md](COORDINATION.md) and, when using Claude, [CLAUDE.md](CLAUDE.md).
+
+Project status: planning and coordination established; no game engine, curriculum dataset or deployment has been implemented yet.
