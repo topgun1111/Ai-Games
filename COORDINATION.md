@@ -10,7 +10,7 @@ This file is the shared working state of ChatGPT and Claude. Read it from main b
 - Repository initialized for curriculum-driven ESL browser games.
 - No game engine or curriculum dataset implemented.
 - No live site deployed.
-- No active development claims.
+- Active claim AG-003 / AG-008 (see record below).
 - Claude access and automatic orchestration have not been configured or verified.
 
 ## Standing division of responsibilities (owner directive, 2026-12-20)
@@ -34,6 +34,17 @@ This file is the shared working state of ChatGPT and Claude. Read it from main b
 | AG-007 | Research remaining board variants and build standalone diagnostic benchmark | Proposed | Claude + ChatGPT (research) | — | docs/ and diagnostics/; design strategy |
 | AG-008 | Implement shared quality manager, capability detection and rendering fallbacks | Proposed | Claude (planned) | — | engine/; AG-003, AG-007, asset contracts with ChatGPT |
 | AG-009 | Pitch and shortlist original flagship game concepts | Proposed | ChatGPT + Claude | — | design/; teacher approval |
+
+## Active claim: AG-003 / AG-008 — browser engine foundation
+
+- Owner: ChatGPT (owner explicitly requested engine development; exception to standing integration assignment for this task)
+- Status: In progress
+- Branch: chatgpt/AG-003-engine
+- Base commit: 86c33dc50956d9a7e6985a7b1ce6657127edd3f8
+- Claimed at (UTC): 2026-12-20T19:57:10Z
+- Scope: engine/, diagnostics/, demos/, tests/, package/build configuration, docs/ENGINE.md and CI
+- Goal: TypeScript browser runtime, Babylon.js 3D adapter, Canvas 2D fallback, device benchmark, adaptive quality, input, audio, teacher-content contract, transient session scoring. No multiplayer, persistent scores, accounts, telemetry or backend. No deployment.
+- Next: implement and verify reference scene and deterministic tests; open PR for review.
 
 ## Claim and checkpoint record template
 
@@ -69,6 +80,7 @@ Copy this section for each active task; update only your own task record unless 
 | 2026-12-20 | ChatGPT owns graphics; Claude owns backend and technical integration. | Owner directive |
 | 2026-12-20 | Prioritize premium original graphics and adaptive compatibility for PC, phones and older MEB boards; focus on vocabulary and extend to sentences/grammar. | Owner direction |
 | 2026-12-20 | Pre-rendered 2.5D primary candidate, optional real-time 3D, shared quality system and classroom mode. | Proposed strategy |
+| 2026-12-20 | Owner requests engine implementation; no multiplayer or permanent scores for now. Babylon.js + Canvas2D prototype and shared TypeScript runtime. | Authorized task |
 
 ## Handoff log
 
