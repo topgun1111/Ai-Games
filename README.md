@@ -12,6 +12,9 @@ Build engaging, original browser games using teacher-approved curriculum vocabul
 - Teacher-approved learning content; no unapproved vocabulary in assessed activities.
 - No compulsory paid AI services or collection of children's identifying information.
 
+## Design strategy
+Read [docs/DESIGN_STRATEGY.md](docs/DESIGN_STRATEGY.md) for the original game concepts, MEB smartboard hardware research, adaptive graphics system, classroom modes and development roadmap.
+
 ## Collaboration
 
 **ChatGPT:** graphics, original artwork, animation and game-ready assets. **Claude:** backend and technical integration. **Teacher/project owner:** curriculum and final approvals.
