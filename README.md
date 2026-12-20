@@ -13,6 +13,8 @@ Build engaging, original browser games using teacher-approved curriculum vocabul
 - No compulsory paid AI services or collection of children's identifying information.
 
 ## Collaboration
+
+**ChatGPT:** graphics, original artwork, animation and game-ready assets. **Claude:** backend and technical integration. **Teacher/project owner:** curriculum and final approvals.
 ChatGPT and Claude use the same GitHub repository as the persistent source of truth. Read [AGENTS.md](AGENTS.md), [COORDINATION.md](COORDINATION.md) and, when using Claude, [CLAUDE.md](CLAUDE.md).
 
 Project status: planning and coordination established; no game engine, curriculum dataset or deployment has been implemented yet.
