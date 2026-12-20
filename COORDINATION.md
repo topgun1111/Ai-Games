@@ -12,15 +12,23 @@ This file is the shared working state of ChatGPT and Claude. Read it from main b
 - No active development claims.
 - Claude access and automatic orchestration have not been configured or verified.
 
+## Standing division of responsibilities (owner directive, 2026-12-20)
+
+- **ChatGPT — graphics and visual production:** original art direction, characters, environments, sprites, Blender models/rigs/animation, VFX, visual UI artwork, texture and asset optimization, asset manifests and licensing records. Own visual assets and art-production tools. Supply preview images and engine-ready exports with agreed dimensions, naming, animation states, pivots and formats.
+- **Claude — backend and technical integration:** server, APIs, data schema and storage, curriculum data integration, game services, gameplay/frontend code integration and deployment tooling when authorized. Own non-art implementation. Use ChatGPT's asset exports rather than replacing them without coordination.
+- **Teacher/project owner:** curriculum approval, gameplay/visual direction, major decisions and deployment permission.
+- **Shared boundary:** agree on asset manifests, game animation states, interface contracts, performance budgets and UI behavior before parallel work. ChatGPT owns visual design and asset production; Claude owns wiring assets into functioning games and backend/application code. The website frontend/gameplay integration assignment is a working default, not a requirement to implement a backend for static games; clarify with the owner when needed.
+- Agents may review each other's work and propose changes but must not assume ownership outside their scope without explicit task agreement. Record requests and handoffs in COORDINATION.md. This is a responsibility assignment, not an active task claim or automatic Claude connection.
+
 ## Backlog (unclaimed; not authorization to implement)
 
 | ID | Task | Status | Owner | Branch | Scope / dependency |
 |---|---|---|---|---|---|
 | AG-001 | Import and review technical game-platform audit | Proposed | — | — | docs/; owner approval |
-| AG-002 | Define curriculum schema, unit mapping and approval workflow | Proposed | — | — | curriculum/; teacher-approved sources |
-| AG-003 | Select architecture and prototype browser game engine | Proposed | — | — | design/ and engine/; AG-001 review |
-| AG-004 | Design original reusable character and animation pipeline | Proposed | — | — | assets/ and tools/; performance targets |
-| AG-005 | Build first curriculum-driven playable game template | Proposed | — | — | games/; curriculum and engine decisions |
+| AG-002 | Define curriculum schema, unit mapping and approval workflow | Proposed | Claude (planned) | — | curriculum/; teacher-approved sources |
+| AG-003 | Select architecture and prototype browser game engine | Proposed | Claude (planned) | — | design/ and engine/; AG-001 review |
+| AG-004 | Design original reusable character and animation pipeline | Proposed | ChatGPT (planned) | — | assets/ and tools/; performance targets |
+| AG-005 | Build first curriculum-driven playable game template | Proposed | Claude + ChatGPT (assets) | — | games/; curriculum and engine decisions |
 | AG-006 | Test mobile, smartboard and low-end hardware; static hosting | Proposed | — | — | tests/ and deployment docs; playable prototype |
 
 ## Claim and checkpoint record template
@@ -54,6 +62,8 @@ Copy this section for each active task; update only your own task record unless 
 | 2026-12-20 | Target browser, mobile and school smartboard compatibility; prioritize original assets. | Design direction |
 | 2026-12-20 | GitHub is the shared source of truth; task ownership and checkpoint records govern independent agent work. | Initial workflow |
 | 2026-12-20 | Engine, backend and deployment choices remain open pending audit review and owner direction. | Open |
+
+| 2026-12-20 | ChatGPT owns graphics; Claude owns backend and technical integration. | Owner directive |
 
 ## Handoff log
 
