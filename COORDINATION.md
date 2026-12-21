@@ -69,7 +69,7 @@ This file is the shared working state of ChatGPT and Claude. Read it from main b
 ## Active claim: AG-011 — PHP game list page
 
 - Owner: Claude (owner asked for a PHP page that lists games; games live one-per-folder under games/)
-- Status: Review (PR open, not merged)
+- Status: Done (merged as 2c614a5; its game-deploy release stayed a draft because a ledger commit reached main during the build)
 - Branch: claude/AG-011-games-index
 - Base commit: 5eeb05513074dce4fa8879d78a3a4c283b6d3664
 - Claimed at (UTC): 2026-12-21T19:30Z
@@ -82,13 +82,17 @@ This file is the shared working state of ChatGPT and Claude. Read it from main b
 ## Active claim: AG-012 — allow .php in verified game releases
 
 - Owner: Claude (owner explicitly asked: merge AG-011 and support PHP everywhere)
-- Status: In progress
+- Status: Review, merge on hold (PR https://github.com/topgun1111/Ai-Games/pull/5, commit 2e57e9e, CI 50885587653 passed)
 - Branch: claude/AG-012-php-releases
 - Base commit: 2c614a5345fe4bde0f1c97e560b18833e7d0ab6e
 - Claimed at (UTC): 2026-12-21T19:40Z
 - Scope: scripts/game-deployment.mjs and its test, scripts/copy-php.mjs, package.json build script, docs/GAME_DEPLOYMENT.md; companion change in topgun1111/android-web-server (rust-server-advanced): GameSync.java, GameDeployment.cs and their tests/docs.
 - Goal: root-level *.php files are copied into dist and shipped in the release; publisher and both Rust Advanced clients accept `.php` only (not phtml/phar/sh/exe). Owner-directed loosening of the earlier static-only rule; private-folder and path guards unchanged.
 - Rollout order: clients must be updated before a release containing .php reaches devices (old clients reject it and keep the previous version). Hold the merge of this PR until the Advanced app with PHP support is installed.
+- Client support: android-web-server 706f9f0 (.php accepted) and a8ea1c4 (GitHub pull DNS fix), CI 50883715544 passed; NOT in published 0.2.15, needs 0.2.16.
+- Next: publish Advanced 0.2.16, install on phone and PC, then merge PR #5. Not verified on real devices.
+- Gotcha: do not push ledger commits to main while a publish job runs; the release is left as a draft.
+- Owner instruction 2026-12-21: game names and folder names come from the owner; do not invent them.
 
 ## Claim and checkpoint record template
 
