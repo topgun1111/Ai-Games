@@ -82,7 +82,7 @@ This file is the shared working state of ChatGPT and Claude. Read it from main b
 ## Active claim: AG-012 — allow .php in verified game releases
 
 - Owner: Claude (owner explicitly asked: merge AG-011 and support PHP everywhere)
-- Status: Review, merge on hold (PR https://github.com/topgun1111/Ai-Games/pull/5, commit 2e57e9e, CI 50885587653 passed)
+- Status: Done (merged as 31de976, PR #5; release game-deploy-31de976 published with index.php and units.php)
 - Branch: claude/AG-012-php-releases
 - Base commit: 2c614a5345fe4bde0f1c97e560b18833e7d0ab6e
 - Claimed at (UTC): 2026-12-21T19:40Z
@@ -93,6 +93,8 @@ This file is the shared working state of ChatGPT and Claude. Read it from main b
 - Next: publish Advanced 0.2.16, install on phone and PC, then merge PR #5. Not verified on real devices.
 - Gotcha: do not push ledger commits to main while a publish job runs; the release is left as a draft.
 - Owner instruction 2026-12-21: game names and folder names come from the owner; do not invent them.
+- 2026-12-22: owner asked for a PHP front page by grade and unit, served from the owner's own server (no R2). `index.php` + `units.php` done; a game is placed with `units: [{grade, unit}]` in its game.json. Unit names and game placement come from the owner; none filled in yet. Alpine Word Run is listed under "Deneme oyunları".
+- Tests: scripts/games-index.test.mjs (real PHP) plus existing suites, CI 50926658251 passed. Key-free sync worked on the owner's phone; the new front page is not yet confirmed there.
 
 ## Claim and checkpoint record template
 
