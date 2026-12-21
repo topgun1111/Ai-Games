@@ -105,3 +105,14 @@ Copy this section for each active task; update only your own task record unless 
 ## Handoff log
 
 No development handoffs yet. For each handoff, record timestamp, task, previous and next owner, branch/commit, test evidence, unresolved issues, and agreed next step.
+
+## Active claim: AG-010 — verified game deployment releases
+
+- Owner: ChatGPT (explicit owner request to implement GitHub synchronization in Rust Advanced; authorization for deployment tooling only, no gameplay changes or live domain changes)
+- Status: In progress
+- Branch: chatgpt/AG-010-github-deployment
+- Base commit: 4a6a95eac52b93bb75e048eb1df8fc771083e42f
+- Claimed: 2026-12-21 (UTC)
+- Scope: .github/workflows/engine.yml, scripts/game-deployment.mjs, tests/game-deployment.test.mjs, deployment protocol documentation. Only release CI after tests, no curriculum/gameplay changes.
+- Goal: immutable game-deploy-<commit> release, validated manifest and content-addressed assets for Android and Windows independent pull. Private repository credentials stay outside game files; no live hosting deployment.
+- Next: implement, verify, open PR, then merge after checks/owner authorization.
