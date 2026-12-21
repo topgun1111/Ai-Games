@@ -69,12 +69,15 @@ This file is the shared working state of ChatGPT and Claude. Read it from main b
 ## Active claim: AG-011 — PHP game list page
 
 - Owner: Claude (owner asked for a PHP page that lists games; games live one-per-folder under games/)
-- Status: In progress
+- Status: Review (PR open, not merged)
 - Branch: claude/AG-011-games-index
 - Base commit: 5eeb05513074dce4fa8879d78a3a4c283b6d3664
 - Claimed at (UTC): 2026-12-21T19:30Z
 - Scope: index.php (repo root), public/games/ski/game.json. No change to the publisher allowlist, Rust Advanced clients, curriculum or gameplay.
 - Goal: stand-alone listing page for plain PHP hosting (scans games/*/, optional game.json). Not delivered by the GitHub release sync: publisher and both clients reject .php by design; changing that is a separate security decision for the owner.
+- Latest pushed commit: 46142a44ff06d1ad47275c0abd1ce73e675583b6; PR https://github.com/topgun1111/Ai-Games/pull/4; CI run 50880627609 passed (unit, build, packaging, Chromium browser tests).
+- Local tests: php -l; fixture site with hostile game.json, unsafe/hidden folder names, symlink, folder without index, invalid JSON, empty games/; build; package (75 files); 15 unit + 3 packaging tests. Not verified: real PHP host/FTP, Rust Advanced PHP routing of this page, devices.
+- Next: owner authorizes merge (merging publishes a new game-deploy release); decide whether PHP should ever go through the sync (needs allowlist changes in publisher, GameSync.java, GameDeployment.cs).
 
 ## Claim and checkpoint record template
 
