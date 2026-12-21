@@ -22,7 +22,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: node --test scripts/game-deployment.test.mjs
+      - run: node --test scripts/game-deployment.test.mjs scripts/games-index.test.mjs
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
@@ -43,7 +43,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: node --test scripts/game-deployment.test.mjs
+      - run: node --test scripts/game-deployment.test.mjs scripts/games-index.test.mjs
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
