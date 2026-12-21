@@ -27,13 +27,19 @@ test('rejects secret paths, traversal, reserved names and mixed case collisions'
   await assert.rejects(packageDeployment(input,join(dir,'release'),rev),/duplicate/);
  } finally {await rm(dir,{recursive:true,force:true});}
 });
-test('rejects executable PHP and symlink', async () => {
+test('accepts PHP but rejects other executable types and symlinks', async () => {
  const dir=await mkdtemp(join(tmpdir(),'game-release-'));
  try {
   const input=join(dir,'dist'); await mkdir(input); await writeFile(join(input,'index.html'),'hello');
   await writeFile(join(input,'index.php'),'<?php');
-  await assert.rejects(packageDeployment(input,join(dir,'release'),rev),/Unsupported/);
-  await rm(join(input,'index.php')); await symlink(join(input,'index.html'),join(input,'x.html'));
-  await assert.rejects(packageDeployment(input,join(dir,'release'),rev),/Symlink/);
+  const ok=await packageDeployment(input,join(dir,'release'),rev);
+  assert.ok(ok.files.some(f=>f.path==='index.php'));
+  for (const name of ['x.phtml','x.phar','run.sh','tool.exe','shell.php5']) {
+   await rm(join(input,'index.php'),{force:true}); await writeFile(join(input,name),'x');
+   await assert.rejects(packageDeployment(input,join(dir,'release-'+name),rev),/Unsupported/,name);
+   await rm(join(input,name));
+  }
+  await symlink(join(input,'index.html'),join(input,'x.html'));
+  await assert.rejects(packageDeployment(input,join(dir,'release-link'),rev),/Symlink/);
  } finally {await rm(dir,{recursive:true,force:true});}
 });
