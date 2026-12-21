@@ -66,6 +66,16 @@ This file is the shared working state of ChatGPT and Claude. Read it from main b
 - Rust Advanced 0.2.12 public game asset MIME support pushed as 69bf2c65758c0c7f87c983a926102db76793c7e4; [release workflow](https://github.com/topgun1111/android-web-server/actions/runs/50675451288) in progress. Existing private-path guards retained. New routing/HTTP tests pass. Two Unix socket tests excluded locally due sandbox permissions; real PHP interpreter unavailable.
 - Limits: demo vocabulary is not curriculum approved; stylized procedural graphics, no Blender assets; real MEB Phase II and phone GPU performance not yet verified. No live site deployment. CI run 50675508186 completed successfully; merged as 568e0f887ff3d189ba23852dca7077da75e5ebae. Next: collect hardware benchmark and replace demo pack with approved curriculum.
 
+## Active claim: AG-011 — PHP game list page
+
+- Owner: Claude (owner asked for a PHP page that lists games; games live one-per-folder under games/)
+- Status: In progress
+- Branch: claude/AG-011-games-index
+- Base commit: 5eeb05513074dce4fa8879d78a3a4c283b6d3664
+- Claimed at (UTC): 2026-12-21T19:30Z
+- Scope: index.php (repo root), public/games/ski/game.json. No change to the publisher allowlist, Rust Advanced clients, curriculum or gameplay.
+- Goal: stand-alone listing page for plain PHP hosting (scans games/*/, optional game.json). Not delivered by the GitHub release sync: publisher and both clients reject .php by design; changing that is a separate security decision for the owner.
+
 ## Claim and checkpoint record template
 
 Copy this section for each active task; update only your own task record unless a handoff has been agreed. Keep history when taking over.
