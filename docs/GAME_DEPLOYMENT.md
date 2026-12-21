@@ -1,0 +1,7 @@
+# Verified game deployments
+
+Main pushes build and browser-test the website and package only compiled `dist` files as immutable `game-deploy-<40-character source commit SHA>` private GitHub releases. Pull requests test the same packaging without release write permission. A release has `game-manifest.json` (schema 1, releaseId, files with relative path, size, sha256 and asset) and deduplicated `file-<sha256>` assets. The manifest is uploaded after all file assets and a draft is published only once verified; published assets are never overwritten. No Actions artifacts.
+
+Clients fetch release metadata from GitHub REST, use a read-only fine-grained token scoped to this private repository, fetch release assets via their exact API IDs, validate each path/size/SHA-256, reuse verified local bytes, and install only complete versions into an app-owned game root. Never cache credentials in public folders or log them. Static files only, up to 800 paths, 512 MiB per file and 2 GiB total; no symlinks or private folders. The root index points to immutable game/releases/<id>/index.html. Previous versions remain available during ongoing play. A failed transfer must leave the previous selector intact. No student records, server sessions, or private school portal are included.
+
+No change to live domain routing. Physical device testing and activation of the managed game root are separate from this pipeline.
