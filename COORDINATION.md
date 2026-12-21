@@ -109,10 +109,10 @@ No development handoffs yet. For each handoff, record timestamp, task, previous 
 ## Active claim: AG-010 — verified game deployment releases
 
 - Owner: ChatGPT (explicit owner request to implement GitHub synchronization in Rust Advanced; authorization for deployment tooling only, no gameplay changes or live domain changes)
-- Status: In progress
+- Status: Done (publisher merged and first release verified)
 - Branch: chatgpt/AG-010-github-deployment
 - Base commit: 4a6a95eac52b93bb75e048eb1df8fc771083e42f
 - Claimed: 2026-12-21 (UTC)
 - Scope: .github/workflows/engine.yml, scripts/game-deployment.mjs, tests/game-deployment.test.mjs, deployment protocol documentation. Only release CI after tests, no curriculum/gameplay changes.
 - Goal: immutable game-deploy-<commit> release, validated manifest and content-addressed assets for Android and Windows independent pull. Private repository credentials stay outside game files; no live hosting deployment.
-- Next: implement, verify, open PR, then merge after checks/owner authorization.
+- Checkpoint 2026-12-21: PR #3 merged as 186494ca88731fa7c1c91dc7009f2ff5213d9e8b. PR CI 50867996585 passed; main CI 50868387865 succeeded; verified published private release game-deploy-186494ca88731fa7c1c91dc7009f2ff5213d9e8b with 75 assets including manifest. Local Node packaging tests passed. Rust Advanced client implementation committed as a317d071cce4da7dce6e4ace70a467cca132dc01; client CI 50868763956 pending. No live DNS or hosting changes. Next: verify client release and physical device sync with scoped read-only token; HA routing remains separate.
