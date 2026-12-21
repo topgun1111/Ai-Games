@@ -79,6 +79,17 @@ This file is the shared working state of ChatGPT and Claude. Read it from main b
 - Local tests: php -l; fixture site with hostile game.json, unsafe/hidden folder names, symlink, folder without index, invalid JSON, empty games/; build; package (75 files); 15 unit + 3 packaging tests. Not verified: real PHP host/FTP, Rust Advanced PHP routing of this page, devices.
 - Next: owner authorizes merge (merging publishes a new game-deploy release); decide whether PHP should ever go through the sync (needs allowlist changes in publisher, GameSync.java, GameDeployment.cs).
 
+## Active claim: AG-012 — allow .php in verified game releases
+
+- Owner: Claude (owner explicitly asked: merge AG-011 and support PHP everywhere)
+- Status: In progress
+- Branch: claude/AG-012-php-releases
+- Base commit: 2c614a5345fe4bde0f1c97e560b18833e7d0ab6e
+- Claimed at (UTC): 2026-12-21T19:40Z
+- Scope: scripts/game-deployment.mjs and its test, scripts/copy-php.mjs, package.json build script, docs/GAME_DEPLOYMENT.md; companion change in topgun1111/android-web-server (rust-server-advanced): GameSync.java, GameDeployment.cs and their tests/docs.
+- Goal: root-level *.php files are copied into dist and shipped in the release; publisher and both Rust Advanced clients accept `.php` only (not phtml/phar/sh/exe). Owner-directed loosening of the earlier static-only rule; private-folder and path guards unchanged.
+- Rollout order: clients must be updated before a release containing .php reaches devices (old clients reject it and keep the previous version). Hold the merge of this PR until the Advanced app with PHP support is installed.
+
 ## Claim and checkpoint record template
 
 Copy this section for each active task; update only your own task record unless a handoff has been agreed. Keep history when taking over.
