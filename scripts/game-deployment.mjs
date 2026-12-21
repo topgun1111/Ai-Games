@@ -4,7 +4,7 @@ import { copyFile, lstat, mkdir, readdir, realpath, writeFile } from 'node:fs/pr
 import { dirname, join, resolve, sep } from 'node:path';
 
 const MAX_FILES = 800, MAX_FILE = 512 * 1024 * 1024, MAX_TOTAL = 2 * 1024 * 1024 * 1024;
-const extensions = new Set('html htm js mjs css json wasm png jpg jpeg gif webp avif svg ico mp3 wav ogg oga opus m4a aac mp4 webm glb gltf bin ktx ktx2 basis woff woff2 ttf otf txt'.split(' '));
+const extensions = new Set('html htm js mjs css json wasm png jpg jpeg gif webp avif svg ico mp3 wav ogg oga opus m4a aac mp4 webm glb gltf bin ktx ktx2 basis woff woff2 ttf otf txt php'.split(' '));
 const forbidden = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i;
 const privateDir = /^(?:data|sessions|node_modules|\.git|backups?)$/i;
 export function safePath(path) {
