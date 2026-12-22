@@ -146,3 +146,7 @@ No development handoffs yet. For each handoff, record timestamp, task, previous 
 - Scope: .github/workflows/engine.yml, scripts/game-deployment.mjs, tests/game-deployment.test.mjs, deployment protocol documentation. Only release CI after tests, no curriculum/gameplay changes.
 - Goal: immutable game-deploy-<commit> release, validated manifest and content-addressed assets for Android and Windows independent pull. Private repository credentials stay outside game files; no live hosting deployment.
 - Checkpoint 2026-12-21: PR #3 merged as 186494ca88731fa7c1c91dc7009f2ff5213d9e8b. PR CI 50867996585 passed; main CI 50868387865 succeeded; verified published private release game-deploy-186494ca88731fa7c1c91dc7009f2ff5213d9e8b with 75 assets including manifest. Local Node packaging tests passed. Rust Advanced client implementation committed as a317d071cce4da7dce6e4ace70a467cca132dc01; client CI 50868763956 pending. No live DNS or hosting changes. Next: verify client release and physical device sync with scoped read-only token; HA routing remains separate.
+
+## AG-013 • Schoolyard Express
+- ChatGPT • Claimed 2026-12-22 07:24 UTC • chatgpt/AG-013-school-life from b4a7792e635b683bd8282fe4018071ca7df63429
+- Owner requests a complete Grade 2 School Life 3D game. Scope games/school-life/, vite.config.ts, units.php, scripts/copy-php.mjs if needed, isolated browser tests. No deployment or backend changes. Teacher review pending.
