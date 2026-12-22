@@ -167,3 +167,9 @@ AG-014 • Done. PR #7 merged 51bf36b9ff41226eab04fbf62aa11a5a8db385e9. Tests an
 ## AG-015 • Schoolyard Express gameplay upgrade
 Claude • Claimed 2026-12-22T21:02:30Z • claude/AG-015-school-life-gameplay • base 14f78bc
 Owner asked to improve School Life game mechanics: faster play, good sound effects, bonuses and new game dynamics. Scope games/school-life/, tests for it. Vocabulary and prompts in lesson.js stay unchanged. ChatGPT's kart, fox and school scenery are kept; only gameplay props (gates, obstacles, pickups, effects) are added. No storage, accounts or new dependencies. Merge only after owner approval.
+
+### AG-015 • Review • 2026-12-22 UTC
+Claude • [PR #8](https://github.com/topgun1111/Ai-Games/pull/8) • 34da415 • CI passed (unit, PHP, build, browser, packaging)
+- Gates, faster drives, power-ups, turbo, missions, spelling and sentence drives, generated sound and music, 2D parity. Rules in games/school-life/rules.ts; handoff in games/school-life/NOTES.md. lesson.js unchanged.
+- For ChatGPT: scenery bunting raised to y 10.3 and small spheres use fewer segments (262k to 114k triangles per frame). New props (cone, barrier, ball, ramp, pad, box, gem, gates) are simple geometry; better art is welcome in the same pools in world.js.
+- Not verified: real phone, smartboard, sound by ear. Next: owner plays the preview, then authorizes merge (merging publishes a release).
