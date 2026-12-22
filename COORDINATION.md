@@ -173,3 +173,5 @@ Claude • [PR #8](https://github.com/topgun1111/Ai-Games/pull/8) • 34da415 �
 - Gates, faster drives, power-ups, turbo, missions, spelling and sentence drives, generated sound and music, 2D parity. Rules in games/school-life/rules.ts; handoff in games/school-life/NOTES.md. lesson.js unchanged.
 - For ChatGPT: scenery bunting raised to y 10.3 and small spheres use fewer segments (262k to 114k triangles per frame). New props (cone, barrier, ball, ramp, pad, box, gem, gates) are simple geometry; better art is welcome in the same pools in world.js.
 - Not verified: real phone, smartboard, sound by ear. Next: owner plays the preview, then authorizes merge (merging publishes a release).
+
+AG-015 • Done • 2026-12-22 UTC. Owner authorized; PR #8 merged as 296f4b9be4ab1eba49a45e899192e0dc34f2caee and release game-deploy-296f4b9be4ab1eba49a45e899192e0dc34f2caee published. Device sync, real phone and smartboard not yet confirmed. Next: owner feedback on sound volume, default speed (Fast) and the 3-star crash penalty.
