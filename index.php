@@ -166,6 +166,7 @@ section{margin-top:32px}section>h2{margin:0 0 12px;font-size:1.4rem}
 .grade-group{min-width:0}
 .quick-play{display:block;margin-top:12px;padding:14px 16px;background:var(--card);color:inherit;text-decoration:none;border-radius:14px;box-shadow:0 2px 8px #0002;overflow-wrap:anywhere}
 .quick-play small{display:block;color:var(--muted);margin-bottom:4px}
+footer{margin-top:40px}footer a{display:inline-block;padding:12px 0;color:var(--muted)}
 .quick-play:hover,.quick-play:focus-visible{outline:3px solid var(--accent)}
 </style>
 </head>
@@ -226,6 +227,9 @@ section{margin-top:32px}section>h2{margin:0 0 12px;font-size:1.4rem}
         echo "</section>\n";
     }
 ?>
+<?php endif; ?>
+<?php if (is_file(__DIR__ . '/bank/index.php')): ?>
+<footer><a href="bank/">Öğretmen: kelime bankası</a></footer>
 <?php endif; ?>
 </main>
 </body>

@@ -1,6 +1,6 @@
 // Depo kökündeki *.php dosyalarını dist/ klasörüne kopyalar (alt klasörlere inmez).
 // Böylece index.php gibi ana sayfa dosyaları, derlenen oyunlarla birlikte yayına girer.
-import { copyFile, lstat, readdir, rename, writeFile } from 'node:fs/promises';
+import { copyFile, cp, lstat, readdir, rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const copied = [];
@@ -22,3 +22,6 @@ if (copied.includes('index.php')) {
 console.log('PHP dosyaları dist/ içine kopyalandı: ' + (copied.join(', ') || '(yok)'));
 
 await copyFile('games/school-life/game.json','dist/games/school-life/game.json');
+
+// Kelime bankası: oyunların okuduğu api.php, panel ve müfredat dosyaları.
+await cp('bank','dist/bank',{recursive:true});
