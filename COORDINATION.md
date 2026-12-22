@@ -187,3 +187,7 @@ Claude • [PR #9](https://github.com/topgun1111/Ai-Games/pull/9) • 8d7594c �
 - Not verified: phone, smartboard with two simultaneous touches, sound by ear. Next: owner tries the preview and authorizes merge (publishes a release).
 
 AG-016 • Done • 2026-12-22 UTC. Owner authorized. PR #9 merged (f9e8f78); its release build failed only because one browser test hit the 30 s limit. PR #11 raised that limit; release game-deploy-9facd85312ccc7b2f0be9758a5241bc6d2e291e2 published. PR #10 was a closed diagnostic run; branch claude/AG-016-diagnose can be deleted. Next: owner feedback from phone and smartboard (two simultaneous touches, volume).
+
+## AG-017 • Word and sentence bank with dashboard (covers AG-002)
+Claude • Claimed 2026-12-22T23:13:47Z • claude/AG-017-word-bank • base 3f15cc2
+Owner asked for one ESL word and sentence bank used by all games, grouped by grade and unit, with a dashboard to add, edit and delete, filled for grades 1-5 from the current MEB curriculum. Scope: new bank/ folder, engine/bank.ts, units.php, scripts/copy-php.mjs, scripts/game-deployment.mjs only if needed, tests, docs/WORD_BANK.md. games/school-life/ and games/ski/ are not changed. All imported content starts as unapproved until the teacher approves it.
