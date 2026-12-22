@@ -24,6 +24,11 @@ test('front page groups games by grade and unit', async () => {
   await mkdir(join(dir, 'outside')); await writeFile(join(dir, 'outside', 'index.html'), 'x');
   await symlink(join(dir, 'outside'), join(dir, 'games', 'linked'));
 
+  await mkdir(join(dir, 'games', 'school-life'));
+  for (const file of ['index.html', 'game.json']) {
+    await copyFile(join('games', 'school-life', file), join(dir, 'games', 'school-life', file));
+  }
+
   const port = 20000 + Math.floor(Math.random() * 20000);
   const php = spawn('php', ['-d', 'display_errors=1', '-d', 'error_reporting=-1', '-S', `127.0.0.1:${port}`, '-t', dir], { stdio: 'ignore' });
   const get = async (q = '') => { const r = await fetch(`http://127.0.0.1:${port}/index.php${q}`); return { code: r.status, body: await r.text() }; };
@@ -31,12 +36,19 @@ test('front page groups games by grade and unit', async () => {
     for (let i = 0; ; i++) { try { await get(); break; } catch (e) { if (i > 50) throw e; await new Promise(r => setTimeout(r, 100)); } }
     const home = await get();
     for (const g of [2, 3, 4]) assert.ok(home.body.includes(`href="?sinif=${g}"`), `grade ${g}`);
-    assert.match(home.body, /2\. Sınıf<\/strong><span>2 oyun/);
+    assert.match(home.body, /2\. Sınıf<\/strong><span>3 oyun/);
     assert.match(home.body, /3\. Sınıf<\/strong><span>Yakında/);
     assert.ok(home.body.includes('games/demo-game/') && home.body.includes('games/broken/'));
     assert.ok(!home.body.includes('games/two/') && !home.body.includes('Görünmez') && !home.body.includes('linked'));
 
+    const grade2 = home.body.split('data-grade="2"')[1].split('data-grade="3"')[0];
+    assert.ok(grade2.includes('href="games/school-life/"') && grade2.includes('Schoolyard Express'));
+    assert.ok(grade2.includes('Ünite 1 · Test &amp; Ünite'));
+    assert.equal(home.body.split('games/school-life/').length, 2);
+    for (const grade of [3, 4]) assert.ok(!(await get('?sinif=' + grade)).body.includes('games/school-life/'));
     const two = await get('?sinif=2');
+    assert.equal(two.body.split('games/school-life/').length, 2);
+    assert.equal(two.body.split('Ünite 2')[0].includes('games/school-life/'), true);
     assert.equal(two.body.match(/games\/two\//g).length, 1);
     assert.ok(two.body.includes('Ünite 1: Test &amp; Ünite'));
     assert.ok(two.body.indexOf('Ünite 1') < two.body.indexOf('Ünite 2') && two.body.indexOf('Ünite 2') < two.body.indexOf('Ünite 3'));

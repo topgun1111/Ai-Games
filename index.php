@@ -60,6 +60,7 @@ function read_meta(string $dir): array
     return [
         'title'  => plain($data['title'] ?? '', 80),
         'text'   => plain($data['description'] ?? '', 240),
+        'featured' => ($data['featured'] ?? false) === true,
         'demo'   => ($data['status'] ?? '') === 'demo',
         'order'  => is_int($data['order'] ?? null) ? $data['order'] : 1000,
         'places' => array_values($places),
@@ -156,12 +157,16 @@ a.grade{display:flex;flex-direction:column;align-items:center;justify-content:ce
   border-radius:20px;color:#fff;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.2);border:4px solid transparent}
 a.grade strong{font-size:1.9rem}
 a.grade:hover,a.grade:focus-visible{border-color:var(--ink);outline:none}
-a.grade:nth-child(4n+1){background:#2563c9}a.grade:nth-child(4n+2){background:#0f7a4d}
-a.grade:nth-child(4n+3){background:#b4460f}a.grade:nth-child(4n){background:#7a3fb5}
+.grade-group:nth-child(4n+1)>a.grade{background:#2563c9}.grade-group:nth-child(4n+2)>a.grade{background:#0f7a4d}
+.grade-group:nth-child(4n+3)>a.grade{background:#b4460f}.grade-group:nth-child(4n)>a.grade{background:#7a3fb5}
 .back{display:inline-block;margin-bottom:16px;padding:10px 16px;border-radius:12px;background:var(--card);color:inherit;text-decoration:none}
 section{margin-top:32px}section>h2{margin:0 0 12px;font-size:1.4rem}
 .card h3{margin:0 0 8px;font-size:1.25rem}
 .empty{padding:24px;border-radius:16px;background:var(--card)}
+.grade-group{min-width:0}
+.quick-play{display:block;margin-top:12px;padding:14px 16px;background:var(--card);color:inherit;text-decoration:none;border-radius:14px;box-shadow:0 2px 8px #0002;overflow-wrap:anywhere}
+.quick-play small{display:block;color:var(--muted);margin-bottom:4px}
+.quick-play:hover,.quick-play:focus-visible{outline:3px solid var(--accent)}
 </style>
 </head>
 <body>
@@ -172,13 +177,27 @@ section{margin-top:32px}section>h2{margin:0 0 12px;font-size:1.4rem}
 <nav class="grades">
 <?php foreach ($grades as $g => $units):
     $names = [];
-    foreach ($tree[$g] ?? [] as $list) {
+    $featured = [];
+    foreach ($tree[$g] ?? [] as $unit => $list) {
         foreach ($list as $game) {
             $names[$game['name']] = true;
+            if ($game['featured']) {
+                $featured[$game['name']] ??= [$unit, $game];
+            }
         }
     }
 ?>
+<div class="grade-group" data-grade="<?= $g ?>">
 <a class="grade" href="?sinif=<?= $g ?>"><strong><?= $g ?>. Sınıf</strong><span><?= $names ? count($names) . ' oyun' : 'Yakında' ?></span></a>
+<?php foreach ($featured as [$unit, $game]):
+    $label = plain($units[$unit] ?? '', 80);
+?>
+<a class="quick-play" href="games/<?= e(rawurlencode($game['name'])) ?>/">
+<small>Ünite <?= (int) $unit ?><?= $label !== '' ? ' · ' . e($label) : '' ?></small>
+<strong><span aria-hidden="true">▶</span> <?= e($game['title']) ?></strong>
+</a>
+<?php endforeach; ?>
+</div>
 <?php endforeach; ?>
 </nav>
 <?php if ($loose): ?>
