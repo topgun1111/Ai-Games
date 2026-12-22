@@ -198,3 +198,5 @@ Claude • [PR #12](https://github.com/topgun1111/Ai-Games/pull/12) • 3463b47 
 - For ChatGPT: new games should read words with loadBank from engine/bank.ts instead of their own lists. Only teacher-approved records are returned. Never renumber seed ids.
 - Not verified: owner's phone/PC server, smartboard. Turkish meanings and added sentences need the teacher's review.
 - Next: owner authorizes merge (publishes a release), sets the panel password on localhost, approves units; then connect School Life and the ski demo if wanted.
+
+AG-017 • Done • 2026-12-22 UTC. Owner authorized; PR #12 merged as 2c35f7037c6f96005a5f6589bd5a5f4b0fc6823c, CI 51198830736 passed, release game-deploy-2c35f7037c6f96005a5f6589bd5a5f4b0fc6823c published. Device sync, password setup on localhost and smartboard not yet confirmed. No records are approved yet. Next (unclaimed): connect School Life and the ski demo to the bank.
