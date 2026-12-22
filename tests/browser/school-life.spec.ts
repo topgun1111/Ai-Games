@@ -40,6 +40,8 @@ test('School Life • portrait, retries, keyboard, steering and pause',async({pa
  expect(errors).toEqual([])
 })
 test('School Life • no WebGL, short route and replay',async({page})=>{
+ const seen:string[]=[];page.on('pageerror',e=>seen.push('PAGEERROR '+e.stack));page.on('console',m=>seen.push('console '+m.text().slice(0,200)));page.on('crash',()=>seen.push('CRASH'))
+ await page.addInitScript(()=>{const w=window as unknown as {ticks:number[]};w.ticks=[];const k=()=>{w.ticks.push(Math.round(performance.now()));requestAnimationFrame(k)};requestAnimationFrame(k)})
  await page.emulateMedia({reducedMotion:'reduce'})
  await page.addInitScript(()=>{
   const old=HTMLCanvasElement.prototype.getContext
@@ -59,7 +61,8 @@ test('School Life • no WebGL, short route and replay',async({page})=>{
   await expect(status).toHaveText('Choose a gate • 1   2   3')
   for(const key of ['1','2','3'])await page.keyboard.press(key)
   await expect(status).toContainText('Well done!')
-  await expect.poll(async()=>await end.isVisible()||(await status.textContent())?.startsWith('Choose')).toBe(true)
+  try{await expect.poll(async()=>await end.isVisible()||(await status.textContent())?.startsWith('Choose')).toBe(true)}
+  catch(e){console.log('DIAG',i,JSON.stringify({seen,...await page.evaluate(()=>({now:Math.round(performance.now()),hidden:document.hidden,status:document.querySelector('#status')?.textContent,badge:document.querySelector('#badge')?.textContent,classes:[...document.querySelectorAll('#choices button')].map(b=>b.className),ticks:(window as unknown as {ticks:number[]}).ticks.slice(-14)}))}));throw e}
  }
  await expect(end).toContainText('/ 7 correct on the first try')
  await page.tap('#resume')
