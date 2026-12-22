@@ -20,3 +20,5 @@ if (copied.includes('index.php')) {
     '<body><a href="index.php">İngilizce Oyunları</a></body></html>\n');
 }
 console.log('PHP dosyaları dist/ içine kopyalandı: ' + (copied.join(', ') || '(yok)'));
+
+await copyFile('games/school-life/game.json','dist/games/school-life/game.json');
