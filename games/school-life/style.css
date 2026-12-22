@@ -32,3 +32,31 @@ dialog::backdrop{background:#071d41a6}dialog button{display:block;width:100%;mar
 html,body{height:100%;width:100%}
 @media(min-aspect-ratio:1/1){h1{font-size:min(10vh,12vw)}.logo{top:3%}}
 @media(max-width:560px) and (orientation:portrait){#question{top:max(68px,10%)}#choices button{padding-top:13px}#launch{bottom:6%}}
+
+/* Oynanış göstergeleri */
+#launch{flex-wrap:nowrap}#pace{max-width:38vw}
+#hud{position:absolute;left:2%;top:calc(2% + 54px);display:flex;flex-direction:column;align-items:flex-start;gap:7px;pointer-events:none;color:#fff;font-size:clamp(12px,1.9vmin,20px)}
+#nitro{position:relative;width:clamp(104px,15vw,210px);height:22px;border-radius:12px;background:#0d2850d9;border:3px solid #113366;overflow:hidden}
+#nitro div{height:100%;width:0;background:linear-gradient(90deg,#ffcf22,#ff6a13);transition:width .25s}
+#nitro span{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;letter-spacing:.14em;text-shadow:0 1px 2px #061a38}
+#nitro.full{border-color:#fff;box-shadow:0 0 16px #ff9d1e;animation:beat .5s infinite alternate}
+#combo:not(:empty),#powers:not(:empty){background:#113366ed;border-radius:12px;padding:.28em .75em;white-space:nowrap}
+#combo.x2{background:#177a4d}#combo.x3{background:#b8480b}#combo.x4{background:#b01657}#powers:not(:empty){background:#5b2bbd}
+.quiz #nitro{display:none}
+#pops{position:absolute;left:0;right:0;top:33%;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;text-align:center}
+#pops div{color:#fff;font:1000 clamp(24px,6vmin,62px)/1.05 system-ui;letter-spacing:-.02em;-webkit-text-stroke:.16em #102e5d;paint-order:stroke fill;animation:pop 1.3s both;max-width:94vw}
+#pops .good{color:#7dffb8}#pops .combo{color:#ffdc39}#pops .bad{color:#ffb3ae}#pops .turbo{color:#ff9d1e;font-size:clamp(36px,10vmin,100px)}
+#pops .mission{font-size:clamp(17px,3.4vmin,34px);-webkit-text-stroke:0;background:#5b2bbd;border-radius:16px;padding:.4em .9em;letter-spacing:0}
+@keyframes pop{0%{transform:scale(.3);opacity:0}14%{transform:scale(1.14);opacity:1}24%{transform:scale(1)}75%{transform:none;opacity:1}100%{transform:translateY(-40px);opacity:0}}
+@keyframes beat{to{filter:brightness(1.35)}}
+#question.again{border-color:#8b3ff0;background:#f8f1ff}#question.puzzle #prompt{font-size:1.35em;letter-spacing:.02em}
+.gap{color:#8aa0bd;margin:0 .04em}.gap.now{color:#fff;background:#ff8a1e;border-radius:.25em;padding:0 .16em}.got{color:#0a8a50}.slip{color:#d2362c}#status:empty{display:none}
+#choices i{box-shadow:0 0 0 2px #fff}#choices button:nth-child(1) i{background:#1f6fe0}#choices button:nth-child(2) i{background:#a86400}#choices button:nth-child(3) i{background:#d12a68}
+#choices.drive button{min-height:11vh;background:#ffffffc9;font-size:clamp(20px,4.2vmin,42px)}
+#choices.drive .here{background:#ffe04fdd}
+dialog p{line-height:1.45;margin:.6em 0}dialog{overflow:auto}
+#game{touch-action:none}
+@media(max-aspect-ratio:1/1){#hud{top:calc(11% + 112px)}#pops{top:36%}#launch{gap:12px}#pace{max-width:90vw}#choices.drive button{min-height:12vh}}
+@media(max-height:520px){#hud{top:calc(3% + 38px);gap:3px}#choices.drive button{min-height:15vh}#nitro{height:18px}}
+@media(prefers-reduced-motion:reduce){#pops div{animation:none}#nitro.full{animation:none}}
+#choices.drive.words button{font-size:clamp(15px,4.1vmin,38px)}
