@@ -1,0 +1,57 @@
+# Kelime ve cümle bankası
+
+Bütün oyunların ortak İngilizce kelime ve cümle kaynağı. Kayıtlar sınıf ve üniteye göre gruplanır. Yeni bir sohbet önce bu dosyayı okusun.
+
+## Dosyalar
+- `bank/seed/grade-N.json`: müfredattan hazırlanan başlangıç içeriği. Panel bunu değiştirmez.
+- `bank/index.php`, `dashboard.js`, `dashboard.css`: öğretmen paneli (`<site>/bank/`, ana sayfanın altındaki bağlantı).
+- `bank/api.php`, `lib.php`: oyunların okuduğu ve panelin yazdığı PHP kodu.
+- `engine/bank.ts`: oyunların bankayı okuma ve soru üretme fonksiyonları.
+- `scripts/check-bank.mjs`: seed dosyalarını denetler. Test: `tests/bank.test.ts`, `tests/browser/bank.spec.ts`.
+
+## Değişiklikler nerede durur
+Paneldeki her değişiklik `<site ana klasörü>/data/word-bank/changes.json` dosyasına yazılır. Yeni sürüm gelince silinmez, çünkü sürüm klasörünün (`game/releases/<id>/`) dışındadır. Rust sunucusu `data` klasörünü web'e kapatır; Apache için `.htaccess` de yazılır. Saatte en çok bir otomatik yedek alınır, son 30 yedek kalır.
+
+Gösterilen banka = seed + changes. Panelde dokunulan (onaylanan dahil) kayıt changes içine **bütün hâliyle** kopyalanır; sonraki sürümde seed düzelse bile öğretmenin onayladığı metin değişmez.
+
+Telefon ve PC ayrı kayıt tutar. Ayarlar > Yedek indir / Yedek yükle ile birleştirilir; aynı kayıt iki yerde varsa son düzenlenen kalır.
+
+## Onay
+Seed kayıtlarının hepsi "bekliyor" durumunda başlar. Oyunlar yalnız öğretmenin onayladığı kayıtları alır. Kodla ya da sürümle toplu onay verilmez.
+
+## Parola
+İlk parola, sunucunun çalıştığı cihazda `http://localhost:<port>/...` adresiyle açılan panelden belirlenir. Başka bir cihazdan ya da barındırma hizmetinde `data/word-bank/kurulum-kodu.php` içindeki kod istenir. Parola unutulursa `data/word-bank/auth.php` silinir; kelimeler etkilenmez.
+
+## Oyunda kullanmak
+```ts
+import {loadBank, wordQuestions, Session} from '../../engine';
+const units = await loadBank({grade: 2, unit: 1});        // yalnız onaylı kayıtlar
+const pack = wordQuestions(units, {choices: 3, limit: 10}); // en-tr, tr-en ya da emoji-en
+const session = new Session(pack);
+```
+- `units[0].sentences`: cümleler; `sentenceWords(s)` kelime sıralama oyunu için parçalar.
+- `loadBank({..., drafts: true})`: onay bekleyenler de gelir. Yalnız geliştirme ve önizleme için. PHP yoksa (Vite) seed dosyasını okur.
+- Onaylı kayıt yoksa liste boş gelir; oyun bunu kullanıcıya açıkça söylemeli.
+- Düz adres: `bank/api.php?grade=2&unit=1`.
+
+## Kayıt biçimi
+Kelime: `id, en, tr, type, group, emoji?, alt?`. Cümle: `id, en, tr, type, group, reply?, replyTr?`.
+`origin`: `meb` (programda geçiyor), `added` (program konusuna göre hazırlandı), `teacher` (panelden eklendi).
+**Seed kimlikleri (`g2u1-w01`) asla değiştirilmez ya da yeniden numaralanmaz**; öğretmenin onayları bu kimliklere bağlıdır. Yeni kayıt sona eklenir.
+
+## Kaynaklar (2026-2027)
+| Sınıf | Program | Kaynak |
+|---|---|---|
+| 1 | MEB'de İngilizce dersi yok. Başlangıç paketi; kelimeler 2. sınıf programından, ünite adları resmî değil | 2. sınıf sayfası |
+| 2, 3, 5 | Türkiye Yüzyılı Maarif Modeli | [2](https://tymm.meb.gov.tr/ogretim-programlari/ingilizce-dersi-temel-egitim/3), [3](https://tymm.meb.gov.tr/ogretim-programlari/ingilizce-dersi-temel-egitim/4), [5](https://tymm.meb.gov.tr/ogretim-programlari/ingilizce-dersi-temel-egitim/6) |
+| 4 | Önceki program (2018), 10 ünite. Maarif 4. sınıfa henüz geçmedi | Program PDF'i, s. 39-48 (adres dosyada) |
+
+Doğrulama: 4. sınıfın 10 tablosu ile 2. sınıf 2. tema ve 3. sınıf 3. tema özgün metinle tek tek karşılaştırıldı. Diğer temalar resmî sayfalardan otomatik okumayla alındı. Program Türkçe karşılık vermez; çeviriler ve `added` cümleler bizimdir, öğretmen kontrolü gerekir. Program metni `Turkey` yazar; bankada `Türkiye` kullanıldı (`alt`: Turkey).
+
+Yazı tipi: Andika (SIL International), OFL 1.1, `bank/fonts/OFL.txt`.
+
+## Sırada
+- Oyunları bankaya bağlamak (School Life ve kayak kendi listelerini kullanıyor).
+- Ünite adlarını `units.php` yerine bankadan okutmak (öğretmen isterse).
+- MEB 4. sınıfı Maarif'e geçirince yeni 4. sınıf dosyası.
+- 6-8. sınıflar.
