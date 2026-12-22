@@ -8,6 +8,12 @@ test('School Life • portrait, retries, keyboard, steering and pause',async({pa
  const gl=await page.evaluate(()=>!!document.createElement('canvas').getContext('webgl2'))
  if(gl)await expect(page.locator('#quality')).not.toHaveText('2D')
  await page.tap('#audio')
+ await page.waitForTimeout(1200)
+ console.log('PORTRAIT_'+(await page.screenshot({type:'jpeg',quality:52})).toString('base64'))
+ await page.setViewportSize({width:840,height:500})
+ await page.waitForTimeout(400)
+ console.log('WIDE_'+(await page.screenshot({type:'jpeg',quality:52})).toString('base64'))
+ await page.setViewportSize({width:390,height:844})
  await page.tap('#start')
  const options=page.locator('#choices button')
  await expect(options).toHaveCount(3)
@@ -25,6 +31,7 @@ test('School Life • portrait, retries, keyboard, steering and pause',async({pa
  await page.tap('#resume')
  await page.setViewportSize({width:1280,height:720})
  await expect(page.locator('#badge')).toContainText('2 / 46',{timeout:18000})
+ console.log('PLAY_'+(await page.screenshot({type:'jpeg',quality:46})).toString('base64'))
  expect(errors).toEqual([])
 })
 test('School Life • no WebGL, short route and replay',async({page})=>{
@@ -32,7 +39,7 @@ test('School Life • no WebGL, short route and replay',async({page})=>{
  await page.addInitScript(()=>{
   const old=HTMLCanvasElement.prototype.getContext
   HTMLCanvasElement.prototype.getContext=function(this:HTMLCanvasElement,id:string,...args:unknown[]){
-   return id.startsWith('webgl')?null:Reflect.apply(old,this,[id,...args])
+   return id.includes('webgl')?null:Reflect.apply(old,this,[id,...args])
   } as typeof old
  })
  await page.goto('/games/school-life/')
