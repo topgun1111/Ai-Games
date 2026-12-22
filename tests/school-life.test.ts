@@ -1,5 +1,6 @@
+import {readFileSync} from 'node:fs';
 import {describe,expect,it} from 'vitest';
-import {LANES,PACES,answerStars,buildRide,hazard,hop,makePuzzle,medal,multiplier,newPlayer,pickMissions,puzzleView,quickStars,requeue,stepRide,type Card,type GameEvent,type Pace,type Player,type Ride,type RideType} from '../games/school-life/rules';
+import {BOSS_MAX,CHAPTERS,DAYS,bossDeck,chapterStars,dayOrder,isOpen,newRace,raceAnswer,type Theme,LANES,PACES,answerStars,buildRide,hazard,hop,makePuzzle,medal,multiplier,newPlayer,pickMissions,puzzleView,quickStars,requeue,stepRide,type Card,type GameEvent,type Pace,type Player,type Ride,type RideType} from '../games/school-life/rules';
 
 const seeded=(n:number)=>()=>{n=(n+0x6d2b79f5)|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};
 const card=(topic:string,say:string,more:Partial<Card>={}):Card=>({topic,say,q:say,voice:say,answer:'a',wrong:['b','c'],choices:['a','b','c'],...more});
@@ -20,10 +21,10 @@ function drive(r:Ride,p:Player){
   const star=ahead.find(i=>i.kind==='star'||i.kind==='gem');
   if(star&&!(row&&row.z<star.z-r.base*.12))p.target=LANES[star.lane!];
 }
-function play(type:RideType,pace:Pace,seed:number,fps:number,auto=true,setup?:(p:Player)=>void){
+function play(type:RideType,pace:Pace,seed:number,fps:number,auto=true,setup?:(p:Player)=>void,theme:Theme='street'){
   const rng=seeded(seed),p=newPlayer(),events:GameEvent[]=[];
   p.v=PACES[pace].speed;setup?.(p);
-  const r=buildRide(type,{speed:PACES[pace].speed,pace,lane:0,rng,boxes:seed%2===0});
+  const r=buildRide(type,{speed:PACES[pace].speed,pace,lane:0,rng,theme,boxes:seed%2===0});
   let n=0;
   for(;;){if(auto)drive(r,p);n++;if(stepRide(r,p,1/fps,e=>events.push(e),rng))break;if(n>5000)throw Error('ride never ends');}
   return {r,p,events,seconds:n/fps};
@@ -31,9 +32,9 @@ function play(type:RideType,pace:Pace,seed:number,fps:number,auto=true,setup?:(p
 
 describe('School Life rides',()=>{
   it('every generated course can be driven without a crash, at every pace and frame rate',()=>{
-    for(const pace of ['easy','fast','turbo'] as const)for(const type of ['mix','rush','jump'] as const)for(let s=1;s<=60;s++)for(const fps of [20,60]){
-      const {r,seconds}=play(type,pace,s,fps);
-      expect(r.hits,`${pace} ${type} seed ${s} ${fps}fps`).toBe(0);
+    for(const {theme} of CHAPTERS)for(const pace of ['easy','fast','turbo'] as const)for(const type of ['mix','rush','jump'] as const)for(let s=1;s<=30;s++)for(const fps of [20,60]){
+      const {r,seconds}=play(type,pace,s,fps,true,undefined,theme);
+      expect(r.hits,`${theme} ${pace} ${type} seed ${s} ${fps}fps`).toBe(0);
       expect(seconds).toBeGreaterThan(2.5);expect(seconds).toBeLessThan(11);
     }
   });
@@ -105,4 +106,30 @@ describe('School Life scoring',()=>{
     requeue(deck,6);expect(deck.at(-1)).toMatchObject({say:'f',again:true});
   });
   it('offers three different missions',()=>expect(new Set(pickMissions(46).map(m=>m.stat)).size).toBe(3));
+});
+
+describe('School Life chapters',()=>{
+  it('uses the same seven days as the lesson',()=>{
+    const text=readFileSync('games/school-life/lesson.js','utf8');expect([...text.match(/const days=.*/)![0].matchAll(/'([A-Za-z]+)\|/g)].map(m=>m[1])).toEqual(DAYS);
+  });
+  it('opens chapters one by one, or all at once for the teacher',()=>{
+    expect(CHAPTERS.map((_,i)=>isOpen(i,[2],false))).toEqual([true,true,false,false,false]);
+    expect(CHAPTERS.every((_,i)=>isOpen(i,[],true))).toBe(true);
+    expect([chapterStars(8,8),chapterStars(6,8),chapterStars(1,8)]).toEqual([3,2,1]);
+  });
+  it('asks missed words first in the boss race and never requeues them',()=>{
+    const cards=['a','b','c','d','e','f','g'].map(x=>card('Days',x)),d=bossDeck(cards,[cards[3],cards[5]],seeded(2));
+    expect(d).toHaveLength(BOSS_MAX);expect(new Set(d.slice(0,2).map(c=>c.say))).toEqual(new Set(['d','f']));
+    expect(new Set(d.slice(0,7).map(c=>c.say)).size).toBe(7);expect(d.every(c=>c.boss)).toBe(true);
+    requeue(d,0);expect(d).toHaveLength(BOSS_MAX);
+  });
+  it('builds day-order puzzles with one correct next day',()=>{
+    for(let s=0;s<60;s++){const p=dayOrder(seeded(s));p.options.forEach((o,i)=>{expect(o[0]).toBe(p.parts[i+1]);expect(DAYS.indexOf(o[0])).toBe(DAYS.indexOf(p.parts[i])+1);expect(new Set(o).size).toBe(3);});}
+  });
+  it('races two teams fairly',()=>{
+    const r=newRace(5);
+    expect(raceAnswer(r,0,true,0)).toBe(1);expect(raceAnswer(r,0,true,1)).toBe(1);expect(raceAnswer(r,0,true,2)).toBe(2);
+    raceAnswer(r,1,false,2);expect(raceAnswer(r,1,true,3)).toBe(0);expect(raceAnswer(r,1,true,4.1)).toBe(1);
+    expect(raceAnswer(r,0,true,5)).toBe(1);expect(r.winner).toBe(0);expect(raceAnswer(r,1,true,6)).toBe(0);
+  });
 });
