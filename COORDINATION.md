@@ -161,3 +161,5 @@ AG-013 merged and published as 2b9076366ab3444d0bd3cc04ba1153dee92fbc79.
 ## AG-014 • Grade homepage link
 ChatGPT • Claimed 2026-12-22T09:35:33.674Z • chatgpt/AG-014-grade-link • base 2b9076366ab3444d0bd3cc04ba1153dee92fbc79
 Owner requests Schoolyard Express under its grade on index.php. Scope index.php, games/school-life/game.json and scripts/games-index.test.mjs. Preserve the full grade catalogue.
+
+AG-014 • Done. PR #7 merged 51bf36b9ff41226eab04fbf62aa11a5a8db385e9. Tests and publication succeeded in run 51024306481. Verified PHP grade placement using Schoolyard Express metadata. Live host sync unverified.
