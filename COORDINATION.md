@@ -191,3 +191,10 @@ AG-016 • Done • 2026-12-22 UTC. Owner authorized. PR #9 merged (f9e8f78); it
 ## AG-017 • Word and sentence bank with dashboard (covers AG-002)
 Claude • Claimed 2026-12-22T23:13:47Z • claude/AG-017-word-bank • base 3f15cc2
 Owner asked for one ESL word and sentence bank used by all games, grouped by grade and unit, with a dashboard to add, edit and delete, filled for grades 1-5 from the current MEB curriculum. Scope: new bank/ folder, engine/bank.ts, units.php, scripts/copy-php.mjs, scripts/game-deployment.mjs only if needed, tests, docs/WORD_BANK.md. games/school-life/ and games/ski/ are not changed. All imported content starts as unapproved until the teacher approves it.
+
+### AG-017 • Review • 2026-12-22 UTC
+Claude • [PR #12](https://github.com/topgun1111/Ai-Games/pull/12) • 3463b47 • CI 51198091458 passed
+- bank/ (starter content for grades 1-5, api.php, dashboard), engine/bank.ts, a teacher link on index.php, tests. Guide: docs/WORD_BANK.md on the branch. units.php and the publisher did not need changes.
+- For ChatGPT: new games should read words with loadBank from engine/bank.ts instead of their own lists. Only teacher-approved records are returned. Never renumber seed ids.
+- Not verified: owner's phone/PC server, smartboard. Turkish meanings and added sentences need the teacher's review.
+- Next: owner authorizes merge (publishes a release), sets the panel password on localhost, approves units; then connect School Life and the ski demo if wanted.
