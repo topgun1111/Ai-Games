@@ -185,3 +185,5 @@ Claude • [PR #9](https://github.com/topgun1111/Ai-Games/pull/9) • 8d7594c �
 - Five worlds (themes.js), map and garage (menu.js), boss race, two-team mode (teams.js), on-device progress (save.js). Handoff: games/school-life/NOTES.md.
 - For ChatGPT: the street is untouched. The other worlds, Rocky, hats and passengers are procedural and open to art polish inside themes.js and driver.js.
 - Not verified: phone, smartboard with two simultaneous touches, sound by ear. Next: owner tries the preview and authorizes merge (publishes a release).
+
+AG-016 • Done • 2026-12-22 UTC. Owner authorized. PR #9 merged (f9e8f78); its release build failed only because one browser test hit the 30 s limit. PR #11 raised that limit; release game-deploy-9facd85312ccc7b2f0be9758a5241bc6d2e291e2 published. PR #10 was a closed diagnostic run; branch claude/AG-016-diagnose can be deleted. Next: owner feedback from phone and smartboard (two simultaneous touches, volume).
