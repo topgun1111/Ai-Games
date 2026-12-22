@@ -163,3 +163,7 @@ ChatGPT • Claimed 2026-12-22T09:35:33.674Z • chatgpt/AG-014-grade-link • b
 Owner requests Schoolyard Express under its grade on index.php. Scope index.php, games/school-life/game.json and scripts/games-index.test.mjs. Preserve the full grade catalogue.
 
 AG-014 • Done. PR #7 merged 51bf36b9ff41226eab04fbf62aa11a5a8db385e9. Tests and publication succeeded in run 51024306481. Verified PHP grade placement using Schoolyard Express metadata. Live host sync unverified.
+
+## AG-015 • Schoolyard Express gameplay upgrade
+Claude • Claimed 2026-12-22T21:02:30Z • claude/AG-015-school-life-gameplay • base 14f78bc
+Owner asked to improve School Life game mechanics: faster play, good sound effects, bonuses and new game dynamics. Scope games/school-life/, tests for it. Vocabulary and prompts in lesson.js stay unchanged. ChatGPT's kart, fox and school scenery are kept; only gameplay props (gates, obstacles, pickups, effects) are added. No storage, accounts or new dependencies. Merge only after owner approval.
