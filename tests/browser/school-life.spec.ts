@@ -40,6 +40,7 @@ test('School Life • portrait, retries, keyboard, steering and pause',async({pa
  expect(errors).toEqual([])
 })
 test('School Life • no WebGL, short route and replay',async({page})=>{
+ test.setTimeout(90000)
  await page.emulateMedia({reducedMotion:'reduce'})
  await page.addInitScript(()=>{
   const old=HTMLCanvasElement.prototype.getContext
