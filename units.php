@@ -10,7 +10,8 @@
  * Ünite adlarını öğretmen belirler; onaysız ad eklemeyin.
  */
 return [
-    2 => [],
+    2 => [1 => 'School Life'],
     3 => [],
     4 => [],
 ];
+
