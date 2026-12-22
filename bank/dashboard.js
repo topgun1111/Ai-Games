@@ -136,14 +136,13 @@ function render() {
   $('title').textContent = searching ? 'Arama sonuçları' : u ? u.name : 'Henüz ünite yok';
   $('title').lang = searching || !u ? 'tr' : 'en';
   $('title-tr').textContent = searching ? 'Bütün sınıflar' : u?.nameTr ?? '';
-  const note = bank.grades[grade]?.note ?? '';
-  $('note').textContent = note;
-  $('note').hidden = searching || !note;
-  $('info').hidden = searching || !u || !(u.topics.length + u.grammar.length);
+  const about = bank.grades[grade];
+  $('info').hidden = searching || !u || !(u.topics.length + u.grammar.length || about);
   if (u) $('info-body').replaceChildren(
+    ...about?.note ? [el('p', { className: 'note', textContent: about.note })] : [],
     ...[['Konular', u.topics], ['Dil yapıları', u.grammar]].filter(([, l]) => l.length).flatMap(([t, l]) =>
       [el('strong', { textContent: t }), el('ul', { lang: 'en' }, ...l.map(s => el('li', { textContent: s })))]),
-    el('p', { className: 'muted small', textContent: bank.grades[grade]?.program ?? '' }));
+    el('p', { className: 'muted small', textContent: about ? `${about.program}, ${about.year}` : '' }));
   const here = bank.items.filter(x => x.grade === grade && x.unit === unit && waiting(x));
   $('approve').hidden = searching || !here.length;
   const n = k => here.filter(x => x.kind === k).length;
@@ -249,9 +248,10 @@ function openEditor(x) {
   $('editor').showModal();
   if (!x) $('f-en').focus();
 }
+$('add-button').onclick = () => openEditor(null);
 function checkSame() {
   const en = fold($('f-en').value.trim());
-  const twin = en && bank.items.find(i => i.id !== editing.id && live(i) && i.kind === editing.kind && fold(i.en) === en);
+  const twin = en && en !== fold(editing.en) && bank.items.find(i => i.id !== editing.id && live(i) && i.kind === editing.kind && fold(i.en) === en);
   $('same').hidden = !twin;
   if (twin) $('same').textContent = `Bankada zaten var: ${twin.en} (${twin.tr}), ${twin.grade}. sınıf ${twin.unit}. ünite.`;
 }
@@ -308,7 +308,7 @@ $('many-button').onclick = () => {
   previewMany();
   $('many').showModal();
 };
-$('many-text').addEventListener('input', previewMany);
+$('many-text').addEventListener('input', () => { $('many-error').textContent = ''; previewMany(); });
 $('many-form').addEventListener('submit', guard('many-error', async () => {
   const { good, bad } = parseMany();
   if (bad.length) throw Error(`Şu satırda Türkçesi eksik: “${bad[0]}”. Düzeltin ya da silin.`);

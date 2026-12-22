@@ -21,7 +21,7 @@ button:disabled{opacity:.55;cursor:default}
 button.primary{background:var(--action);border-color:var(--action);color:var(--action-ink);font-weight:700}
 button.danger{color:var(--danger)}
 :focus-visible{outline:3px solid var(--action);outline-offset:2px}
-input:not([type=checkbox]),select,textarea{width:100%;min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--sheet)}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:6px;background-color:var(--sheet)}
 label{display:block}
 label>input:not([type=checkbox]),label>select{margin-top:2px}
 .check{display:flex;align-items:center;gap:10px;min-height:44px}
@@ -35,10 +35,10 @@ input[type=checkbox]{width:22px;height:22px;flex:none;margin:0;accent-color:var(
 
 .top{display:grid;grid-template-columns:1fr auto;gap:10px 12px;align-items:center;padding:12px 16px}
 .top h1{font-size:1.4rem}
-.top #search{grid-column:1/-1}
+.top #search{grid-column:1/-1;grid-row:2}
 /* Sınıflar dosya ayracı gibi: seçili olan, altındaki sayfayla birleşir. */
 .grades{display:flex;gap:4px;padding:0 16px;overflow-x:auto}
-.grades button{flex:1 0 auto;min-width:52px;border:0;border-radius:8px 8px 0 0;background:color-mix(in srgb,var(--sheet) 45%,var(--page));font-weight:700}
+.grades button{flex:1 0 auto;min-width:52px;padding-inline:6px;font-size:.95rem;border:0;border-radius:8px 8px 0 0;background:color-mix(in srgb,var(--sheet) 45%,var(--page));font-weight:700}
 .grades button[aria-current]{background:var(--sheet);color:var(--action)}
 .body{background:var(--sheet);min-height:75vh}
 .units{display:grid;border-bottom:1.5px solid var(--line)}
@@ -53,11 +53,12 @@ input[type=checkbox]{width:22px;height:22px;flex:none;margin:0;accent-color:var(
 
 #content{padding:16px 0 110px;min-width:0}
 .unit-head,.tools{padding:0 16px}
-.unit-head{display:grid;gap:8px}
+.unit-head{display:grid;gap:4px}
 .unit-head h2{font-size:1.5rem;line-height:1.2}
 #info summary{min-height:44px;display:flex;align-items:center;color:var(--action);cursor:pointer;text-decoration:underline}
+#info .note{margin:0 0 10px}
 #info ul{margin:4px 0 12px;padding-left:20px}
-.approve{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 12px;background:var(--wait-bg);color:var(--wait)}
+.approve{font-size:.95rem;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 12px;background:var(--wait-bg);color:var(--wait)}
 .approve button{color:var(--ink)}
 .tools{display:grid;grid-template-columns:1fr auto;gap:8px;margin:14px 0 6px}
 .tabs{display:flex;grid-column:1/-1;border:1.5px solid var(--line);border-radius:6px;overflow:hidden}
@@ -79,7 +80,7 @@ input[type=checkbox]{width:22px;height:22px;flex:none;margin:0;accent-color:var(
   background-size:100% 36px;background-position:0 5px,0 14px,0 26px,0 34px}
 input.ruled{height:48px;padding-block:5px;background-position:0 10px,0 19px,0 31px,0 39px}
 .tr{color:var(--muted)}
-.row .tr{grid-column:-3/-2}
+.row .tr{grid-column:-3/-2;line-height:25px}
 .state{grid-row:1/3;grid-column:-2/-1;font-size:.88rem;color:var(--ok)}
 .state.wait{color:var(--wait)}.state.gone{color:var(--danger)}
 .empty{padding:32px 16px;color:var(--muted)}
@@ -102,7 +103,7 @@ dialog h2{font-size:1.3rem}dialog h3{font-size:1.05rem;margin-top:6px}
 @media(min-width:640px){dialog{margin:auto}}
 @media(min-width:900px){
   .top{grid-template-columns:auto minmax(200px,460px) auto;justify-content:space-between;padding:16px 28px}
-  .top #search{grid-column:auto}
+  .top #search{grid-column:auto;grid-row:auto}
   .grades{padding:0 28px}.grades button{flex:0 0 auto;min-width:110px}
   .body{display:grid;grid-template-columns:300px 1fr}
   .units{align-content:start;padding:16px 0;border-bottom:0;border-right:1.5px solid var(--line)}

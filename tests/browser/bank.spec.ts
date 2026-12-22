@@ -1,0 +1,143 @@
+import {test,expect,type Page} from '@playwright/test'
+import {spawn,type ChildProcess} from 'node:child_process'
+import {mkdtempSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+// Panel gerçek PHP ile, boş bir kayıt klasöründe denenir.
+test.use({viewport:{width:390,height:844},hasTouch:true})
+test.describe.configure({mode:'serial'})
+const port=21000+Math.floor(Math.random()*9000),url=`http://127.0.0.1:${port}/bank/`
+const shot=async(page:Page,name:string)=>{if(process.env.SHOTS)await page.screenshot({path:join(process.env.SHOTS,name+'.png')})}
+let php:ChildProcess,dir=''
+test.beforeAll(async()=>{
+ dir=mkdtempSync(join(tmpdir(),'bank-ui-'))
+ php=spawn('php',['-S',`127.0.0.1:${port}`,'-t','.'],{stdio:'ignore',env:{...process.env,WORD_BANK_DIR:dir}})
+ for(let i=0;;i++){try{await fetch(url);break}catch(e){if(i>60)throw e;await new Promise(r=>setTimeout(r,100))}}
+})
+test.afterAll(()=>{php?.kill();rmSync(dir,{recursive:true,force:true})})
+
+test('Word bank • set password, approve, edit, add, delete and restore',async({page})=>{
+ test.setTimeout(60000)
+ const errors:string[]=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ page.on('console',m=>{if(m.type()==='error'&&!/40[013]/.test(m.text()))errors.push(m.text())})
+ await page.goto(url)
+ await expect(page.locator('#gate-text')).toContainText('İlk kurulum')
+ await shot(page,'1-setup')
+ await page.fill('#gate-password','teacher-123')
+ await page.click('#gate-button')
+ await expect(page.locator('#title')).toHaveText('School Life')
+ await expect(page.locator('#grades button')).toHaveCount(5)
+ await shot(page,'2-unit')
+
+ // Approve the unit, undo, approve again.
+ await expect(page.locator('#approve')).toBeVisible()
+ await page.click('#approve-button')
+ await expect(page.locator('#approve')).toBeHidden()
+ await page.click('#toast-undo')
+ await expect(page.locator('#approve')).toBeVisible()
+ await page.click('#approve-button')
+ await expect(page.locator('.state.wait')).toHaveCount(0)
+
+ // Edit a word.
+ await page.locator('.row',{hasText:'teacher'}).first().click()
+ await expect(page.locator('#f-en')).toHaveValue('teacher')
+ await shot(page,'3-edit')
+ await page.fill('#f-tr','hoca')
+ await page.click('#editor-save')
+ await expect(page.locator('#editor')).toBeHidden()
+ await expect(page.locator('.row',{hasText:'hoca'})).toHaveCount(1)
+
+ // Add one word; the duplicate note names the existing record.
+ await page.click('#add-button')
+ await page.fill('#f-en','library')
+ await expect(page.locator('#same')).toContainText('zaten var')
+ await page.fill('#f-en','school bell')
+ await expect(page.locator('#same')).toBeHidden()
+ await page.click('#editor-save')
+ await expect(page.locator('#editor-error')).toHaveText('Türkçesi boş olamaz.')
+ await page.fill('#f-tr','okul zili')
+ await page.fill('#f-group','Places at school')
+ await page.click('#editor-save')
+ await expect(page.locator('.row',{hasText:'school bell'})).toHaveCount(1)
+
+ // Paste a list.
+ await page.click('#many-button')
+ await page.fill('#many-text','gate = bahçe kapısı\nyard')
+ await expect(page.locator('#many-preview')).toContainText('1 kelime')
+ await page.click('#many-save')
+ await expect(page.locator('#many-error')).toContainText('yard')
+ await page.fill('#many-text','gate = bahçe kapısı\nyard = avlu')
+ await shot(page,'4-paste')
+ await page.click('#many-save')
+ await expect(page.locator('.row',{hasText:'avlu'})).toHaveCount(1)
+
+ // Search across the whole bank, Turkish letters folded.
+ await page.fill('#search','CICEK')
+ await expect(page.locator('.row',{hasText:'flower'}).first()).toBeVisible()
+ await shot(page,'5-search')
+ await page.fill('#search','')
+
+ // Select and delete, then find them under "Silinenler" and restore.
+ await page.click('#select-button')
+ await page.locator('.row',{hasText:'yard'}).click()
+ await page.locator('.row',{hasText:'bahçe kapısı'}).click()
+ await expect(page.locator('#select-count')).toHaveText('2 kayıt seçildi')
+ await shot(page,'6-select')
+ await page.click('#select-delete')
+ await expect(page.locator('.row',{hasText:'avlu'})).toHaveCount(0)
+ await page.selectOption('#filter','deleted')
+ await expect(page.locator('.row')).toHaveCount(2)
+ await page.locator('.row',{hasText:'avlu'}).click()
+ await page.click('#editor-delete')
+ await expect(page.locator('.row')).toHaveCount(1)
+ await page.selectOption('#filter','all')
+ await expect(page.locator('.row',{hasText:'avlu'})).toHaveCount(1)
+
+ // Change grade and unit on a phone, then the sentence tab.
+ await page.click('#grades button:nth-child(4)')
+ await page.locator('#units button[aria-current]').click()
+ await shot(page,'7-units')
+ await page.locator('#units button',{hasText:'Free Time'}).click()
+ await expect(page.locator('#title')).toHaveText('Free Time')
+ await page.locator('#tabs button',{hasText:'Cümleler'}).click()
+ await expect(page.locator('.row',{hasText:'Pardon me?'})).toHaveCount(1)
+ await shot(page,'8-sentences')
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+
+ // Everything survives a reload.
+ await page.reload()
+ await expect(page.locator('.row',{hasText:'hoca'})).toHaveCount(1)
+ // Games now receive the approved words.
+ const words=(await(await page.request.get(url+'api.php?grade=2&unit=1')).json()).units[0].words as {en:string}[]
+ expect(words.map(w=>w.en)).toContain('school bell')
+ expect(words.map(w=>w.en)).not.toContain('gate')
+ expect(errors).toEqual([])
+})
+test('Word bank • settings, new unit, backup, sign out, wide screen',async({page})=>{
+ await page.setViewportSize({width:1280,height:850})
+ await page.goto(url)
+ await page.fill('#gate-password','wrong-pass')
+ await page.click('#gate-button')
+ await expect(page.locator('#gate-error')).toHaveText('Parola ya da kod yanlış.')
+ await page.fill('#gate-password','teacher-123')
+ await page.click('#gate-button')
+ await expect(page.locator('#title')).toHaveText('School Life')
+ await shot(page,'9-wide')
+ await page.click('#menu-button')
+ await shot(page,'10-menu')
+ const [file]=await Promise.all([page.waitForEvent('download'),page.click('#menu-export')])
+ const [chooser]=await Promise.all([page.waitForEvent('filechooser'),page.click('#menu-import')])
+ await chooser.setFiles((await file.path())!)
+ await expect(page.locator('#toast-text')).toContainText('bir şey değişmedi')
+ await page.click('#menu-button')
+ await page.click('#menu-unit-new')
+ await page.fill('#u-grade','6');await page.fill('#u-unit','1');await page.fill('#u-name','Sixth Grade')
+ await page.click('#unit-form .primary')
+ await expect(page.locator('#title')).toHaveText('Sixth Grade')
+ await expect(page.locator('#grades button')).toHaveCount(6)
+ await page.click('#menu-button')
+ await page.click('#menu-logout')
+ await expect(page.locator('#gate')).toBeVisible()
+ await expect(page.locator('#app')).toBeHidden()
+})

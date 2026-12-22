@@ -28,3 +28,5 @@ Run `npm ci`, `npm test`, `npm run build`, and `npm run preview`. Open `/` for t
 
 Project status: initial engine reference implementation; no approved curriculum dataset or production deployment.
 
+## Word bank
+All games share one word and sentence bank, grouped by grade and unit, with a teacher dashboard at `bank/`. See [docs/WORD_BANK.md](docs/WORD_BANK.md).

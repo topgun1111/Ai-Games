@@ -49,8 +49,7 @@ $v = static fn(string $f): string => $f . '?v=' . (int) @filemtime(__DIR__ . '/'
       <div class="unit-head">
         <h2 id="title"></h2>
         <p id="title-tr" class="muted"></p>
-        <p id="note" class="note" hidden></p>
-        <details id="info" hidden><summary>Konular ve dil yapıları</summary><div id="info-body"></div></details>
+        <details id="info" hidden><summary>Konular, dil yapıları ve kaynak</summary><div id="info-body"></div></details>
         <p id="approve" class="approve" hidden><span id="approve-text"></span> <button id="approve-button">Üniteyi onayla</button></p>
       </div>
       <div class="tools">
