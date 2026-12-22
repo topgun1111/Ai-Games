@@ -1,6 +1,9 @@
 import {routes,lesson,shuffle} from './lesson'
+import {createMenu} from './menu'
+import {createTeams} from './teams'
+import {save,saved} from './save'
 import {flat} from './flat'
-import {PACES,LANE,answerStars,buildRide,hop,makePuzzle,medal,move,multiplier,nearest,newPlayer,pickMissions,puzzleView,quickStars,requeue,rideType,stepRide} from './rules'
+import {BOSS_LEAD,CHAPTERS,HATS,KARTS,PACES,LANE,LANES,bossDeck,chapterStars,dayOrder,hazard,answerStars,buildRide,hop,makePuzzle,medal,move,multiplier,nearest,newPlayer,pickMissions,puzzleView,quickStars,requeue,rideType,stepRide} from './rules'
 import * as audio from './audio'
 const $=id=>document.getElementById(id)
 const canvas=$('scene'),panel=$('panel'),{play}=audio
@@ -8,17 +11,19 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // ---- Görüntü: 3D sahne arka planda yüklenir, menü hemen açılır ----
 let level='high',slow=0
-let view={resize(){},draw(){},burst(){},bump(){},land(){}}
+let view={resize(){},draw(){},burst(){},bump(){},land(){},setTheme(){},setLook(){},firework(){}}
+let theme='street',team=false
+const dress=()=>{view.setTheme(theme);const s=saved();view.setLook(team?'red':s.kart,team?'none':s.hat)}
 function plain(error){
  console.warn('Using 2D mode',error)
- view=flat($('scene'));$('quality').textContent='2D';$('quality').disabled=true;resize()
+ view=flat($('scene'));$('quality').textContent='2D';$('quality').disabled=true;dress();resize()
 }
 const resize=()=>view.resize(level)
 const gl=document.createElement('canvas'),probe=gl.getContext('webgl2')||gl.getContext('webgl')
 if(!probe)plain('no WebGL')
 else{
  probe.getExtension('WEBGL_lose_context')?.loseContext()
- import('./world').then(m=>{view=m.world(canvas);resize()}).catch(plain)
+ import('./world').then(m=>{view=m.world(canvas);dress();resize()}).catch(plain)
 }
 addEventListener('resize',resize)
 $('quality').onclick=()=>{
@@ -49,17 +54,26 @@ if(!document.fullscreenEnabled)$('full').hidden=true
 $('full').onclick=async()=>{try{await(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())}catch{$('full').hidden=true}}
 
 // ---- Menü ----
-routes.forEach((name,i)=>$('route').add(new Option(name+' · '+lesson(i).length,i)))
-for(const [k,p] of Object.entries(PACES))$('pace').add(new Option((k==='quiz'?'':'Speed: ')+p.name,k))
+for(const [k,p] of Object.entries(PACES))$('pace').add(new Option(p.name,k))
 $('pace').value=calm?'quiz':'fast'
+const menu=createMenu({pick:(r,t)=>t?startTeams(r):start(r),look:dress,play:n=>{audio.unlock();play(n)}})
+let curtain=0
+/** Bölüm değişimi: perde kapanırken yeni sahne kurulur. */
+function travel(id,title){
+ if(id===theme&&!title)return
+ theme=id;document.body.dataset.theme=id;document.body.style.setProperty('--p',0);audio.setTheme(id)
+ const c=$('curtain');c.firstElementChild.textContent=title||'';c.className='on'
+ clearTimeout(curtain);curtain=setTimeout(()=>{c.className=''},title?1000:350)
+ requestAnimationFrame(()=>requestAnimationFrame(dress))
+}
 
 // ---- Oyun durumu ----
 let mode='home',deck=[],index=0,total=0,done=0,stars=0,first=0,tries=0,focus=1,elapsed=0,asked=0
 let route=0,pace='fast',streak=0,bestStreak=0,nitro=0,rides=0,ride=null,chain=0,chainTime=0,nudge=0,last=false
-let missions=[],stats={},missed=[],wrongLane=-1
+let missions=[],stats={},missed=[],boss=null,passengers=0
 const best={} // Yalnız bu oturumda tutulur; öğrenci verisi kaydedilmez.
 let p=newPlayer()
-const state={x:0,y:0,distance:0,turn:0,t:0,items:[],angle:Math.PI-.28,gates:null,speed:0,fx:{},calm}
+const state={x:0,y:0,distance:0,turn:0,t:0,items:[],angle:Math.PI-.28,gates:null,speed:0,fx:{},calm,boss:null,duel:null,guest:null,aboard:[],sign:null,day:0}
 const drives=()=>pace!=='quiz'
 const buttons=[0,1,2].map(i=>{
  const b=document.createElement('button');$('choices').append(b)
@@ -76,6 +90,9 @@ function hud(){
  $('track').firstElementChild.style.width=100*done/total+'%'
  const m=multiplier(streak)
  $('combo').textContent=streak>1?streak+' in a row'+(m>1?' • ×'+m:''):'';$('combo').className='x'+m
+ document.body.style.setProperty('--p',state.day=theme==='sky'&&total?done/total:0)
+ $('riders').textContent=passengers?'Passengers: '+passengers:''
+ $('boss').hidden=!boss;if(boss)$('boss').lastElementChild.textContent='●'.repeat(Math.max(0,boss.lead))+'○'.repeat(BOSS_LEAD-Math.max(0,boss.lead))
  $('nitro').firstElementChild.style.width=nitro+'%';$('nitro').classList.toggle('full',nitro>=100)
 }
 function powers(){
@@ -107,11 +124,15 @@ function count(stat,n=1,top=false){
 // ---- Soru ----
 function question(){
  const card=deck[index]
- mode='ask';elapsed=asked=0;tries=0;focus=1;wrongLane=-1;ride=null;state.items=[];p.turbo=false;p.target=0;p.stun=p.boost=0
+ // Büyük turda konu değişince dünya da değişir.
+ if(!route&&!card.again&&!card.boss){const c=CHAPTERS.find(c=>routes[c.route]===card.topic);if(c&&c.theme!==theme)travel(c.theme,c.name)}
+ mode='ask';elapsed=asked=0;tries=0;focus=1;ride=null;state.items=[];p.turbo=false;p.target=0;p.stun=p.boost=0
  state.gates=drives()?{z:index?62:44,open:[false,false,false],shut:[false,false,false]}:null
+ state.guest=theme==='forest'&&drives()&&!card.again&&!card.boss?{kind:index%3,x:index%2?-4.6:4.6,y:0,z:state.gates.z-1.5,size:1,fly:-1}:null
+ if(boss)boss.drop=false
  hud();powers()
- $('topic').textContent=card.again?'Second chance • +5 ★':card.topic
- $('question').className=card.again?'again':''
+ $('topic').textContent=card.boss?'Catch Rocky!':card.again?'Second chance • +5 ★':card.topic
+ $('question').className=card.boss?'boss':card.again?'again':''
  $('prompt').textContent=card.q
  $('listen').hidden=!card.voice||!synth
  $('listen').onclick=()=>speak(card.voice)
@@ -124,25 +145,25 @@ function question(){
  })
  speak(card.voice)
 }
-function start(){
- audio.unlock();play('click')
- route=Number($('route').value);pace=$('pace').value;deck=lesson(route);total=deck.length
- index=stars=first=done=streak=bestStreak=nitro=rides=chain=0;last=false;stats={};missed=[]
+function start(r){
+ audio.unlock();play('click');team=false
+ route=r;pace=$('pace').value;deck=lesson(route);total=deck.length
+ index=stars=first=done=streak=bestStreak=nitro=rides=chain=0;last=false;stats={};missed=[];boss=state.boss=state.duel=state.sign=null;passengers=0;state.aboard=[]
  missions=drives()?pickMissions(total,Math.random,routes[route]!=='Celebrations'):[]
  p=newPlayer();state.angle=0;state.x=0
- $('home').hidden=true;$('game').hidden=$('pause').hidden=false;$('game').classList.toggle('quiz',!drives())
+ menu.hide();$('teams').hidden=true;$('game').hidden=$('pause').hidden=false;$('game').classList.toggle('quiz',!drives())
  document.activeElement?.blur();$('pops').textContent=''
- if(missions.length)setTimeout(()=>mode==='ask'&&pop('Mission: '+missions[0].text,'mission'),900)
+ const ch=CHAPTERS.find(c=>c.route===(route||1));travel(ch.theme,ch.name)
+ if(missions.length)setTimeout(()=>mode==='ask'&&pop('Mission: '+missions[0].text,'mission'),1300)
  question()
 }
-$('start').onclick=start
 function select(i){
  if(panel.open||mode!=='ask'||buttons[i].disabled||(drives()&&asked<.2))return
  const a=deck[index],ok=a.choices[i]===a.answer
  focus=i;buttons.forEach(b=>b.classList.remove('focus'))
  if(!ok){
   play('wrong');buttons[i].className='bad';buttons[i].disabled=true
-  if(!tries&&!a.again){missed.push(a);requeue(deck,index)}
+  if(!tries&&!a.again&&!a.boss){missed.push(a);requeue(deck,index)}
   tries++;streak=0;charge(-10)
   if(state.gates)state.gates.shut[i]=true
   if(!calm){view.bump();p.target=(i-1)*1.4;nudge=.2}
@@ -151,7 +172,10 @@ function select(i){
  }
  buttons[i].className='right'
  let won
- if(a.again)won=add(tries?1:5)
+ if(a.boss){
+  won=add(tries?1:quickStars(asked,a.q.length+a.choices.join('').length)*2)
+  if(!tries){boss.lead--;charge(12);missed=missed.filter(m=>m.q!==a.q)}
+ }else if(a.again)won=add(tries?1:5)
  else{
   done++
   if(!tries){first++;streak++;bestStreak=Math.max(bestStreak,streak);count('streak',streak,true)}
@@ -160,38 +184,45 @@ function select(i){
   if(!tries){charge(12+quick*2);if(quick===3)count('quick')}
   if(!tries&&quick===3)pop('Quick!  +'+won+' ★','good')
  }
- if(!tries&&multiplier(streak)>multiplier(streak-1)&&!a.again)pop('Combo ×'+multiplier(streak)+'!','combo')
+ if(!tries&&multiplier(streak)>multiplier(streak-1)&&!a.again&&!a.boss)pop('Combo ×'+multiplier(streak)+'!','combo')
  if(a.again&&!tries){missed=missed.filter(m=>m.q!==a.q);pop('Word saved!  +'+won+' ★','good')}
  $('status').textContent='Well done!  +'+won+' ★'
  play('correct',tries?0:streak);hud();speak(a.say)
  p.target=(i-1)*LANE;elapsed=0
+ if(state.guest)state.guest.fly=0
+ if(theme==='festival'&&!tries){setTimeout(()=>{view.firework(2);play('firework')},350)}
  if(drives()){mode='dash';play('dash')}else mode='correct'
 }
 
 // ---- Sürüş ----
 function begin(){
- const card=deck[index],lane=p.target,turbo=nitro>=100&&!last
- let type=last?'rush':rideType(rides),puzzle=null
+ const card=deck[index],lane=p.target,final=boss&&(boss.lead<=0||index===deck.length-1)
+ if(final)last=true
+ const turbo=nitro>=100&&!last
+ let type=last?'rush':boss?'mix':rideType(rides),puzzle=null
  if(turbo)type='mix'
  if(type==='puzzle'){
   // Çeldirici kelimeler yalnız bu ünitenin cümlelerinden gelir.
-  puzzle=makePuzzle(card,shuffle(deck).filter(c=>c.topic==='Let’s talk').flatMap(c=>/[çğıöşü]/i.test(c.say)?[]:c.say.split(' ')))
+  if(card.topic==='Days'&&Math.random()<.6)puzzle=dayOrder()
+  else puzzle=makePuzzle(card,shuffle(deck).filter(c=>c.topic==='Let’s talk').flatMap(c=>/[çğıöşü]/i.test(c.say)?[]:c.say.split(' ')))
   if(!puzzle)type='mix'
  }
  rides++;slips.clear()
  let base=PACES[pace].speed*(1+Math.min(.25,streak*.025))
  if(turbo){base*=1.35;nitro=0;p.turbo=true;play('turbo');pop('TURBO TIME!','turbo')}
  if(puzzle)base=PACES[pace].speed
- ride=buildRide(type,{speed:base,pace,lane,puzzle,boxes:!puzzle&&rides>1&&Math.random()<.5})
+ ride=buildRide(type,{speed:base,pace,lane,puzzle,theme,boxes:!puzzle&&!boss&&rides>1&&Math.random()<.5,rows:boss&&!last?4:undefined})
+ if(boss){boss.drop=!last;if(last){boss.passing=true;pop(boss.lead<=0?'Now! Pass Rocky!':'Photo finish!','turbo')}}
+ if(theme==='school'&&card.topic==='Places')state.sign={text:card.say,z:36}
  state.items=ride.items;mode='ride';elapsed=0;chain=0
- $('choices').className=puzzle?.mode==='words'?'drive words':'drive';$('listen').hidden=true;$('question').className=puzzle?'puzzle':''
+ $('choices').className=puzzle&&puzzle.mode!=='letters'?'drive words':'drive';$('listen').hidden=true;$('question').className=puzzle?'puzzle':''
  buttons.forEach(b=>{b.className='';b.disabled=false})
- if(puzzle){$('topic').textContent=puzzle.mode==='letters'?'Spell the word!':'Build the sentence!';spell()}
+ if(puzzle){$('topic').textContent=({letters:'Spell the word!',words:'Build the sentence!',order:'Put the days in order!'})[puzzle.mode];spell()}
  else{
-  $('topic').textContent=last?'Last lap • star rain!':type==='rush'?'Star rain!':type==='jump'?'Jump!':card.topic
+  $('topic').textContent=boss?(last?'Pass Rocky!':'Rocky is dropping things!'):last?'Last lap • star rain!':type==='rush'?'Star rain!':type==='jump'?'Jump!':card.topic
   $('prompt').textContent=card.q+(card.topic==='Let’s talk'&&card.say===card.answer?'  →  ':'  =  ')+card.answer
  }
- $('status').textContent=puzzle?'Drive into the missing '+(puzzle.mode==='letters'?'letter':'word'):rides<4||type==='jump'?'◀ ▶ change lane  •  tap your lane to jump':''
+ $('status').textContent=puzzle?'Drive into the missing '+(({letters:'letter',words:'word',order:'day'})[puzzle.mode]):rides<4||type==='jump'?'◀ ▶ change lane  •  tap your lane to jump':''
  shown='';labels();hud()
 }
 function spell(){
@@ -202,7 +233,7 @@ function spell(){
   if(s===null){e.className=now?'gap now':'gap';e.textContent=now?'?':z.mode==='letters'?'_':'____';now=false}
   else{e.textContent=s;const k=z.gaps.indexOf(i);if(k>=0)e.className=slips.has(k)?'slip':'got'}
   box.append(e)
-  if(z.mode==='words'&&i<v.length-1)box.append(' ')
+  if(z.mode!=='letters'&&i<v.length-1)box.append(' ')
  })
 }
 let shown='',slips=new Set()
@@ -237,8 +268,8 @@ function event(e){
   case 'land':play('land');view.land();view.burst(p.x,.1,0,4,3,.5);break
   case 'smash':play('smash');add(2);count('smash');view.burst(i.x,.8,.8,12,4);break
   case 'saved':play('saved');view.burst(...at,16,2);pop('Shield saved you!','good');break
-  case 'bump':case 'splash':
-   play(e.type);view.bump();view.burst(i.x,.7,.8,10,e.type==='splash'?2:4);charge(-8)
+  case 'bump':case 'splash':case 'fall':
+   play(e.type);view.bump();view.burst(i.x,.7,.8,10,e.type==='splash'?2:e.type==='fall'?3:4);charge(-8)
    {const lost=Math.min(3,stars);stars-=lost;hud();pop(lost?'Oops!  −'+lost+' ★':'Oops!','bad')};break
   case 'tile':
    if(!e.ok)slips.add(i.row)
@@ -247,7 +278,7 @@ function event(e){
    else{play('wrong');pop(ride.puzzle.options[i.row][0],'bad')}
    if(ride.puzzle.filled===ride.puzzle.options.length){
     speak(ride.puzzle.say);count('puzzles')
-    if(!ride.puzzle.wrong){pop((ride.puzzle.mode==='letters'?'Super speller!':'Great sentence!')+'  +'+add(10)+' ★','good');play('perfect')}
+    if(!ride.puzzle.wrong){pop(({letters:'Super speller!',words:'Great sentence!',order:'Perfect order!'})[ride.puzzle.mode]+'  +'+add(10)+' ★','good');play('perfect')}
    }
  }
 }
@@ -261,33 +292,92 @@ function advance(){
  if(last){finish();return}
  if(++index<deck.length){question();return}
  index=deck.length-1
- if(drives()){last=true;begin()}else finish()
+ if(drives()&&!boss)startBoss();else finish()
 }
+// ---- Son yarış: Rocky önden gider, her ilk denemede doğru cevap farkı kapatır ----
+function startBoss(){
+ deck.push(...bossDeck(deck,missed));index++
+ boss=state.boss={lead:BOSS_LEAD,x:0,z:70,turn:0,spin:0,drop:false,passing:false,passed:false}
+ play('rival');question();pop('Rocky wants a race!','turbo')
+}
+function moveBoss(dt){
+ if(!boss)return
+ let lane=Math.sin(state.t*1.3)*2.2,z=19+Math.max(0,boss.lead)*2.5
+ // Soru sırasında kapının yanında bekleyip el sallar gibi sallanır.
+ if(mode==='ask'){lane=index%2?-5.3:5.3;z=11.5;boss.spin=Math.PI+Math.sin(state.t*5)*.35}else if(!boss.passing)boss.spin*=Math.exp(-dt*7)
+ if(boss.drop&&ride){const next=ride.items.find(i=>i.z>boss.z&&hazard(i.kind));if(next)lane=LANES[next.lane]}
+ if(boss.passing){lane=p.x>.5?-LANE:LANE;z=boss.z-14*dt-.01}
+ const d=lane-boss.x;boss.x+=d*(1-Math.exp(-dt*6));boss.turn=Math.max(-1,Math.min(1,d*.5))
+ if(boss.passing){boss.z=z;boss.spin+=boss.passed?dt*9:0}
+ else boss.z+=(z-boss.z)*(1-Math.exp(-dt*3.2))
+ if(boss.passing&&!boss.passed&&boss.z<0){
+  boss.passed=true;const n=add(boss.lead<=0?25:10);play('pass');play('perfect');view.firework(3);pop('You passed Rocky!  +'+n+' ★','good')
+ }
+}
+function moveGuest(dt){
+ const g=state.guest
+ if(!g||g.fly<0)return
+ if(!g.fly){g.from=[g.x,g.y,g.z];play('hello')}
+ g.fly=Math.min(1,g.fly+dt/.55)
+ const u=g.fly;g.x=g.from[0]+(p.x-g.from[0])*u;g.y=1.25*u+9*u*(1-u);g.z=g.from[2]+(-1-g.from[2])*u;g.size=1-.6*u;g.spin=u*6.28
+ if(u===1){state.guest=null;state.aboard=[...state.aboard,g.kind].slice(-3);passengers++;hud();view.burst(p.x,p.y+1.5,-1,8)}
+}
+
+// ---- İki takım ----
+const race=createTeams($('teams'),{play,pop,win(r,name){
+ play('finish');view.firework(6);pop(name+' wins!',r.winner?'blue':'redteam')
+ setTimeout(()=>{if(mode!=='teams')return
+  mode='done';silence();$('medals').hidden=true
+  panel.querySelector('h2').textContent=name+' wins!'
+  panel.querySelector('p').textContent=r.teams.map((t,i)=>['Red team','Blue team'][i]+': '+t.pos+' / '+r.goal+' • '+t.right+' right, '+t.wrong+' wrong').join('\n')
+  $('resume').textContent='Race again';panel.showModal()
+ },2200)
+}})
+function startTeams(r){
+ audio.unlock();route=r;team=true;pace='fast';p=newPlayer()
+ Object.assign(state,{items:[],gates:null,boss:null,guest:null,aboard:[],sign:null,angle:0,day:0});boss=null
+ menu.hide();$('game').hidden=true;$('teams').hidden=$('pause').hidden=false;$('pops').textContent=''
+ $('badge').textContent='2 TEAMS'
+ const ch=CHAPTERS.find(c=>c.route===(r||1));travel(ch.theme,ch.name)
+ race.start(r,Number($('goal').value));mode='teams'
+}
+
 function silence(){synth?.cancel();audio.duck(false);audio.setMood(0);audio.engine(0,0)}
 function finish(){
  mode='done';silence();play('finish')
- state.items=[];state.gates=null;p.turbo=false;p.v=0
+ Object.assign(state,{items:[],gates:null,boss:null,guest:null,sign:null});p.turbo=false;p.v=0
+ stars+=passengers*2
+ const s=saved(),before=s.total,total2=before+stars,chapter=CHAPTERS.findIndex(c=>c.route===route),got=chapterStars(first,total)
+ const chapters=s.chapters.slice(),next=chapter>=0&&!chapters[chapter]&&!s.open&&CHAPTERS[chapter+1]
+ if(chapter>=0)chapters[chapter]=Math.max(chapters[chapter],got)
+ save({total:total2,chapters})
  const key=route+pace,old=best[key]||0,m=medal(first,total);best[key]=Math.max(old,stars)
- panel.querySelector('h2').textContent='Tour complete!'
- const lines=[({gold:'🥇 Gold medal!',silver:'🥈 Silver medal!',bronze:'🥉 Bronze medal!'})[m],'★ '+stars+' stars'+(old&&stars>old?' • new best!':old?' • best '+best[key]:''),first+' / '+total+' correct on the first try','Longest streak: '+bestStreak]
+ panel.querySelector('h2').textContent=chapter>=0?CHAPTERS[chapter].name+' complete!':'Tour complete!'
+ $('medals').hidden=false;$('medals').innerHTML=[1,2,3].map(k=>'<i class="'+(k<=got?'on':'')+'">★</i>').join('')
+ const lines=[({gold:'Gold medal!',silver:'Silver medal!',bronze:'Bronze medal!'})[m]+'  •  +'+stars+' ★'+(old&&stars>old?' • new best!':''),first+' / '+total+' correct on the first try','Longest streak: '+bestStreak]
+ if(passengers)lines.push('Passengers: '+passengers+' (+'+passengers*2+' ★)')
+ const fresh=[...KARTS,...HATS].filter(([,,need])=>need>before&&need<=total2)
+ if(next)lines.push('','New chapter open: '+next.name)
+ if(fresh.length){lines.push(next?'':'\u200b','New in the garage: '+fresh.map(f=>f[1]).join(', '));setTimeout(()=>play('unlock'),1500)}
  if(missions.length)lines.push('',...missions.map(x=>(x.done?'✔ ':'○ ')+x.text))
  if(missed.length)lines.push('','Practise again:',...missed.slice(0,6).map(c=>c.q+' = '+c.answer))
- panel.querySelector('p').textContent=lines.join('\n')
+ panel.querySelector('p').textContent=lines.filter(l=>l!=='\u200b').join('\n')
  $('resume').textContent='Play again';panel.showModal()
 }
 function pause(){
  if(mode==='home'||mode==='done'||panel.open)return
- silence();panel.querySelector('h2').textContent='Paused'
- panel.querySelector('p').textContent=[routes[route]+' • '+done+' / '+total,...missions.map(x=>(x.done?'✔ ':'○ ')+x.text)].join('\n')
+ silence();$('medals').hidden=true;panel.querySelector('h2').textContent='Paused'
+ panel.querySelector('p').textContent=mode==='teams'?'2 teams • '+routes[route]:[routes[route]+' • '+done+' / '+total,...missions.map(x=>(x.done?'✔ ':'○ ')+x.text)].join('\n')
  $('resume').textContent='Resume';panel.showModal()
 }
 $('pause').onclick=pause
-$('resume').onclick=()=>{panel.close();if(mode==='done')start()}
+$('resume').onclick=()=>{panel.close();if(mode==='done')team?startTeams(route):start(route)}
 panel.oncancel=e=>{e.preventDefault();if(mode!=='done')panel.close()}
 $('back').onclick=()=>{
- panel.close();silence();mode='home';$('home').hidden=false;$('game').hidden=$('pause').hidden=true
+ panel.close();silence();race.stop();mode='home';$('game').hidden=$('teams').hidden=$('pause').hidden=true;menu.map(team)
  $('badge').innerHTML='GRADE 2 <b>•</b> UNIT 1'
- state.angle=Math.PI-.28;state.items=[];state.gates=null;p=newPlayer()
+ state.angle=Math.PI-.28;Object.assign(state,{items:[],gates:null,boss:null,duel:null,guest:null,aboard:[],sign:null,day:0});boss=null;total=0;p=newPlayer();document.body.style.setProperty('--p',0)
+ if(team){team=false;dress()}
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
 
@@ -309,10 +399,12 @@ $('game').addEventListener('pointercancel',()=>{down=null})
 addEventListener('keydown',e=>{
  if(e.repeat||panel.open)return
  if(mode==='home'){
-  if(e.key==='Enter'&&!e.target.closest('select,button'))start()
+  if(e.key==='Enter'&&!$('home').hidden&&!e.target.closest('button'))$('play').click()
+  if(e.key==='Escape'&&$('home').hidden&&!$('confirm').open)menu.show('home')
   return
  }
  if(e.key==='Escape'||e.key==='p'){e.preventDefault();pause();return}
+ if(mode==='teams'){if(race.key(e.key))e.preventDefault();return}
  if(mode==='ride'){
   if(e.key==='ArrowLeft'||e.key==='a')shift(-1)
   else if(e.key==='ArrowRight'||e.key==='d')shift(1)
@@ -347,7 +439,10 @@ function frame(now){
  if(!calm||mode==='ride')state.t+=dt
  if(chainTime&&(chainTime-=dt)<=0)chainTime=chain=0
  if(mode==='home'){
-  if(!calm){state.distance+=dt*3;state.angle=Math.PI-.28+.14*Math.sin(state.t)}
+  if(!calm){state.distance+=dt*3;state.angle=menu.garage?state.t*.9:Math.PI-.28+.14*Math.sin(state.t)}
+ }else if(mode==='teams'){
+  const d=race.tick(dt)
+  if(d){p.x=p.target=-1.9;p.v+=(d.speed-p.v)*(1-Math.exp(-dt*4));state.duel={x:1.9,z:d.b.z,z0:d.a.z}}
  }else if(mode==='ask'){
   asked+=dt
   if(nudge&&(nudge-=dt)<=0){nudge=0;p.target=0}
@@ -373,15 +468,18 @@ function frame(now){
    begin()
   }else if(state.gates.z<-9)state.gates=null
  }
+ if(state.guest&&state.guest.fly<0){state.guest.z-=moved;if(state.guest.z<-9)state.guest=null}
+ if(state.sign&&(state.sign.z-=moved)<-8)state.sign=null
+ moveGuest(dt);moveBoss(dt)
  const diff=p.target-p.x
  state.x=p.x;state.y=p.y;state.speed=p.v
  state.turn=calm&&!drives()?0:Math.max(-1,Math.min(1,diff*.55))
  state.fx={turbo:p.turbo,boost:p.boost>0||mode==='dash',shield:p.shield,magnet:p.magnet>0,stun:p.stun,lift:p.jump?1-2*p.jump.u:0}
- const busy=mode==='ride'||mode==='dash'||mode==='ask'||mode==='correct'
- audio.setMood(!busy?0:mode==='ride'?(p.turbo?3:2):1)
+ const busy=mode==='ride'||mode==='dash'||mode==='ask'||mode==='correct'||mode==='teams'
+ audio.setMood(!busy?0:mode==='teams'?2:boss?4:mode==='ride'?(p.turbo?3:2):1)
  audio.engine(p.v,busy&&drives()?(mode==='ride'||mode==='dash'?1:.45):0)
  // Beklerken az çizim: tahta ve telefon ısınmasın.
- if(mode==='ask'&&asked>1.2&&p.v<.2&&Math.abs(diff)<.01&&++idle%3)return
+ if(mode==='ask'&&asked>1.2&&p.v<.2&&Math.abs(diff)<.01&&!boss&&!state.guest&&++idle%3)return
  view.draw(state)
 }
 requestAnimationFrame(frame)

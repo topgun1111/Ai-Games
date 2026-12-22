@@ -12,17 +12,17 @@ export const PACES={
 } as const
 export type Pace=keyof typeof PACES
 
-export type Kind='star'|'gem'|'cone'|'puddle'|'wall'|'ball'|'ramp'|'pad'|'box'|'tile'
+export type Kind='star'|'gem'|'cone'|'puddle'|'wall'|'ball'|'gap'|'ramp'|'pad'|'box'|'tile'
 export interface Item{kind:Kind;x:number;y:number;z:number;hit:boolean;row?:number;text?:string;ok?:boolean;lane?:number;pull?:boolean}
-export interface Puzzle{mode:'letters'|'words';parts:string[];gaps:number[];options:string[][];filled:number;wrong:number;say:string}
+export interface Puzzle{mode:'letters'|'words'|'order';parts:string[];gaps:number[];options:string[][];filled:number;wrong:number;say:string}
 export type RideType='mix'|'rush'|'jump'|'puzzle'
 export interface Ride{type:RideType;items:Item[];length:number;travelled:number;base:number;stars:number;got:number;hits:number;puzzle?:Puzzle}
 export type Power='magnet'|'shield'|'double'
 export interface Player{x:number;target:number;y:number;v:number;jump:{u:number;len:number;h:number}|null;boost:number;stun:number;grace:number;turbo:boolean;magnet:number;double:number;shield:boolean}
-export type GameEvent={type:'star'|'gem'|'smash'|'bump'|'saved'|'splash'|'ramp'|'pad'|'land'|'jackpot';item?:Item}|{type:'power';power:Power;item:Item}|{type:'tile';ok:boolean;item:Item}
+export type GameEvent={type:'star'|'gem'|'smash'|'bump'|'saved'|'splash'|'fall'|'ramp'|'pad'|'land'|'jackpot';item?:Item}|{type:'power';power:Power;item:Item}|{type:'tile';ok:boolean;item:Item}
 
 const HOP={time:.62,h:2},FLY={time:1.05,h:3.4}
-const low=(k:Kind)=>k==='cone'||k==='puddle'||k==='ball'
+const low=(k:Kind)=>k==='cone'||k==='puddle'||k==='ball'||k==='gap'
 export const hazard=(k:Kind)=>low(k)||k==='wall'
 const pickup=(k:Kind)=>k==='star'||k==='gem'||k==='box'
 const pick=<T>(a:readonly T[],rng:Rng)=>a[Math.floor(rng()*a.length)]
@@ -45,14 +45,23 @@ export const answerStars=(quick:number,tries:number,streak:number)=>tries?1:quic
 export function medal(first:number,total:number){const p=first/total;return p>=.9?'gold':p>=.7?'silver':'bronze'}
 
 // ---- Yanlış yapılan kelimeyi biraz sonra tekrar sor ----
-export interface Card{topic:string;q:string;voice:string;answer:string;wrong:string[];say:string;choices:string[];again?:boolean}
+export interface Card{topic:string;q:string;voice:string;answer:string;wrong:string[];say:string;choices:string[];again?:boolean;boss?:boolean}
 export function requeue(deck:Card[],index:number,rng:Rng=Math.random){
  const c=deck[index]
- if(c.again)return
+ if(c.again||c.boss)return
  deck.splice(Math.min(deck.length,index+4),0,{...c,again:true,choices:mix(c.choices,rng)})
 }
 
 // ---- Harf ve cümle bulmacaları ----
+/** Gökyüzü bölümü: günleri sıraya dizme. Kelimeler lesson.js ile aynıdır (test denetler). */
+export const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']
+export function dayOrder(rng:Rng=Math.random):Puzzle{
+ const from=Math.floor(rng()*4),parts=DAYS.slice(from,from+4)
+ const options=[1,2,3].map(i=>[parts[i],...mix(DAYS.filter(d=>!parts.slice(0,i+1).includes(d)),rng).slice(0,2)])
+ // Haftanın sonunda yeterli çeldirici kalmazsa geçmiş günler kullanılır.
+ for(const o of options)for(const d of DAYS)if(o.length<3&&!o.includes(d))o.push(d)
+ return {mode:'order',parts,gaps:[1,2,3],options,filled:0,wrong:0,say:parts.join(', ')}
+}
 const vowels='aeiou',consonants='bcdfghklmnprstwy'
 export function makePuzzle(card:Card,pool:string[],rng:Rng=Math.random):Puzzle|null{
  const say=card.say
@@ -87,8 +96,58 @@ export function makePuzzle(card:Card,pool:string[],rng:Rng=Math.random):Puzzle|n
 /** Boşluklar henüz doldurulmadıysa null döner. */
 export const puzzleView=(p:Puzzle)=>p.parts.map((s,i)=>p.gaps.indexOf(i)>=p.filled?null:s)
 
+// ---- Bölümler ----
+export type Theme='street'|'school'|'sky'|'festival'|'forest'
+export const CHAPTERS:{theme:Theme;name:string;route:number}[]=[
+ {theme:'street',name:'School Street',route:1},
+ {theme:'school',name:'Inside the School',route:2},
+ {theme:'sky',name:'Sky Week',route:3},
+ {theme:'festival',name:'Festival Night',route:4},
+ {theme:'forest',name:'Forest Trip',route:5},
+]
+/** Her bölümün kendi engel karışımı vardır. */
+const bags:Record<Theme,string[]>={
+ street:['one','two','line','hop','ramp','pad','one','ball'],
+ school:['one','two','line','two','hop','ball','pad','one'],
+ sky:['gap','line','gap','ramp','one','pad','two'],
+ festival:['ramp','line','two','ramp','one','pad','hop'],
+ forest:['hop','one','line','ball','hop','two','ramp'],
+}
+/** 1: bitirdi, 2: ilk denemede %70, 3: %90 */
+export const chapterStars=(first:number,total:number)=>({gold:3,silver:2,bronze:1})[medal(first,total)]
+export const isOpen=(i:number,stars:number[],all:boolean)=>all||i===0||(stars[i-1]||0)>0
+
+// ---- Son yarış: önce yanlış yapılan kelimeler sorulur ----
+export const BOSS_LEAD=4,BOSS_MAX=8
+export function bossDeck(cards:Card[],missed:Card[],rng:Rng=Math.random):Card[]{
+ const base=cards.filter(c=>!c.again&&!c.boss),key=(c:Card)=>c.q+c.answer,seen=new Set<string>()
+ return [...mix(missed,rng),...mix(base,rng),...mix(base,rng)].filter((c,i)=>i>=missed.length+base.length||!seen.has(key(c))&&!!seen.add(key(c)))
+  .slice(0,BOSS_MAX).map(c=>({...c,again:false,boss:true,choices:mix(c.choices,rng)}))
+}
+
+// ---- İki takım yarışı ----
+export interface Team{pos:number;streak:number;lock:number;right:number;wrong:number}
+export interface Race{goal:number;teams:[Team,Team];winner:number}
+const team=():Team=>({pos:0,streak:0,lock:0,right:0,wrong:0})
+export const newRace=(goal=10):Race=>({goal,teams:[team(),team()],winner:-1})
+/** Yanlış cevap 2 sn bekletir (rastgele basmayı önler); her üçüncü seri doğru iki adım ilerletir. */
+export function raceAnswer(r:Race,side:0|1,ok:boolean,now:number):number{
+ const t=r.teams[side]
+ if(r.winner>=0||now<t.lock)return 0
+ if(!ok){t.streak=0;t.wrong++;t.lock=now+2;return 0}
+ t.right++;t.streak++
+ const step=Math.min(r.goal-t.pos,t.streak%3===0?2:1)
+ t.pos+=step
+ if(t.pos>=r.goal)r.winner=side
+ return step
+}
+
+// ---- Garaj: toplam yıldızla açılır, yıldız harcanmaz ----
+export const KARTS=[['red','Red Rocket',0],['blue','Blue Bolt',80],['green','Green Frog',200],['pink','Candy Car',400],['black','Night Rider',700],['gold','Gold Comet',1200]] as const
+export const HATS=[['none','No hat',0],['cap','School cap',50],['party','Party hat',140],['propeller','Propeller',300],['grad','Graduate',550],['wizard','Wizard',900],['crown','Crown',1500]] as const
+
 // ---- Sürüş parkuru ----
-export function buildRide(type:RideType,o:{speed:number;pace:Pace;lane:number;rng?:Rng;puzzle?:Puzzle|null;boxes?:boolean}):Ride{
+export function buildRide(type:RideType,o:{speed:number;pace:Pace;lane:number;rng?:Rng;puzzle?:Puzzle|null;boxes?:boolean;theme?:Theme;rows?:number}):Ride{
  const rng=o.rng??Math.random,{gap,row}=PACES[o.pace],v=o.speed,items:Item[]=[]
  let lane=LANES.indexOf(o.lane);if(lane<0)lane=1
  let t=1
@@ -113,8 +172,8 @@ export function buildRide(type:RideType,o:{speed:number;pace:Pace;lane:number;rn
   }
  }else{
   let last=''
-  const rows=Math.round(4/gap)
-  const bag=type==='jump'?['hop','ramp','hop','line']:['one','two','line','hop','ramp','pad','one','ball']
+  const rows=o.rows??Math.round(4/gap)
+  const bag=type==='jump'?(o.theme==='sky'?['gap','ramp','gap','line']:['hop','ramp','hop','line']):bags[o.theme??'street']
   for(let k=0;k<rows;k++){
    let p=pick(bag.filter(b=>b!==last),rng)
    if(k===rows-1&&p==='ramp')p='two'
@@ -124,6 +183,7 @@ export function buildRide(type:RideType,o:{speed:number;pace:Pace;lane:number;rn
    if(p==='ball'){put('ball',lane,t);lane=near();line(lane,t,3)}
    if(p==='two'){if(rng()<.7)lane=near();for(let l=0;l<3;l++)if(l!==lane)put(pick(['wall','cone'] as const,rng),l,t);line(lane,t)}
    if(p==='hop'){for(let l=0;l<3;l++)put('cone',l,t);arc(lane,t-HOP.time/2,HOP,4)}
+   if(p==='gap'){for(let l=0;l<3;l++)put('gap',l,t);arc(lane,t-HOP.time/2,HOP,4)}
    if(p==='pad'){put('pad',lane,t-.2);line(lane,t+.12,5)}
    if(p==='ramp'){for(let l=0;l<3;l++)if(l!==lane)put('wall',l,t);put('ramp',lane,t);arc(lane,t,FLY,6);t+=FLY.time}
    t+=gap
@@ -190,12 +250,15 @@ export function stepRide(r:Ride,p:Player,dt:number,emit:(e:GameEvent)=>void,rng:
    if(p.y<.6){i.hit=true;p.boost=.9;emit({type:'pad',item:i})}
   }else{
    if(p.y>(low(i.kind)?.5:1.7))continue
+   if(p.turbo&&i.kind==='gap')continue // turboda boşluğun üstünden uçulur
    if(p.turbo){i.hit=true;emit({type:'smash',item:i});continue}
    if(p.grace)continue
    i.hit=true
    if(p.shield){p.shield=false;p.grace=.6;emit({type:'saved',item:i});continue}
    r.hits++;p.stun=.45;p.grace=1.1;p.boost=0
-   emit({type:i.kind==='puddle'?'splash':'bump',item:i})
+   // Üç şeritlik engel sırası tek çarpışma sayılır.
+   for(const o of r.items)if(o!==i&&Math.abs(o.z-i.z)<.01&&hazard(o.kind))o.hit=o.hit||i.kind==='gap'
+   emit({type:i.kind==='puddle'?'splash':i.kind==='gap'?'fall':'bump',item:i})
   }
  }
  return r.travelled>=r.length

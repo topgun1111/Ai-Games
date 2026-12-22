@@ -6,9 +6,11 @@ Yeni bir sohbet önce bu dosyayı okusun. Kelimelerin kaynağı: `SOURCES.md`.
 - `lesson.js`: sorular (öğretmen içeriği; oynanış için değiştirilmez).
 - `rules.ts`: bütün oyun kuralları (parkur üretimi, çarpışma, puan, görev, harf/cümle bulmacası). Çizim ve ses bilmez; testi `tests/school-life.test.ts`.
 - `main.js`: ekran, girişler, akış. `audio.js`: kodla üretilen efekt ve müzik. `world.js`: 3D sahne. `flat.js`: WebGL yoksa 2D görünüm.
+- `themes.js`: beş bölümün manzarası ve engel görünümleri. `kit.js`: model takımı (`glow` ışıklı parça). `driver.js`: kartlar, şapkalar, Rocky, yolcular.
+- `menu.js`: harita ve garaj. `teams.js`: iki takım yarışı. `save.js`: cihazdaki ilerleme.
 
 ## Oyun akışı
-Soru → kapılar yaklaşır ve bekler (süre sınırı yok) → doğru cevapta kart kapıyı kırar → kısa sürüş → sonraki soru. Son sorudan sonra yıldız yağmuru turu.
+Soru → kapılar yaklaşır ve bekler (süre sınırı yok) → doğru cevapta kart kapıyı kırar → kısa sürüş → sonraki soru. Son sorudan sonra Rocky ile son yarış.
 - Sürüş sırası: karışık, bulmaca, karışık, yıldız yağmuru, bulmaca, zıplama.
 - Hızlı cevap 3/2/1 yıldız; art arda 3/6/10 doğruda ×2/×3/×4. Yavaş okuyan ceza almaz.
 - Yanlış yapılan soru dört kart sonra bir kez daha gelir (+5 yıldız). Madalya yalnız ilk denemelere bakar.
@@ -17,8 +19,23 @@ Soru → kapılar yaklaşır ve bekler (süre sınırı yok) → doğru cevapta 
 - Bulmacalar yalnız ünitenin kelime ve cümlelerini kullanır; kutlama adlarında bulmaca yoktur.
 - Hız: Easy / Fast / Turbo / Quiz only. Cihazda "hareketi azalt" açıksa Quiz only seçili gelir.
 
+## Bölümler
+| Bölüm | Konu | Özelliği |
+|---|---|---|
+| School Street | People | Özgün sokak |
+| Inside the School | Places | Kapılar sınıf kapısı; kelime tabelada görünür |
+| Sky Week | Days | Yol boşlukları, gün sıralama bulmacası, akşam oluşu |
+| Festival Night | Celebrations | Çok rampa, doğru cevapta havai fişek |
+| Forest Trip | Let's talk | Doğru cevapta yolcu biner (+2 yıldız) |
+
+Grand Tour 46 sorunun hepsini sorar ve konu değişince dünyayı değiştirir.
+- Bölüm, önceki bitince açılır; haritadaki "Open all chapters" hepsini açar.
+- Son yarış: fark 4; ilk denemede doğru cevap 1 kapatır, en çok 8 soru. Önce yanlış yapılan kelimeler gelir. "Quiz only" hızında yoktur. Kaybetmek yoktur.
+- İki takım: kırmızı 1-2-3, mavi 8-9-0 tuşları ya da dokunma. Yanlış cevap 2 sn bekletir, her üçüncü seri doğru iki adımdır.
+- Garaj eşikleri `rules.ts` içindeki `KARTS` ve `HATS`. Yıldız harcanmaz, toplam yıldızla açılır.
+- Yeni bölüm eklemek: `CHAPTERS`, `bags`, `themes.js`, `flat.js` (`skins`), `menu.js` (`art`), `audio.js` (`songs`), `style.css` (gökyüzü).
+
 ## Dikkat
 - Ayarlar `rules.ts` başındaki `PACES` tablosunda. Parkur kuralı değişirse test, her parkurun çarpmadan bitebildiğini doğrular.
-- Rekor yalnız açık sayfada tutulur; öğrenci verisi kaydedilmez.
-- `mat.freeze()` sonrası ortak malzemenin rengi değişmez; yeni renk için köşe rengi kullanın.
+- İlerleme `localStorage` içinde `schoolyard-express` anahtarındadır; isim ya da öğrenci verisi yoktur. Ortak tahtada bütün sınıf aynı ilerlemeyi görür.
 - Gerçek telefon ve akıllı tahtada denenmedi.
