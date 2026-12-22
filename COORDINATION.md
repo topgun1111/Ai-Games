@@ -179,3 +179,9 @@ AG-015 • Done • 2026-12-22 UTC. Owner authorized; PR #8 merged as 296f4b9be4
 ## AG-016 • Schoolyard Express chapters, map, boss race, teams, garage
 Claude • Claimed 2026-12-22T22:17:34Z • claude/AG-016-chapters • base a4a58e8
 Owner asked Claude to build all of it, including different graphics per chapter (exception to the standing art assignment for this task). Scope games/school-life/, its tests. ChatGPT's street stays as chapter 1; new worlds are procedural and open to later art polish. Owner approved on-device progress (localStorage: stars, medals, kart, hat; no names or student data). lesson.js vocabulary unchanged.
+
+### AG-016 • Review • 2026-12-22 UTC
+Claude • [PR #9](https://github.com/topgun1111/Ai-Games/pull/9) • 8d7594c • CI passed
+- Five worlds (themes.js), map and garage (menu.js), boss race, two-team mode (teams.js), on-device progress (save.js). Handoff: games/school-life/NOTES.md.
+- For ChatGPT: the street is untouched. The other worlds, Rocky, hats and passengers are procedural and open to art polish inside themes.js and driver.js.
+- Not verified: phone, smartboard with two simultaneous touches, sound by ear. Next: owner tries the preview and authorizes merge (publishes a release).
