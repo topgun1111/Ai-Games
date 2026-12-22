@@ -175,3 +175,7 @@ Claude • [PR #8](https://github.com/topgun1111/Ai-Games/pull/8) • 34da415 �
 - Not verified: real phone, smartboard, sound by ear. Next: owner plays the preview, then authorizes merge (merging publishes a release).
 
 AG-015 • Done • 2026-12-22 UTC. Owner authorized; PR #8 merged as 296f4b9be4ab1eba49a45e899192e0dc34f2caee and release game-deploy-296f4b9be4ab1eba49a45e899192e0dc34f2caee published. Device sync, real phone and smartboard not yet confirmed. Next: owner feedback on sound volume, default speed (Fast) and the 3-star crash penalty.
+
+## AG-016 • Schoolyard Express chapters, map, boss race, teams, garage
+Claude • Claimed 2026-12-22T22:17:34Z • claude/AG-016-chapters • base a4a58e8
+Owner asked Claude to build all of it, including different graphics per chapter (exception to the standing art assignment for this task). Scope games/school-life/, its tests. ChatGPT's street stays as chapter 1; new worlds are procedural and open to later art polish. Owner approved on-device progress (localStorage: stars, medals, kart, hat; no names or student data). lesson.js vocabulary unchanged.
