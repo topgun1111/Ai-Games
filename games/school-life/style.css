@@ -29,3 +29,6 @@ dialog{border:4px solid #13305d;border-radius:28px;color:inherit;text-align:cent
 dialog::backdrop{background:#071d41a6}dialog button{display:block;width:100%;margin:18px auto 6px}p{font-weight:600;white-space:pre-line}
 @media(max-aspect-ratio:1/1){.logo{top:12%}#launch{flex-direction:column;bottom:5%;gap:18px}select{max-width:90vw}#question{top:11%;max-width:94%}#choices{gap:5px}#choices button{border-width:3px;padding:4px;font-size:clamp(15px,3.9vw,22px)}#badge,#tools button{height:40px;min-width:36px;padding:0 .42em}}
 @media(max-height:520px){.logo{top:3%}#question{font-size:19px;max-width:47%;top:3%;padding:.3em}#choices button{font-size:16px;min-height:17vh}#status{bottom:26%;padding:.25em .8em}#tools button,#badge{font-size:12px;min-width:32px;height:34px}#launch{bottom:4%}dialog{padding:12px}}
+html,body{height:100%;width:100%}
+@media(min-aspect-ratio:1/1){h1{font-size:min(10vh,12vw)}.logo{top:3%}}
+@media(max-width:560px) and (orientation:portrait){#question{top:max(68px,10%)}#choices button{padding-top:13px}#launch{bottom:6%}}

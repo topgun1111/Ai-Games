@@ -166,19 +166,28 @@ export function world(canvas){
  tube('ffdd22',0,0,0,.77,.22,.77,0,0,half)
  for(let i=0;i<5;i++){
   const a=2*Math.PI*i/5
-  cone('fffaba',-.16*Math.sin(a),.16*Math.cos(a),0,.33,.34,.41,a)
+  for(const side of [-1,1])cone('fffaba',-.16*Math.sin(a),.16*Math.cos(a),side*.121,.33,.34,.035,a)
  }
  const coin=bake('star'),coins=[coin,coin.clone(),coin.clone()]
+ let narrow=false,baseFov,drive=0
  function resize(level){
   const w=innerWidth,h=innerHeight
   const {width,height}=resolution(w,h,devicePixelRatio,profiles[level])
   engine.setSize(width,height)
-  const narrow=w/h<1
+  narrow=w/h<1
   camera.position.set(0,narrow?4.6:3.55,narrow?-10:-7.6)
-  camera.fov=Math.max(.67,Math.min(1.44,1.24/(w/h)**.58))
+  baseFov=Math.max(.97,Math.min(1.44,1.24/(w/h)**.58))
   camera.rotation.x=narrow?.265:.235
  }
- return {resize,draw({x,turn,distance,t,items,angle}){
+ return {resize,draw({x,turn,distance,t,items,angle,step}){
+  // Lift the chase camera so the driver does not hide the centre lane.
+  drive+=((items.length?1:0)-drive)*(1-Math.exp(-step*6))
+  camera.position.y=(narrow?4.6:3.55)+drive*(narrow?3:2.65)
+  camera.position.z=(narrow?-10:-7.6)-drive*1.35
+  camera.rotation.x=(narrow?.265:.217)+drive*(narrow?.165:.205)
+  camera.fov=baseFov
+  const size=angle===0?.87:1
+  car.scaling.setAll(size);shadow.scaling.setAll(size)
   for(let i=0;i<sections.length;i++)sections[i].position.z=((16*i+96-distance%96)%96)-16
   car.position.set(x,.017*Math.sin(t*7),0);shadow.position.x=x
   car.rotation.y=angle+turn*.18;car.rotation.z=-turn*.095

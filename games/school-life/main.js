@@ -58,16 +58,17 @@ const buttons=[0,1,2].map(i=>{
 })
 function score(){
  $('badge').innerHTML='<b>★ '+stars+'</b> '+Math.min(index+1,deck.length)+' / '+deck.length
- $('track').firstElementChild.style.width=100*(index+(mode==='correct'?1:0))/deck.length+'%'
+ $('track').firstElementChild.style.width=100*(index+(mode==='correct'||mode==='ride'?1:0))/deck.length+'%'
 }
 function question(){
  const card=deck[index]
- mode='ask';tries=0;focus=1;score()
+ mode='ask';elapsed=0;tries=0;focus=1;score()
  $('topic').textContent=card.topic
  $('prompt').textContent=card.q
  $('listen').hidden=!card.voice||!synth
  $('listen').onclick=()=>speak(card.voice)
  $('status').textContent='Choose a lane • 1   2   3'
+ if($('choices').contains(document.activeElement))document.activeElement.blur()
  buttons.forEach((b,i)=>{
   b.removeAttribute('aria-label');b.disabled=false;b.className='';b.innerHTML='<i>'+(i+1)+'</i>'
   b.append(document.createTextNode(card.choices[i]))
@@ -79,7 +80,7 @@ function start(){
  route=Number($('route').value);deck=lesson(route)
  index=stars=first=0;state.items=[];target=state.x=0
  $('home').hidden=true;$('game').hidden=$('pause').hidden=false
- state.angle=0;question()
+ state.angle=0;document.activeElement?.blur();question()
 }
 $('start').onclick=start
 function select(i){
@@ -91,6 +92,7 @@ function select(i){
  buttons.forEach(b=>b.classList.remove('focus'))
  if(!ok){
   buttons[i].className='bad';buttons[i].disabled=true;tries++
+  do{focus=(focus+1)%3}while(buttons[focus].disabled)
   $('status').textContent='Try again!';return
  }
  buttons[i].className='right'
@@ -100,7 +102,7 @@ function select(i){
  speak(a.say)
 }
 function ride(){
- if(++index===deck.length){finish();return}
+ if(index+1===deck.length){finish();return}
  mode='ride';elapsed=0;limit=3.6
  $('prompt').textContent='Collect the stars!'
  $('topic').textContent='Schoolyard Express';$('listen').hidden=true
@@ -162,7 +164,7 @@ function frame(now){
  last=now
  if($('quality').textContent==='Auto'&&ms>43&&++slow>18&&level==='high'){level='low';resize()}
  const dt=Math.min(.1,ms/1000)
- elapsed+=dt
+ state.step=dt;elapsed+=dt
  if(!calm)state.t+=dt
  if(mode==='home'&&!calm){state.distance+=dt*1.8;state.angle=Math.PI-.28+.14*Math.sin(state.t)}
  if(mode==='correct'&&elapsed>1.45){
@@ -175,13 +177,13 @@ function frame(now){
    if(!item.hit&&Math.abs(item.z)<1.05&&Math.abs(item.x-state.x)<1.15){item.hit=true;stars++;chime(true);score()}
   }
   if(elapsed>limit){
-   state.items=[];buttons.forEach(b=>b.removeAttribute('aria-label'));question()
+   state.items=[];index++;question()
   }
  }
  const diff=target-state.x
  state.x+=diff*(calm?1:1-Math.exp(-dt*8))
  state.turn=calm?0:Math.max(-1,Math.min(1,diff*.55))
- if(mode==='ask'&&Math.abs(diff)<.001&&++idle%3)return
+ if(mode==='ask'&&elapsed>1&&Math.abs(diff)<.001&&++idle%3)return
  view.draw(state)
 }
 requestAnimationFrame(frame)
