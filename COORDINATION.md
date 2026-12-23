@@ -349,3 +349,8 @@ Claude • Claimed 2026-12-23T22:06:16Z • claude/AG-031-more-pictures • base
 Owner asked for images for the bank words without one (days, months, national days, opinion adjectives, classroom phrases, adverbs, possessives and others skipped in AG-024). Scope: scripts/art/words/ (new scene files, match_words.py, pack.py, README), bank/pictures/words/ and words.json, games/wheel/alike.ts (similar-word lines), tests/pictures.test.ts, docs/WORD_BANK.md. No overlap with AG-030 (sound) or AG-025 (maze).
 
 AG-030 • Done • 2026-12-23 UTC. Owner approved; PR #27 merged as e2b72c275bec3c49758e286caa816c965f959979, run 51450617167 passed, release game-deploy-e2b72c275bec3c49758e286caa816c965f959979 published. Loudness measured from the running game (voice about -15 LUFS, was -23). Not checked by ear on a phone or smartboard. Next: owner listens; Word Match and School Life music and effects are unchanged.
+
+AG-031 • Review • 2026-12-23 UTC. [PR #28](https://github.com/topgun1111/Ai-Games/pull/28) at 4490707, CI 51459060896 passed.
+- 181 new pictures; all 846 bank words without an emoji or a number have one. New scenes: scripts/art/words/g_time.py, h_people.py, i_things.py (README there). Unchanged sheets keep their files.
+- Not checked: real phone, smartboard. The teacher has not reviewed the pictures yet.
+- Next: merge PR #28 (publishes a release), then the owner looks at the pictures on the phone.
