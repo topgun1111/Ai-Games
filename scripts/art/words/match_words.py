@@ -12,7 +12,7 @@ A={ # İngilizce yazılışa göre (aynı resmi paylaşanlar)
 'Turkish':'e:🇹🇷','American':'e:🇺🇸','British':'e:🇬🇧','German':'e:🇩🇪','Iranian':'e:🇮🇷','Iraqi':'e:🇮🇶','Japanese':'e:🇯🇵','Pakistani':'e:🇵🇰','Russian':'e:🇷🇺'}
 I={ # kaydın kimliğine göre: aynı yazılıp başka anlama gelenler
 'g2u3-w18':'dark_hair','g2u6-w26':'fish_food','g3u2-w38':'dark_colour','g3u2-w39':'light_colour','g3u2-w28':None,'g5u2-w22':None,'g5u2-w51':'shelf','g5u3-w16':'thin','g5u3-w66':'thin_thing','g5u3-w20':'round_face','g5u3-w21':'square_face',
-'g5u5-w28':'near','g5u6-w46':'light_weight','g3u2-w29':'english'}
+'g5u5-w28':'near','g5u6-w46':'light_weight','g3u2-w29':'english','g3u5-w29':None}
 R=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../..'))+'/'; pics=set()
 for m in ('a_people','b_actions','c_things','d_places','e_misc','f_extra'):
     o=subprocess.run(['python3','-c',f"import {m},wk\nprint('P',*wk.W)"],cwd=R+'scripts/art/words',capture_output=True,text=True,timeout=60).stdout

@@ -20,6 +20,12 @@ def bustx(hair, hc, g=True, c='#2AA6A6', face='smile', **k):
     cyl((0, .02, .98), .15, .3, SKIN['a']); lathe([(0, .3), (.6, .3), (.58, .55), (.42, .8), (.2, .9), (0, .9)], c).scale = (1, .65, 1)
 R_ = ((.7, -.1, 1.45), 90); U_ = ((0, -.1, 2.16), 0)
 hd('blond', 'long', 'blond', tip=R_); hd('dark_hair', 'long', 'black', tip=R_); hd('brown_hair', 'long', 'brown', tip=R_); hd('curly', 'curly', 'red', tip=U_); hd('straight', 'straight', 'black', tip=R_); hd('wavy', 'wavy', 'light', tip=R_); hd('long_hair', 'long', 'red', tip=R_); hd('short_hair', 'short', 'brown', False, tip=((0, -.1, 2.14), 0), c='#E5484D'); hd('moustache', 'side', 'black', False, tip=((.22, -.6, 1.42), 90), beard='moustache', c='#3C8D5A')
+# Karşılaştırma: iki baş yan yana, ok sorulanı gösterir ("straight" ile "dark" karışmasın).
+def duo_hair(l, r, tip): 
+    with G(-.95, 0, 0): bustx(l[0], l[1], True, c='#F7B32B')
+    with G(.95, 0, 0): bustx(r[0], r[1], r[2] if len(r) > 2 else True, c='#2AA6A6')
+    arrow(tip * .95, -.1, 2.2, s=.6)
+tw('straight', lambda: duo_hair(('straight', 'light'), ('curly', 'light'), -1), F, False); tw('long_hair', lambda: duo_hair(('long', 'red'), ('short', 'red', False), -1), F, False); tw('short_hair', lambda: duo_hair(('long', 'red'), ('short', 'red', False), 1), F, False)
 hd('round_face', 'none', 'brown', False, shape=(1.05, .95, 1.02), c='#F7B32B'); hd('oval_face', 'none', 'brown', False, shape=(.82, .9, 1.15), c='#2F6FC4')
 def shape_face(kind):
     s = SKIN['a']; pts = {'r': [(math.cos(a), math.sin(a)) for a in np.linspace(0, 2 * pi, 49)[:-1]], 'o': [(.76 * math.cos(a), 1.12 * math.sin(a)) for a in np.linspace(0, 2 * pi, 49)[:-1]], 's': [(max(-.92, min(.92, 1.25 * math.cos(a))), max(-.92, min(.92, 1.25 * math.sin(a)))) for a in np.linspace(0, 2 * pi, 49)[:-1]]}[kind]

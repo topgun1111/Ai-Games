@@ -6,7 +6,15 @@ from PIL import Image, ImageDraw, ImageFilter, ImageChops
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../..'))
 src, emoji, S, COLS = sys.argv[1], sys.argv[2], 384, 4
 MAP, OUT = json.load(open(R + '/scripts/art/words/map.json')), R + '/bank/pictures/words'
+old = {}  # PNG'si olmayan resim eldeki sayfadan aynen alınır; tek resim değiştirmek için hepsini çizmek gerekmez.
+if os.path.exists(R + '/bank/pictures/words.json'):
+    w = json.load(open(R + '/bank/pictures/words.json'))
+    if w['size'] == S and w['cols'] == COLS:
+        for s in w['sheets'].values():
+            im = Image.open(f"{R}/bank/pictures/{s['file']}").convert('RGBA')
+            for i, n in enumerate(s['pictures']): old[n] = im.crop((i % COLS * S, i // COLS * S, (i % COLS + 1) * S, (i // COLS + 1) * S))
 def pic(name):
+    if not name.startswith('e:') and not os.path.exists(f'{src}/{name}.png'): return old[name]
     if name.startswith('e:'):
         p = Image.open(f"{emoji}/{'-'.join(f'{ord(c):04x}' for c in name[2:])}.webp").convert('RGBA'); p = p.crop(p.getbbox()); k = (S - 40) / max(p.size); return p.resize((round(p.width * k), round(p.height * k)), Image.LANCZOS)
     p = Image.open(f'{src}/{name}.png').convert('RGBA'); a = p.getchannel('A'); w, h = p.size
@@ -21,7 +29,7 @@ for g in range(1, 6):
         for w in u['words']:
             n = MAP['ids'].get(w['id'], MAP['en'].get(w['en'].lower())) if 'emoji' not in w and w['type'] != 'number' else None
             if n and n not in seen: seen.add(n); home.setdefault(f"g{g}u{u['unit']}", []).append(n)
-missing = [n for n in seen if not n.startswith('e:') and not os.path.exists(f'{src}/{n}.png')]
+missing = [n for n in seen if not n.startswith('e:') and n not in old and not os.path.exists(f'{src}/{n}.png')]
 if missing: sys.exit('Eksik resim: ' + ', '.join(sorted(missing)))
 os.makedirs(OUT, exist_ok=True)
 for f in glob.glob(OUT + '/*.webp'): os.remove(f)

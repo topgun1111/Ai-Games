@@ -21,7 +21,7 @@ python scripts/art/words/b_actions.py /tmp/taslak fast only=cook,drive   # tasla
 python scripts/art/words/b_actions.py /tmp/png only=cook                 # son kalite
 python scripts/art/words/match_words.py && python scripts/art/words/pack.py /tmp/png package/assets
 ```
-`only=` verilmezse eksik resimlerin hepsi çizilir; olan dosya atlanır. `pack.py` bütün PNG'leri ister: hepsi elde yoksa önce altı dosya da çalıştırılmalıdır (iki çekirdekte yaklaşık 1,5 saat).
+Tek resmi değiştirmek için yalnız o resmi boş bir klasöre çizip `pack.py` çalıştırın; ötekiler eldeki sayfalardan aynen alınır. `only=` verilmezse eksik resimlerin hepsi çizilir (iki çekirdekte yaklaşık 1,5 saat).
 
 ## Kurallar
 - Resimde kelimenin kendisi yazmaz (cevabı verir). Tabela yazıları (SHOP, MENU) yalnız kaçınılmazsa.
