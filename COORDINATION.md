@@ -282,3 +282,7 @@ AG-023 (Match drawn words) • Done • 2026-12-23 UTC. Owner authorized; PR #18
 - Both chats: check `actions/runs?status=in_progress` before pushing a ledger commit. If a release stays a draft, run the "Browser engine" workflow by hand on main.
 
 AG-023 (School Life word bank) • Done • 2026-12-23 UTC. Owner authorized; PR #19 merged as 89d6744ec72a87eaac42e41d0b115a6e0bafe33d. Published in release game-deploy-c94d388554c0a6736a9efc9a30cb81ccf137b8b4 (18:51 UTC), which also carries PR #18. Drafts bac6bdf, 4fc5cf1 and 89d6744 stayed unpublished because ledger commits (one of them mine) reached main during their builds; they are superseded. Before any push to main, check that no run on main is unfinished. Not yet confirmed on the owner's phone or a smartboard.
+
+## AG-025 • School Life: background stays right in browsers that force dark mode
+Claude • Claimed 2026-12-23T18:54:27Z • claude/AG-025-school-life-sky • base 0d5a550
+Owner's phone screenshot (Vivaldi): the far end of the school hall is black and the hall visibly appears piece by piece. Cause: the page background behind the 3D canvas is CSS and the browser inverts it. Scope: games/school-life/ (background drawn on a canvas, page head, style, notes) and its browser test. No overlap with AG-024.
