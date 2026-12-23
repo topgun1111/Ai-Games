@@ -1,5 +1,5 @@
 import {SPRITE,arrange,shortTr,type Card,type Spot} from './rules';
-import type {WordPictures} from '../../engine/pictures';
+import {pictureOf,type WordPictures} from '../../engine/pictures';
 import coral from './img/clam-coral.webp';import aqua from './img/clam-aqua.webp';import violet from './img/clam-violet.webp';
 import coralS from './img/clam-coral-s.webp';import aquaS from './img/clam-aqua-s.webp';import violetS from './img/clam-violet-s.webp';
 
@@ -87,7 +87,7 @@ export class Clam{
   move(x:number,y:number,k=1){this.node.style.transform=`translate(${x}px,${y}px) scale(${k})`;}
   write(){
     const c=this.card,{w,h}=this.spot;this.face.className='face '+c.face;
-    if(c.face==='pic')this.pictures.show(this.face,c.word.emoji!);
+    if(c.face==='pic')this.pictures.show(this.face,pictureOf(c.word)!);
     else if(c.face==='en'||c.face==='tr'){
       const canvas=this.face.querySelector('canvas')??this.face.appendChild(document.createElement('canvas'));
       drawWord(canvas,c.face==='en'?c.word.en:shortTr(c.word.tr),w*.62,h*.32,w*.17,c.face==='en'?'#0a2437':'#a01d06');

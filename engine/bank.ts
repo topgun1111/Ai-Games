@@ -1,7 +1,9 @@
 import type {Curriculum,Question} from './content';
 
 /** Shared word and sentence bank (bank/). Games read it here; the teacher edits it at bank/. See docs/WORD_BANK.md. */
-export interface BankWord {id:string;en:string;tr:string;type:string;group:string;emoji?:string;alt?:string[];approved:boolean}
+export interface BankWord {id:string;en:string;tr:string;type:string;group:string;emoji?:string;alt?:string[];approved:boolean;
+  /** Picture key, set by loadPictures (engine/pictures.ts). Read it with pictureOf(). */
+  picture?:string}
 export interface BankSentence {id:string;en:string;tr:string;type:string;group:string;reply?:string;replyTr?:string;approved:boolean}
 export interface BankUnit {grade:number;unit:number;name:string;nameTr:string;topics:string[];grammar:string[];words:BankWord[];sentences:BankSentence[]}
 /** One entry of the unit list; counts are teacher-approved records only. */

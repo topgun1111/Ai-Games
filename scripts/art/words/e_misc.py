@@ -25,7 +25,7 @@ def shape_face(kind):
     s = SKIN['a']; pts = {'r': [(math.cos(a), math.sin(a)) for a in np.linspace(0, 2 * pi, 49)[:-1]], 'o': [(.76 * math.cos(a), 1.12 * math.sin(a)) for a in np.linspace(0, 2 * pi, 49)[:-1]], 's': [(max(-.92, min(.92, 1.25 * math.cos(a))), max(-.92, min(.92, 1.25 * math.sin(a)))) for a in np.linspace(0, 2 * pi, 49)[:-1]]}[kind]
     prism(pts, .5, s, b=.12); w = {'r': 1, 'o': .76, 's': .92}[kind]; t = {'r': 1, 'o': 1.12, 's': .92}[kind]
     [ball((q * .33, -.27, .12), .1, '#2A1C18', (.85, .4, 1.2)) for q in (-1, 1)]; [line([(q * .2, -.28, .36), (q * .33, -.29, .41), (q * .46, -.28, .36)], .03, '#5B351C') for q in (-1, 1)]; ball((0, -.28, -.08), .08, s); line([(-.22, -.27, -.35), (0, -.29, -.45), (.22, -.27, -.35)], .03, '#9C2F2A'); [ball((q * (w - .02), 0, .02), .16, s, (.6, .8, 1.1)) for q in (-1, 1)]
-    prism([(x * 1.06, max(z, t * .52) * 1.06 + (.0 if z > t * .52 else 0)) for x, z in pts if z > t * .45], .62, '#5B351C', loc=(0, .06, 0), b=.08)
+    prism([(x * 1.06, z * 1.07) for x, z in pts if z > t * .56], .62, '#5B351C', loc=(0, -.02, 0), b=.08)
 for n, k in (('round_face', 'r'), ('oval_face', 'o'), ('square_face', 's')): tw(n, lambda k=k: shape_face(k), F, False)
 tw('thin', lambda: (man(x=-.55, h=1.35, build=.62, shirt='#4F8FE0'), man(x=.75, h=1.2, build=1.5, shirt='#F0A24B', hc='black'), arrow(-.55, 0, 2.72, s=.9)))
 tw('fat', lambda: (fatcat(), cat(1.35, 0, -10, .85, c='#A9B2BE'), arrow(-.35, 0, 2.05, s=.9)))
@@ -122,7 +122,7 @@ def kitcap(c): from wk import _cap; _cap(.53, c, .38, .3, .2, .05)
 def snowman(x, y, s=1): 
     with G(x, y, 0, 0, s): ball((0, 0, .5), .55, '#FFFFFF'); ball((0, 0, 1.2), .4, '#FFFFFF'); ball((0, 0, 1.75), .3, '#FFFFFF'); cyl((0, -.4, 1.75), .06, .28, '#F5862B', (90, 0, 0), r2=.005); [ball((q * .1, -.28, 1.85), .035, '#221A18') for q in (-1, 1)]; [ball((0, -.41, 1.05 + i * .17), .04, '#221A18') for i in range(3)]; [line([(q * .35, 0, 1.3), (q * .75, -.1, 1.6), (q * .9, -.1, 1.55)], .03, '#7D4A28') for q in (-1, 1)]; torus((0, 0, 1.5), .27, .08, '#E0433F'); cyl((0, 0, 2.0), .35, .05, '#2B2F38'); cyl((0, 0, 2.2), .22, .36, '#2B2F38')
 tw('cold', lambda: (pad_('w', 0, 0, 2.6), winterboy(L=(-.12, -.42, .4), Rr=(.12, -.42, .4), face='sad'), [ball((random.uniform(-1.2, 1.2), random.uniform(-.6, .5), random.uniform(.4, 2.8)), .05, '#FFFFFF' if i % 2 else '#BFE0F5', seg=8) for i in range(26)]), T, False)
-tw('warm', lambda: (girl(face='happy', L=(-.14, -.45, .5), Rr=(.14, -.45, .5), shirt='#F5862B', sleeve=1, hair='long', hc='brown'), mug(-.02, -.58, .92, '#E0433F', 1), B.steam(0, -.58, 1.25, 2), sunny(1.05, .3, 2.3, .33)))
+tw('warm', lambda: (girl(face='happy', L=(-.14, -.45, .5), Rr=(.14, -.45, .5), shirt='#F5862B', sleeve=1, hair='long', hc='brown'), mug(-.02, -.58, .92, '#E0433F', 1), sunny(1.05, .3, 2.3, .33)))
 tw('winter_holiday', lambda: (pad_('w', 0, 0, 5), snowman(-1.4, .1, 1.05), winterboy(x=.3, y=-.6, face='happy', L=(-.6, -.2, .9)), D.pine(1.7, .9, 1.1), D.pine(-.4, 1.4, 1.2), ball((1.5, -.9, .2), .2, '#FFFFFF')), H, False)
 tw('summer_holiday', lambda: (W['summer'][0](), girl(x=.55, y=-.45, z=.1, s=.8, dress='#EE5A8A', skirt=None, face='laugh', L=(-.6, -.2, .95), Rr=(.6, -.2, .95), hat=strawhat)), H, False)
 tw('spring_holiday', lambda: (W['spring'][0](), boy(x=.25, y=-.7, s=.7, L=(-.6, -.2, .95), Rr=(.6, -.2, .95), face='laugh')), H, False)

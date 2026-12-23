@@ -1,5 +1,6 @@
 /** Oyunun bütün kuralları. Ekran, ses ve zaman bilmez; testi tests/match.test.ts. */
 import {meanings,shuffled,type BankSentence,type BankUnit,type BankWord} from '../../engine/bank';
+import {pictureOf} from '../../engine/pictures';
 
 export type Mode='tr'|'pic'|'sound'|'mix';
 export type Face='en'|'tr'|'pic'|'sound';
@@ -11,7 +12,7 @@ const same=(a:string,b:string)=>a.trim().toLocaleLowerCase('en')===b.trim().toLo
 /** Aynı turda birlikte bulunursa iki doğru eş doğuracak kelimeler: eş anlamlı, aynı yazılan ya da aynı resimli. */
 export function clash(a:BankWord,b:BankWord):boolean{
   const names=(w:BankWord)=>[w.en,...w.alt??[]],m=meanings(a);
-  return names(a).some(x=>names(b).some(y=>same(x,y)))||meanings(b).some(x=>m.includes(x))||(!!a.emoji&&a.emoji===b.emoji);
+  return names(a).some(x=>names(b).some(y=>same(x,y)))||meanings(b).some(x=>m.includes(x))||(!!pictureOf(a)&&pictureOf(a)===pictureOf(b));
 }
 /** Kapağa sığan kısa Türkçe: açıklama parantezi atılır, uzunsa ilk anlam kalır. Tam hâli altta gösterilir. */
 export function shortTr(tr:string):string{
@@ -22,7 +23,7 @@ export const fits=(w:BankWord)=>w.en.length<=24&&shortTr(w.tr).length<=24;
 
 /** Bu turun kelimeleri. Önce daha önce çıkmamış olanlar gelir; böylece tekrar oynayınca ünite tamamlanır. */
 export function chooseWords(pool:readonly BankWord[],pairs:number,mode:Mode,used:ReadonlySet<string>=new Set(),random:()=>number=Math.random):BankWord[]{
-  const rank=(w:BankWord)=>(fits(w)?0:4)+(mode==='pic'&&!w.emoji?2:0)+(used.has(w.id)?1:0);
+  const rank=(w:BankWord)=>(fits(w)?0:4)+(mode==='pic'&&!pictureOf(w)?2:0)+(used.has(w.id)?1:0);
   const picked:BankWord[]=[];
   for(const w of shuffled(pool,random).sort((a,b)=>rank(a)-rank(b))){
     if(picked.length>=pairs)break;
@@ -33,8 +34,8 @@ export function chooseWords(pool:readonly BankWord[],pairs:number,mode:Mode,used
 export function deal(words:readonly BankWord[],mode:Mode,random:()=>number=Math.random):Card[]{
   const gold=words.length>=4?Math.floor(random()*words.length):-1;
   const cards=words.flatMap((word,pair)=>{
-    const kinds:Face[]=['tr','sound'];if(word.emoji)kinds.push('pic');
-    const other:Face=mode==='mix'?kinds[Math.floor(random()*kinds.length)]:mode==='pic'&&!word.emoji?'tr':mode;
+    const kinds:Face[]=['tr','sound'];if(pictureOf(word))kinds.push('pic');
+    const other:Face=mode==='mix'?kinds[Math.floor(random()*kinds.length)]:mode==='pic'&&!pictureOf(word)?'tr':mode;
     return (['en',other] as Face[]).map(face=>({pair,face,word,gold:pair===gold}));
   });
   return shuffled(cards,random).map((c,i)=>({...c,id:i,slot:i,open:false,owner:null}));

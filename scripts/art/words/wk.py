@@ -187,7 +187,7 @@ def head(hair='short', hc='brown', skin='a', face='smile', glasses=False, beard=
             if hair in ('long', 'straight', 'wavy', 'longcurly'):
                 n = 13
                 for i in range(n):
-                    a = pi * (-.06 + 1.12 * i / (n - 1)); x, y = math.cos(a) * .47, math.sin(a) * .42 + .03; w = .05 if hair == 'wavy' else 0; L = .62
+                    a = pi * (-.06 + 1.12 * i / (n - 1)); x, y = math.cos(a) * .47, math.sin(a) * .42 + .03; w = .1 if hair == 'wavy' else 0; L = .62
                     pts = [(x, y, .12)] + [(x * (1.0 + .08 * k) + w * math.sin(k * 2.2 + (0 if hair == 'straight' else 0)), y * (1 + .05 * k), .12 - L * k / 5 * 1.25) for k in range(1, 6)]
                     line(pts, [.09, .1, .1, .1, .09, .045 if hair != 'straight' else .08], h)
             if hair == 'bob':
@@ -322,6 +322,6 @@ def main():
         if only and n not in only: continue
         p = os.path.join(out, n + '.png')
         if not only and os.path.exists(p): continue
-        random.seed(3); start(200 if fast else 512, 10 if fast else 26)
+        random.seed(3); start(200 if fast else 440, 10 if fast else 22)
         try: f(); shoot(p, v, sh, pad); print('OK', n, flush=True)
         except Exception as e: import traceback; print('HATA', n, e, traceback.extract_tb(e.__traceback__)[-2:], flush=True)

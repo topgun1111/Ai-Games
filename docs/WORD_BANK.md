@@ -49,10 +49,15 @@ if (picker.ready) pack = wordQuestions(await picker.load(), {limit: 10, filter: 
 
 ### Kelime resimleri
 ```ts
-const pictures = await loadPictures(units);   // engine/pictures.ts
-pictures.show(element, word.emoji!);          // boyutu CSS verir; görseli yoksa cihazın emojisi yazılır
+const pictures = await loadPictures(units);        // engine/pictures.ts; kelimelerin picture alanını da doldurur
+const key = pictureOf(word);                       // resmi yoksa undefined
+if (key) pictures.show(element, key);              // boyutu CSS verir
 ```
-`bank/pictures/`: bankadaki emojilerin 3D görselleri (Microsoft Fluent Emoji, MIT), ünite başına tek dosya. Seed'e emojili kelime eklenince `scripts/art/pictures.py` yeniden çalıştırılır.
+İki kaynak vardır, oyun farkı bilmez:
+- `bank/pictures/index.json`: emojisi olan kelimeler (Microsoft Fluent Emoji 3D, MIT), ünite başına tek dosya, 192 px. Seed'e emojili kelime eklenince `scripts/art/pictures.py` yeniden çalıştırılır.
+- `bank/pictures/words.json`: emojisi olmayan kelimeler için kendi Blender resimlerimiz, 384 px, kayıpsız. Eşleme önce kayıt kimliğine, sonra İngilizce yazılışa bakar; böylece "square" bir ünitede yüz şekli, ötekinde meydandır. Öğretmenin eklediği kelime de yazılışı tutuyorsa resim alır. Üretimi: [scripts/art/words/README.md](../scripts/art/words/README.md).
+
+Panelde her kelimenin yanında oyundaki resmi görünür; dokununca büyür. Aylar, günler, bayramlar, sayılar, dil bilgisi kelimeleri ve kişisel yargı bildiren sıfatlar bilerek resimsizdir.
 
 ### Diğer
 - `units[0].sentences`: cümleler; `sentenceWords(s)` kelime sıralama oyunu için parçalar.
