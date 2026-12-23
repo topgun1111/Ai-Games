@@ -233,3 +233,5 @@ Scope: bank/voice.js, bank/dashboard.js, bank/dashboard.css, engine/voice-js.d.t
 
 ### AG-020 • Review • 2026-12-23 UTC
 PR #15 at f134de6, CI 51323238479: completed success. Cause: unit file fetched only on the first tap, a new tap cancelled the waiting word, shared words came from other unit files. 65 unit and 16 browser tests passed; not checked on a real phone. Next: owner authorizes merge (publishes a release).
+
+AG-020 • Done • 2026-12-23 UTC. Owner authorized; PR #15 merged as 46e0901fc8b4de2b6516655b12598e6679a1726e, CI 51324064122 passed, release game-deploy-46e0901fc8b4de2b6516655b12598e6679a1726e published. Not yet confirmed on the owner's phone. Next (unclaimed): a new game that uses the word bank, the unit picker and SoundEngine.
