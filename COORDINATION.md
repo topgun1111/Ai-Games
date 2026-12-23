@@ -249,3 +249,7 @@ Claude • [PR #16](https://github.com/topgun1111/Ai-Games/pull/16) • 0e31b3e 
 - Not verified: real phone, smartboard, sound by ear. Next: owner tries the preview and authorizes merge (publishes a release).
 
 AG-021 • Done • 2026-12-23 UTC. Owner authorized; PR #16 merged as d520ad93b25c523db81302b433e49e14631730d2, CI 51392612579 passed, release game-deploy-d520ad93b25c523db81302b433e49e14631730d2 published. Not yet confirmed on the owner's devices, a smartboard, or by ear. Open: owner names the game (working title "Word Match") and approves units in the bank.
+
+## AG-022 • Match: keep the game's colours when the browser forces dark mode
+Claude • Claimed 2026-12-23T17:47:38Z • claude/AG-022-dark-mode • base d5939fc
+Owner report with a phone screenshot: words on the clams are white and unreadable. Cause: the browser's forced dark mode inverts the page. Scope: games/match/ (page head, style, notes) and its browser test.
