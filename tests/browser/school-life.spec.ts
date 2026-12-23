@@ -197,6 +197,14 @@ test.describe('School Life • word bank',()=>{
   const cards=page.locator('.chapter')
   await expect(cards).toHaveCount(6);await expect(cards.nth(1)).toContainText('Months • 10 of 12 cards')
   await shot(page,'sl-1-map-phone')
+  // Scrolled cards stay below the badge and the tool buttons, on phones and on the smartboard.
+  for(const [width,height] of [[390,640],[800,360],[1920,1080]]){
+   await page.setViewportSize({width,height})
+   const gap=await page.evaluate(()=>{const m=document.getElementById('map')!;m.scrollTop=9999;const low=Math.max(...['badge','quality','full'].map(id=>document.getElementById(id)!.getBoundingClientRect().bottom));return m.getBoundingClientRect().top-low})
+   expect(gap,`${width}x${height}`).toBeGreaterThanOrEqual(0);await shot(page,`sl-8-scroll-${width}`)
+   await page.locator('#reset').click({trial:true});await page.evaluate(()=>{document.getElementById('map')!.scrollTop=0})
+  }
+  await page.setViewportSize({width:390,height:844})
   await page.check('#open-all');await page.tap('[data-route="2"]')
   const unit=seed(3)[0],known=new Set(unit.words.flatMap((w:{en:string;tr:string})=>[w.en,w.tr])),end=page.locator('#panel'),status=page.locator('#status')
   for(let i=0;i<20&&!await end.isVisible();i++){

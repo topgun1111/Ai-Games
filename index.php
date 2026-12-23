@@ -2,16 +2,19 @@
 declare(strict_types=1);
 
 /**
- * Ana sayfa: oyunları sınıf ve üniteye göre listeler.
+ * Ana sayfa: sınıf -> ünite -> oyunlar.
  *
- * index.php            -> sınıf seçimi + henüz üniteye bağlanmamış deneme oyunları
- * index.php?sinif=2    -> 2. sınıfın üniteleri ve oyunları
+ * index.php                   -> sınıflar (kaplı defterler)
+ * index.php?sinif=2           -> 2. sınıfın üniteleri
+ * index.php?sinif=2&unite=1   -> o ünitenin oyunları, önizleme resimleriyle
  *
- * units.php            : sınıflar ve ünite adları
- * games/<oyun-adi>/    : her oyunun kendi klasörü (index.html veya index.php)
+ * Ünite adları               : kelime bankasından gelir (bank/); panelde değişen ad burada da değişir.
+ * games/<oyun-adi>/          : her oyunun kendi klasörü (index.html veya index.php)
  * games/<oyun-adi>/game.json : başlık, açıklama ve oyunun ait olduğu üniteler. Örnek:
  *   { "title": "Oyun adı", "units": [ { "grade": 2, "unit": 1 }, { "grade": 3, "unit": 4 } ] }
  *   "picker": true -> oyunda ünite seçilebilir; ünite sayfasındaki bağlantı o üniteyi hazır açar.
+ * games/<oyun-adi>/preview.webp (ya da .png, .jpg) : 1280x720 önizleme. Yoksa ünitenin resmi görünür.
+ * home/units/g2u1.webp       : ünite resmi (scripts/art/unit_pictures.py). Yoksa yalnız numara görünür.
  *
  * Veritabanı, oturum, çerez veya izleme kullanmaz. Hiçbir şey yazmaz.
  */
@@ -30,18 +33,46 @@ function plain(mixed $v, int $max): string
     return is_string($v) && preg_match('/^.{0,' . $max . '}/us', trim(strip_tags($v)), $m) ? $m[0] : '';
 }
 
-/** units.php içeriği: [sınıf => [ünite no => ad]] */
+/** Kelime bankasındaki üniteler: [sınıf => [ünite no => [ad, Türkçe ad]]]. Banka okunamazsa sayfa yine açılır. */
 function load_units(): array
 {
-    $file = __DIR__ . '/units.php';
-    $data = is_file($file) ? require $file : [];
-    $out = [];
-    foreach (is_array($data) ? $data : [] as $grade => $units) {
-        if (is_int($grade) && $grade > 0 && is_array($units)) {
-            $out[$grade] = $units;
+    $lib = __DIR__ . '/bank/lib.php';
+    $units = [];
+    if (is_file($lib)) {
+        try {
+            require_once $lib;
+            try {
+                $changes = bank_changes();
+            } catch (Throwable) {
+                $changes = ['items' => [], 'units' => []]; // Bozuk kayıt: müfredattaki adlar kullanılır.
+            }
+            $units = bank_all($changes)['units'];
+        } catch (Throwable) {
+            $units = [];
         }
     }
+    $out = [];
+    foreach ($units as $u) {
+        $out[(int) $u['grade']][(int) $u['unit']] = [plain($u['name'] ?? '', 80), plain($u['nameTr'] ?? '', 80)];
+    }
     return $out;
+}
+
+/** Sitedeki bir resmin adresi. Dosya değişince adres de değişir; tarayıcı eskisini göstermez. */
+function picture(string $path): string
+{
+    $file = __DIR__ . '/' . $path;
+    return is_file($file) && !is_link($file) ? $path . '?v=' . filemtime($file) : '';
+}
+
+function preview(string $name): string
+{
+    foreach (['webp', 'png', 'jpg'] as $ext) {
+        if ($src = picture("games/$name/preview.$ext")) {
+            return $src;
+        }
+    }
+    return '';
 }
 
 function read_meta(string $dir): array
@@ -61,7 +92,6 @@ function read_meta(string $dir): array
     return [
         'title'  => plain($data['title'] ?? '', 80),
         'text'   => plain($data['description'] ?? '', 240),
-        'featured' => ($data['featured'] ?? false) === true,
         'picker' => ($data['picker'] ?? false) === true,
         'demo'   => ($data['status'] ?? '') === 'demo',
         'order'  => is_int($data['order'] ?? null) ? $data['order'] : 1000,
@@ -92,18 +122,35 @@ function find_games(): array
 
 function show_games(array $games, ?int $grade = null, ?int $unit = null): void
 {
-    echo "<div class=\"grid\">\n";
+    echo "<ul class=\"games\">\n";
     foreach ($games as $g) {
-        echo '<a class="card" href="games/', e(rawurlencode($g['name'])), '/', $g['picker'] && $grade ? "?grade=$grade&amp;unit=$unit" : '', '"><h3>', e($g['title']), '</h3>';
-        if ($g['text'] !== '') {
-            echo '<p>', e($g['text']), '</p>';
+        $src = preview($g['name']);
+        $sticker = $src === '' && $grade ? picture("home/units/g{$grade}u$unit.webp") : '';
+        echo '<li><a href="games/', e(rawurlencode($g['name'])), '/', $g['picker'] && $grade ? "?grade=$grade&amp;unit=$unit" : '', '">';
+        echo '<span class="shot">';
+        if ($src !== '') {
+            echo '<img src="', e($src), '" alt="" width="1280" height="720">';
+        } elseif ($sticker !== '') {
+            echo '<img class="sticker" src="', e($sticker), '" alt="" width="192" height="192">';
         }
+        echo '</span><span class="about"><strong>', e($g['title']), '</strong>';
         if ($g['demo']) {
-            echo '<div class="tags"><span class="demo">Demo</span></div>';
+            echo '<em>Deneme</em>';
         }
-        echo "</a>\n";
+        echo '</span><span class="play">Oyna</span>';
+        if ($g['text'] !== '') {
+            echo '<span class="text">', e($g['text']), '</span>';
+        }
+        echo "</a></li>\n";
     }
-    echo "</div>\n";
+    echo "</ul>\n";
+}
+
+/** Adresteki sayı; yoksa ya da listede değilse null. */
+function chosen(string $key, array $list): ?int
+{
+    $v = $_GET[$key] ?? null;
+    return is_string($v) && ctype_digit($v) && isset($list[(int) $v]) ? (int) $v : null;
 }
 
 $grades = load_units();
@@ -112,127 +159,224 @@ $loose = [];   // üniteye bağlanmamış oyunlar
 foreach (find_games() as $game) {
     foreach ($game['places'] as [$g, $u]) {
         $tree[$g][$u][] = $game;
-        $grades[$g] ??= [];   // units.php'de olmayan sınıfın oyunu da kaybolmaz
+        $grades[$g][$u] ??= ['', ''];   // bankada olmayan ünitenin oyunu da kaybolmaz
     }
     if (!$game['places']) {
         $loose[] = $game;
     }
 }
 ksort($grades);
+foreach ($grades as &$list) {
+    ksort($list);
+}
+unset($list);
 
-$wanted = $_GET['sinif'] ?? null;
-$grade = is_string($wanted) && ctype_digit($wanted) && isset($grades[(int) $wanted]) ? (int) $wanted : null;
-if ($wanted !== null && $grade === null) {
+$grade = chosen('sinif', $grades);
+$unit = $grade === null ? null : chosen('unite', $grades[$grade]);
+if ((isset($_GET['sinif']) && $grade === null) || (isset($_GET['unite']) && $unit === null)) {
     http_response_code(404);
 }
-$title = $grade === null ? 'İngilizce Oyunları' : $grade . '. Sınıf';
+[$name, $nameTr] = $unit === null ? ['', ''] : $grades[$grade][$unit];
+$title = $grade === null ? 'İngilizce Oyunları'
+    : $grade . '. Sınıf' . ($unit === null ? '' : ", Ünite $unit" . ($name === '' ? '' : ": $name"));
+$cover = static fn(int $g): int => ($g - 1) % 5 + 1;   // defter kabının rengi
 
 header('Content-Type: text/html; charset=UTF-8');
 header('Cache-Control: no-cache');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: no-referrer');
-header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'");
+header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'");
 ?>
 <!doctype html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
 <title><?= e($title) ?></title>
 <style>
-:root{color-scheme:light dark;--bg:#f2f6fb;--card:#fff;--ink:#17233a;--muted:#5b6b86;--accent:#2f6fed}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1624;--card:#18233a;--ink:#eef3ff;--muted:#9fb0cf;--accent:#7aa5ff}}
+@font-face{font-family:Grandstander;src:url(home/fonts/grandstander-latin-ext-800-normal.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20C0}
+@font-face{font-family:Grandstander;src:url(home/fonts/grandstander-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:Andika;src:url(bank/fonts/andika-latin-ext-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20C0}
+@font-face{font-family:Andika;src:url(bank/fonts/andika-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:Andika;src:url(bank/fonts/andika-latin-ext-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20C0}
+@font-face{font-family:Andika;src:url(bank/fonts/andika-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+
+:root{color-scheme:only light;--desk:#dfebf6;--paper:#fff;--rule:#c4d9ec;--margin:#e2707a;--ink:#14213d;--soft:#4c5b76}
+/* Defter kapları: kap = kapak, deep = beyaz kâğıttaki yazı. Kapaktaki yazı beyazdır; sarı gibi açık renk seçmeyin,
+   tarayıcının zorunlu koyu modu koyu yazıyı beyaza çevirir. */
+.c1{--kap:#c8202f;--deep:#b01b29}
+.c2{--kap:#1d5fbf;--deep:#1a55ab}
+.c3{--kap:#c75000;--deep:#a84400}
+.c4{--kap:#12794a;--deep:#0f6a41}
+.c5{--kap:#6a3fa8;--deep:#5f3798}
 *{box-sizing:border-box}
-body{margin:0;font:18px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-main{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
-h1{margin:0 0 4px;font-size:clamp(1.6rem,5vw,2.4rem)}
-.sub{margin:0 0 24px;color:var(--muted)}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-a.card{display:block;padding:20px;border-radius:16px;background:var(--card);color:inherit;text-decoration:none;
-  box-shadow:0 2px 10px rgba(0,0,0,.12);min-height:150px;border:2px solid transparent}
-a.card:hover,a.card:focus-visible{border-color:var(--accent);outline:none}
-.card p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
-.tags span{display:inline-block;margin-right:6px;padding:2px 10px;border-radius:999px;background:var(--accent);color:#fff;font-size:.8rem}
-.tags span.demo{background:#c77d00}
-.grades{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-a.grade{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:170px;padding:20px;
-  border-radius:20px;color:#fff;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.2);border:4px solid transparent}
-a.grade strong{font-size:1.9rem}
-a.grade:hover,a.grade:focus-visible{border-color:var(--ink);outline:none}
-.grade-group:nth-child(4n+1)>a.grade{background:#2563c9}.grade-group:nth-child(4n+2)>a.grade{background:#0f7a4d}
-.grade-group:nth-child(4n+3)>a.grade{background:#b4460f}.grade-group:nth-child(4n)>a.grade{background:#7a3fb5}
-.back{display:inline-block;margin-bottom:16px;padding:10px 16px;border-radius:12px;background:var(--card);color:inherit;text-decoration:none}
-section{margin-top:32px}section>h2{margin:0 0 12px;font-size:1.4rem}
-.card h3{margin:0 0 8px;font-size:1.25rem}
-.empty{padding:24px;border-radius:16px;background:var(--card)}
-.grade-group{min-width:0}
-.quick-play{display:block;margin-top:12px;padding:14px 16px;background:var(--card);color:inherit;text-decoration:none;border-radius:14px;box-shadow:0 2px 8px #0002;overflow-wrap:anywhere}
-.quick-play small{display:block;color:var(--muted);margin-bottom:4px}
-footer{margin-top:40px}footer a{display:inline-block;padding:12px 0;color:var(--muted)}
-.quick-play:hover,.quick-play:focus-visible{outline:3px solid var(--accent)}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--desk);color:var(--ink);font:400 1.0625rem/1.45 Andika,system-ui,sans-serif}
+h1,h2,.label strong,.no,.name,.about strong,.play{font-family:Grandstander,Andika,system-ui,sans-serif;font-weight:800;line-height:1.12}
+h1,h2,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+img{display:block}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 16px}
+
+/* Sınıflar */
+.home{padding-top:24px;padding-bottom:16px}
+.home h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.5rem)}
+.home>p{margin:4px 0 20px;color:var(--soft)}
+.covers{display:grid;gap:16px}
+.covers a{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:116px;padding:14px 14px 14px 30px;
+  border-radius:4px 12px 12px 4px;background:var(--kap);box-shadow:3px 3px 0 #fff,4px 4px 0 #a9bfd4,7px 7px 0 #fff,8px 8px 0 #a9bfd4;transition:transform .15s}
+.covers a::before{content:"";position:absolute;inset:0 auto 0 0;width:14px;border-radius:4px 0 0 4px;background:rgba(0,0,0,.2)}
+.covers a:hover{transform:translate(-2px,-3px)}
+.covers a:active{transform:translate(3px,3px)}
+.label{padding:10px 14px;background:#fff;border:3px solid #fff;outline:2px solid var(--deep);outline-offset:-7px;border-radius:3px;min-width:9.4rem;color:var(--ink)}
+.label strong{display:block;font-size:1.75rem;padding-bottom:3px;border-bottom:2px solid var(--rule)}
+.label span{display:block;padding-top:3px;color:var(--soft);font-size:.95rem;white-space:nowrap}
+.stickers{display:flex;flex:none}
+.sticker{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)}
+.stickers img{width:clamp(46px,14.5vw,76px);height:auto}
+.stickers img+img{margin-left:-6px}
+.stickers img:nth-child(odd){transform:rotate(-6deg)}
+.stickers img:nth-child(2){transform:translateY(8px) rotate(7deg)}
+@media(max-width:359px){.stickers img:nth-child(3){display:none}}
+@media(min-width:760px){
+  .covers{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
+  .covers a{flex-direction:column;justify-content:flex-start;gap:0;aspect-ratio:3/4.2;padding:12% 8% 8% 14%}
+  .label{width:100%;min-width:0;text-align:center;padding:14px 10px}
+  .label strong{font-size:clamp(1.6rem,2.4vw,2.2rem)}
+  .stickers{position:relative;flex:1;align-self:stretch}
+  .stickers img{position:absolute;width:46%;margin:0!important}
+  .stickers img:nth-child(1){left:0;top:16%}
+  .stickers img:nth-child(2){right:0;top:28%}
+  .stickers img:nth-child(3){left:20%;top:58%}
+}
+
+/* Defterin içi */
+.band{background:var(--kap);color:#fff}
+.band .wrap{padding-top:14px;padding-bottom:20px}
+.band h1{font-size:clamp(1.9rem,1.3rem + 2.6vw,3.25rem)}
+.band p{font-size:1.125rem}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-bottom:14px;padding:6px 18px 6px 12px;border-radius:6px;background:#fff;color:var(--ink);font-weight:700}
+.back::before{content:"";width:10px;height:10px;margin-left:4px;border:solid var(--deep);border-width:0 0 4px 4px;transform:rotate(45deg)}
+.back:focus-visible{outline-color:#fff}
+.inside{flex:1;background:var(--paper)}
+
+/* Üniteler: kenar çizgili defter sayfası */
+.units{--gutter:60px;display:grid;background:linear-gradient(var(--margin),var(--margin)) var(--gutter) 0/2px 100% no-repeat}
+.units li{border-bottom:2px solid var(--rule)}
+.units a,.units .soon{display:grid;grid-template-columns:var(--gutter) 60px 1fr auto;align-items:center;min-height:84px;padding:10px 0;height:100%}
+.no{font-size:1.9rem;text-align:center;color:var(--deep);padding-right:12px}
+.units img{width:52px;height:52px;grid-column:2;justify-self:end}
+.words{grid-column:3;padding:0 12px 0 14px;min-width:0}
+.name{display:block;font-size:1.25rem;overflow-wrap:break-word}
+.tr{color:var(--soft)}
+.count{color:var(--deep);font-weight:700;white-space:nowrap}
+.units a:hover{background:color-mix(in srgb,var(--kap) 10%,transparent)}
+.units a:focus-visible{outline-offset:-4px}
+@media(max-width:359px){.units .count{grid-column:3;padding:0 14px}}
+@media(min-width:900px){
+  /* Açık defter: iki sayfa yan yana */
+  .units{--gutter:84px;grid-template-rows:repeat(var(--rows),minmax(108px,auto));grid-auto-flow:column;grid-auto-columns:1fr;column-gap:48px;
+    background:linear-gradient(var(--margin),var(--margin)) var(--gutter) 0/2px 100% no-repeat,linear-gradient(var(--margin),var(--margin)) calc(50% + 24px + var(--gutter)) 0/2px 100% no-repeat}
+  .units a,.units .soon{grid-template-columns:var(--gutter) 92px 1fr auto}
+  .units img{width:76px;height:76px}
+  .no{font-size:2.6rem;padding-right:0}
+  .name{font-size:1.5rem}
+}
+
+/* Oyunlar */
+.games{display:grid;gap:32px;padding:24px 0 16px}
+.games a{display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:center;align-content:start;height:100%}
+.shot{grid-column:1/-1;display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:var(--kap,#1d5fbf)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot img.sticker{width:34%;height:auto}
+.about strong{display:block;font-size:1.6rem}
+.about em{display:inline-block;margin-top:4px;font-style:normal;font-weight:700;color:var(--soft)}
+.text{grid-column:1/-1;color:var(--soft)}
+.play{display:grid;place-items:center;min-height:52px;padding:4px 22px 0;border-radius:8px;background:var(--kap,#1d5fbf);color:#fff;font-size:1.3rem}
+.games a:hover .shot,.games a:focus-visible .shot{box-shadow:0 0 0 5px var(--kap,#1d5fbf)}
+.games a:focus-visible{outline-offset:8px;border-radius:6px}
+@media(min-width:760px){.games{grid-template-columns:1fr 1fr;gap:40px 36px;padding-top:32px}}
+.trial{padding-top:40px}
+.empty{padding:32px 0;font-size:1.125rem}
+footer a{display:inline-block;margin-top:14px;padding:14px 0;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+
+/* Akıllı tahta: uzaktan okunur, büyük dokunma alanı */
+@media(min-width:1700px){html{font-size:125%}.wrap{max-width:1640px}}
+
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<body>
-<main>
 <?php if ($grade === null): ?>
+<body>
+<main class="wrap home">
 <h1><?= e($title) ?></h1>
-<p class="sub">Sınıfını seç.</p>
-<nav class="grades">
+<p>Sınıfını seç.</p>
+<nav class="covers" aria-label="Sınıflar">
 <?php foreach ($grades as $g => $units):
     $names = [];
-    $featured = [];
-    foreach ($tree[$g] ?? [] as $unit => $list) {
+    foreach ($tree[$g] ?? [] as $list) {
         foreach ($list as $game) {
             $names[$game['name']] = true;
-            if ($game['featured']) {
-                $featured[$game['name']] ??= [$unit, $game];
-            }
         }
     }
+    $stickers = array_slice(array_filter(array_map(static fn($u) => picture("home/units/g{$g}u$u.webp"), array_keys($units))), 0, 3);
 ?>
-<div class="grade-group" data-grade="<?= $g ?>">
-<a class="grade" href="?sinif=<?= $g ?>"><strong><?= $g ?>. Sınıf</strong><span><?= $names ? count($names) . ' oyun' : 'Yakında' ?></span></a>
-<?php foreach ($featured as [$unit, $game]):
-    // Ünite seçilebilen oyun sınıfın bütün üniteleri içindir; ünite oyunun içinde seçilir.
-    $label = plain($units[$unit] ?? '', 80);
-    $label = $game['picker'] ? 'Ünite seçmeli' : 'Ünite ' . (int) $unit . ($label !== '' ? ' · ' . $label : '');
-?>
-<a class="quick-play" href="games/<?= e(rawurlencode($game['name'])) ?>/<?= $game['picker'] ? '?grade=' . $g : '' ?>">
-<small><?= e($label) ?></small>
-<strong><span aria-hidden="true">▶</span> <?= e($game['title']) ?></strong>
+<a class="c<?= $cover($g) ?>" href="?sinif=<?= $g ?>" style="view-transition-name:kap<?= $g ?>">
+<span class="label"><strong><?= $g ?>. Sınıf</strong><span><?= count($units) ?> ünite, <?= $names ? count($names) . ' oyun' : 'yakında' ?></span></span>
+<span class="stickers"><?php foreach ($stickers as $src): ?><img class="sticker" src="<?= e($src) ?>" alt="" width="192" height="192"><?php endforeach; ?></span>
 </a>
-<?php endforeach; ?>
-</div>
 <?php endforeach; ?>
 </nav>
 <?php if ($loose): ?>
-<section>
+<section class="trial">
 <h2>Deneme oyunları</h2>
 <?php show_games($loose); ?>
 </section>
 <?php endif; ?>
+<?php elseif ($unit === null): ?>
+<body class="c<?= $cover($grade) ?>">
+<header class="band" style="view-transition-name:kap<?= $grade ?>"><div class="wrap">
+<a class="back" href="index.php">Sınıflar</a>
+<h1><?= $grade ?>. Sınıf</h1>
+<p>Üniteni seç.</p>
+</div></header>
+<main class="inside"><div class="wrap">
+<ol class="units" style="--rows:<?= (int) ceil(count($grades[$grade]) / 2) ?>">
+<?php foreach ($grades[$grade] as $u => [$unitName, $unitTr]):
+    $count = count($tree[$grade][$u] ?? []);
+    $src = picture("home/units/g{$grade}u$u.webp");
+    [$open, $close] = $count ? ["<a href=\"?sinif=$grade&amp;unite=$u\">", '</a>'] : ['<div class="soon">', '</div>'];
+?>
+<li><?= $open ?>
+<span class="no"><?= $u ?></span>
+<?php if ($src !== ''): ?><img src="<?= e($src) ?>" alt="" width="192" height="192"><?php endif; ?>
+<span class="words"><span class="name"><?= $unitName === '' ? "Ünite $u" : e($unitName) ?></span><?php if ($unitTr !== ''): ?><span class="tr"><?= e($unitTr) ?></span><?php endif; ?></span>
+<span class="count"><?= $count ? "$count oyun" : 'Yakında' ?></span>
+<?= $close ?></li>
+<?php endforeach; ?>
+</ol>
+</div>
 <?php else: ?>
-<a class="back" href="index.php">← Sınıflar</a>
-<h1><?= e($title) ?></h1>
+<body class="c<?= $cover($grade) ?>">
+<header class="band" style="view-transition-name:kap<?= $grade ?>"><div class="wrap">
+<a class="back" href="?sinif=<?= $grade ?>"><?= $grade ?>. Sınıf</a>
+<h1><?= $name === '' ? "Ünite $unit" : $unit . '. ' . e($name) ?></h1>
+<?php if ($nameTr !== ''): ?><p><?= e($nameTr) ?></p><?php endif; ?>
+</div></header>
+<main class="inside"><div class="wrap">
 <?php
-    $units = array_unique(array_merge(array_keys($grades[$grade]), array_keys($tree[$grade] ?? [])));
-    sort($units);
-    if (!$units) {
-        echo "<p class=\"empty\">Bu sınıfın oyunları yakında eklenecek.</p>\n";
-    }
-    foreach ($units as $u) {
-        $name = plain($grades[$grade][$u] ?? '', 80);
-        echo '<section><h2>Ünite ', (int) $u, $name !== '' ? ': ' . e($name) : '', "</h2>\n";
-        if (isset($tree[$grade][$u])) {
-            show_games($tree[$grade][$u], $grade, (int) $u);
-        } else {
-            echo "<p class=\"empty\">Yakında</p>\n";
-        }
-        echo "</section>\n";
+    if (isset($tree[$grade][$unit])) {
+        show_games($tree[$grade][$unit], $grade, $unit);
+    } else {
+        echo "<p class=\"empty\">Bu ünitenin oyunları yakında eklenecek.</p>\n";
     }
 ?>
+</div>
 <?php endif; ?>
-<?php if (is_file(__DIR__ . '/bank/index.php')): ?>
+<?php if ($grade === null && is_file(__DIR__ . '/bank/index.php')): ?>
 <footer><a href="bank/">Öğretmen: kelime bankası</a></footer>
 <?php endif; ?>
 </main>

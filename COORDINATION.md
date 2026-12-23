@@ -277,3 +277,30 @@ Claude • [PR #19](https://github.com/topgun1111/Ai-Games/pull/19) • ac3512d 
 ## AG-024 • Word bank: 3D pictures for the words that have none
 Claude • Claimed 2026-12-23T18:32:46Z • claude/AG-024-word-pictures • base 89d6744
 Owner asked for accurate pictures of all bank words, grades 1-5, rendered in Blender (no photo service), shared by every game. Scope: bank/pictures/, engine/pictures.ts, scripts/art/words/, tests for pictures, docs/WORD_BANK.md. Words that a picture cannot show (months, holidays, grammar words) stay without one. Next task after this: the quiz wheel game (bilgi) moves into games/ and reads the bank.
+
+AG-023 (Match drawn words) • Done • 2026-12-23 UTC. Owner authorized; PR #18 merged as bac6bdf. Its release and the next two stayed drafts because ledger commits reached main during the builds. Released together with PR #19 by a manual run on main: 51409199604 passed, release game-deploy-c94d388554c0a6736a9efc9a30cb81ccf137b8b4 published. Next: owner confirms the words on the phone.
+- Both chats: check `actions/runs?status=in_progress` before pushing a ledger commit. If a release stays a draft, run the "Browser engine" workflow by hand on main.
+
+AG-023 (School Life word bank) • Done • 2026-12-23 UTC. Owner authorized; PR #19 merged as 89d6744ec72a87eaac42e41d0b115a6e0bafe33d. Published in release game-deploy-c94d388554c0a6736a9efc9a30cb81ccf137b8b4 (18:51 UTC), which also carries PR #18. Drafts bac6bdf, 4fc5cf1 and 89d6744 stayed unpublished because ledger commits (one of them mine) reached main during their builds; they are superseded. Before any push to main, check that no run on main is unfinished. Not yet confirmed on the owner's phone or a smartboard.
+
+## AG-025 • School Life: background stays right in browsers that force dark mode
+Claude • Claimed 2026-12-23T18:54:27Z • claude/AG-025-school-life-sky • base 0d5a550
+Owner's phone screenshot (Vivaldi): the far end of the school hall is black and the hall visibly appears piece by piece. Cause: the page background behind the 3D canvas is CSS and the browser inverts it. Scope: games/school-life/ (background drawn on a canvas, page head, style, notes) and its browser test. No overlap with AG-024.
+
+AG-025 • Review • 2026-12-23 UTC. [PR #20](https://github.com/topgun1111/Ai-Games/pull/20) at d0281ba, CI 51414032352 passed. Background of all five worlds is drawn by games/school-life/sky.js; reproduced and checked with forced dark mode in Chromium, not yet on the phone. Next: owner authorizes merge (publishes a release).
+
+AG-025 • Done • 2026-12-23 UTC. Owner authorized; PR #20 merged as 4f4ff3b36c0b1dbd4e7c7928212db580c8bb7a0b, CI 51415551836 passed, release game-deploy-4f4ff3b36c0b1dbd4e7c7928212db580c8bb7a0b published. Next: owner confirms the school hall on the phone (Vivaldi) and approves a unit in the bank there.
+
+## AG-026 • School Life: chapter cards no longer slide behind the top buttons
+Claude • Claimed 2026-12-23T19:31:18Z • claude/AG-026-school-life-map-scroll • base ca4593f
+Owner screenshot (phone): when the chapter map is scrolled, the unit badge and tool buttons cover the first cards. Owner asked for the fix. Scope: games/school-life/style.css and its browser test.
+
+AG-026 • Review • 2026-12-23 UTC. [PR #21](https://github.com/topgun1111/Ai-Games/pull/21) at 5281ff8, CI 51420466289 passed. Next: owner authorizes merge (publishes a release).
+
+AG-026 • Done • 2026-12-23 UTC. Owner authorized; PR #21 merged as 1fd02412b67eb33ecaaf30d1e38f51a3fe805cba, CI 51422516064 passed, release game-deploy-1fd02412b67eb33ecaaf30d1e38f51a3fe805cba published. Next: owner confirms on the phone and approves a unit in the bank there.
+
+## AG-027 • Front page: grades, then units, then games with previews
+Claude • Claimed 2026-12-23T20:01:38Z • claude/AG-027-home • base 0efc32d
+Owner asked for a new index page: grades first, a grade lists its units, a unit lists its games with preview images. Scope: index.php, home/ (fonts, unit pictures), games/*/preview.webp, games/school-life/game.json (unused "featured" removed), units.php (removed; unit names now come from the word bank), scripts/copy-php.mjs, scripts/art/unit_pictures.py, tests, docs/GAME_DEPLOYMENT.md. bank/pictures/ (AG-024) is only read. Game code is not changed.
+
+AG-027 • Review • 2026-12-23 UTC. [PR #22](https://github.com/topgun1111/Ai-Games/pull/22) at 9d1221c, CI 51425676017 passed. Not checked on a real phone or smartboard. New games: add games/<name>/preview.webp (1280x720), see docs/GAME_DEPLOYMENT.md. Next: owner authorizes merge (publishes a release).
