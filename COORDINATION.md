@@ -296,3 +296,5 @@ Claude • Claimed 2026-12-23T19:31:18Z • claude/AG-026-school-life-map-scroll
 Owner screenshot (phone): when the chapter map is scrolled, the unit badge and tool buttons cover the first cards. Owner asked for the fix. Scope: games/school-life/style.css and its browser test.
 
 AG-026 • Review • 2026-12-23 UTC. [PR #21](https://github.com/topgun1111/Ai-Games/pull/21) at 5281ff8, CI 51420466289 passed. Next: owner authorizes merge (publishes a release).
+
+AG-026 • Done • 2026-12-23 UTC. Owner authorized; PR #21 merged as 1fd02412b67eb33ecaaf30d1e38f51a3fe805cba, CI 51422516064 passed, release game-deploy-1fd02412b67eb33ecaaf30d1e38f51a3fe805cba published. Next: owner confirms on the phone and approves a unit in the bank there.
