@@ -200,3 +200,7 @@ Claude • [PR #12](https://github.com/topgun1111/Ai-Games/pull/12) • 3463b47 
 - Next: owner authorizes merge (publishes a release), sets the panel password on localhost, approves units; then connect School Life and the ski demo if wanted.
 
 AG-017 • Done • 2026-12-22 UTC. Owner authorized; PR #12 merged as 2c35f7037c6f96005a5f6589bd5a5f4b0fc6823c, CI 51198830736 passed, release game-deploy-2c35f7037c6f96005a5f6589bd5a5f4b0fc6823c published. Device sync, password setup on localhost and smartboard not yet confirmed. No records are approved yet. Next (unclaimed): connect School Life and the ski demo to the bank.
+
+## AG-018 • Word bank: units above words, row buttons; unit selection in games
+Claude • Claimed 2026-12-23T00:10:33Z • claude/AG-018-unit-selection • base 539f05e
+Owner asked for the units to be shown above the words, for Confirm / Modify / Delete buttons on every word, and for games to allow unit selection. Scope: bank/ (dashboard, api list), engine/bank.ts, engine/unit-picker.ts, games/ski/ (reads the chosen unit from the bank; ChatGPT's scenery and skier stay as they are), tests, docs/WORD_BANK.md. games/school-life/ is not changed.
