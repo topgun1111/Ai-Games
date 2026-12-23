@@ -6,12 +6,13 @@ from PIL import Image, ImageDraw, ImageFilter, ImageChops
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../..'))
 src, emoji, S, COLS = sys.argv[1], sys.argv[2], 384, 4
 MAP, OUT = json.load(open(R + '/scripts/art/words/map.json')), R + '/bank/pictures/words'
-old = {}  # PNG'si olmayan resim eldeki sayfadan aynen alınır; tek resim değiştirmek için hepsini çizmek gerekmez.
+old, kept = {}, {}  # PNG'si olmayan resim eldeki sayfadan aynen alınır; tek resim değiştirmek için hepsini çizmek gerekmez.
 if os.path.exists(R + '/bank/pictures/words.json'):
     w = json.load(open(R + '/bank/pictures/words.json'))
     if w['size'] == S and w['cols'] == COLS:
         for s in w['sheets'].values():
             im = Image.open(f"{R}/bank/pictures/{s['file']}").convert('RGBA')
+            kept[tuple(s['pictures'])] = s['file']
             for i, n in enumerate(s['pictures']): old[n] = im.crop((i % COLS * S, i // COLS * S, (i % COLS + 1) * S, (i // COLS + 1) * S))
 def pic(name):
     if not name.startswith('e:') and not os.path.exists(f'{src}/{name}.png'): return old[name]
@@ -32,13 +33,20 @@ for g in range(1, 6):
 missing = [n for n in seen if not n.startswith('e:') and n not in old and not os.path.exists(f'{src}/{n}.png')]
 if missing: sys.exit('Eksik resim: ' + ', '.join(sorted(missing)))
 os.makedirs(OUT, exist_ok=True)
-for f in glob.glob(OUT + '/*.webp'): os.remove(f)
+# Eldeki resimler sayfadaki yerini korur, yeniler sona eklenir: değişmeyen sayfalar yeniden yazılmaz, depo ve telefon aynı dosyayı bir daha indirmez.
+rank = {n: i for i, n in enumerate(old)}
+for names in home.values(): names.sort(key=lambda n: rank.get(n, len(rank)))
 sheets, total = {}, 0
 for key, names in home.items():
     for part in range(math.ceil(len(names) / 12)):  # sayfa başına en çok 12 resim: eski telefonlarda bellek
-        some = names[part * 12:part * 12 + 12]; rows = math.ceil(len(some) / COLS); im = Image.new('RGBA', (COLS * S, rows * S))
+        some = names[part * 12:part * 12 + 12]; rows = math.ceil(len(some) / COLS); k = key + (f'-{part + 1}' if len(names) > 12 else '')
+        if tuple(some) in kept and not any(os.path.exists(f'{src}/{n}.png') for n in some):
+            f = kept[tuple(some)]; total += os.path.getsize(f'{R}/bank/pictures/{f}'); sheets[k] = {'file': f, 'rows': rows, 'pictures': some}; continue
+        im = Image.new('RGBA', (COLS * S, rows * S))
         for i, n in enumerate(some): p = pic(n); im.paste(p, (i % COLS * S + (S - p.width) // 2, i // COLS * S + (S - p.height) // 2))
         b = io.BytesIO(); im.save(b, 'WEBP', lossless=True, quality=90, method=5); b = b.getvalue(); total += len(b)
-        k = key + (f'-{part + 1}' if len(names) > 12 else ''); f = f'{k}-{hashlib.sha256(b).hexdigest()[:10]}.webp'; open(f'{OUT}/{f}', 'wb').write(b); sheets[k] = {'file': 'words/' + f, 'rows': rows, 'pictures': some}
+        f = f'{k}-{hashlib.sha256(b).hexdigest()[:10]}.webp'; open(f'{OUT}/{f}', 'wb').write(b); sheets[k] = {'file': 'words/' + f, 'rows': rows, 'pictures': some}
+for f in glob.glob(OUT + '/*.webp'):
+    if 'words/' + os.path.basename(f) not in {s['file'] for s in sheets.values()}: os.remove(f)
 json.dump({'v': 1, 'size': S, 'cols': COLS, 'sheets': sheets, 'en': MAP['en'], 'ids': MAP['ids']}, open(R + '/bank/pictures/words.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(sheets), 'sayfa,', len(seen), 'resim,', round(total / 1e6, 1), 'MB')

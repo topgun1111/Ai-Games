@@ -8,13 +8,15 @@ A={ # İngilizce yazılışa göre (aynı resmi paylaşanlar)
 'in the morning':'morning','at noon':'noon','in the afternoon':'afternoon','in the evening':'evening','at night':'night','good afternoon':'afternoon','good evening':'evening','lunchtime':'have_lunch','learn English':'english',
 'straight hair':'straight','wavy hair':'wavy','slim':'thin','earrings':'earring','fashion':'fashion_show','clothing':'clothes','oval':'oval_face','folk dance club':'folk_dance','break':'go_to_the_playground','blonde':'blond',
 'resting':'relax','rest':'relax','tidying':'tidy_up','pet care':'take_care_of','holiday':'summer_holiday','guide':'take_a_tour','tour':'take_a_tour','trip':'travel','tourism':'sightseeing','adventure':'explore','historical':'ancient',
-'huge':'big','enormous':'big','little':'small','steel':'metal','main dish':'meal','book':'book_a_table','reserve':'book_a_table','service':'serve','fight':None,'watch':'watch_cartoons',
+'huge':'big','enormous':'big','little':'small','steel':'metal','main dish':'meal','book':'book_a_table','reserve':'book_a_table','service':'serve','watch':'watch_cartoons',
+'National Sovereignty and Children\'s Day':'childrens_day','Commemoration of Atatürk, Youth and Sports Day':'youth_day','Democracy and National Unity Day':'democracy_day','Turkish Republic of Northern Cyprus':'northern_cyprus',
+'at present':'now',"it's on time":'on_time','everyday':'daily','usual':'daily','carefully':'careful','attend an event':'attend','involve':'including','organisation':'organise','mine':'my','yours':'your','hers':'her',
 'Turkish':'e:🇹🇷','American':'e:🇺🇸','British':'e:🇬🇧','German':'e:🇩🇪','Iranian':'e:🇮🇷','Iraqi':'e:🇮🇶','Japanese':'e:🇯🇵','Pakistani':'e:🇵🇰','Russian':'e:🇷🇺'}
 I={ # kaydın kimliğine göre: aynı yazılıp başka anlama gelenler
-'g2u3-w18':'dark_hair','g2u6-w26':'fish_food','g3u2-w38':'dark_colour','g3u2-w39':'light_colour','g3u2-w28':None,'g5u2-w22':None,'g5u2-w51':'shelf','g5u3-w16':'thin','g5u3-w66':'thin_thing','g5u3-w20':'round_face','g5u3-w21':'square_face',
-'g5u5-w28':'near','g5u6-w46':'light_weight','g3u2-w29':'english','g3u5-w29':None}
+'g2u3-w18':'dark_hair','g2u6-w26':'fish_food','g3u2-w38':'dark_colour','g3u2-w39':'light_colour','g3u2-w28':'turkish_lesson','g5u2-w22':'turkish_lesson','g5u6-w38':'prepare_food','g5u2-w51':'shelf','g5u3-w16':'thin','g5u3-w66':'thin_thing','g5u3-w20':'round_face','g5u3-w21':'square_face',
+'g5u5-w28':'near','g5u6-w46':'light_weight','g3u2-w29':'english','g3u5-w29':'gardening'}
 R=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../..'))+'/'; pics=set()
-for m in ('a_people','b_actions','c_things','d_places','e_misc','f_extra'):
+for m in ('a_people','b_actions','c_things','d_places','e_misc','f_extra','g_time','h_people','i_things'):
     o=subprocess.run(['python3','-c',f"import {m},wk\nprint('P',*wk.W)"],cwd=R+'scripts/art/words',capture_output=True,text=True,timeout=60).stdout
     pics|={x for l in o.splitlines() if l.startswith('P ') for x in l.split()[1:]}
 norm=lambda s:re.sub(r'[^a-z0-9]+','_',s.lower().replace("'",'').replace('’','').replace('é','e')).strip('_')
