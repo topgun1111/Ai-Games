@@ -5,9 +5,9 @@ import {listUnits,shuffled,type BankUnit} from '../../engine/bank';
 import {Match,OctoBrain,Chest,chooseWords,deal,chestSentences,type Card,type Flip,type Mode,type Players} from './rules';
 import {Clam,calm,el,frame,layout,make,smooth,tween,wait} from './view';
 import {GameAudio,type Level} from './audio';
-import {Stage} from './stage';
+import {Stage,type Quality} from './stage';
 
-const audio=new GameAudio(),stage=new Stage(el<HTMLCanvasElement>('back'),el<HTMLCanvasElement>('front'));
+const audio=new GameAudio(),stage=new Stage(el<HTMLCanvasElement>('back'),el<HTMLCanvasElement>('front'),()=>applyQuality());
 const query=new URLSearchParams(location.search),NEED={words:4};
 let picker:UnitPicker,drafts=query.get('drafts')==='1';
 let units:BankUnit[]=[],unitKey='',pictures:WordPictures;
@@ -18,11 +18,23 @@ const TEAMS={solo:['You'],teams:['Red team','Blue team'],octo:['You','Octo']};
 // ---- Ayarlar (yalnız bu cihazda; öğrenci bilgisi yok) ----
 const KEY='word-match';
 const saved=(()=>{try{return JSON.parse(localStorage.getItem(KEY)??'{}') as Record<string,unknown>;}catch{return {};}})();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({players:pick('players'),mode:pick('mode'),size:pick('size'),tricks:el<HTMLInputElement>('tricks').checked,sound:audio.level}));}catch{/* saklanamazsa oyun yine çalışır */}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({players:pick('players'),mode:pick('mode'),size:pick('size'),tricks:el<HTMLInputElement>('tricks').checked,sound:audio.level,quality:stage.auto?'auto':stage.quality,found:stage.quality}));}catch{/* saklanamazsa oyun yine çalışır */}};
 const pick=(name:string)=>document.querySelector<HTMLInputElement>(`input[name=${name}]:checked`)!.value;
 for(const name of ['players','mode','size']){const i=[...document.querySelectorAll<HTMLInputElement>(`input[name=${name}]`)].find(x=>x.value===saved[name]);if(i)i.checked=true;}
 if(saved.tricks===false)el<HTMLInputElement>('tricks').checked=false;
 if(saved.sound===0||saved.sound===1)audio.set(saved.sound);
+
+// ---- Görüntü kalitesi ----
+const LEVELS=['low','medium','high'];
+function applyQuality(){
+  document.documentElement.dataset.quality=stage.quality;
+  for(const i of document.querySelectorAll<HTMLInputElement>('input[name=quality]'))i.checked=i.value===(stage.auto?'auto':stage.quality);
+  el('quality-now').textContent=stage.auto?`Şu an: ${{low:'Low',medium:'Medium',high:'High'}[stage.quality]}`:'';
+  relayout();save();
+}
+/** Otomatikte cihazın geçen sefer bulunan basamağından başlanır; yeniden "Auto" seçmek ölçümü baştan yapar. */
+const chosen=LEVELS.includes(String(saved.quality))?saved.quality as Quality:null;
+stage.set(chosen??(LEVELS.includes(String(saved.found))?saved.found as Quality:'high'),!chosen);
 
 function show(screen:'menu'|'play'|'chest'|'result'){
   document.body.dataset.screen=screen;
@@ -331,6 +343,8 @@ const soundIcon=()=>{const b=el('sound');b.dataset.level=String(audio.level);b.s
 el('sound').onclick=()=>{audio.unlock();audio.set((audio.level+2)%3 as Level);soundIcon();save();audio.play('tap');};
 el('full').onclick=()=>{if(document.fullscreenElement)void document.exitFullscreen();else void document.documentElement.requestFullscreen?.().catch(()=>{});};
 if(!document.documentElement.requestFullscreen)el('full').hidden=true;
+for(const i of document.querySelectorAll<HTMLInputElement>('input[name=quality]'))i.onchange=()=>{tap();stage.set(i.value==='auto'?'high':i.value as Quality,i.value==='auto');applyQuality();};
+el('gear').onclick=()=>{tap();el<HTMLDialogElement>('settings').showModal();};el('settings-ok').onclick=()=>{tap();el<HTMLDialogElement>('settings').close();};
 el('help').onclick=()=>{tap();el<HTMLDialogElement>('how').showModal();};el('how-ok').onclick=()=>{tap();el<HTMLDialogElement>('how').close();};
 document.addEventListener('visibilitychange',()=>audio.refresh());
 
@@ -344,6 +358,6 @@ el('board').addEventListener('keydown',e=>{
   if(best&&far(best)<Infinity)best.node.focus();
 });
 
-soundIcon();tricksBox();void openPicker();void document.fonts.ready.then(relayout);
+soundIcon();tricksBox();applyQuality();void openPicker();void document.fonts.ready.then(relayout);
 // Testler oyunun durumunu buradan okur; oyuncuya bir üstünlük sağlamaz.
 if(query.get('test')==='1')Object.assign(window,{game:{get match(){return match;},get busy(){return busy;},trick:()=>trick(run),results}});

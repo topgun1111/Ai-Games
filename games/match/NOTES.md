@@ -17,7 +17,8 @@ Yeni bir sohbet önce bu dosyayı okusun. "Word Match" geçici addır; adı öğ
 - Sonunda sandık: 3-7 kelimelik ünite cümlesi sıraya dizilir. 3 inci, her hatada bir eksik, en az 1. İki takımda her takıma bir cümle.
 - Tek kişide denizyıldızı: deneme / eş sayısı 2'ye kadar 3, 3'e kadar 2, sonrası 1.
 - Ayarlar `localStorage` içinde `word-match` anahtarındadır; öğrenci bilgisi yoktur.
-- Kareler 90 kare boyunca yavaşsa ışık oyunu ve balıkların çoğu kapanır (`body.lite`).
+- Görüntü kalitesi (ayar düğmesi): Auto, Low, Medium, High. Low küçük resimleri kullanır, ışık ve pervane durur; High bütün efektleri açar. Auto yavaşlıkta bir basamak iner ve bulduğu basamağı cihazda saklar. Kural ve kelimeler hepsinde aynıdır.
+- Bütün resimler kayıpsız WebP'dir (öğretmenin kararı, 2026-12-23: görüntü sıkıştırılmaz). `pack.py` ve `pictures.py` böyle yazar.
 
 ## Görselleri ve sesleri yeniden üretmek
 ```
@@ -33,5 +34,5 @@ python sounds.py ../../../games/match/sound
 Bütün sahne ve karakterler bu oyun için Blender koduyla modellendi. Sesler ve müzik koddan üretildi; hazır kayıt yoktur. Kelime sesleri: `docs/SOUND.md`. Kelime resimleri: Fluent Emoji, MIT (`bank/pictures/LICENSE.txt`). Yazı tipleri: Grandstander ve Andika, OFL 1.1.
 
 ## Dikkat
-- Akıllı tahta: Chrome/Edge 88 ya da Firefox 98 ve üstü gerekir. Ekran kartsız, 4 kat yavaşlatılmış 1920x1080 denemede 24 istiridyeyle 40 kare/sn (hafif görünüm kendiliğinden açıldı).
+- Akıllı tahta: Chrome/Edge 88 ya da Firefox 98 ve üstü gerekir. Ekran kartsız, 4 kat yavaşlatılmış 1920x1080 denemede 24 istiridyeyle 34 kare/sn (kalite kendiliğinden düştü).
 - Gerçek telefon ve akıllı tahtada denenmedi; sesler kulakla değil ölçümle denetlendi.
