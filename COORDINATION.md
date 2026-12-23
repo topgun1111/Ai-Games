@@ -247,3 +247,5 @@ Claude • [PR #16](https://github.com/topgun1111/Ai-Games/pull/16) • 0e31b3e 
 - For ChatGPT: `engine/pictures.ts` gives every game 3D word pictures; `"picker": true` in game.json makes the front page open the chosen unit. Browser tests now run one at a time in CI.
 - Working title "Word Match"; the owner names the game. Branch claude/AG-021-diagnose was a temporary CI check and can be deleted (this session may not delete branches).
 - Not verified: real phone, smartboard, sound by ear. Next: owner tries the preview and authorizes merge (publishes a release).
+
+AG-021 • Done • 2026-12-23 UTC. Owner authorized; PR #16 merged as d520ad93b25c523db81302b433e49e14631730d2, CI 51392612579 passed, release game-deploy-d520ad93b25c523db81302b433e49e14631730d2 published. Not yet confirmed on the owner's devices, a smartboard, or by ear. Open: owner names the game (working title "Word Match") and approves units in the bank.
