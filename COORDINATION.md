@@ -343,3 +343,7 @@ AG-029 • Done • 2026-12-24 UTC. PR #26 merged as ff392962a25027d549387aeaed4
 ## AG-030 • Louder sound
 Claude • Claimed 2026-12-23T22:05:31Z • claude/AG-030-loud
 Owner: "Sound Level is too low". Scope: bank/voice.js (voice goes through a compressor and limiter, about 8 dB louder in every game and the dashboard), engine/voice-js.d.ts, games/wheel/audio.ts, tests/voice.test.ts, docs/SOUND.md. For ChatGPT (maze): no change needed, the shared voice gets louder by itself.
+
+## AG-031 • Pictures for the words that had none
+Claude • Claimed 2026-12-23T22:06:16Z • claude/AG-031-more-pictures • base a7e054a
+Owner asked for images for the bank words without one (days, months, national days, opinion adjectives, classroom phrases, adverbs, possessives and others skipped in AG-024). Scope: scripts/art/words/ (new scene files, match_words.py, pack.py, README), bank/pictures/words/ and words.json, games/wheel/alike.ts (similar-word lines), tests/pictures.test.ts, docs/WORD_BANK.md. No overlap with AG-030 (sound) or AG-025 (maze).
