@@ -48,5 +48,5 @@ for px, py in p:
     dx = np.abs(x - px); dy = np.abs(y - py); r = np.hypot(np.minimum(dx, S - dx), np.minimum(dy, S - dy)); d[1] = np.where(r < d[0], d[0], np.minimum(d[1], r)); d[0] = np.minimum(d[0], r)
 v = np.exp(-(d[1] - d[0]) / 6.5); v = v + .5 * np.exp(-(d[1] - d[0]) / 22); wx = (x + 15 * np.sin(y / S * 4 * np.pi) + 8 * np.sin(x / S * 6 * np.pi)) % S; wy = (y + 15 * np.sin(x / S * 4 * np.pi + 1)) % S
 v = cv2.remap(np.tile(v, (2, 2)), wx.astype('f4'), wy.astype('f4'), cv2.INTER_LINEAR); v = cv2.GaussianBlur(np.tile(v, (3, 3)), (0, 0), 2.2)[S:2 * S, S:2 * S]; v = (v - v.min()) / (v.max() - v.min())
-Image.fromarray((90 + 165 * v ** 1.2).astype('u1')).convert('RGB').save(f'{out}/light.webp', quality=78, method=6)
+a = np.dstack([np.full((S, S, 3), (225, 255, 250), 'f4'), 118 * v ** 1.35]); Image.fromarray(a.astype('u1')).save(f'{out}/light.webp', quality=78, method=6)  # karışım kipi gerektirmez, eski tahtada ucuzdur
 print(sum(os.path.getsize(f'{out}/{f}') for f in os.listdir(out)) // 1024, 'KB')
