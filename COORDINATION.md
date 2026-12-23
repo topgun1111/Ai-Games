@@ -273,3 +273,7 @@ Claude • [PR #19](https://github.com/topgun1111/Ai-Games/pull/19) • ac3512d 
 - The number AG-023 was taken by two chats: this one is branch claude/AG-023-school-life-bank; claude/AG-023-drawn-words (PR #18) only touches games/match/. No conflict. Next free number: AG-024.
 - games/school-life/ asks the approved words and sentences of the chosen grade and unit (source.js, course.ts); lesson.js is only the fallback. Medals per unit, old progress kept as 2-1. index.php: the shortcut on a grade card opens that grade.
 - Not verified: real phone, smartboard. Next: owner approves units in the bank and authorizes merge (publishes a release).
+
+## AG-024 • Word bank: 3D pictures for the words that have none
+Claude • Claimed 2026-12-23T18:32:46Z • claude/AG-024-word-pictures • base 89d6744
+Owner asked for accurate pictures of all bank words, grades 1-5, rendered in Blender (no photo service), shared by every game. Scope: bank/pictures/, engine/pictures.ts, scripts/art/words/, tests for pictures, docs/WORD_BANK.md. Words that a picture cannot show (months, holidays, grammar words) stay without one. Next task after this: the quiz wheel game (bilgi) moves into games/ and reads the bank.
