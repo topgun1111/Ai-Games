@@ -257,3 +257,5 @@ Owner report with a phone screenshot: words on the clams are white and unreadabl
 ## AG-023 • Schoolyard Express reads the word bank
 Claude • Claimed 2026-12-23T17:54:31Z • claude/AG-023-school-life-bank • base 9b3522f
 Owner asked to connect the schoolyard game to the word bank. Scope: games/school-life/ (question source, unit picker on the map, progress per unit, notes), its tests, docs/WORD_BANK.md. Worlds, karts, driving rules and sound are not changed. Only approved records are used; the built-in School Life list stays as the fallback when nothing is approved or PHP is missing. No overlap with AG-022 (games/match/).
+
+AG-022 • Review • 2026-12-23 UTC. [PR #17](https://github.com/topgun1111/Ai-Games/pull/17), run 51399513433 6849eee completed success. Reproduced with forced dark mode in Chromium and fixed; not yet confirmed on the owner's phone. The blank listen shell in the same screenshot is addressed by early loading, cause not confirmed. Next: owner authorizes merge (publishes a release).
