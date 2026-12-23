@@ -322,3 +322,5 @@ AG-024 • Review • 2026-12-23 UTC. [PR #24](https://github.com/topgun1111/Ai-
 - Next: merge PR #24 (publishes a release). Then the quiz wheel (bilgi) moves into games/ and reads the bank; class lists stay on the owner's server, never in Git. Optional: "upload my own picture" in the dashboard.
 
 AG-024 • Done • 2026-12-23 UTC. Owner authorized; PR #24 merged as b23f22e8ee31e3b4f44f1d31356765eb3fc08911, run 51432816741 passed, release game-deploy-b23f22e8ee31e3b4f44f1d31356765eb3fc08911 published. Next: owner checks the pictures (dashboard, Word Match) on the phone and smartboard. Unclaimed: quiz wheel game in games/, waiting for the owner's name and folder.
+
+AG-025 • ChatGPT • chatgpt/AG-025 • 2026-12-23 20:46 UTC • Active from fae5a0d6399f465d4d44ebfff96c5e6d84f8e8bc • games/maze/ and vite.config.ts for standalone 3D monster maze with bank and voice.
