@@ -49,6 +49,9 @@ if (picker.ready) pack = wordQuestions(await picker.load(), {limit: 10, filter: 
 - Onaylı kayıt yoksa liste boş gelir; oyun bunu kullanıcıya açıkça söylemeli.
 - Düz adres: `bank/api.php?grade=2&unit=1`.
 
+## Ses
+Her kaydın insan sesi vardır: `sound.say(word.en)`. Ayrıntı: [SOUND.md](SOUND.md). Seed'e kelime eklenince ses de üretilmelidir.
+
 ## Kayıt biçimi
 Kelime: `id, en, tr, type, group, emoji?, alt?`. Cümle: `id, en, tr, type, group, reply?, replyTr?`.
 `origin`: `meb` (programda geçiyor), `added` (program konusuna göre hazırlandı), `teacher` (panelden eklendi).

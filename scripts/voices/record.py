@@ -1,0 +1,35 @@
+"""Bankadaki her kelime, cümle ve cevabı bir kez kaydeder. Yarıda kesilirse kaldığı yerden sürer.
+Kullanım: python record.py CALISMA_KLASORU [PARCA/PARCA_SAYISI]   Örnek: iki çekirdek için 0/2 ve 1/2.   Ek metinler: extra.json"""
+import glob, hashlib, json, os, sys
+import soundfile as sf
+from voicekit import *
+here = os.path.dirname(os.path.abspath(__file__)); work = sys.argv[1]; os.makedirs(work, exist_ok=True)
+
+def key(t): return re.sub(r'\s+', ' ', t.lower().replace('’', "'")).strip().rstrip('.!')
+def jobs():
+    """[paket, metin, ses]"""
+    for f in sorted(glob.glob(here + '/../../bank/seed/grade-*.json')):
+        d = json.load(open(f, encoding='utf8'))
+        for u in d['units']:
+            pack = f"g{d['grade']}u{u['unit']}"
+            for w in u['words']: yield pack, w['en'], 'main'
+            for s in u['sentences']:
+                yield pack, s['en'], 'main'
+                if 'reply' in s: yield pack, s['reply'], 'second'
+    for pack, by in json.load(open(here + '/extra.json', encoding='utf8')).items():
+        for voice, list_ in by.items():
+            for t in list_: yield pack, t, voice
+def name(t, voice): return hashlib.sha1(f'{voice}|{key(t)}'.encode()).hexdigest()[:16]
+
+if __name__ == '__main__':
+    part, parts = map(int, (sys.argv[2] if len(sys.argv) > 2 else '0/1').split('/'))
+    log = f'{work}/log-{part}-{parts}.json'; done = json.load(open(log)) if os.path.exists(log) else {}
+    known = {k for f in glob.glob(work + '/log*.json') for k in json.load(open(f))}
+    todo = {name(t, v): (t, v) for _, t, v in jobs()}; left = [k for k in todo if k not in known and int(k, 16) % parts == part]
+    print(len(todo), 'kayıt,', len(left), 'kaldı', flush=True)
+    for i, k in enumerate(left):
+        t, v = todo[k]; a, s, h, used = best(t, v)
+        sf.write(f'{work}/{k}.flac', a, SR); done[k] = dict(text=t, voice=v, used=used, score=round(s, 2), heard=h, sec=round(len(a) / SR, 2))
+        if i % 20 == 19 or i == len(left) - 1:
+            json.dump(done, open(log + '.tmp', 'w'), ensure_ascii=False); os.replace(log + '.tmp', log)
+            print(i + 1, '/', len(left), 'tam doğru:', sum(d['score'] == 1 for d in done.values()), '/', len(done), flush=True)

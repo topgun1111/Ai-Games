@@ -1,0 +1,68 @@
+{
+ "feedback": {
+  "main": [
+   "Well done!",
+   "Great job!",
+   "Excellent!",
+   "Fantastic!",
+   "Brilliant!",
+   "That's right!",
+   "Correct!",
+   "You did it!",
+   "Amazing!",
+   "Perfect!",
+   "Not quite. Try again!",
+   "Try again!",
+   "Nearly! Have another go.",
+   "Listen again.",
+   "Let's start!",
+   "Ready, steady, go!",
+   "Time's up!",
+   "Hooray!",
+   "You win!",
+   "The end. See you next time!"
+  ],
+  "second": [
+   "Well done!",
+   "Great job!",
+   "Excellent!",
+   "Fantastic!",
+   "Brilliant!",
+   "That's right!",
+   "Correct!",
+   "You did it!",
+   "Amazing!",
+   "Perfect!",
+   "Not quite. Try again!",
+   "Try again!",
+   "Nearly! Have another go.",
+   "Listen again.",
+   "Let's start!",
+   "Ready, steady, go!",
+   "Time's up!",
+   "Hooray!",
+   "You win!",
+   "The end. See you next time!"
+  ]
+ },
+ "school-life": {
+  "main": [
+   "Go to the lunch hall.",
+   "Good morning, kids!",
+   "Goodbye, Clara!",
+   "He's my English teacher.",
+   "He's the headmaster.",
+   "I'm Efe.",
+   "I'm fine, thanks!",
+   "In the library.",
+   "It's Monday.",
+   "Nice to meet you, too!",
+   "She is a new pupil.",
+   "She's in the garden.",
+   "Sure!",
+   "Welcome back to school!",
+   "Where is Mr Bilir?",
+   "Youth and Sports Day"
+  ]
+ }
+}

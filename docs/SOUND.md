@@ -1,0 +1,41 @@
+# Ortak ses motoru
+
+Bütün oyunlar ve öğretmen paneli aynı sesi kullanır: bankadaki her kelime, cümle ve cevap bir kez doğal insan sesiyle kaydedildi ve siteyle birlikte gelir. Çalışırken yapay zekâ, internet hizmeti ya da ücret yoktur.
+
+## Oyunda kullanmak
+```ts
+import {SoundEngine} from '../../engine/sound';          // düz JavaScript oyunda: '../../bank/voice.js'
+const sound = new SoundEngine({onspeak: on => musicVolume(on ? .1 : .4)});
+startButton.onclick = () => { sound.unlock(); start(); };  // tarayıcı sesi ilk dokunuşta açar
+await sound.prepare([{grade: 2, unit: 1}]);                // isteğe bağlı: ünitenin sesini önceden indirir
+await sound.say('teacher');                                // bitince döner; yeni say() öncekini susturur
+await sound.dialogue([['How are you?'], ["I'm fine, thanks!", 'second']]);
+sound.praise(); sound.encourage(); sound.cheer();          // tebrik, yeniden dene, çocuk tezahüratı ve alkış
+sound.effect('correct');                                   // correct, wrong, click, star, win
+sound.mute(true); sound.level.voice = .8;
+```
+- Sesler: `main` kadın (kelimeler ve cümleler), `second` erkek (sorulara verilen cevaplar).
+- Metin aranırken büyük/küçük harf, kesme işareti biçimi ve sondaki nokta ya da ünlem fark etmez.
+- Kaydı olmayan metin (panelden sonradan eklenen) cihazın kendi İngilizce sesiyle okunur. `say()` bunu `'device'` döndürerek bildirir; panelde "Dinle" bir not gösterir.
+- Ses açılamazsa ya da ağ yoksa oyun durmaz; `say()` `'none'` döndürür.
+
+## Dosyalar
+- `bank/voice.js`: motorun kendisi. `engine/sound.ts`: oyunlar için tipleri.
+- `bank/voices/index.json` ve ünite başına bir `*.mp3` (48 kbit/s). Her mp3 ünitenin kayıtlarını arka arkaya içerir; dinleyerek denetlemek için normal bir oynatıcıda açılabilir.
+- `scripts/voices/`: kayıtları üreten araçlar.
+
+## Yeni kayıt üretmek
+Seed dosyalarına kelime eklenince (ya da `scripts/voices/extra.json` değişince) kayıtlar yeniden üretilir; `tests/voice.test.ts` eksik kaydı yakalar. Python 3.12 ve ffmpeg gerekir:
+```
+pip install kokoro-onnx "misaki[en]" sherpa-onnx soundfile num2words   # spacy-curated-transformers hata verirse kaldırın
+# modeller (VOICE_MODELS klasörüne): GitHub'da thewh1teagle/kokoro-onnx "model-files-v1.0" (kokoro-v1.0.onnx, voices-v1.0.bin)
+#   ve k2-fsa/sherpa-onnx "asr-models" (sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8)
+export VOICE_MODELS=/modeller
+python scripts/voices/record.py /calisma 0/2 & python scripts/voices/record.py /calisma 1/2   # iki çekirdek; yarıda kesilirse sürer
+python scripts/voices/crowd.py /calisma/cheer.flac
+python scripts/voices/pack.py /calisma
+```
+Her kayıt konuşma tanıma ile dinlenip metinle karşılaştırılır; yanlışsa başka hız ve sesle yeniden denenir. Özel adların ve sözlüğün yanlış okuduğu sözcüklerin okunuşu `voicekit.py` içindeki `SAY` tablosundadır.
+
+## Kaynak ve lisans
+Sesler gerçek bir kişinin kaydı değildir: Kokoro-82M (hexgrad, Apache-2.0) ses modeliyle üretildi. Telaffuz sözlüğü misaki (MIT/Apache-2.0), İngiliz İngilizcesi. Tezahürat aynı modelin seslerinden, alkış koddan üretildi. Efektler tarayıcıda üretilir.

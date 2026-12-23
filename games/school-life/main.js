@@ -5,6 +5,7 @@ import {save,saved} from './save'
 import {flat} from './flat'
 import {BOSS_LEAD,CHAPTERS,HATS,KARTS,PACES,LANE,LANES,bossDeck,chapterStars,dayOrder,hazard,answerStars,buildRide,hop,makePuzzle,medal,move,multiplier,nearest,newPlayer,pickMissions,puzzleView,quickStars,requeue,rideType,stepRide} from './rules'
 import * as audio from './audio'
+import {SoundEngine} from '../../bank/voice.js'
 const $=id=>document.getElementById(id)
 const canvas=$('scene'),panel=$('panel'),{play}=audio
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -33,22 +34,16 @@ $('quality').onclick=()=>{
 }
 
 // ---- Ses ----
-const synth=window.speechSynthesis
-let quiet=0
-function speak(s){
- synth?.cancel()
- if(!audio.audible()||!synth||!s)return
- const u=new SpeechSynthesisUtterance(s);u.lang='en-GB';u.rate=.85
- // Bazı Android tarayıcılar bitiş olayını göndermez; zamanlayıcı müziği geri açar.
- const end=()=>{clearTimeout(quiet);audio.duck(false)}
- u.onstart=()=>{audio.duck(true);clearTimeout(quiet);quiet=setTimeout(end,1200+s.length*110)}
- u.onend=u.onerror=end;synth.speak(u)
-}
+// İnsan sesi kayıtları ortak ses motorundan gelir; okuma sırasında müzik kısılır.
+const voice=new SoundEngine({onspeak:on=>audio.duck(on)})
+const speak=s=>{if(audio.audible())void voice.say(s)}
+const applaud=()=>{if(audio.audible())void voice.cheer()}
+setTimeout(()=>voice.prepare(['g2u1','school-life']),800)
 $('audio').onclick=()=>{
  audio.unlock()
  const m=audio.cycle(),b=$('audio')
  b.textContent=['×♫','FX','♫'][m];b.title=['Sound off','Effects only','Music and effects'][m]
- if(m)play('star',2);else synth?.cancel()
+ if(m)play('star',2);else voice.stop()
 }
 if(!document.fullscreenEnabled)$('full').hidden=true
 $('full').onclick=async()=>{try{await(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())}catch{$('full').hidden=true}}
@@ -134,7 +129,7 @@ function question(){
  $('topic').textContent=card.boss?'Catch Rocky!':card.again?'Second chance • +5 ★':card.topic
  $('question').className=card.boss?'boss':card.again?'again':''
  $('prompt').textContent=card.q
- $('listen').hidden=!card.voice||!synth
+ $('listen').hidden=!card.voice
  $('listen').onclick=()=>speak(card.voice)
  $('status').textContent='Choose a gate • 1   2   3'
  $('choices').className=''
@@ -325,7 +320,7 @@ function moveGuest(dt){
 
 // ---- İki takım ----
 const race=createTeams($('teams'),{play,pop,win(r,name){
- play('finish');view.firework(6);pop(name+' wins!',r.winner?'blue':'redteam')
+ play('finish');applaud();view.firework(6);pop(name+' wins!',r.winner?'blue':'redteam')
  setTimeout(()=>{if(mode!=='teams')return
   mode='done';silence();$('medals').hidden=true
   panel.querySelector('h2').textContent=name+' wins!'
@@ -342,9 +337,9 @@ function startTeams(r){
  race.start(r,Number($('goal').value));mode='teams'
 }
 
-function silence(){synth?.cancel();audio.duck(false);audio.setMood(0);audio.engine(0,0)}
+function silence(){voice.stop();audio.setMood(0);audio.engine(0,0)}
 function finish(){
- mode='done';silence();play('finish')
+ mode='done';silence();play('finish');applaud()
  Object.assign(state,{items:[],gates:null,boss:null,guest:null,sign:null});p.turbo=false;p.v=0
  stars+=passengers*2
  const s=saved(),before=s.total,total2=before+stars,chapter=CHAPTERS.findIndex(c=>c.route===route),got=chapterStars(first,total)
