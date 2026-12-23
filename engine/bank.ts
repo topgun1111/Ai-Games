@@ -38,13 +38,22 @@ export async function loadBank(o:BankOptions):Promise<BankUnit[]>{
   }
 }
 
-/** Every unit with the number of approved words and sentences, for a unit picker. */
-export async function listUnits(o:{base?:string;fetch?:typeof fetch}={}):Promise<UnitInfo[]>{
-  const r=await (o.fetch??fetch)((o.base??'../../bank/').replace(/\/?$/,'/')+'api.php?list=1',{cache:'no-cache'});
-  if(!r.ok)throw Error('Word bank HTTP '+r.status);
-  const raw=await r.json() as {schema?:unknown;units?:unknown}|null;
-  if(raw?.schema!==1)throw Error('Unknown word bank version');
-  return list<UnitInfo>(raw.units);
+/**
+ * Every unit with the number of approved words and sentences, for a unit picker. With `drafts` unapproved records are
+ * counted too, and the shipped starter files are used when there is no PHP. For previews only.
+ */
+export async function listUnits(o:{base?:string;fetch?:typeof fetch;drafts?:boolean}={}):Promise<UnitInfo[]>{
+  try{
+    const r=await (o.fetch??fetch)((o.base??'../../bank/').replace(/\/?$/,'/')+'api.php?list=1'+(o.drafts?'&drafts=1':''),{cache:'no-cache'});
+    if(!r.ok)throw Error('Word bank HTTP '+r.status);
+    const raw=await r.json() as {schema?:unknown;units?:unknown}|null;
+    if(raw?.schema!==1)throw Error('Unknown word bank version');
+    return list<UnitInfo>(raw.units);
+  }catch(error){
+    if(!o.drafts)throw error;
+    const grades=await Promise.all([1,2,3,4,5].map(grade=>loadBank({grade,drafts:true,base:o.base,fetch:o.fetch}).catch(()=>[] as BankUnit[])));
+    return grades.flat().map(u=>({grade:u.grade,unit:u.unit,name:u.name,nameTr:u.nameTr,words:u.words.length,sentences:u.sentences.length}));
+  }
 }
 
 export function shuffled<T>(items:readonly T[],random:()=>number=Math.random):T[]{
@@ -54,7 +63,7 @@ export function shuffled<T>(items:readonly T[],random:()=>number=Math.random):T[
 }
 const same=(a:string,b:string)=>a.trim().toLocaleLowerCase('en')===b.trim().toLocaleLowerCase('en');
 /** Turkish glosses may list several meanings ("amca, dayı"); any shared meaning makes a distractor ambiguous. */
-const meanings=(w:BankWord)=>w.tr.toLocaleLowerCase('tr').replace(/\([^)]*\)/g,'').split(',').map(x=>x.trim()).filter(Boolean);
+export const meanings=(w:BankWord)=>w.tr.toLocaleLowerCase('tr').replace(/\([^)]*\)/g,'').split(',').map(x=>x.trim()).filter(Boolean);
 /** Wrong options for a word: same group first, then same type, then the rest. Never a synonym or a spelling variant. */
 export function distractors(word:BankWord,pool:readonly BankWord[],count:number,random:()=>number=Math.random):BankWord[]{
   const names=[word.en,...word.alt??[]],mine=meanings(word),picked:BankWord[]=[];

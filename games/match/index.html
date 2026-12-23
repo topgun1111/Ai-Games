@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a4f70"><title>Word Match</title><link rel="icon" href="./img/pearl.webp"><link rel="stylesheet" href="./style.css"></head>
+<body data-screen="menu">
+<div id="sea" aria-hidden="true"></div><div id="light" aria-hidden="true"><i></i><i></i></div><canvas id="back" aria-hidden="true"></canvas>
+
+<main id="menu" class="screen">
+  <h1 id="title">Word Match</h1>
+  <form id="sign" class="wood">
+    <div id="units" class="units"></div>
+    <fieldset id="players" class="cards"><legend>Who is diving?</legend>
+      <label><input type="radio" name="players" value="solo" checked><span><i class="sub red"></i>1 player</span></label>
+      <label><input type="radio" name="players" value="teams"><span><i class="duo"><b class="sub red"></b><b class="sub blue"></b></i>2 teams</span></label>
+      <label><input type="radio" name="players" value="octo"><span><i class="octo"></i>Beat Octo</span></label>
+    </fieldset>
+    <fieldset id="mode" class="chips"><legend>Match English with</legend>
+      <label><input type="radio" name="mode" value="tr" checked><span>Türkçe</span></label>
+      <label><input type="radio" name="mode" value="pic"><span>Pictures</span></label>
+      <label><input type="radio" name="mode" value="sound"><span>Listening</span></label>
+      <label><input type="radio" name="mode" value="mix"><span>Mix</span></label>
+    </fieldset>
+    <fieldset id="size" class="chips"><legend>Clams</legend>
+      <label><input type="radio" name="size" value="8"><span>8</span></label>
+      <label><input type="radio" name="size" value="12" checked><span>12</span></label>
+      <label><input type="radio" name="size" value="16"><span>16</span></label>
+      <label><input type="radio" name="size" value="20"><span>20</span></label>
+      <label><input type="radio" name="size" value="24"><span>24</span></label>
+    </fieldset>
+    <div class="go"><label id="tricks-box"><input type="checkbox" id="tricks" checked> Octo plays tricks</label><button id="dive" type="submit">Dive!</button></div>
+    <p id="note" role="status" hidden></p>
+  </form>
+  <section id="closed" class="wood" hidden><h2>Kelimeler henüz onaylanmadı</h2><p id="closed-text"></p><div><a id="open-bank" href="../../bank/">Kelime bankasını aç</a><button id="try-drafts" type="button">Onaysız kelimelerle dene</button></div></section>
+</main>
+
+<section id="play" class="screen" hidden>
+  <div id="team0" class="team red"><i class="sub red"></i><div class="who"><b class="name"></b><span class="count"><i class="gem"></i><output>0</output></span></div><button class="sonar" type="button"><i></i><span></span></button></div>
+  <div id="team1" class="team blue"><i class="sub blue"></i><div class="who"><b class="name"></b><span class="count"><i class="gem"></i><output>0</output></span></div><button class="sonar" type="button"><i></i><span></span></button></div>
+  <div id="stats" class="team"><div><small>Tries</small><output id="tries">0</output></div><div><small>Pairs</small><output id="pairs">0</output></div></div>
+  <div id="board" role="group" aria-label="Clams"></div>
+  <div id="tray"><button id="again" type="button" aria-label="Hear the word" hidden></button><i id="tray-pic" hidden></i><p id="tray-text" role="status"></p></div>
+</section>
+
+<section id="chest" class="screen" hidden><div class="stage"><i id="box"></i></div><div class="wood"><p id="lock-who"></p><p id="lock-tr"></p><div id="slots" aria-live="polite"></div><div id="tiles"></div><div class="go"><button id="lock-hear" type="button">Listen</button><button id="lock-next" type="button">Skip</button></div></div></section>
+
+<section id="result" class="screen" hidden><div class="heroes"><i id="hero"></i><div id="stars"></div></div><div class="wood"><h2 id="result-title"></h2><p id="result-text"></p><ul id="words"></ul><div class="go"><button id="to-menu" type="button">Menu</button><button id="new-round" type="button">Dive again</button></div></div></section>
+
+<div id="octo" class="octo" aria-hidden="true" hidden></div><canvas id="front" aria-hidden="true"></canvas>
+<nav id="tools"><button id="home" type="button" aria-label="Menu" hidden><svg viewBox="0 0 24 24"><path d="M14.5 5 8 12l6.5 7"/></svg></button><span></span><button id="help" type="button" aria-label="How to play"><svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4.2 2.7c-.8.4-1.200 1-1.200 1.900v.4M12 17.5v.1"/></svg></button><button id="sound" type="button" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10z"/><path class="w1" d="M15 9.5a3.5 3.5 0 0 1 0 5"/><path class="w2" d="M17.5 7a7 7 0 0 1 0 10"/><path class="x" d="m15.5 9.5 5 5m0-5-5 5"/></svg></button><button id="full" type="button" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M9 5H5v4m10-4h4v4M9 19H5v-4m10 4h4v-4"/></svg></button></nav>
+
+<dialog id="how" class="wood"><h2>Nasıl oynanır?</h2><ol lang="tr"><li><i class="clam-pic"></i><span>Bir istiridyeye dokun, içindeki kelimeyi oku ya da dinle.</span></li><li><i class="gem"></i><span>Eşini bul, inciyi kap! Art arda bulursan daha çok inci kazanırsın. Altın inci 2 fazla verir.</span></li><li><i class="sonar-pic"></i><span>Sonar bütün istiridyeleri bir an açar. Üç eş art arda bulunca bir sonar daha kazanırsın.</span></li><li><i class="octo"></i><span>Dikkat! Octo ara sıra iki istiridyenin yerini değiştirir.</span></li><li><i class="chest-pic"></i><span>Sonunda cümleyi sıraya diz, hazine sandığını aç.</span></li></ol><button id="how-ok" type="button">Tamam</button></dialog>
+<script type="module" src="./main.ts"></script></body></html>

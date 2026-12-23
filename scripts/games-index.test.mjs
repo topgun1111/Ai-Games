@@ -19,6 +19,7 @@ test('front page groups games by grade and unit', async () => {
   await game('evil', { title: '<script>alert(1)</script>Kötü "ad"', units: [{ grade: 2, unit: 2 }, { grade: '2', unit: -1 }, 7] });
   await game('demo-game', { title: 'Deneme', status: 'demo' }, 'index.php');
   await game('broken', 'json değil');
+  await game('picks', { title: 'Seçmeli', picker: true, units: [{ grade: 4, unit: 5 }] });
   await game('no-index', { title: 'Görünmez' }, null);
   await game('bad name', { title: 'Görünmez' });
   await mkdir(join(dir, 'outside')); await writeFile(join(dir, 'outside', 'index.html'), 'x');
@@ -54,7 +55,8 @@ test('front page groups games by grade and unit', async () => {
     assert.ok(two.body.indexOf('Ünite 1') < two.body.indexOf('Ünite 2') && two.body.indexOf('Ünite 2') < two.body.indexOf('Ünite 3'));
     assert.ok(!two.body.includes('<script') && !two.body.includes('demo-game'));
     assert.ok((await get('?sinif=4')).body.includes('Ünite 5'));
-    assert.ok((await get('?sinif=3')).body.includes('yakında'));
+    assert.ok((await get('?sinif=4')).body.includes('href="games/picks/?grade=4&amp;unit=5"'));
+  assert.ok((await get('?sinif=3')).body.includes('yakında'));
     for (const q of ['?sinif=9', '?sinif=x', '?sinif[]=2', '?sinif=']) assert.equal((await get(q)).code, 404, q);
     for (const p of [home, two]) assert.ok(!/Warning|Notice|Fatal|Deprecated/.test(p.body));
   } finally { php.kill(); await rm(dir, { recursive: true, force: true }); }

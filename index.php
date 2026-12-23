@@ -11,6 +11,7 @@ declare(strict_types=1);
  * games/<oyun-adi>/    : her oyunun kendi klasörü (index.html veya index.php)
  * games/<oyun-adi>/game.json : başlık, açıklama ve oyunun ait olduğu üniteler. Örnek:
  *   { "title": "Oyun adı", "units": [ { "grade": 2, "unit": 1 }, { "grade": 3, "unit": 4 } ] }
+ *   "picker": true -> oyunda ünite seçilebilir; ünite sayfasındaki bağlantı o üniteyi hazır açar.
  *
  * Veritabanı, oturum, çerez veya izleme kullanmaz. Hiçbir şey yazmaz.
  */
@@ -61,6 +62,7 @@ function read_meta(string $dir): array
         'title'  => plain($data['title'] ?? '', 80),
         'text'   => plain($data['description'] ?? '', 240),
         'featured' => ($data['featured'] ?? false) === true,
+        'picker' => ($data['picker'] ?? false) === true,
         'demo'   => ($data['status'] ?? '') === 'demo',
         'order'  => is_int($data['order'] ?? null) ? $data['order'] : 1000,
         'places' => array_values($places),
@@ -88,11 +90,11 @@ function find_games(): array
     return $games;
 }
 
-function show_games(array $games): void
+function show_games(array $games, ?int $grade = null, ?int $unit = null): void
 {
     echo "<div class=\"grid\">\n";
     foreach ($games as $g) {
-        echo '<a class="card" href="games/', e(rawurlencode($g['name'])), '/"><h3>', e($g['title']), '</h3>';
+        echo '<a class="card" href="games/', e(rawurlencode($g['name'])), '/', $g['picker'] && $grade ? "?grade=$grade&amp;unit=$unit" : '', '"><h3>', e($g['title']), '</h3>';
         if ($g['text'] !== '') {
             echo '<p>', e($g['text']), '</p>';
         }
@@ -220,7 +222,7 @@ footer{margin-top:40px}footer a{display:inline-block;padding:12px 0;color:var(--
         $name = plain($grades[$grade][$u] ?? '', 80);
         echo '<section><h2>Ünite ', (int) $u, $name !== '' ? ': ' . e($name) : '', "</h2>\n";
         if (isset($tree[$grade][$u])) {
-            show_games($tree[$grade][$u]);
+            show_games($tree[$grade][$u], $grade, (int) $u);
         } else {
             echo "<p class=\"empty\">Yakında</p>\n";
         }

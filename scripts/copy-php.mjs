@@ -21,7 +21,10 @@ if (copied.includes('index.php')) {
 }
 console.log('PHP dosyaları dist/ içine kopyalandı: ' + (copied.join(', ') || '(yok)'));
 
-await copyFile('games/school-life/game.json','dist/games/school-life/game.json');
+// Her oyunun ana sayfa bilgisi (game.json); yalnız derlenen oyunlar için.
+for (const name of await readdir('games')) {
+  await copyFile(join('games', name, 'game.json'), join('dist', 'games', name, 'game.json')).catch(e => { if (e.code !== 'ENOENT') throw e; });
+}
 
 // Kelime bankası: oyunların okuduğu api.php, panel ve müfredat dosyaları.
 await cp('bank','dist/bank',{recursive:true});
