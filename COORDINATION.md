@@ -267,3 +267,9 @@ Claude • Claimed 2026-12-23T18:08:27Z • claude/AG-023-drawn-words • base 6
 Owner's phone (Vivaldi, release b44de46): words still white, so this browser ignores color-scheme "only light"; the listen shell is fixed. Scope: games/match/ (view.ts, style, team marks), scripts/art/match/pack.py, browser test.
 
 AG-023 • Review • 2026-12-23 UTC. PR #18, run 51403481816 df6f2ad completed success. Next: owner authorizes merge (publishes a release), then confirms on the phone.
+
+### AG-023 (School Life word bank) • Review • 2026-12-23 UTC
+Claude • [PR #19](https://github.com/topgun1111/Ai-Games/pull/19) • ac3512d • CI 51405141110 passed (85 unit, 24 browser tests, packaging)
+- The number AG-023 was taken by two chats: this one is branch claude/AG-023-school-life-bank; claude/AG-023-drawn-words (PR #18) only touches games/match/. No conflict. Next free number: AG-024.
+- games/school-life/ asks the approved words and sentences of the chosen grade and unit (source.js, course.ts); lesson.js is only the fallback. Medals per unit, old progress kept as 2-1. index.php: the shortcut on a grade card opens that grade.
+- Not verified: real phone, smartboard. Next: owner approves units in the bank and authorizes merge (publishes a release).
