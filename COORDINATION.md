@@ -261,3 +261,7 @@ Owner asked to connect the schoolyard game to the word bank. Scope: games/school
 AG-022 • Review • 2026-12-23 UTC. [PR #17](https://github.com/topgun1111/Ai-Games/pull/17), run 51399513433 6849eee completed success. Reproduced with forced dark mode in Chromium and fixed; not yet confirmed on the owner's phone. The blank listen shell in the same screenshot is addressed by early loading, cause not confirmed. Next: owner authorizes merge (publishes a release).
 
 AG-022 • Done • 2026-12-23 UTC. Owner authorized; PR #17 merged as b44de4660ae09b16ff8ca44c8a8307254be44bd3, CI 51400959382 passed, release game-deploy-b44de4660ae09b16ff8ca44c8a8307254be44bd3 published. Next: owner confirms the words and the listen shell on the phone.
+
+## AG-023 • Match: draw the clam words so forced dark mode cannot recolour them
+Claude • Claimed 2026-12-23T18:08:27Z • claude/AG-023-drawn-words • base 68d34ac
+Owner's phone (Vivaldi, release b44de46): words still white, so this browser ignores color-scheme "only light"; the listen shell is fixed. Scope: games/match/ (view.ts, style, team marks), scripts/art/match/pack.py, browser test.
