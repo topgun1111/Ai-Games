@@ -3,9 +3,26 @@ import { SoundEngine } from './voice.js';
 
 const voice = new SoundEngine({ base: 'voices/' });
 /** Öğrencinin oyunda duyacağı sesle okur. */
-async function listen(text, who) {
-  const got = await voice.say(text, { voice: who });
-  if (got === 'device') toast('Bu metnin insan sesi kaydı yok; cihazın sesiyle okundu.');
+const NO_SOUND = {
+  files: () => `Ses dosyası indirilemedi${voice.detail ? ` (${voice.detail})` : ''}. Sunucu uygulamasını ve bağlantıyı denetleyin.`,
+  locked: () => 'Tarayıcı ses çıkışını açmadı. Sayfayı yenileyip yeniden dokunun.',
+  decode: () => 'Tarayıcı ses dosyasını açamadı. Chrome ile deneyin.',
+  missing: () => 'Bu metnin insan sesi kaydı yok.',
+};
+let heard = 0, ready = '';
+/** Satırı okur. İndirme ve okuma sürerken düğme renklenir; ses çıkmazsa nedeni yazılır. */
+async function listen(lines, button) {
+  const turn = ++heard;
+  if (button) button.classList.add('busy');
+  try {
+    for (const [text, who] of lines) {
+      const got = await voice.say(text, { voice: who });
+      if (turn !== heard) return;
+      const why = NO_SOUND[voice.problem]?.();
+      if (why) toast(got === 'device' ? why + ' Cihazın sesiyle okundu.' : why);
+      if (got === 'none') return;
+    }
+  } finally { button?.classList.remove('busy'); }
 }
 
 const $ = id => document.getElementById(id);
@@ -139,6 +156,8 @@ function render() {
   }));
 
   const u = unitOf(grade, unit), items = visible();
+  // Ünite açılınca sesleri hemen iner; dokununca beklenmez.
+  if (`${grade}.${unit}` !== ready) { ready = `${grade}.${unit}`; void voice.prepare([{ grade, unit }]); }
   $('title').textContent = searching ? 'Arama sonuçları' : u ? u.name : 'Henüz ünite yok';
   $('title').lang = searching || !u ? 'tr' : 'en';
   $('title-tr').textContent = searching ? 'Bütün sınıflar' : u?.nameTr ?? '';
@@ -200,7 +219,9 @@ function row(x) {
   approve.setAttribute('aria-pressed', String(x.approved));
   const hear = el('button', { className: 'hear', textContent: '🔊' });
   hear.setAttribute('aria-label', 'Dinle: ' + x.en);
-  hear.onclick = async () => { await listen(x.en, 'main'); if (x.reply) await voice.say(x.reply, { voice: 'second' }); };
+  hear.onclick = () => listen([[x.en, 'main'], ...x.reply ? [[x.reply, 'second']] : []], hear);
+  // Kelimenin ya da resmin kendisine dokunmak da okutur. Klavye ve ekran okuyucu 🔊 düğmesini kullanır.
+  for (const n of text) n.onclick = () => { if (!getSelection()?.toString()) hear.click(); };
   const buttons = x.deleted ? [act('restore', 'Geri al', () => set({ deleted: false }, `“${x.en}” geri alındı.`))]
     : [approve, act('edit', 'Düzenle', () => openEditor(x)), act('delete', 'Sil', () => set({ deleted: true }, `“${x.en}” silindi.`, { deleted: false }), 'danger')];
   const node = el('div', { className: 'row' + kindClass }, ...text, hear, el('span', { className: 'acts' }, ...buttons));
@@ -291,7 +312,7 @@ function checkSame() {
   if (twin) $('same').textContent = `Bankada zaten var: ${twin.en} (${twin.tr}), ${twin.grade}. sınıf ${twin.unit}. ünite.`;
 }
 $('f-en').addEventListener('input', checkSame);
-$('speak').onclick = () => listen($('f-en').value, 'main');
+$('speak').onclick = () => listen([[$('f-en').value, 'main']]);
 $('editor-form').addEventListener('submit', guard('editor-error', async () => {
   const word = editing.kind === 'word';
   const item = {

@@ -22,6 +22,8 @@ test('Word bank • set password, approve, edit, add, delete and restore',async(
  const errors:string[]=[]
  page.on('pageerror',e=>errors.push(e.message))
  page.on('console',m=>{if(m.type()==='error'&&!/40[013]/.test(m.text()))errors.push(m.text())})
+ // The unit's sound file is fetched when the unit opens, before any tap.
+ const pack=page.waitForResponse(r=>/voices\/g2u1-\w+\.mp3/.test(r.url()))
  await page.goto(url)
  await expect(page.locator('#gate-text')).toContainText('İlk kurulum')
  await shot(page,'1-setup')
@@ -50,11 +52,15 @@ test('Word bank • set password, approve, edit, add, delete and restore',async(
  await expect(teacher.locator('[data-act="approve"]')).toHaveText('Onaylı ✓')
 
  // Listen: the recorded voice plays, not the device voice.
- const pack=page.waitForResponse(r=>/voices\/g\du1-\w+\.mp3/.test(r.url()))
  await teacher.locator('.hear').click()
  expect((await pack).status()).toBe(200)
  await page.waitForTimeout(1200)
- await expect(page.locator('#toast-text')).not.toContainText('cihazın sesiyle')
+ await expect(page.locator('#toast-text')).not.toContainText(/cihazın sesiyle|Ses dosyası|Tarayıcı/i)
+ await expect(teacher.locator('.hear')).not.toHaveClass(/busy/)
+ // Touching the word itself also plays it.
+ await teacher.locator('.en').tap()
+ await expect(teacher.locator('.hear')).toHaveClass(/busy/)
+ await expect(teacher.locator('.hear')).not.toHaveClass(/busy/)
 
  // Edit a word.
  await teacher.locator('[data-act="edit"]').click()
@@ -184,4 +190,15 @@ test('Unit picker • offers only approved units and gives the game its words',a
  expect(got).toHaveLength(1)
  expect(got[0][0]).toBe(1)
  expect(got[0][1]).toBeGreaterThan(25)
+})
+
+test('Word bank • says why when the server does not send the sound files',async({page})=>{
+ await page.route('**/voices/*',r=>r.fulfill({status:404,body:'Not found'}))
+ await page.addInitScript(()=>{Object.defineProperty(window,'speechSynthesis',{value:undefined})})
+ await page.goto(url)
+ await page.fill('#gate-password','teacher-123')
+ await page.click('#gate-button')
+ await page.locator('.row .en').first().tap()
+ await expect(page.locator('#toast-text')).toContainText('Ses dosyası indirilemedi (HTTP 404)')
+ await shot(page,'9-no-sound')
 })

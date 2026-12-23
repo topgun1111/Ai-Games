@@ -4,6 +4,7 @@ declare module '*/bank/voice.js' {
   export class SoundEngine {
     constructor(o?:{base?:string;fetch?:typeof fetch;context?:()=>AudioContext;onspeak?:(on:boolean)=>void});
     muted:boolean; level:{voice:number;effects:number};
+    readonly problem:''|'muted'|'files'|'missing'|'locked'|'decode'; readonly detail:string;
     unlock():void; mute(on:boolean):void; stop():void;
     prepare(units?:readonly (string|{grade:number;unit:number})[]):Promise<void>;
     has(text:string,voice?:VoiceName):Promise<boolean>;
