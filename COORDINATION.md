@@ -339,3 +339,7 @@ AG-029 • Done • 2026-12-24 UTC. PR #26 merged as ff392962a25027d549387aeaed4
 - Checked: 95 unit tests, all browser tests, 2592 generated questions for overflow on three screen sizes, forced dark mode. Not checked: real phone, smartboard, sound by ear.
 - For ChatGPT (PR #25, maze): tests/browser/home.spec.ts now counts the games/ folder, so keep the main version of that line; keep both input lines in vite.config.ts.
 - Unclaimed ideas: saving wheel scores to class lists on the owner's own server (never in Git), "upload my own picture" in the dashboard.
+
+## AG-030 • Louder sound
+Claude • Claimed 2026-12-23T22:05:31Z • claude/AG-030-loud
+Owner: "Sound Level is too low". Scope: bank/voice.js (voice goes through a compressor and limiter, about 8 dB louder in every game and the dashboard), engine/voice-js.d.ts, games/wheel/audio.ts, tests/voice.test.ts, docs/SOUND.md. For ChatGPT (maze): no change needed, the shared voice gets louder by itself.
