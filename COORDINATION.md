@@ -222,3 +222,5 @@ Claude • [PR #14](https://github.com/topgun1111/Ai-Games/pull/14) • 07b2608 
 - Shared sound engine (bank/voice.js, engine/sound.ts) with 2,013 recorded British voices (bank/voices/, about 16 MB). School Life speech and the dashboard use it. Guide: docs/SOUND.md; recorder: scripts/voices/.
 - For ChatGPT: new games should use SoundEngine (say, dialogue, praise, encourage, cheer) instead of speechSynthesis. New seed words need a recording; tests/voice.test.ts reports missing ones.
 - Not verified: human listening to every clip, phone, smartboard. Next: owner listens to the sample and authorizes merge (publishes a release).
+
+AG-019 • Review, updated 2026-12-23T09:23Z. Owner chose an American man: main voice am_michael, answers af_heart (American woman), pronunciation American; spelling in the bank stays as it is. PR #14 at e83096a, CI 51296382379 passed. Next: owner authorizes merge (publishes a release).
