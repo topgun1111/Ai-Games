@@ -44,7 +44,7 @@ describe('sound engine',()=>{
   it('plays the recording, whatever the capitals, apostrophe or full stop',async()=>{
     const {sound,ctx,asked,spoke}=setup();
     for(const t of ['Teacher','teacher.',' TEACHER! '])expect(await sound.say(t)).toBe('recorded');
-    expect(new Set(ctx.played).size).toBe(1);expect(ctx.decoded).toHaveLength(1);expect(asked).toHaveLength(2);
+    expect(new Set(ctx.played).size).toBe(1);expect(ctx.decoded).toHaveLength(1);expect(asked).toHaveLength(3);
     expect(await sound.has('teacher’s room')).toBe(true);expect(await sound.has('zzz')).toBe(false);
     expect(spoke.slice(-2)).toEqual([true,false]);
   });
@@ -74,5 +74,46 @@ describe('sound engine',()=>{
     (sound as unknown as {get:unknown}).get=(...a:Parameters<typeof fetch>)=>down?Promise.reject(Error('offline')):real(...a);
     expect(await sound.say('teacher')).toBe('none');down=false;
     expect(await sound.say('teacher')).toBe('recorded');expect(ctx.played).toHaveLength(1);
+  });
+  it('says why there was no sound',async()=>{
+    const off=setup(true);expect(await off.sound.say('teacher')).toBe('none');expect(off.sound.problem).toBe('files');expect(off.sound.detail).toBe('offline');
+    const blocked=new SoundEngine({fetch:(async()=>new Response('Not found',{status:404})) as unknown as typeof fetch,context:()=>new FakeContext() as unknown as AudioContext});
+    expect(await blocked.say('teacher')).toBe('none');expect([blocked.problem,blocked.detail]).toEqual(['files','HTTP 404']);
+    const {sound,ctx}=setup();expect(await sound.say('zzz')).toBe('none');expect(sound.problem).toBe('missing');
+    expect(await sound.say('teacher')).toBe('recorded');expect(sound.problem).toBe('');
+    ctx.decodeAudioData=()=>{throw Error('bad mp3');};expect(await sound.say('friend')).toBe('none');expect(sound.problem).toBe('decode');
+  });
+  it('waits for a slow phone to open its sound, and rebuilds an output that is stuck',async()=>{
+    const slow=setup();slow.ctx.state='suspended';slow.ctx.resume=()=>new Promise(r=>setTimeout(()=>{slow.ctx.state='running';r();},150));
+    expect(await slow.sound.say('teacher')).toBe('recorded');
+    const made:FakeContext[]=[],{sound}=setup();
+    (sound as unknown as {make:unknown}).make=()=>{const c=new FakeContext();if(!made.length)c.state='suspended';made.push(c);return c;};
+    expect(await sound.say('teacher')).toBe('recorded');expect(made).toHaveLength(2);expect(made[1].played).toHaveLength(1);
+    (sound as unknown as {ctx:unknown}).ctx=undefined;(sound as unknown as {make:unknown}).make=()=>{const c=new FakeContext();c.state='suspended';return c;};
+    expect(await sound.say('friend')).toBe('none');expect(sound.problem).toBe('locked');
+  });
+  it('takes a shared word from the unit that is open, so no other file is downloaded',async()=>{
+    const {sound,asked}=setup(),units=(JSON.parse(readFileSync('bank/seed/grade-5.json','utf8')) as {units:{unit:number;words:{en:string}[]}[]}).units;
+    await sound.prepare([{grade:5,unit:3}]);const n=asked.length;expect(n).toBe(3);
+    for(const x of units.find(u=>u.unit===3)!.words)expect(await sound.say(x.en)).toBe('recorded');
+    expect(asked).toHaveLength(n);
+  });
+  it('tries a broken download once more',async()=>{
+    const {sound}=setup();const real=(sound as unknown as {get:typeof fetch}).get;let cut=1;
+    (sound as unknown as {get:unknown}).get=(u:string)=>u.endsWith('.mp3')&&cut-->0?Promise.reject(Error('cut')):real(u);
+    expect(await sound.say('teacher')).toBe('recorded');
+  });
+  it('gets one word on its own when the unit file has not arrived yet',async()=>{
+    const {sound,ctx}=setup(),got:string[]=[];const real=(sound as unknown as {get:typeof fetch}).get;
+    (sound as unknown as {get:unknown}).get=async(u:string,o?:RequestInit)=>{
+      const range=(o?.headers as {Range?:string}|undefined)?.Range;
+      if(!u.endsWith('.mp3'))return real(u);
+      if(!range)return new Promise(()=>{}); // the whole file never arrives
+      const [a,b]=range.slice(6).split('-').map(Number);got.push(range);
+      return new Response(readFileSync(dir+u.replace('v/','')).subarray(a,b+1),{status:206});
+    };
+    void sound.prepare(['g2u1']);
+    expect(await sound.say('teacher')).toBe('recorded');expect(await sound.say('friend')).toBe('recorded');
+    expect(got).toHaveLength(2);expect(ctx.played).toHaveLength(2);
   });
 });

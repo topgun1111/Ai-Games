@@ -142,7 +142,7 @@ test('School Life • questions are read by the recorded voice',async({page})=>{
  await page.addInitScript(()=>{
   const w=window as unknown as {clips:number[];device:number};w.clips=[];w.device=0
   const start=AudioBufferSourceNode.prototype.start
-  AudioBufferSourceNode.prototype.start=function(...a){if(!this.loop&&this.buffer)w.clips.push(this.buffer.duration);return start.apply(this,a as [])}
+  AudioBufferSourceNode.prototype.start=function(...a){if(this.buffer&&this.buffer.duration>.3)w.clips.push(this.buffer.duration);return start.apply(this,a as [])}
   if(window.speechSynthesis)window.speechSynthesis.speak=()=>{w.device++}
  })
  const pack=page.waitForResponse(r=>/voices\/g2u1-\w+\.mp3/.test(r.url()))

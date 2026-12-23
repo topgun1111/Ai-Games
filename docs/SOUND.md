@@ -17,7 +17,7 @@ sound.mute(true); sound.level.voice = .8;
 - Sesler Amerikan aksanlıdır (öğretmenin kararı, 2026-12-23): `main` erkek (kelimeler ve cümleler), `second` kadın (sorulara verilen cevaplar).
 - Metin aranırken büyük/küçük harf, kesme işareti biçimi ve sondaki nokta ya da ünlem fark etmez.
 - Kaydı olmayan metin (panelden sonradan eklenen) cihazın kendi İngilizce sesiyle okunur. `say()` bunu `'device'` döndürerek bildirir; panelde "Dinle" bir not gösterir.
-- Ses açılamazsa ya da ağ yoksa oyun durmaz; `say()` `'none'` döndürür.
+- Ses açılamazsa ya da ağ yoksa oyun durmaz; `say()` `'none'` döndürür. Nedeni `sound.problem` söyler: `files` (dosya inmedi, ayrıntı `sound.detail`), `locked` (tarayıcı sesi açmadı), `decode`, `missing` (kayıt yok), `muted`. Panel bu nedeni ekrana yazar.
 
 ## Dosyalar
 - `bank/voice.js`: motorun kendisi. `engine/sound.ts`: oyunlar için tipleri.
@@ -41,3 +41,5 @@ Her kayıt konuşma tanıma ile dinlenip metinle karşılaştırılır; yanlış
 
 ## Kaynak ve lisans
 Sesler gerçek bir kişinin kaydı değildir: Kokoro-82M (hexgrad, Apache-2.0) ses modeliyle üretildi. Telaffuz sözlüğü misaki (MIT/Apache-2.0), Amerikan İngilizcesi. Yazım bankadaki gibi (İngiliz) kalır. Tezahürat aynı modelin seslerinden, alkış koddan üretildi. Efektler tarayıcıda üretilir.
+- `prepare([ünite])` o ünitenin dosyasını indirir ve ortak kelimeleri de o dosyadan çalar. Dosya inmeden dokunulursa yalnız o kelimenin parçası istenir (HTTP Range); sunucu parça göndermiyorsa bütün dosya beklenir.
+- 2 saniyeden uzun sessizlikten sonra konuşmadan önce 0,25 sn duyulmayacak kadar kısık hışırtı çalınır: uyuyan hoparlör ya da Bluetooth kısa kelimenin başını yutmasın.
