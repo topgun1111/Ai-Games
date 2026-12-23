@@ -290,3 +290,7 @@ Owner's phone screenshot (Vivaldi): the far end of the school hall is black and 
 AG-025 • Review • 2026-12-23 UTC. [PR #20](https://github.com/topgun1111/Ai-Games/pull/20) at d0281ba, CI 51414032352 passed. Background of all five worlds is drawn by games/school-life/sky.js; reproduced and checked with forced dark mode in Chromium, not yet on the phone. Next: owner authorizes merge (publishes a release).
 
 AG-025 • Done • 2026-12-23 UTC. Owner authorized; PR #20 merged as 4f4ff3b36c0b1dbd4e7c7928212db580c8bb7a0b, CI 51415551836 passed, release game-deploy-4f4ff3b36c0b1dbd4e7c7928212db580c8bb7a0b published. Next: owner confirms the school hall on the phone (Vivaldi) and approves a unit in the bank there.
+
+## AG-026 • School Life: chapter cards no longer slide behind the top buttons
+Claude • Claimed 2026-12-23T19:31:18Z • claude/AG-026-school-life-map-scroll • base ca4593f
+Owner screenshot (phone): when the chapter map is scrolled, the unit badge and tool buttons cover the first cards. Owner asked for the fix. Scope: games/school-life/style.css and its browser test.
