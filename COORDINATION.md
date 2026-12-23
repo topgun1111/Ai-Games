@@ -314,3 +314,9 @@ Owner asked to remove everything unnecessary. Scope: index.html, demos/, diagnos
 AG-028 • Done • 2026-12-23 UTC. PR #23 merged as 34a5615aa2507aaa29ce9dc91e71edd821262434, CI 51429695404 passed, release game-deploy-34a5615aa2507aaa29ce9dc91e71edd821262434 published.
 
 **Owner directive, 2026-12-23 (to Claude): "Don't ask me again, always publish automatically."** Claude merges and publishes its own finished work on this site once its checks pass, without asking each time. This covers merging and publishing only; deleting releases or branches still needs the owner's word.
+
+AG-024 • Review • 2026-12-23 UTC. [PR #24](https://github.com/topgun1111/Ai-Games/pull/24) at 8926829, CI 51430668049 passed.
+- 434 pictures (425 Blender renders, 9 flags) for 604 word records without an emoji; 53 sheets, 33 MB, lossless. Every game: `loadPictures(units)`, then `pictureOf(word)`. Word Match and the bank dashboard use them.
+- For ChatGPT: the scenes are code in scripts/art/words/ (README there). One picture can be redrawn alone; pack.py keeps the others.
+- Not checked on a real phone or smartboard; the teacher has not reviewed the pictures yet.
+- Next: merge PR #24 (publishes a release). Then the quiz wheel (bilgi) moves into games/ and reads the bank; class lists stay on the owner's server, never in Git. Optional: "upload my own picture" in the dashboard.
