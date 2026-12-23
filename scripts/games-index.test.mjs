@@ -14,7 +14,7 @@ test('front page groups games by grade and unit', async () => {
     if (meta !== undefined) await writeFile(join(dir, 'games', name, 'game.json'), typeof meta === 'string' ? meta : JSON.stringify(meta));
   };
   await copyFile('index.php', join(dir, 'index.php'));
-  await writeFile(join(dir, 'units.php'), "<?php return [2 => [1 => 'Test <b>&</b> Ünite', 3 => ''], 3 => []];");
+  await writeFile(join(dir, 'units.php'), "<?php return [2 => [1 => 'Test <b>&</b> Ünite', 3 => ''], 3 => [], 5 => [], 6 => []];");
   await game('two', { title: 'İki Yer', units: [{ grade: 2, unit: 1 }, { grade: 4, unit: 5 }, { grade: 2, unit: 1 }] });
   await game('evil', { title: '<script>alert(1)</script>Kötü "ad"', units: [{ grade: 2, unit: 2 }, { grade: '2', unit: -1 }, 7] });
   await game('demo-game', { title: 'Deneme', status: 'demo' }, 'index.php');
@@ -38,25 +38,27 @@ test('front page groups games by grade and unit', async () => {
     const home = await get();
     for (const g of [2, 3, 4]) assert.ok(home.body.includes(`href="?sinif=${g}"`), `grade ${g}`);
     assert.match(home.body, /2\. Sınıf<\/strong><span>3 oyun/);
-    assert.match(home.body, /3\. Sınıf<\/strong><span>Yakında/);
+    assert.match(home.body, /6\. Sınıf<\/strong><span>Yakında/);
     assert.ok(home.body.includes('games/demo-game/') && home.body.includes('games/broken/'));
     assert.ok(!home.body.includes('games/two/') && !home.body.includes('Görünmez') && !home.body.includes('linked'));
 
     const grade2 = home.body.split('data-grade="2"')[1].split('data-grade="3"')[0];
-    assert.ok(grade2.includes('href="games/school-life/"') && grade2.includes('Schoolyard Express'));
-    assert.ok(grade2.includes('Ünite 1 · Test &amp; Ünite'));
-    assert.equal(home.body.split('games/school-life/').length, 2);
-    for (const grade of [3, 4]) assert.ok(!(await get('?sinif=' + grade)).body.includes('games/school-life/'));
+    assert.ok(grade2.includes('href="games/school-life/?grade=2"') && grade2.includes('Schoolyard Express'));
+    assert.ok(grade2.includes('Ünite seçmeli'));
+    // Kelime bankasından okuyan oyun 1-5. sınıfların hepsinde, seçilen üniteyle açılır.
+    assert.equal(home.body.split('games/school-life/').length, 6);
+    assert.ok((await get('?sinif=5')).body.includes('href="games/school-life/?grade=5&amp;unit=8"'));
+    assert.ok(!(await get('?sinif=6')).body.includes('games/school-life/'));
     const two = await get('?sinif=2');
-    assert.equal(two.body.split('games/school-life/').length, 2);
-    assert.equal(two.body.split('Ünite 2')[0].includes('games/school-life/'), true);
+    assert.equal(two.body.split('games/school-life/').length, 7);
+    assert.ok(two.body.split('Ünite 2')[0].includes('href="games/school-life/?grade=2&amp;unit=1"'));
     assert.equal(two.body.match(/games\/two\//g).length, 1);
     assert.ok(two.body.includes('Ünite 1: Test &amp; Ünite'));
     assert.ok(two.body.indexOf('Ünite 1') < two.body.indexOf('Ünite 2') && two.body.indexOf('Ünite 2') < two.body.indexOf('Ünite 3'));
     assert.ok(!two.body.includes('<script') && !two.body.includes('demo-game'));
     assert.ok((await get('?sinif=4')).body.includes('Ünite 5'));
     assert.ok((await get('?sinif=4')).body.includes('href="games/picks/?grade=4&amp;unit=5"'));
-  assert.ok((await get('?sinif=3')).body.includes('yakında'));
+  assert.ok((await get('?sinif=6')).body.includes('yakında'));
     for (const q of ['?sinif=9', '?sinif=x', '?sinif[]=2', '?sinif=']) assert.equal((await get(q)).code, 404, q);
     for (const p of [home, two]) assert.ok(!/Warning|Notice|Fatal|Deprecated/.test(p.body));
   } finally { php.kill(); await rm(dir, { recursive: true, force: true }); }

@@ -193,10 +193,12 @@ footer{margin-top:40px}footer a{display:inline-block;padding:12px 0;color:var(--
 <div class="grade-group" data-grade="<?= $g ?>">
 <a class="grade" href="?sinif=<?= $g ?>"><strong><?= $g ?>. Sınıf</strong><span><?= $names ? count($names) . ' oyun' : 'Yakında' ?></span></a>
 <?php foreach ($featured as [$unit, $game]):
+    // Ünite seçilebilen oyun sınıfın bütün üniteleri içindir; ünite oyunun içinde seçilir.
     $label = plain($units[$unit] ?? '', 80);
+    $label = $game['picker'] ? 'Ünite seçmeli' : 'Ünite ' . (int) $unit . ($label !== '' ? ' · ' . $label : '');
 ?>
-<a class="quick-play" href="games/<?= e(rawurlencode($game['name'])) ?>/">
-<small>Ünite <?= (int) $unit ?><?= $label !== '' ? ' · ' . e($label) : '' ?></small>
+<a class="quick-play" href="games/<?= e(rawurlencode($game['name'])) ?>/<?= $game['picker'] ? '?grade=' . $g : '' ?>">
+<small><?= e($label) ?></small>
 <strong><span aria-hidden="true">▶</span> <?= e($game['title']) ?></strong>
 </a>
 <?php endforeach; ?>

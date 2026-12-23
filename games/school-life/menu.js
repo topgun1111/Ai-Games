@@ -1,8 +1,7 @@
 // Bölüm haritası ve garaj ekranları
-import {CHAPTERS,HATS,KARTS,isOpen} from './rules'
-import {routes,lesson} from './lesson'
+import {HATS,KARTS,isOpen} from './rules'
 import {looks} from './driver'
-import {reset,save,saved} from './save'
+import {medals,reset,save,saved} from './save'
 const $=id=>document.getElementById(id)
 const tree=(x,y,c,h=26)=>`<path d="M${x} ${y-h}l${h*.45} ${h}h${-h*.9}z" fill="${c}"/>`
 const kart=(x,y,c='#eb3a38')=>`<g transform="translate(${x} ${y})"><rect x="-15" y="-13" width="30" height="13" rx="5" fill="${c}"/><circle cy="-20" r="9" fill="#ff6517"/><path d="M-8 -25l-1-11 8 6zM8 -25l1-11-8 6z" fill="#ff6517"/><rect x="-20" y="-9" width="8" height="12" rx="3" fill="#202542"/><rect x="12" y="-9" width="8" height="12" rx="3" fill="#202542"/></g>`
@@ -14,20 +13,25 @@ const art={
  forest:`<rect width="320" height="150" fill="#cdeeb4"/>${[20,60,100,220,260,300].map((x,i)=>tree(x,112,i%2?'#56ad70':'#2f8560',74)).join('')}<rect y="108" width="320" height="42" fill="#8fcb5c"/><path d="M136 98h48l58 52H78z" fill="#d3a267"/><path d="M34 140l26-36 26 36z" fill="#ff7a3a"/><path d="M52 140l8-20 8 20z" fill="#ffd08a"/><g transform="translate(262 128)"><rect x="-30" y="-26" width="60" height="26" rx="5" fill="#ffc21a"/><path d="M-24-21h12v10h-12zM-7-21H5v10H-7zM10-21h12v10H10z" fill="#9fe2ff"/><circle cx="-16" r="6" fill="#202542"/><circle cx="16" r="6" fill="#202542"/></g>`,
  tour:`<rect width="320" height="150" fill="#ffcf33"/><g>${['#5cc3ff','#9ed8d6','#8f86ee','#1d1a4d','#8fcb5c'].map((c,i)=>`<path d="M160 150L${i*64} 0h64z" fill="${c}"/>`).join('')}</g><circle cx="160" cy="112" r="40" fill="#fff6dc"/>`,
 }
-export function createMenu({pick,look,play}){
+/** source: seçili ünite ve bölümleri (source.js) */
+export function createMenu({source,pick,look,play}){
  let teams=false
- const cards=[...CHAPTERS.map((c,i)=>({...c,i})),{theme:'tour',name:'Grand Tour',route:0,i:-1}]
  const pips=n=>'<span class="pips" aria-label="'+n+' of 3 stars">'+[1,2,3].map(k=>'<i class="'+(k<=n?'on':'')+'">★</i>').join('')+'</span>'
  function map(){
-  const s=saved();$('chapters').textContent=''
+  const s=saved(),{course,key,loading}=source(),stars=course.chapters.map(c=>medals(key)[c.slot])
+  const cards=course.chapters.map((c,i)=>({...c,i}))
+  if(cards.length>1)cards.push({theme:'tour',name:'Grand Tour',route:0,i:-1})
+  $('chapters').textContent=loading?'Loading words…':''
   $('map-title').textContent=teams?'2 teams: choose a chapter':'Choose a chapter'
   $('wallet').textContent='★ '+s.total
   $('open-all').checked=s.open
   $('pace-box').hidden=$('all-box').hidden=$('reset').hidden=teams;$('goal-box').hidden=!teams
   for(const c of cards){
-   const open=teams||c.i<0||isOpen(c.i,s.chapters,s.open),b=document.createElement('button')
+   const open=teams||c.i<0||isOpen(c.i,stars,s.open),b=document.createElement('button')
    b.dataset.route=c.route;b.disabled=!open;b.className='chapter'
-   b.innerHTML='<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'+art[c.theme]+kart(160,138,looks(s.kart).kart.replace(/^/,'#'))+'</svg><b>'+(c.i<0?'':c.i+1+'. ')+c.name+'</b><small>'+(c.i<0?'All chapters':routes[c.route])+' • '+lesson(c.route).length+' cards</small>'+(teams||c.i<0?'':open?pips(s.chapters[c.i]):'<span class="lock">Finish chapter '+c.i+'</span>')
+   b.innerHTML='<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'+art[c.theme]+kart(160,138,looks(s.kart).kart.replace(/^/,'#'))+'</svg><b>'+(c.i<0?'':c.i+1+'. ')+c.name+'</b><small></small>'+(teams||c.i<0?'':open?pips(stars[c.i]):'<span class="lock">Finish chapter '+c.i+'</span>')
+   // Ünite metinleri öğretmenden gelir; HTML olarak yazılmaz.
+   b.querySelector('small').textContent=(c.i<0?'All chapters':c.topic)+' • '+(c.of>c.size?c.size+' of '+c.of:course.size(c.route))+' cards'
    b.onclick=()=>pick(c.route,teams)
    $('chapters').append(b)
   }
@@ -59,5 +63,5 @@ export function createMenu({pick,look,play}){
  $('reset').onclick=()=>$('confirm').showModal()
  $('keep').onclick=()=>$('confirm').close()
  $('clear').onclick=()=>{reset();look();$('confirm').close();map()}
- return {show,map(t=teams){teams=t;show('map')},hide(){for(const s of screens)$(s).hidden=true},get garage(){return !$('garage').hidden}}
+ return {show,refresh(){if(!$('map').hidden)map()},map(t=teams){teams=t;show('map')},hide(){for(const s of screens)$(s).hidden=true},get garage(){return !$('garage').hidden}}
 }
