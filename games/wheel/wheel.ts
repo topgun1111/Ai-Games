@@ -17,7 +17,9 @@ export class Wheel{
   }
   draw(){
     const [disc,frame,pointer]=this.im,g=this.g,W=this.canvas.width,h=W/2,D=W*DISC;if(!pointer||!W)return;
-    if(!this.frame){const c=this.frame=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d')!;x.imageSmoothingQuality='high';x.drawImage(frame,0,0,W,W);}
+    if(!this.frame){const c=this.frame=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d')!;x.imageSmoothingQuality='high';x.drawImage(frame,0,0,W,W);
+      // Çerçevenin gölgesi resmin kenarında kesiliyor; dışa doğru eritilir.
+      const f=x.createRadialGradient(h,h,h*.79,h,h,h*.99);f.addColorStop(0,'#000');f.addColorStop(1,'#0000');x.globalCompositeOperation='destination-in';x.fillStyle=f;x.fillRect(0,0,W,W);}
     g.setTransform(1,0,0,1,0,0);g.imageSmoothingQuality='high';g.clearRect(0,0,W,W);
     g.save();g.translate(h,h);g.rotate(this.angle);g.drawImage(disc,-D/2,-D/2,D,D);g.restore();
     g.drawImage(this.frame,0,0);
