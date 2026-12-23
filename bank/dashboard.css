@@ -68,7 +68,7 @@ input[type=checkbox]{width:22px;height:22px;flex:none;margin:0;accent-color:var(
 .row .pic.img{width:3.75rem;height:3.75rem;background-repeat:no-repeat;background-color:#fff;border-radius:.6rem}
 dialog.zoom{border:0;border-radius:1.2rem;padding:1rem;background:#fff;color:#17202e;text-align:center;font-size:1.6rem}
 dialog.zoom::backdrop{background:rgb(0 0 0/.6)}
-dialog.zoom>div{width:min(78vw,60vh,24rem);aspect-ratio:1;background-repeat:no-repeat}
+dialog.zoom>div{margin:auto;width:min(78vw,60vh,24rem);aspect-ratio:1;background-repeat:no-repeat}
 dialog.zoom>p{margin:.4rem 0 .8rem}
 .row .en,.row .tr{grid-column:2}
 .row.sentence .pic{display:none}.row.sentence .en,.row.sentence .tr{grid-column:1/3}
