@@ -7,6 +7,7 @@ Bütün oyunların ortak İngilizce kelime ve cümle kaynağı. Kayıtlar sını
 - `bank/index.php`, `dashboard.js`, `dashboard.css`: öğretmen paneli (`<site>/bank/`, ana sayfanın altındaki bağlantı).
 - `bank/api.php`, `lib.php`: oyunların okuduğu ve panelin yazdığı PHP kodu.
 - `engine/bank.ts`: oyunların bankayı okuma ve soru üretme fonksiyonları.
+- `engine/unit-picker.ts`: oyunlardaki ortak sınıf ve ünite seçimi.
 - `scripts/check-bank.mjs`: seed dosyalarını denetler. Test: `tests/bank.test.ts`, `tests/browser/bank.spec.ts`.
 
 ## Değişiklikler nerede durur
@@ -29,6 +30,20 @@ const units = await loadBank({grade: 2, unit: 1});        // yalnız onaylı kay
 const pack = wordQuestions(units, {choices: 3, limit: 10}); // en-tr, tr-en ya da emoji-en
 const session = new Session(pack);
 ```
+
+### Ünite seçimi
+Öğretmenin kararı: oyunlarda ünite seçilebilir. Her yeni oyun ortak seçiciyi kullanır:
+```ts
+const picker = await createUnitPicker(document.getElementById('units'), {need: {words: 6}, onchange: showTitle});
+if (picker.ready) pack = wordQuestions(await picker.load(), {limit: 10, filter: w => w.tr.length <= 24});
+```
+- İki liste gösterir: Grade ve Unit ("All units" sınıfın hazır ünitelerini birleştirir). Yeterli onaylı kaydı olmayan ünite görünür ama seçilemez.
+- `picker.title`: "Grade 2 · School Life". `need: {sentences: 5}` cümle oyunları içindir.
+- Bağlantıyla hazır seçim: `games/<oyun>/?grade=2&unit=1`.
+- `picker.ready` yanlışsa PHP yoktur ya da hiçbir ünite onaylı değildir; oyun bunu söylemeli ya da kendi kelimeleriyle açılmalı.
+- Ünite listesi ve kayıt sayıları: `bank/api.php?list=1`.
+
+### Diğer
 - `units[0].sentences`: cümleler; `sentenceWords(s)` kelime sıralama oyunu için parçalar.
 - `loadBank({..., drafts: true})`: onay bekleyenler de gelir. Yalnız geliştirme ve önizleme için. PHP yoksa (Vite) seed dosyasını okur.
 - Onaylı kayıt yoksa liste boş gelir; oyun bunu kullanıcıya açıkça söylemeli.
@@ -51,7 +66,8 @@ Doğrulama: 4. sınıfın 10 tablosu ile 2. sınıf 2. tema ve 3. sınıf 3. tem
 Yazı tipi: Andika (SIL International), OFL 1.1, `bank/fonts/OFL.txt`.
 
 ## Sırada
-- Oyunları bankaya bağlamak (School Life ve kayak kendi listelerini kullanıyor).
+- School Life kendi listesini kullanıyor (oyun 2. sınıf 1. ünite için kurulu). Yeni oyunlar bankayı ve ortak ünite seçicisini kullanır.
+- Kayak oyunu öğretmenin isteğiyle şimdilik kaldırıldı (AG-018). Geri getirmek için: `git checkout 539f05e -- games/ski public/games/ski tests/ski.test.ts tests/browser/ski.spec.ts scripts/package-ski.mjs` ve `vite.config.ts` girişi.
 - Ünite adlarını `units.php` yerine bankadan okutmak (öğretmen isterse).
 - MEB 4. sınıfı Maarif'e geçirince yeni 4. sınıf dosyası.
 - 6-8. sınıflar.

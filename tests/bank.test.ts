@@ -5,7 +5,8 @@ import {cpSync,existsSync,mkdtempSync,readFileSync,readdirSync,rmSync,writeFileS
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {Session} from '../engine/content';
-import {distractors,loadBank,sentenceWords,wordQuestions,type BankUnit,type BankWord} from '../engine/bank';
+import {distractors,listUnits,loadBank,sentenceWords,wordQuestions,type BankUnit,type BankWord,type UnitInfo} from '../engine/bank';
+import {firstChoice,isReady} from '../engine/unit-picker';
 // @ts-expect-error düz JavaScript denetleyici
 import {checkSeed} from '../scripts/check-bank.mjs';
 
@@ -137,7 +138,12 @@ describe('bank API with real PHP',()=>{
     expect((await fetch(url()+'?grade=2',{headers:{'if-none-match':tag}})).status).toBe(200);
   });
   it('is readable by games through engine/bank.ts',async()=>{
-    const [u]=await loadBank({grade:2,unit:1,base:url().replace('api.php','')});
+    const base=url().replace('api.php',''),units=await listUnits({base});
+    expect(units).toHaveLength(36);expect(units.filter(x=>x.grade===4)).toHaveLength(10);
+    const [u]=await loadBank({grade:2,unit:1,base});
+    // The list counts approved records only.
+    expect(units.find(x=>x.grade===2&&x.unit===1)).toMatchObject({words:u.words.length,sentences:u.sentences.length});
+    expect(units.find(x=>x.grade===5&&x.unit===8)).toMatchObject({words:0,sentences:0});
     expect(u.words.length).toBeGreaterThan(0);expect(u.words.every(w=>w.approved)).toBe(true);
   });
   it('never overwrites a damaged change file',async()=>{
@@ -172,6 +178,19 @@ describe('game helpers',()=>{
     const s=new Session(pack);expect(s.choose(s.current!.answer)).toBe('correct');
     expect(wordQuestions([{...unit,words:words.map(x=>({...x,approved:false}))}]).approval).toBe('demo');
     expect(wordQuestions([unit],{direction:'emoji-en'}).questions).toHaveLength(0);
+  });
+  it('leaves out words a game cannot show',()=>{
+    const pack=wordQuestions([unit],{choices:3,filter:x=>x.tr.length<=5});
+    expect(pack.questions.map(q=>q.id).sort()).toEqual(['1','3','4','5']);
+    for(const q of pack.questions)expect(q.choices).not.toContain('silgi (tahta)');
+  });
+  it('picks the unit in the link, else the first unit that is ready',()=>{
+    const at=(grade:number,n:number,words:number,sentences=0):UnitInfo=>({grade,unit:n,name:'',nameTr:'',words,sentences});
+    const units=[at(1,1,0),at(2,1,3),at(2,2,9),at(2,3,9,5),at(3,1,20)];
+    expect(firstChoice(units)).toBe(units[2]);expect(firstChoice(units,'?grade=3&unit=1')).toBe(units[4]);
+    expect(firstChoice(units,'?grade=2&unit=1')).toBe(units[2]);expect(firstChoice(units,'?grade=x')).toBe(units[2]);
+    expect(firstChoice(units,'',{sentences:5})).toBe(units[3]);expect(firstChoice([units[0]])).toBeUndefined();
+    expect(isReady(units[1])).toBe(false);
   });
   it('uses the shipped files only as drafts when PHP is missing',async()=>{
     const get=(async(u:string)=>u.includes('api.php')?new Response('<?php'):new Response(readFileSync('bank/seed/grade-2.json')))as unknown as typeof fetch;

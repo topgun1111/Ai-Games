@@ -2,6 +2,7 @@ import {test,expect,type Page} from '@playwright/test'
 import {spawn,type ChildProcess} from 'node:child_process'
 import {mkdtempSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
+import {build} from 'esbuild'
 import {join} from 'node:path'
 // Panel gerçek PHP ile, boş bir kayıt klasöründe denenir.
 test.use({viewport:{width:390,height:844},hasTouch:true})
@@ -37,10 +38,19 @@ test('Word bank • set password, approve, edit, add, delete and restore',async(
  await page.click('#toast-undo')
  await expect(page.locator('#approve')).toBeVisible()
  await page.click('#approve-button')
- await expect(page.locator('.state.wait')).toHaveCount(0)
+ await expect(page.locator('[data-act="approve"].ask')).toHaveCount(0)
+
+ // Every row has its three buttons; confirm can be taken back.
+ const teacher=page.locator('.row',{hasText:'teacher'}).first()
+ await expect(teacher.locator('.acts button')).toHaveText(['Onaylı ✓','Düzenle','Sil'])
+ await teacher.locator('[data-act="approve"]').click()
+ await expect(teacher.locator('[data-act="approve"]')).toHaveText('Onayla')
+ await shot(page,'2b-buttons')
+ await teacher.locator('[data-act="approve"]').click()
+ await expect(teacher.locator('[data-act="approve"]')).toHaveText('Onaylı ✓')
 
  // Edit a word.
- await page.locator('.row',{hasText:'teacher'}).first().click()
+ await teacher.locator('[data-act="edit"]').click()
  await expect(page.locator('#f-en')).toHaveValue('teacher')
  await shot(page,'3-edit')
  await page.fill('#f-tr','hoca')
@@ -88,15 +98,21 @@ test('Word bank • set password, approve, edit, add, delete and restore',async(
  await expect(page.locator('.row',{hasText:'avlu'})).toHaveCount(0)
  await page.selectOption('#filter','deleted')
  await expect(page.locator('.row')).toHaveCount(2)
- await page.locator('.row',{hasText:'avlu'}).click()
- await page.click('#editor-delete')
+ await page.locator('.row',{hasText:'avlu'}).locator('[data-act="restore"]').click()
  await expect(page.locator('.row')).toHaveCount(1)
  await page.selectOption('#filter','all')
  await expect(page.locator('.row',{hasText:'avlu'})).toHaveCount(1)
 
- // Change grade and unit on a phone, then the sentence tab.
+ // Delete from the row, then undo.
+ await page.locator('.row',{hasText:'avlu'}).locator('[data-act="delete"]').click()
+ await expect(page.locator('.row',{hasText:'avlu'})).toHaveCount(0)
+ await page.click('#toast-undo')
+ await expect(page.locator('.row',{hasText:'avlu'})).toHaveCount(1)
+
+ // All units stand above the words on a phone.
  await page.click('#grades button:nth-child(4)')
- await page.locator('#units button[aria-current]').click()
+ await expect(page.locator('#units button:visible')).toHaveCount(10)
+ expect((await page.locator('#units').boundingBox())!.y).toBeLessThan((await page.locator('#list').boundingBox())!.y)
  await shot(page,'7-units')
  await page.locator('#units button',{hasText:'Free Time'}).click()
  await expect(page.locator('#title')).toHaveText('Free Time')
@@ -140,4 +156,25 @@ test('Word bank • settings, new unit, backup, sign out, wide screen',async({pa
  await page.click('#menu-logout')
  await expect(page.locator('#gate')).toBeVisible()
  await expect(page.locator('#app')).toBeHidden()
+})
+test('Unit picker • offers only approved units and gives the game its words',async({page})=>{
+ const out=await build({entryPoints:['engine/unit-picker.ts'],bundle:true,write:false,format:'iife',globalName:'Picker'})
+ const open=async(search:string)=>{
+  await page.goto(url+'api.php?list=1')
+  await page.setContent('<div id="units"></div>')
+  await page.addScriptTag({content:out.outputFiles[0].text})
+  return page.evaluate(async search=>{
+   const w=window as unknown as {Picker:{createUnitPicker:Function};picker:{ready:boolean;title:string;load():Promise<{unit:number;words:unknown[]}[]>}}
+   w.picker=await w.Picker.createUnitPicker(document.getElementById('units'),{base:'/bank/',search})
+   return [w.picker.ready,w.picker.title]
+  },search)
+ }
+ // Only grade 2 unit 1 was approved in the first test.
+ expect(await open('?grade=4&unit=4')).toEqual([true,'Grade 2 · School Life'])
+ await expect(page.getByLabel('Grade').locator('option:not([disabled])')).toHaveText(['2'])
+ await expect(page.getByLabel('Unit').locator('option:not([disabled])')).toHaveText(['1. School Life'])
+ const got=await page.evaluate(async()=>(await (window as unknown as {picker:{load():Promise<{unit:number;words:unknown[]}[]>}}).picker.load()).map(u=>[u.unit,u.words.length]))
+ expect(got).toHaveLength(1)
+ expect(got[0][0]).toBe(1)
+ expect(got[0][1]).toBeGreaterThan(25)
 })

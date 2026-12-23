@@ -4,6 +4,8 @@ import type {Curriculum,Question} from './content';
 export interface BankWord {id:string;en:string;tr:string;type:string;group:string;emoji?:string;alt?:string[];approved:boolean}
 export interface BankSentence {id:string;en:string;tr:string;type:string;group:string;reply?:string;replyTr?:string;approved:boolean}
 export interface BankUnit {grade:number;unit:number;name:string;nameTr:string;topics:string[];grammar:string[];words:BankWord[];sentences:BankSentence[]}
+/** One entry of the unit list; counts are teacher-approved records only. */
+export interface UnitInfo {grade:number;unit:number;name:string;nameTr:string;words:number;sentences:number}
 export interface BankOptions {
   grade:number; unit?:number;
   /** Also return content the teacher has not approved yet. For development and previews only. */
@@ -36,6 +38,15 @@ export async function loadBank(o:BankOptions):Promise<BankUnit[]>{
   }
 }
 
+/** Every unit with the number of approved words and sentences, for a unit picker. */
+export async function listUnits(o:{base?:string;fetch?:typeof fetch}={}):Promise<UnitInfo[]>{
+  const r=await (o.fetch??fetch)((o.base??'../../bank/').replace(/\/?$/,'/')+'api.php?list=1',{cache:'no-cache'});
+  if(!r.ok)throw Error('Word bank HTTP '+r.status);
+  const raw=await r.json() as {schema?:unknown;units?:unknown}|null;
+  if(raw?.schema!==1)throw Error('Unknown word bank version');
+  return list<UnitInfo>(raw.units);
+}
+
 export function shuffled<T>(items:readonly T[],random:()=>number=Math.random):T[]{
   const a=[...items];
   for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
@@ -56,10 +67,13 @@ export function distractors(word:BankWord,pool:readonly BankWord[],count:number,
   }
   return picked;
 }
-export interface QuestionOptions {choices?:number;limit?:number;direction?:'en-tr'|'tr-en'|'emoji-en';random?:()=>number}
+export interface QuestionOptions {choices?:number;limit?:number;
+  /** Leave out words that do not suit the game, for example long ones. */
+  filter?:(word:BankWord)=>boolean;
+  direction?:'en-tr'|'tr-en'|'emoji-en';random?:()=>number}
 /** Builds a multiple-choice pack for the engine's Session from bank words. */
 export function wordQuestions(from:readonly BankUnit[],o:QuestionOptions={}):Curriculum{
-  const random=o.random??Math.random,direction=o.direction??'en-tr',pool=from.flatMap(u=>u.words);
+  const random=o.random??Math.random,direction=o.direction??'en-tr',pool=from.flatMap(u=>u.words).filter(o.filter??(()=>true));
   const questions:Question[]=[];
   for(const w of shuffled(pool,random)){
     if(questions.length>=(o.limit??500))break;
