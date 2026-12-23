@@ -226,3 +226,7 @@ Claude • [PR #14](https://github.com/topgun1111/Ai-Games/pull/14) • 07b2608 
 AG-019 • Review, updated 2026-12-23T09:23Z. Owner chose an American man: main voice am_michael, answers af_heart (American woman), pronunciation American; spelling in the bank stays as it is. PR #14 at e83096a, CI 51296382379 passed. Next: owner authorizes merge (publishes a release).
 
 AG-019 • Done • 2026-12-23 UTC. Owner authorized; PR #14 merged as 7bf49a080d42cafb497e8a9c30397f3b10856f16, CI 51311324452 passed, release game-deploy-7bf49a080d42cafb497e8a9c30397f3b10856f16 published (134 files, about 18 MB). Not yet confirmed on the owner's devices; clips not yet checked by ear. Next (unclaimed): a new game that uses the word bank, the unit picker and SoundEngine.
+
+## AG-020 • Dashboard: tap a word to hear it; say why when there is no sound
+Claude • Claimed 2026-12-23T11:15:50Z • claude/AG-020-tap-to-hear • base 8afeee0
+Scope: bank/voice.js, bank/dashboard.js, bank/dashboard.css, engine/voice-js.d.ts, docs/SOUND.md, tests/voice.test.ts, tests/browser/bank.spec.ts. Owner report: "Tap doesn't play anything". The published release plays on a tap in Chromium with the Advanced server's router and the Rust engine serves the files; the page however ignores taps on the word itself and fails silently.
