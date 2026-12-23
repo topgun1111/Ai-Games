@@ -286,3 +286,5 @@ AG-023 (School Life word bank) • Done • 2026-12-23 UTC. Owner authorized; PR
 ## AG-025 • School Life: background stays right in browsers that force dark mode
 Claude • Claimed 2026-12-23T18:54:27Z • claude/AG-025-school-life-sky • base 0d5a550
 Owner's phone screenshot (Vivaldi): the far end of the school hall is black and the hall visibly appears piece by piece. Cause: the page background behind the 3D canvas is CSS and the browser inverts it. Scope: games/school-life/ (background drawn on a canvas, page head, style, notes) and its browser test. No overlap with AG-024.
+
+AG-025 • Review • 2026-12-23 UTC. [PR #20](https://github.com/topgun1111/Ai-Games/pull/20) at d0281ba, CI 51414032352 passed. Background of all five worlds is drawn by games/school-life/sky.js; reproduced and checked with forced dark mode in Chromium, not yet on the phone. Next: owner authorizes merge (publishes a release).
