@@ -44,7 +44,10 @@ test('Match • phone: approved unit, two teams, a miss, the octopus, a whole bo
  // Wrong pair: both close and the turn passes.
  const [a,b]=await page.evaluate(()=>{const c=(window as unknown as {game:Game}).game.match.cards;return [c[0].id,c.find(x=>x.pair!==c[0].pair)!.id]})
  await open(page,a);await expect(page.locator(`.clam[data-id="${a}"]`)).toHaveClass(/up/)
- await open(page,b);await page.waitForTimeout(700);await shot(page,'match-2-miss')
+ await open(page,b);await page.waitForTimeout(700)
+ // The word is drawn, not coloured with CSS: there are dark pixels on the lid.
+ const ink=await page.evaluate(()=>{const c=document.querySelector<HTMLCanvasElement>('.clam .face.en canvas')!,d=c.getContext('2d')!.getImageData(0,0,c.width,c.height).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>200&&d[i]<40&&d[i+2]<90)n++;return n})
+ expect(ink).toBeGreaterThan(100);await shot(page,'match-2-miss')
  await ready(page);await expect(page.locator('#team1')).toHaveClass(/on/)
  // Octo swaps two clams on the screen.
  const place=()=>page.evaluate(()=>(window as unknown as {game:Game}).game.match.cards.map(c=>c.slot))
