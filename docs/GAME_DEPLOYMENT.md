@@ -9,7 +9,7 @@ No change to live domain routing. Physical device testing and activation of the 
 ## PHP in releases (AG-012)
 `*.php` files in the repository root (for example `index.php`, the game list page) are copied into `dist` by `scripts/copy-php.mjs` during `npm run build` and ship in the release. The publisher and both Rust Advanced clients accept the `.php` extension only; `.phtml`, `.phar`, `.sh`, `.exe` and the like stay rejected, and the private-folder and path rules (`data`, `sessions`, `node_modules`, backups, traversal, symlinks, reserved names) are unchanged. Games stay static, one folder each under `games/<name>/`. Old clients reject a release that contains `.php` and keep their previous version, so update the apps before merging a change that adds PHP to the build.
 
-The clients always open the release's `index.html`. When a root `index.php` exists, the build therefore writes an `index.html` that redirects to `index.php` and keeps the engine demo as `engine-lab.html`.
+The clients always open the release's `index.html`. When a root `index.php` exists, the build therefore writes an `index.html` that redirects to `index.php`.
 
 ## Front page: grades, units, games
 `index.php` shows the grades, `index.php?sinif=2` that grade's units, and `index.php?sinif=2&unite=1` the unit's games with preview pictures. Grades and unit names come from the word bank (`bank/`), so a name changed in the dashboard changes here too. A game appears under a unit when its `games/<name>/game.json` lists it:
