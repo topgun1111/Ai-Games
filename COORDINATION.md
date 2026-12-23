@@ -253,3 +253,7 @@ AG-021 • Done • 2026-12-23 UTC. Owner authorized; PR #16 merged as d520ad93b
 ## AG-022 • Match: keep the game's colours when the browser forces dark mode
 Claude • Claimed 2026-12-23T17:47:38Z • claude/AG-022-dark-mode • base d5939fc
 Owner report with a phone screenshot: words on the clams are white and unreadable. Cause: the browser's forced dark mode inverts the page. Scope: games/match/ (page head, style, notes) and its browser test.
+
+## AG-023 • Schoolyard Express reads the word bank
+Claude • Claimed 2026-12-23T17:54:31Z • claude/AG-023-school-life-bank • base 9b3522f
+Owner asked to connect the schoolyard game to the word bank. Scope: games/school-life/ (question source, unit picker on the map, progress per unit, notes), its tests, docs/WORD_BANK.md. Worlds, karts, driving rules and sound are not changed. Only approved records are used; the built-in School Life list stays as the fallback when nothing is approved or PHP is missing. No overlap with AG-022 (games/match/).
