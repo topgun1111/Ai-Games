@@ -1,6 +1,8 @@
 import {readFileSync} from 'node:fs';
 import {describe,expect,it} from 'vitest';
 import {BOSS_MAX,CHAPTERS,DAYS,bossDeck,chapterStars,dayOrder,isOpen,newRace,raceAnswer,type Theme,LANES,PACES,answerStars,buildRide,hazard,hop,makePuzzle,medal,multiplier,newPlayer,pickMissions,puzzleView,quickStars,requeue,stepRide,type Card,type GameEvent,type Pace,type Player,type Ride,type RideType} from '../games/school-life/rules';
+import {ROUND,answerKind,bankCourse,chunk,sentenceCard} from '../games/school-life/course';
+import type {BankSentence,BankUnit,BankWord} from '../engine/bank';
 
 const seeded=(n:number)=>()=>{n=(n+0x6d2b79f5)|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};
 const card=(topic:string,say:string,more:Partial<Card>={}):Card=>({topic,say,q:say,voice:say,answer:'a',wrong:['b','c'],choices:['a','b','c'],...more});
@@ -76,7 +78,7 @@ describe('School Life word puzzles',()=>{
     }
   });
   it('builds sentence gaps and records the answers in order',()=>{
-    const rng=seeded(4),p=makePuzzle(card('Let’s talk','She’s in the garden.'),['Monday','fine'],rng)!;
+    const rng=seeded(4),p=makePuzzle(card('Let’s talk','She’s in the garden.',{kind:'sentence'}),['Monday','fine'],rng)!;
     expect(p.mode).toBe('words');expect(p.options.every(o=>o.length===3&&!/[.!?]/.test(o.join('')))).toBe(true);
     const r=buildRide('puzzle',{speed:20,pace:'fast',lane:0,rng,puzzle:p}),pl=newPlayer(),seen:boolean[]=[];
     pl.v=20;
@@ -88,7 +90,8 @@ describe('School Life word puzzles',()=>{
   });
   it('skips texts that do not make a fair puzzle',()=>{
     expect(makePuzzle(card('Celebrations','Republic Day'),[])).toBeNull();
-    expect(makePuzzle(card('Let’s talk','Sure!'),[])).toBeNull();
+    expect(makePuzzle(card('Let’s talk','Sure!',{kind:'sentence'}),[])).toBeNull();
+    expect(makePuzzle(card('Numbers','I'),[])).toBeNull();
   });
 });
 
@@ -131,5 +134,60 @@ describe('School Life chapters',()=>{
     expect(raceAnswer(r,0,true,0)).toBe(1);expect(raceAnswer(r,0,true,1)).toBe(1);expect(raceAnswer(r,0,true,2)).toBe(2);
     raceAnswer(r,1,false,2);expect(raceAnswer(r,1,true,3)).toBe(0);expect(raceAnswer(r,1,true,4.1)).toBe(1);
     expect(raceAnswer(r,0,true,5)).toBe(1);expect(r.winner).toBe(0);expect(raceAnswer(r,1,true,6)).toBe(0);
+  });
+});
+
+const grade=(g:number)=>(JSON.parse(readFileSync(`bank/seed/grade-${g}.json`,'utf8')).units as BankUnit[]).map(u=>({...u,grade:g}));
+const bank=[1,2,3,4,5].flatMap(grade);
+describe('School Life reads the word bank',()=>{
+  it('keeps the five original chapters for School Life',()=>{
+    const c=bankCourse([bank.find(u=>u.grade===2&&u.unit===1)!],seeded(1));
+    expect(c.chapters.map(x=>[x.theme,x.topic])).toEqual([['street','People at school'],['school','Places at school'],['sky','Days of the week'],['festival','National and religious days'],['forest','Let’s talk']]);
+    expect(c.week).toBe(true);expect(c.chapters[2].name).toBe('Sky Week');
+  });
+  it('makes playable chapters from every unit and every whole grade',()=>{
+    for(const units of [...bank.map(u=>[u]),...[1,2,3,4,5].map(grade)])for(const seed of [1,2]){
+      const c=bankCourse(units,seeded(seed)),where=units.map(u=>`g${u.grade}u${u.unit}`).join();
+      expect(c.chapters.length,where).toBeGreaterThanOrEqual(3-Number(units[0].words.length<11));
+      expect(c.chapters.at(-1)!.theme,where).toBe('forest');
+      const all=c.cards(0);expect(all.length,where).toBe(c.size(0));
+      for(const ch of c.chapters){
+        const cards=c.cards(ch.route);
+        expect(cards.length,where).toBe(ch.size);expect(ch.size).toBeLessThanOrEqual(ROUND);expect(ch.size).toBeGreaterThanOrEqual(3);
+        for(const k of [...cards,...all]){
+          expect(new Set(k.choices).size,k.q).toBe(3);expect(k.choices).toContain(k.answer);expect(k.q&&k.say).toBeTruthy();
+        }
+      }
+    }
+  });
+  it('never offers two right answers',()=>{
+    const flat=(s:string)=>s.toLocaleLowerCase('tr').replace(/’/g,"'").replace(/[.!]+$/,'');
+    for(const u of bank)for(let seed=0;seed<6;seed++){
+      const right=new Map<string,Set<string>>(),add=(a:string,b:string)=>right.set(flat(a),(right.get(flat(a))??new Set()).add(flat(b)));
+      for(const x of [...u.words,...u.sentences]){add(x.en,x.tr);add(x.tr,x.en);}
+      for(const s of u.sentences)if(s.reply)add(s.en,s.reply);
+      const c=bankCourse([u],seeded(seed));
+      for(const ch of c.chapters)for(const k of c.cards(ch.route,99))for(const w of k.wrong)expect(right.get(flat(k.q))?.has(flat(w))??false,`g${u.grade}u${u.unit} ${k.q} / ${w}`).toBe(false);
+    }
+  });
+  it('matches a question with its reply only when the kind of answer is clear',()=>{
+    const s=(en:string,reply?:string,tr=en):BankSentence=>({id:en,en,tr,type:'question',group:'',reply,approved:true});
+    expect([s("What's your name?",'My name is Elif.'),s('Where is she?',"She's in the library."),s('Where are you from?',"I'm from Türkiye."),s('Where are the goats?','No idea.'),s('Can I sit here?','Sure!')].map(answerKind)).toEqual(['name','where','','','']);
+    const pool=[s('Where is she?',"She's in the library."),s('Where is he?',"He's in the garden."),s('How are you?',"I'm fine, thanks!"),s('How many books?','Three books.')];
+    for(let i=0;i<20;i++){const k=sentenceCard(pool[0],pool,'',false,seeded(i))!;expect(k.reply).toBe(true);expect([...k.wrong].sort()).toEqual(['I’m fine, thanks!','Three books.']);}
+  });
+  it('joins small word groups, splits a single big one, and copes with very few words',()=>{
+    const w=(n:number,group:string):BankWord[]=>Array.from({length:n},(_,i)=>({id:group+i,en:group+i,tr:'t'+group+i,type:'noun',group,approved:true}));
+    expect(chunk([...w(1,'a'),...w(6,'b'),...w(5,'c'),...w(5,'d'),...w(2,'e')]).map(p=>[p.topic,p.words.length])).toEqual([['a • b',7],['c',5],['d • e',7]]);
+    expect(chunk(w(40,'n')).map(p=>p.topic)).toEqual(['n 1','n 2','n 3','n 4']);
+    const unit=(words:BankWord[]):BankUnit=>({grade:3,unit:1,name:'',nameTr:'',topics:[],grammar:[],words,sentences:[]});
+    expect(bankCourse([unit(w(4,'a'))]).chapters).toHaveLength(1);
+    expect(bankCourse([unit(w(2,'a'))]).chapters).toHaveLength(0);
+    expect(bankCourse([]).cards(0)).toEqual([]);
+  });
+  it('brings new words first when a chapter has more words than one round',()=>{
+    const c=bankCourse([bank.find(u=>u.grade===2&&u.unit===2)!],seeded(3)),numbers=c.chapters.find(x=>x.topic==='Numbers')!;
+    expect(numbers.of).toBe(20);
+    expect(new Set([...c.cards(numbers.route),...c.cards(numbers.route)].map(k=>k.say)).size).toBe(20);
   });
 });

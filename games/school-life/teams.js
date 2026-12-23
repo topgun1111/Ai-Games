@@ -1,5 +1,4 @@
 // İki takım yarışı: akıllı tahtada iki öğrenci aynı anda dokunabilir.
-import {lesson} from './lesson'
 import {mix,newRace,raceAnswer} from './rules'
 const keys=[['1','2','3'],['8','9','0']],names=['Red team','Blue team']
 export function createTeams(root,{play,win,pop}){
@@ -35,8 +34,8 @@ export function createTeams(root,{play,win,pop}){
   if(race.winner>=0)win(race,names[race.winner])
  }
  return {
-  start(route,goal){
-   race=newRace(goal);cards=lesson(route);clock=0
+  start(list,goal){
+   race=newRace(goal);cards=list;clock=0
    view=[0,1].map(()=>({deck:mix(cards),at:0,boost:0,next:0,z:0}))
    bars();ask(0);ask(1)
   },

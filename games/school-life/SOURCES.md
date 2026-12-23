@@ -1,5 +1,7 @@
 # Schoolyard Express
 
+Questions come from the shared word bank (docs/WORD_BANK.md), approved records only. The list below is the built-in fallback in lesson.js.
+
 Grade 2 • Theme 1 • School Life. Teacher review pending.
 
 - [MEB curriculum](https://tymm.meb.gov.tr/ingilizce-dersi-temel-egitim/unite/629) — people, places, days, celebrations, greetings, introductions, who/where questions and social language.

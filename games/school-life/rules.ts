@@ -45,7 +45,8 @@ export const answerStars=(quick:number,tries:number,streak:number)=>tries?1:quic
 export function medal(first:number,total:number){const p=first/total;return p>=.9?'gold':p>=.7?'silver':'bronze'}
 
 // ---- Yanlış yapılan kelimeyi biraz sonra tekrar sor ----
-export interface Card{topic:string;q:string;voice:string;answer:string;wrong:string[];say:string;choices:string[];again?:boolean;boss?:boolean}
+/** kind: kelime ya da cümle kartı. reply: cevap, sorunun karşılığı olan cümledir (çeviri değil). */
+export interface Card{topic:string;kind?:'word'|'sentence';theme?:Theme;reply?:boolean;q:string;voice:string;answer:string;wrong:string[];say:string;choices:string[];again?:boolean;boss?:boolean}
 export function requeue(deck:Card[],index:number,rng:Rng=Math.random){
  const c=deck[index]
  if(c.again||c.boss)return
@@ -53,7 +54,7 @@ export function requeue(deck:Card[],index:number,rng:Rng=Math.random){
 }
 
 // ---- Harf ve cümle bulmacaları ----
-/** Gökyüzü bölümü: günleri sıraya dizme. Kelimeler lesson.js ile aynıdır (test denetler). */
+/** Gökyüzü bölümü: günleri sıraya dizme. Yalnız günlerin sorulduğu ünitede kullanılır. */
 export const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']
 export function dayOrder(rng:Rng=Math.random):Puzzle{
  const from=Math.floor(rng()*4),parts=DAYS.slice(from,from+4)
@@ -65,9 +66,9 @@ export function dayOrder(rng:Rng=Math.random):Puzzle{
 const vowels='aeiou',consonants='bcdfghklmnprstwy'
 export function makePuzzle(card:Card,pool:string[],rng:Rng=Math.random):Puzzle|null{
  const say=card.say
- if(card.topic==='Let’s talk'){
+ if(card.kind==='sentence'){
   const parts=say.split(' ')
-  if(parts.length<3)return null
+  if(parts.length<3||say.length>42)return null
   const gaps=mix(parts.map((_,i)=>i).slice(1),rng).slice(0,3).sort((a,b)=>a-b)
   const bare=(s:string)=>s.toLowerCase().replace(/[^a-z’]/g,'')
   const options=gaps.map(g=>{
@@ -83,9 +84,11 @@ export function makePuzzle(card:Card,pool:string[],rng:Rng=Math.random):Puzzle|n
   if(options.some(o=>o.length<3))return null
   return {mode:'words',parts,gaps,options,filled:0,wrong:0,say}
  }
- if(card.topic==='Celebrations'||say.length>16)return null
+ // Bayram ve ülke gibi çok kelimeli özel adlar harf harf yazdırılmaz.
+ if(say.length>16||/^\p{Lu}.*\s/u.test(say))return null
  const parts=[...say]
  const free=parts.map((c,i)=>/[a-z]/.test(c)?i:-1).filter(i=>i>0)
+ if(free.length<2)return null
  const gaps=mix(free,rng).slice(0,say.length<5?2:3).sort((a,b)=>a-b)
  const options=gaps.map(g=>{
   const c=parts[g],set=vowels.includes(c)?vowels:consonants
@@ -115,6 +118,7 @@ const bags:Record<Theme,string[]>={
 }
 /** 1: bitirdi, 2: ilk denemede %70, 3: %90 */
 export const chapterStars=(first:number,total:number)=>({gold:3,silver:2,bronze:1})[medal(first,total)]
+/** stars: haritadaki bölümlerin sırasıyla yıldızları */
 export const isOpen=(i:number,stars:number[],all:boolean)=>all||i===0||(stars[i-1]||0)>0
 
 // ---- Son yarış: önce yanlış yapılan kelimeler sorulur ----

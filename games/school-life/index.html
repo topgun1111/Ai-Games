@@ -1,11 +1,12 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Schoolyard Express • School Life</title><link rel="stylesheet" href="./style.css"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Schoolyard Express</title><link rel="stylesheet" href="./style.css"></head>
 <body data-theme="street"><canvas id="scene" aria-hidden="true"></canvas>
 <header><div id="badge">GRADE 2 <b>•</b> UNIT 1</div><div id="tools">
 <button id="quality" title="Graphics quality">Auto</button>
 <button id="audio" aria-label="Toggle sound">♫</button><button id="pause" aria-label="Pause" hidden>Ⅱ</button><button id="full" aria-label="Fullscreen">⛶</button></div></header>
-<main id="home"><div class="logo"><small>S C H O O L &nbsp; L I F E</small><h1>Schoolyard<br><em>Express</em></h1></div>
+<main id="home"><div class="logo"><small id="unit-name">School Life</small><h1>Schoolyard<br><em>Express</em></h1></div>
 <div id="launch"><button id="open-teams">2 teams</button><button class="go" id="play">Play ▶</button><button id="open-garage">Garage</button></div></main>
-<section id="map" class="screen" hidden><div class="bar"><button class="back">◀ Back</button><h2 id="map-title">Choose a chapter</h2><span id="wallet"></span></div>
+<section id="map" class="screen" hidden><div class="bar"><button class="back">◀ Back</button><h2 id="map-title">Choose a chapter</h2><div id="units" hidden></div><span id="wallet"></span></div>
+<div id="note" lang="tr" role="status" hidden><span id="note-text"></span><button id="note-act" hidden></button><a id="note-bank" href="../../bank/">Kelime bankası</a></div>
 <div id="chapters"></div>
 <div class="bar foot"><label id="pace-box">Speed <select id="pace" aria-label="Choose a speed"></select></label><label id="goal-box" hidden>Race to <select id="goal" aria-label="Race length"><option>5</option><option selected>10</option><option>15</option></select></label><label id="all-box"><input type="checkbox" id="open-all"> Open all chapters</label><button id="reset">Reset progress</button></div></section>
 <section id="garage" class="screen" hidden><div class="bar"><button class="back">◀ Back</button><h2>Garage</h2><span id="garage-stars"></span></div><div id="shelf"><div><h3>Karts</h3><div id="karts"></div></div><div><h3>Hats</h3><div id="hats"></div></div></div></section>
@@ -16,6 +17,6 @@
 <div id="question"><small id="topic"></small><div><span id="prompt"></span> <button id="listen" aria-label="Repeat in English">♬</button></div></div>
 <div id="status" role="status"></div><div id="choices"></div></section>
 <div id="pops" aria-hidden="true"></div><div id="curtain" aria-hidden="true"><div></div></div>
-<dialog id="panel"><small>SCHOOL LIFE</small><h2></h2><div id="medals" hidden></div><p></p><button class="go" id="resume"></button><button id="back">Chapter map</button></dialog>
+<dialog id="panel"><small id="panel-unit">School Life</small><h2></h2><div id="medals" hidden></div><p></p><button class="go" id="resume"></button><button id="back">Chapter map</button></dialog>
 <dialog id="confirm"><h2>Reset progress?</h2><p>This clears the stars, medals, karts and hats on this device.</p><button class="go" id="keep">Keep it</button><button id="clear">Reset</button></dialog>
 <script type="module" src="./main.js"></script></body></html>

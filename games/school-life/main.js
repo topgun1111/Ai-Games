@@ -1,9 +1,9 @@
-import {routes,lesson,shuffle} from './lesson'
+import {createSource} from './source'
 import {createMenu} from './menu'
 import {createTeams} from './teams'
-import {save,saved} from './save'
+import {medals,save,saved} from './save'
 import {flat} from './flat'
-import {BOSS_LEAD,CHAPTERS,HATS,KARTS,PACES,LANE,LANES,bossDeck,chapterStars,dayOrder,hazard,answerStars,buildRide,hop,makePuzzle,medal,move,multiplier,nearest,newPlayer,pickMissions,puzzleView,quickStars,requeue,rideType,stepRide} from './rules'
+import {BOSS_LEAD,DAYS,HATS,KARTS,PACES,LANE,LANES,bossDeck,chapterStars,dayOrder,hazard,answerStars,buildRide,hop,makePuzzle,medal,mix,move,multiplier,nearest,newPlayer,pickMissions,puzzleView,quickStars,requeue,rideType,stepRide} from './rules'
 import * as audio from './audio'
 import {SoundEngine} from '../../bank/voice.js'
 const $=id=>document.getElementById(id)
@@ -38,7 +38,6 @@ $('quality').onclick=()=>{
 const voice=new SoundEngine({onspeak:on=>audio.duck(on)})
 const speak=s=>{if(audio.audible())void voice.say(s)}
 const applaud=()=>{if(audio.audible())void voice.cheer()}
-setTimeout(()=>voice.prepare(['g2u1','school-life']),800)
 $('audio').onclick=()=>{
  audio.unlock()
  const m=audio.cycle(),b=$('audio')
@@ -51,7 +50,17 @@ $('full').onclick=async()=>{try{await(document.fullscreenElement?document.exitFu
 // ---- Menü ----
 for(const [k,p] of Object.entries(PACES))$('pace').add(new Option(p.name,k))
 $('pace').value=calm?'quiz':'fast'
-const menu=createMenu({pick:(r,t)=>t?startTeams(r):start(r),look:dress,play:n=>{audio.unlock();play(n)}})
+const menu=createMenu({source:()=>source,pick:(r,t)=>t?startTeams(r):start(r),look:dress,play:n=>{audio.unlock();play(n)}})
+// Ünite değişince harita, başlıklar ve sesler yenilenir. İlk çağrı source atanmadan önce de gelebilir.
+let source={course:{chapters:[]},key:'2-1',grade:2,unit:1,name:'School Life',units:[],loading:true}
+function badge(){const b=document.createElement('b');b.textContent='•';$('badge').replaceChildren('GRADE '+source.grade+' ',b,source.unit?' UNIT '+source.unit:' ALL UNITS')}
+let heard=''
+function unitChanged(){
+ if(mode==='home')badge()
+ $('unit-name').textContent=$('panel-unit').textContent=source.name
+ menu.refresh()
+ if(!source.loading&&heard!==source.key+source.units.length){heard=source.key+source.units.length;voice.prepare(source.units)}
+}
 let curtain=0
 /** Bölüm değişimi: perde kapanırken yeni sahne kurulur. */
 function travel(id,title){
@@ -64,7 +73,7 @@ function travel(id,title){
 
 // ---- Oyun durumu ----
 let mode='home',deck=[],index=0,total=0,done=0,stars=0,first=0,tries=0,focus=1,elapsed=0,asked=0
-let route=0,pace='fast',streak=0,bestStreak=0,nitro=0,rides=0,ride=null,chain=0,chainTime=0,nudge=0,last=false
+let course=source.course,route=0,pace='fast',streak=0,bestStreak=0,nitro=0,rides=0,ride=null,chain=0,chainTime=0,nudge=0,last=false
 let missions=[],stats={},missed=[],boss=null,passengers=0
 const best={} // Yalnız bu oturumda tutulur; öğrenci verisi kaydedilmez.
 let p=newPlayer()
@@ -120,7 +129,7 @@ function count(stat,n=1,top=false){
 function question(){
  const card=deck[index]
  // Büyük turda konu değişince dünya da değişir.
- if(!route&&!card.again&&!card.boss){const c=CHAPTERS.find(c=>routes[c.route]===card.topic);if(c&&c.theme!==theme)travel(c.theme,c.name)}
+ if(!route&&!card.again&&!card.boss){const c=course.chapters.find(c=>c.theme===card.theme);if(c&&c.theme!==theme)travel(c.theme,c.name)}
  mode='ask';elapsed=asked=0;tries=0;focus=1;ride=null;state.items=[];p.turbo=false;p.target=0;p.stun=p.boost=0
  state.gates=drives()?{z:index?62:44,open:[false,false,false],shut:[false,false,false]}:null
  state.guest=theme==='forest'&&drives()&&!card.again&&!card.boss?{kind:index%3,x:index%2?-4.6:4.6,y:0,z:state.gates.z-1.5,size:1,fly:-1}:null
@@ -140,15 +149,17 @@ function question(){
  })
  speak(card.voice)
 }
+/** Cümle bulmacasının çeldiricileri yalnız bu ünitenin cümlelerinden gelir. */
+const spare=()=>mix(deck).filter(c=>c.kind==='sentence').flatMap(c=>/[çğıöşü]/i.test(c.say)?[]:c.say.split(' '))
 function start(r){
  audio.unlock();play('click');team=false
- route=r;pace=$('pace').value;deck=lesson(route);total=deck.length
+ route=r;pace=$('pace').value;course=source.course;deck=course.cards(route);if(!deck.length)return;total=deck.length
  index=stars=first=done=streak=bestStreak=nitro=rides=chain=0;last=false;stats={};missed=[];boss=state.boss=state.duel=state.sign=null;passengers=0;state.aboard=[]
- missions=drives()?pickMissions(total,Math.random,routes[route]!=='Celebrations'):[]
+ missions=drives()?pickMissions(total,Math.random,deck.some(c=>makePuzzle(c,spare()))):[]
  p=newPlayer();state.angle=0;state.x=0
  menu.hide();$('teams').hidden=true;$('game').hidden=$('pause').hidden=false;$('game').classList.toggle('quiz',!drives())
  document.activeElement?.blur();$('pops').textContent=''
- const ch=CHAPTERS.find(c=>c.route===(route||1));travel(ch.theme,ch.name)
+ const ch=course.chapters.find(c=>c.route===route)||course.chapters[0];travel(ch.theme,ch.name)
  if(missions.length)setTimeout(()=>mode==='ask'&&pop('Mission: '+missions[0].text,'mission'),1300)
  question()
 }
@@ -197,9 +208,8 @@ function begin(){
  let type=last?'rush':boss?'mix':rideType(rides),puzzle=null
  if(turbo)type='mix'
  if(type==='puzzle'){
-  // Çeldirici kelimeler yalnız bu ünitenin cümlelerinden gelir.
-  if(card.topic==='Days'&&Math.random()<.6)puzzle=dayOrder()
-  else puzzle=makePuzzle(card,shuffle(deck).filter(c=>c.topic==='Let’s talk').flatMap(c=>/[çğıöşü]/i.test(c.say)?[]:c.say.split(' ')))
+  if(course.week&&DAYS.includes(card.say)&&Math.random()<.6)puzzle=dayOrder()
+  else puzzle=makePuzzle(card,spare())
   if(!puzzle)type='mix'
  }
  rides++;slips.clear()
@@ -208,14 +218,14 @@ function begin(){
  if(puzzle)base=PACES[pace].speed
  ride=buildRide(type,{speed:base,pace,lane,puzzle,theme,boxes:!puzzle&&!boss&&rides>1&&Math.random()<.5,rows:boss&&!last?4:undefined})
  if(boss){boss.drop=!last;if(last){boss.passing=true;pop(boss.lead<=0?'Now! Pass Rocky!':'Photo finish!','turbo')}}
- if(theme==='school'&&card.topic==='Places')state.sign={text:card.say,z:36}
+ if(theme==='school'&&card.kind==='word'&&card.say.length<25)state.sign={text:card.say,z:36}
  state.items=ride.items;mode='ride';elapsed=0;chain=0
  $('choices').className=puzzle&&puzzle.mode!=='letters'?'drive words':'drive';$('listen').hidden=true;$('question').className=puzzle?'puzzle':''
  buttons.forEach(b=>{b.className='';b.disabled=false})
  if(puzzle){$('topic').textContent=({letters:'Spell the word!',words:'Build the sentence!',order:'Put the days in order!'})[puzzle.mode];spell()}
  else{
   $('topic').textContent=boss?(last?'Pass Rocky!':'Rocky is dropping things!'):last?'Last lap • star rain!':type==='rush'?'Star rain!':type==='jump'?'Jump!':card.topic
-  $('prompt').textContent=card.q+(card.topic==='Let’s talk'&&card.say===card.answer?'  →  ':'  =  ')+card.answer
+  $('prompt').textContent=card.q+(card.reply?'  →  ':'  =  ')+card.answer
  }
  $('status').textContent=puzzle?'Drive into the missing '+(({letters:'letter',words:'word',order:'day'})[puzzle.mode]):rides<4||type==='jump'?'◀ ▶ change lane  •  tap your lane to jump':''
  shown='';labels();hud()
@@ -329,12 +339,13 @@ const race=createTeams($('teams'),{play,pop,win(r,name){
  },2200)
 }})
 function startTeams(r){
+ course=source.course;const cards=course.cards(r,20);if(!cards.length)return
  audio.unlock();route=r;team=true;pace='fast';p=newPlayer()
  Object.assign(state,{items:[],gates:null,boss:null,guest:null,aboard:[],sign:null,angle:0,day:0});boss=null
  menu.hide();$('game').hidden=true;$('teams').hidden=$('pause').hidden=false;$('pops').textContent=''
  $('badge').textContent='2 TEAMS'
- const ch=CHAPTERS.find(c=>c.route===(r||1));travel(ch.theme,ch.name)
- race.start(r,Number($('goal').value));mode='teams'
+ const ch=course.chapters.find(c=>c.route===r)||course.chapters[0];travel(ch.theme,ch.name)
+ race.start(cards,Number($('goal').value));mode='teams'
 }
 
 function silence(){voice.stop();audio.setMood(0);audio.engine(0,0)}
@@ -342,12 +353,12 @@ function finish(){
  mode='done';silence();play('finish');applaud()
  Object.assign(state,{items:[],gates:null,boss:null,guest:null,sign:null});p.turbo=false;p.v=0
  stars+=passengers*2
- const s=saved(),before=s.total,total2=before+stars,chapter=CHAPTERS.findIndex(c=>c.route===route),got=chapterStars(first,total)
- const chapters=s.chapters.slice(),next=chapter>=0&&!chapters[chapter]&&!s.open&&CHAPTERS[chapter+1]
- if(chapter>=0)chapters[chapter]=Math.max(chapters[chapter],got)
- save({total:total2,chapters})
- const key=route+pace,old=best[key]||0,m=medal(first,total);best[key]=Math.max(old,stars)
- panel.querySelector('h2').textContent=chapter>=0?CHAPTERS[chapter].name+' complete!':'Tour complete!'
+ const s=saved(),before=s.total,total2=before+stars,list=course.chapters,chapter=list.findIndex(c=>c.route===route),got=chapterStars(first,total)
+ const chapters=medals(source.key).slice(),slot=list[chapter]?.slot,next=chapter>=0&&!chapters[slot]&&!s.open&&list[chapter+1]
+ if(chapter>=0)chapters[slot]=Math.max(chapters[slot],got)
+ save({total:total2,units:{...s.units,[source.key]:chapters}})
+ const key=source.key+route+pace,old=best[key]||0,m=medal(first,total);best[key]=Math.max(old,stars)
+ panel.querySelector('h2').textContent=chapter>=0?list[chapter].name+' complete!':'Tour complete!'
  $('medals').hidden=false;$('medals').innerHTML=[1,2,3].map(k=>'<i class="'+(k<=got?'on':'')+'">★</i>').join('')
  const lines=[({gold:'Gold medal!',silver:'Silver medal!',bronze:'Bronze medal!'})[m]+'  •  +'+stars+' ★'+(old&&stars>old?' • new best!':''),first+' / '+total+' correct on the first try','Longest streak: '+bestStreak]
  if(passengers)lines.push('Passengers: '+passengers+' (+'+passengers*2+' ★)')
@@ -362,7 +373,7 @@ function finish(){
 function pause(){
  if(mode==='home'||mode==='done'||panel.open)return
  silence();$('medals').hidden=true;panel.querySelector('h2').textContent='Paused'
- panel.querySelector('p').textContent=mode==='teams'?'2 teams • '+routes[route]:[routes[route]+' • '+done+' / '+total,...missions.map(x=>(x.done?'✔ ':'○ ')+x.text)].join('\n')
+ panel.querySelector('p').textContent=mode==='teams'?'2 teams • '+course.topic(route):[course.topic(route)+' • '+done+' / '+total,...missions.map(x=>(x.done?'✔ ':'○ ')+x.text)].join('\n')
  $('resume').textContent='Resume';panel.showModal()
 }
 $('pause').onclick=pause
@@ -370,7 +381,7 @@ $('resume').onclick=()=>{panel.close();if(mode==='done')team?startTeams(route):s
 panel.oncancel=e=>{e.preventDefault();if(mode!=='done')panel.close()}
 $('back').onclick=()=>{
  panel.close();silence();race.stop();mode='home';$('game').hidden=$('teams').hidden=$('pause').hidden=true;menu.map(team)
- $('badge').innerHTML='GRADE 2 <b>•</b> UNIT 1'
+ badge()
  state.angle=Math.PI-.28;Object.assign(state,{items:[],gates:null,boss:null,duel:null,guest:null,aboard:[],sign:null,day:0});boss=null;total=0;p=newPlayer();document.body.style.setProperty('--p',0)
  if(team){team=false;dress()}
 }
@@ -418,6 +429,9 @@ addEventListener('keydown',e=>{
  }
  if(e.key==='Enter'&&!e.target.closest('button'))select(focus)
 })
+
+source=createSource(()=>unitChanged())
+unitChanged()
 
 // ---- Ana döngü ----
 let before=performance.now(),idle=0

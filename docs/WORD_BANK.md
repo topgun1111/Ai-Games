@@ -81,7 +81,7 @@ Yazı tipi: Andika (SIL International), OFL 1.1, `bank/fonts/OFL.txt`.
 
 ## Sırada
 - `games/match` bankayı, ünite seçicisini, sesleri ve resimleri kullanan ilk oyundur; yeni oyun için örnek alınabilir.
-- School Life kendi listesini kullanıyor (oyun 2. sınıf 1. ünite için kurulu). Yeni oyunlar bankayı ve ortak ünite seçicisini kullanır.
+- `games/school-life` de bankayı ve ünite seçicisini kullanır (AG-023). Onaylı ünite yoksa kendi 2. sınıf 1. ünite listesiyle açılır. Cümleyi cevabıyla eşleştirme kuralları: `games/school-life/course.ts`.
 - Kayak oyunu öğretmenin isteğiyle şimdilik kaldırıldı (AG-018). Geri getirmek için: `git checkout 539f05e -- games/ski public/games/ski tests/ski.test.ts tests/browser/ski.spec.ts scripts/package-ski.mjs` ve `vite.config.ts` girişi.
 - Ünite adlarını `units.php` yerine bankadan okutmak (öğretmen isterse).
 - MEB 4. sınıfı Maarif'e geçirince yeni 4. sınıf dosyası.
