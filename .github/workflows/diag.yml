@@ -10,4 +10,4 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: '24', cache: npm}
       - run: npm ci && npx vite build && node scripts/copy-php.mjs && npx playwright install --with-deps chromium
-      - run: DEBUG=pw:browser npx playwright test tests/browser/match.spec.ts --trace off 2>&1 | grep -v "Get:" | tail -120
+      - run: npx playwright test tests/browser/match.spec.ts --repeat-each=2
