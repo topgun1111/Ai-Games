@@ -35,9 +35,9 @@ python scripts/voices/record.py /calisma 0/2 & python scripts/voices/record.py /
 python scripts/voices/crowd.py /calisma/cheer.flac
 python scripts/voices/pack.py /calisma
 ```
-Model tek söylenen sözcüğün başına ve sonuna fazladan kısa bir ünlü kattığı için metin iki kısa cümlenin arasında söyletilir ve duraklamalardan kesilir (`synth`). Amerikan sesleri İngiliz telaffuzuyla "short" ile "shot" gibi sözcükleri karıştırdığı için kullanılmadı.
+Model tek söylenen sözcüğün başına ve sonuna fazladan kısa bir ünlü kattığı için metin iki kısa cümlenin arasında söyletilir, öndeki duraklama uzatılır ve sözcük sessizlikten kesilir (`synth`). Amerikan sesleri İngiliz telaffuzuyla "short" ile "shot" gibi sözcükleri karıştırdığı için kullanılmadı.
 
-Her kayıt konuşma tanıma ile dinlenip metinle karşılaştırılır; yanlışsa başka hız ve sesle yeniden denenir. Özel adların ve sözlüğün yanlış okuduğu sözcüklerin okunuşu `voicekit.py` içindeki `SAY` tablosundadır.
+Her kayıt konuşma tanıma ile dinlenip metinle karşılaştırılır; yanlışsa başka hız ve sesle yeniden denenir. Tanıyıcı eksik sesleri kendi tamamladığı için ilk yumuşak ses (s, f, h...) ve sondaki "s" ayrıca ölçülür. Yine de hiçbir kayıt insan kulağıyla tek tek denetlenmedi; yanlış duyulan sözcüğü öğretmen bildirince `SAY` tablosuna okunuşu eklenip o kayıt yenilenir. Özel adların ve sözlüğün yanlış okuduğu sözcüklerin okunuşu `voicekit.py` içindeki `SAY` tablosundadır.
 
 ## Kaynak ve lisans
 Sesler gerçek bir kişinin kaydı değildir: Kokoro-82M (hexgrad, Apache-2.0) ses modeliyle üretildi. Telaffuz sözlüğü misaki (MIT/Apache-2.0), İngiliz İngilizcesi. Tezahürat aynı modelin seslerinden, alkış koddan üretildi. Efektler tarayıcıda üretilir.

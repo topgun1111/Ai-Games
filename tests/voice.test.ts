@@ -7,7 +7,7 @@ const dir='bank/voices/',index=JSON.parse(readFileSync(dir+'index.json','utf8'))
 class FakeContext {
   state='running';currentTime=0;destination={};played:number[]=[];decoded:number[]=[];
   resume(){return Promise.resolve();}
-  decodeAudioData(b:ArrayBuffer){this.decoded.push(b.byteLength);return Promise.resolve({duration:.01,size:b.byteLength});}
+  decodeAudioData(b:ArrayBuffer,ok:(x:unknown)=>void){this.decoded.push(b.byteLength);const a={duration:.01,size:b.byteLength};ok(a);return Promise.resolve(a);}
   createGain(){return {gain:{value:1,setValueAtTime(){},exponentialRampToValueAtTime(){}},connect:(x:unknown)=>x};}
   createOscillator(){return {frequency:{value:0},type:'',connect:(x:unknown)=>x,start(){},stop(){}};}
   createBufferSource(){const c=this,s={buffer:null as null|{size:number},onended:()=>{},connect:(x:unknown)=>x,start(){c.played.push(s.buffer!.size);setTimeout(()=>s.onended(),5);},stop(){s.onended();}};return s;}

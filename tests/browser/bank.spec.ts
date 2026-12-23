@@ -49,6 +49,13 @@ test('Word bank • set password, approve, edit, add, delete and restore',async(
  await teacher.locator('[data-act="approve"]').click()
  await expect(teacher.locator('[data-act="approve"]')).toHaveText('Onaylı ✓')
 
+ // Listen: the recorded voice plays, not the device voice.
+ const pack=page.waitForResponse(r=>/voices\/g\du1-\w+\.mp3/.test(r.url()))
+ await teacher.locator('.hear').click()
+ expect((await pack).status()).toBe(200)
+ await page.waitForTimeout(1200)
+ await expect(page.locator('#toast-text')).not.toContainText('cihazın sesiyle')
+
  // Edit a word.
  await teacher.locator('[data-act="edit"]').click()
  await expect(page.locator('#f-en')).toHaveValue('teacher')
