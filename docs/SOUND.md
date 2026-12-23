@@ -43,3 +43,6 @@ Her kayıt konuşma tanıma ile dinlenip metinle karşılaştırılır; yanlış
 Sesler gerçek bir kişinin kaydı değildir: Kokoro-82M (hexgrad, Apache-2.0) ses modeliyle üretildi. Telaffuz sözlüğü misaki (MIT/Apache-2.0), Amerikan İngilizcesi. Yazım bankadaki gibi (İngiliz) kalır. Tezahürat aynı modelin seslerinden, alkış koddan üretildi. Efektler tarayıcıda üretilir.
 - `prepare([ünite])` o ünitenin dosyasını indirir ve ortak kelimeleri de o dosyadan çalar. Dosya inmeden dokunulursa yalnız o kelimenin parçası istenir (HTTP Range); sunucu parça göndermiyorsa bütün dosya beklenir.
 - 2 saniyeden uzun sessizlikten sonra konuşmadan önce 0,25 sn duyulmayacak kadar kısık hışırtı çalınır: uyuyan hoparlör ya da Bluetooth kısa kelimenin başını yutmasın.
+
+## Ses yüksekliği (2026-12-24)
+Kayıtlar yaklaşık -22 LUFS'tur ve telefonda kısık kalıyordu. `bank/voice.js` içindeki `loud()` çalarken sıkıştırıp yükseltir: yaklaşık -14 LUFS, tepe -1 dBFS. Dosyalar değişmedi; bütün oyunlar ve panel aynı yüksekliği alır. Kendi karıştırıcısı olan oyun `output` ile çıkışı verir (örnek: `games/wheel/audio.ts`).

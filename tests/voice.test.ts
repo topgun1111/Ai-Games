@@ -17,6 +17,17 @@ const setup=(fail=false)=>{
   const get=(async(u:string)=>{asked.push(u);if(fail)throw Error('offline');const f=dir+u.replace('v/','');return new Response(existsSync(f)?readFileSync(f):null,{status:existsSync(f)?200:404});}) as unknown as typeof fetch;
   return {ctx,asked,spoke,sound:new SoundEngine({base:'v',fetch:get,context:()=>ctx as unknown as AudioContext,onspeak:on=>spoke.push(on)})};
 };
+describe('loudness',()=>{
+  it('raises the quiet recordings through one compressor and limiter into the given output',async()=>{
+    const made:string[]=[],param=()=>({value:0}),out={name:'out'},ends:unknown[]=[];
+    const node=(kind:string)=>{made.push(kind);const n={gain:param(),threshold:param(),knee:param(),ratio:param(),attack:param(),release:param(),connect:(x:unknown)=>{if(x===out)ends.push(kind);return x;}};return n;};
+    const ctx=Object.assign(new FakeContext(),{createDynamicsCompressor:()=>node('compressor'),createGain:()=>node('gain')});
+    const get=(async(u:string)=>new Response(readFileSync(dir+u.replace('v/','')))) as unknown as typeof fetch;
+    const s=new SoundEngine({base:'v',fetch:get,context:()=>ctx as unknown as AudioContext,output:()=>out as unknown as AudioNode});
+    expect(await s.say('teacher')).toBe('recorded');expect(await s.say('teacher')).toBe('recorded');
+    expect(made.filter(x=>x==='compressor')).toHaveLength(2);expect(ends).toEqual(['gain']);
+  });
+});
 describe('recordings',()=>{
   const seeds=readdirSync('bank/seed').map(f=>JSON.parse(readFileSync('bank/seed/'+f,'utf8')));
   it('exist for every word, sentence and reply of the starter bank',()=>{
