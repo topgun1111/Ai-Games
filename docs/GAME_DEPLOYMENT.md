@@ -11,9 +11,14 @@ No change to live domain routing. Physical device testing and activation of the 
 
 The clients always open the release's `index.html`. When a root `index.php` exists, the build therefore writes an `index.html` that redirects to `index.php` and keeps the engine demo as `engine-lab.html`.
 
-## Front page: grades and units
-`index.php` shows the grades, and `index.php?sinif=2` shows that grade's units with their games. Grades and optional unit names live in `units.php`; only the teacher supplies unit names. A game appears under a unit when its `games/<name>/game.json` (in this repo: `public/games/<name>/game.json`) lists it:
+## Front page: grades, units, games
+`index.php` shows the grades, `index.php?sinif=2` that grade's units, and `index.php?sinif=2&unite=1` the unit's games with preview pictures. Grades and unit names come from the word bank (`bank/`), so a name changed in the dashboard changes here too. A game appears under a unit when its `games/<name>/game.json` lists it:
 
-    { "title": "...", "description": "...", "units": [ { "grade": 2, "unit": 1 } ] }
+    { "title": "...", "description": "...", "picker": true, "units": [ { "grade": 2, "unit": 1 } ] }
 
-A game may list several units. A game without `units` is shown under "Deneme oyunları". `node --test scripts/games-index.test.mjs` checks the page with real PHP.
+- Preview: `games/<name>/preview.webp` (or `.png`, `.jpg`), 1280x720, a real picture of the game without buttons at the edges. Without it the unit's picture is shown.
+- Unit pictures: `home/units/g<grade>u<unit>.webp`, written by `scripts/art/unit_pictures.py`. A unit without one shows only its number.
+- A game without `units` is shown on the first page under "Deneme oyunları".
+- The browser's forced dark mode (Vivaldi) turns dark text white, so notebook cover colours must be dark enough for white text.
+
+`node --test scripts/games-index.test.mjs` and `tests/browser/home.spec.ts` check the page with real PHP.

@@ -1,12 +1,12 @@
-// index.php'yi gerçek PHP ile, geçici bir örnek sitede dener.
+// index.php'yi gerçek PHP ile, geçici bir örnek sitede dener: sınıf -> ünite -> oyunlar.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { copyFile, mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-test('front page groups games by grade and unit', async () => {
+test('front page goes from grades to units to games with previews', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'games-index-'));
   const game = async (name, meta, index = 'index.html') => {
     await mkdir(join(dir, 'games', name), { recursive: true });
@@ -14,52 +14,80 @@ test('front page groups games by grade and unit', async () => {
     if (meta !== undefined) await writeFile(join(dir, 'games', name, 'game.json'), typeof meta === 'string' ? meta : JSON.stringify(meta));
   };
   await copyFile('index.php', join(dir, 'index.php'));
-  await writeFile(join(dir, 'units.php'), "<?php return [2 => [1 => 'Test <b>&</b> Ünite', 3 => ''], 3 => [], 5 => [], 6 => []];");
+  await mkdir(join(dir, 'bank'));
+  await copyFile('bank/lib.php', join(dir, 'bank', 'lib.php'));
+  await cp('bank/seed', join(dir, 'bank', 'seed'), { recursive: true });
+  await cp('home', join(dir, 'home'), { recursive: true });
+  // Öğretmen panelde bir ünitenin adını değiştirdi, bir de yeni ünite ekledi.
+  const bank = join(dir, 'data', 'word-bank');
+  await mkdir(bank, { recursive: true });
+  await writeFile(join(bank, 'changes.json'), JSON.stringify({ schema: 1, rev: 1, items: {}, units: {
+    '2-1': { grade: 2, unit: 1, name: 'Test <b>&</b> Unit', nameTr: 'Deneme Ünitesi' },
+    '2-9': { grade: 2, unit: 9, name: 'Empty Unit', nameTr: 'Boş' },
+  } }));
   await game('two', { title: 'İki Yer', units: [{ grade: 2, unit: 1 }, { grade: 4, unit: 5 }, { grade: 2, unit: 1 }] });
+  await writeFile(join(dir, 'games', 'two', 'preview.webp'), 'x');
   await game('evil', { title: '<script>alert(1)</script>Kötü "ad"', units: [{ grade: 2, unit: 2 }, { grade: '2', unit: -1 }, 7] });
   await game('demo-game', { title: 'Deneme', status: 'demo' }, 'index.php');
   await game('broken', 'json değil');
   await game('picks', { title: 'Seçmeli', picker: true, units: [{ grade: 4, unit: 5 }] });
+  await game('far', { title: 'Uzak', units: [{ grade: 7, unit: 3 }] });
   await game('no-index', { title: 'Görünmez' }, null);
   await game('bad name', { title: 'Görünmez' });
   await mkdir(join(dir, 'outside')); await writeFile(join(dir, 'outside', 'index.html'), 'x');
   await symlink(join(dir, 'outside'), join(dir, 'games', 'linked'));
 
-  await mkdir(join(dir, 'games', 'school-life'));
-  for (const file of ['index.html', 'game.json']) {
-    await copyFile(join('games', 'school-life', file), join(dir, 'games', 'school-life', file));
-  }
-
   const port = 20000 + Math.floor(Math.random() * 20000);
-  const php = spawn('php', ['-d', 'display_errors=1', '-d', 'error_reporting=-1', '-S', `127.0.0.1:${port}`, '-t', dir], { stdio: 'ignore' });
-  const get = async (q = '') => { const r = await fetch(`http://127.0.0.1:${port}/index.php${q}`); return { code: r.status, body: await r.text() }; };
+  const php = spawn('php', ['-d', 'display_errors=1', '-d', 'error_reporting=-1', '-S', `127.0.0.1:${port}`, '-t', dir], { stdio: 'ignore', env: { ...process.env, WORD_BANK_DIR: '' } });
+  const get = async (q = '') => {
+    const r = await fetch(`http://127.0.0.1:${port}/index.php${q}`), body = await r.text();
+    assert.ok(!/Warning|Notice|Fatal|Deprecated/.test(body), q);
+    return { code: r.status, body };
+  };
   try {
-    for (let i = 0; ; i++) { try { await get(); break; } catch (e) { if (i > 50) throw e; await new Promise(r => setTimeout(r, 100)); } }
-    const home = await get();
-    for (const g of [2, 3, 4]) assert.ok(home.body.includes(`href="?sinif=${g}"`), `grade ${g}`);
-    assert.match(home.body, /2\. Sınıf<\/strong><span>3 oyun/);
-    assert.match(home.body, /6\. Sınıf<\/strong><span>Yakında/);
-    assert.ok(home.body.includes('games/demo-game/') && home.body.includes('games/broken/'));
-    assert.ok(!home.body.includes('games/two/') && !home.body.includes('Görünmez') && !home.body.includes('linked'));
+    for (let i = 0; ; i++) { try { await fetch(`http://127.0.0.1:${port}/`); break; } catch (e) { if (i > 50) throw e; await new Promise(r => setTimeout(r, 100)); } }
 
-    const grade2 = home.body.split('data-grade="2"')[1].split('data-grade="3"')[0];
-    assert.ok(grade2.includes('href="games/school-life/?grade=2"') && grade2.includes('Schoolyard Express'));
-    assert.ok(grade2.includes('Ünite seçmeli'));
-    // Kelime bankasından okuyan oyun 1-5. sınıfların hepsinde, seçilen üniteyle açılır.
-    assert.equal(home.body.split('games/school-life/').length, 6);
-    assert.ok((await get('?sinif=5')).body.includes('href="games/school-life/?grade=5&amp;unit=8"'));
-    assert.ok(!(await get('?sinif=6')).body.includes('games/school-life/'));
-    const two = await get('?sinif=2');
-    assert.equal(two.body.split('games/school-life/').length, 7);
-    assert.ok(two.body.split('Ünite 2')[0].includes('href="games/school-life/?grade=2&amp;unit=1"'));
-    assert.equal(two.body.match(/games\/two\//g).length, 1);
-    assert.ok(two.body.includes('Ünite 1: Test &amp; Ünite'));
-    assert.ok(two.body.indexOf('Ünite 1') < two.body.indexOf('Ünite 2') && two.body.indexOf('Ünite 2') < two.body.indexOf('Ünite 3'));
-    assert.ok(!two.body.includes('<script') && !two.body.includes('demo-game'));
-    assert.ok((await get('?sinif=4')).body.includes('Ünite 5'));
-    assert.ok((await get('?sinif=4')).body.includes('href="games/picks/?grade=4&amp;unit=5"'));
-  assert.ok((await get('?sinif=6')).body.includes('yakında'));
-    for (const q of ['?sinif=9', '?sinif=x', '?sinif[]=2', '?sinif=']) assert.equal((await get(q)).code, 404, q);
-    for (const p of [home, two]) assert.ok(!/Warning|Notice|Fatal|Deprecated/.test(p.body));
+    // Ana sayfa: yalnız sınıflar (ve üniteye bağlanmamış denemeler).
+    const home = (await get()).body;
+    for (const g of [1, 2, 3, 4, 5, 7]) assert.ok(home.includes(`href="?sinif=${g}"`), `grade ${g}`);
+    assert.match(home, /2\. Sınıf<\/strong><span>7 ünite, 2 oyun/);
+    assert.match(home, /3\. Sınıf<\/strong><span>6 ünite, yakında/);
+    assert.ok(home.includes('games/demo-game/') && home.includes('games/broken/'));
+    assert.ok(!home.includes('games/two/') && !home.includes('Görünmez') && !home.includes('linked'));
+
+    // Sınıf: adlarıyla üniteler, oyun yok.
+    const grade2 = (await get('?sinif=2')).body;
+    assert.ok(grade2.includes('Test &amp; Unit') && grade2.includes('Deneme Ünitesi') && grade2.includes('Classroom Life'));
+    assert.ok(grade2.includes('href="?sinif=2&amp;unite=1"') && grade2.indexOf('unite=1"') < grade2.indexOf('unite=2"'));
+    assert.ok(!grade2.includes('unite=9') && /Empty Unit[\s\S]*Yakında/.test(grade2));
+    assert.ok(!grade2.includes('href="games/') && grade2.includes('home/units/g2u1.webp'));
+    // Bankada olmayan sınıfın oyunu da bulunur.
+    assert.ok((await get('?sinif=7')).body.includes('Ünite 3'));
+    assert.ok((await get('?sinif=7&unite=3')).body.includes('games/far/'));
+
+    // Ünite: oyunlar, önizleme resmi; resmi olmayan oyunda ünitenin resmi.
+    const unit = (await get('?sinif=2&unite=1')).body;
+    assert.equal(unit.match(/href="games\/two\/"/g).length, 1);
+    assert.match(unit, /src="games\/two\/preview\.webp\?v=\d+"/);
+    assert.ok(unit.includes('href="?sinif=2"') && !unit.includes('games/evil/'));
+    const evil = (await get('?sinif=2&unite=2')).body;
+    assert.ok(evil.includes('games/evil/') && !evil.includes('<script') && evil.includes('home/units/g2u2.webp'));
+    assert.ok((await get('?sinif=4&unite=5')).body.includes('href="games/picks/?grade=4&amp;unit=5"'));
+    assert.equal((await get('?sinif=2&unite=9')).code, 200);
+
+    for (const q of ['?sinif=99', '?sinif=x', '?sinif[]=2', '?sinif=', '?sinif=2&unite=77', '?sinif=2&unite[]=1', '?unite=1']) assert.equal((await get(q)).code, 404, q);
+
+    // Bozuk kayıt dosyası ya da eksik banka sayfayı kapatmaz.
+    await writeFile(join(bank, 'changes.json'), 'bozuk');
+    assert.ok((await get('?sinif=2')).body.includes('School Life'));
+    await rm(join(dir, 'bank'), { recursive: true });
+    assert.ok((await get('?sinif=2&unite=1')).body.includes('games/two/'));
   } finally { php.kill(); await rm(dir, { recursive: true, force: true }); }
+});
+
+test('every game has a preview picture for the front page', async () => {
+  for (const name of ['match', 'school-life']) {
+    const head = (await readFile(join('games', name, 'preview.webp'))).subarray(0, 12).toString('latin1');
+    assert.ok(head.startsWith('RIFF') && head.endsWith('WEBP'), name);
+  }
 });

@@ -114,7 +114,7 @@ test('Match • graphics quality: low uses the small pictures, the choice is rem
 test('Match • a unit without approved words says so; the front page opens the chosen unit',async({page})=>{
  await page.goto(root+'games/match/?grade=5&unit=3')
  await expect(page.locator('#note')).toContainText('Grade 5, Unit 3 has no approved words yet')
- await page.goto(root+'?sinif=2')
+ await page.goto(root+'?sinif=2&unite=2')
  await page.locator('a[href="games/match/?grade=2&unit=2"]').click()
  await expect(page.locator('#units select').nth(1)).toHaveValue('2')
 })

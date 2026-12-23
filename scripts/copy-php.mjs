@@ -21,10 +21,15 @@ if (copied.includes('index.php')) {
 }
 console.log('PHP dosyaları dist/ içine kopyalandı: ' + (copied.join(', ') || '(yok)'));
 
-// Her oyunun ana sayfa bilgisi (game.json); yalnız derlenen oyunlar için.
+// Her oyunun ana sayfa bilgisi (game.json) ve önizleme resmi; yalnız derlenen oyunlar için.
 for (const name of await readdir('games')) {
-  await copyFile(join('games', name, 'game.json'), join('dist', 'games', name, 'game.json')).catch(e => { if (e.code !== 'ENOENT') throw e; });
+  for (const file of ['game.json', 'preview.webp', 'preview.png', 'preview.jpg']) {
+    await copyFile(join('games', name, file), join('dist', 'games', name, file)).catch(e => { if (e.code !== 'ENOENT') throw e; });
+  }
 }
+
+// Ana sayfanın yazı tipi ve ünite resimleri.
+await cp('home', 'dist/home', { recursive: true });
 
 // Kelime bankası: oyunların okuduğu api.php, panel ve müfredat dosyaları.
 await cp('bank','dist/bank',{recursive:true});
