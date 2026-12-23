@@ -87,7 +87,7 @@ export class SoundEngine {
 
   /**
    * Metni okur; okuma bitince biter. Yeni bir say() öncekini susturur.
-   * voice: 'main' (kadın) ya da 'second' (erkek; soruya verilen cevaplar için).
+   * voice: 'main' (Amerikan erkek) ya da 'second' (Amerikan kadın; soruya verilen cevaplar için).
    * Dönen değer: 'recorded' kayıt, 'device' cihaz sesi, 'none' ses çıkmadı.
    * @param {string} text @param {{voice?: 'main'|'second', device?: boolean}} o
    */
@@ -144,10 +144,10 @@ export class SoundEngine {
     if (!synth || typeof SpeechSynthesisUtterance === 'undefined') return Promise.resolve('none');
     return new Promise(done => {
       const u = new SpeechSynthesisUtterance(text), all = synth.getVoices().filter(v => /^en/i.test(v.lang));
-      const rank = v => (/natural|online|neural/i.test(v.name) ? 4 : 0) + (/google/i.test(v.name) ? 2 : 0) + (/en[-_]GB/i.test(v.lang) ? 1 : 0);
+      const rank = v => (/natural|online|neural/i.test(v.name) ? 4 : 0) + (/google/i.test(v.name) ? 2 : 0) + (/en[-_]US/i.test(v.lang) ? 1 : 0);
       const best = all.sort((a, b) => rank(b) - rank(a))[0];
       if (best) u.voice = best;
-      u.lang = best?.lang ?? 'en-GB';
+      u.lang = best?.lang ?? 'en-US';
       u.rate = .85;
       u.volume = this.level.voice;
       let started = false, ended = false;

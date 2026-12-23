@@ -9,16 +9,16 @@ from num2words import num2words
 
 SR = 24000
 M = os.environ.get('VOICE_MODELS', '.') + '/'
-# Türkçe adlar ve sözlüğün yanlış okuduğu sözcükler (misaki alfabesi: A=eɪ I=aɪ Q=əʊ W=aʊ)
-SAY = {'Efe': 'ˈɛfA', 'Elif': 'ɛlˈiːf', 'Zeynep': 'zˈAnɛp', 'Bilir': 'bɪlˈɪə', 'Türkiye': 'tˈɜːkijˌA', 'Atatürk': 'ˈatətˌɜːk', 'ayran': 'ˌIɹˈan',
-       'Samsun': 'sˌamsˈuːn', 'Antalya': 'antˈaljə', 'İzmir': 'ɪzmˈɪə', 'IT': 'ˌItˈiː', 'Yuna': 'jˈuːnə', 'al-Fitr': 'ˌalfˈɪtə', 'deney': 'dɛnˈA', 'katlamak': 'kˌatlamˈak'}
+# Türkçe adlar ve sözlüğün yanlış okuduğu sözcükler (misaki alfabesi, Amerikan: A=eɪ I=aɪ O=oʊ W=aʊ)
+SAY = {'Efe': 'ˈɛfA', 'Elif': 'ɛlˈif', 'Zeynep': 'zˈAnɛp', 'Bilir': 'bɪlˈɪɹ', 'Türkiye': 'tˈɜɹkijˌA', 'Atatürk': 'ˈɑtətˌɜɹk', 'ayran': 'ˌIɹˈɑn',
+       'Samsun': 'sˌɑmsˈun', 'Antalya': 'ɑntˈɑljə', 'İzmir': 'ɪzmˈɪɹ', 'IT': 'ˌItˈi', 'Yuna': 'jˈunə', 'al-Fitr': 'ˌɑlfˈɪtəɹ', 'deney': 'dɛnˈA', 'katlamak': 'kˌɑtlɑmˈɑk'}
 DAYS = {'15 July': 'the fifteenth of July', '19 May': 'the nineteenth of May', '23 April': 'the twenty-third of April', '29 October': 'the twenty-ninth of October', '30 August': 'the thirtieth of August'}
 NAMES = {'efe', 'elif', 'zeynep', 'can', 'cans', 'yuna', 'bilir', 'türkiye', 'atatürk', 'samsun', 'antalya', 'izmir', 'ayran', 'alfitr', 'clara', 'hopkins'}
 SOUND_ALIKE = [set(s.split()) for s in ['flour flower', 'gym jim gem', 'plane plain', 'two to too', 'week weak', 'sea see', 'meat meet', 'eight ate', 'four for', 'one won',
-    'hair hare', 'son sun', 'aunt arent', 'pear pair', 'whale wale', 'tail tale', 'hi high', 'by buy bye', 'read red', 'no know', 'write right', 'bow bo', 'paw poor pour', 'seal ceil',
-    'board bored', 'mum mom', 'grey gray', 'colour color', 'kerb curb', 'tyre tire', 'pyjamas pajamas', 'yoghurt yogurt', 'theatre theater', 'cheque check', 'court caught', 'roll role', 'cent scent', 'wood would', 'hour our', 'wear where', 'cereal serial', 'quay key', 'oar or', 'bean been', 'draw drawer', 'ok okay', 'eye i aye', 'blond blonde', 'bear bare', 'chalk chock', 'door daw', 'haul hall', 'coloured colored', 'hurray hooray', 'favourite favorite', 'neighbourhood neighborhood', 'centre center', 'organise organize', 'organises organizes', 'organisation organization', 'metre meter', 'moustache mustache', 'cafe café', 'pe p', 'tv t', 'site sight', 'steel steal', 'jeans genes', 'wales whales', 'savanna savannah', 'colouring coloring', 'alright allright', 'cafe café']]
-_gb = en.G2P(trf=False, british=True, fallback=espeak.EspeakFallback(british=True))
-VOICES = {'main': 'bf_isabella', 'second': 'bm_fable', 'spare': 'bf_emma'}
+    'hair hare', 'son sun', 'aunt ant', 'pear pair', 'whale wale', 'tail tale', 'hi high', 'by buy bye', 'read red', 'no know', 'write right', 'bow bo', 'paw poor pour', 'seal ceil',
+    'board bored', 'mum mom', 'grey gray', 'colour color', 'kerb curb', 'tyre tire', 'pyjamas pajamas', 'yoghurt yogurt', 'theatre theater', 'cheque check', 'court caught', 'roll role', 'cent scent', 'wood would', 'hour our', 'wear where', 'cereal serial', 'quay key', 'oar or', 'bean been', 'draw drawer', 'ok okay', 'eye i aye', 'blond blonde', 'bear bare', 'chalk chock', 'haul hall', 'coloured colored', 'hurray hooray', 'favourite favorite', 'neighbourhood neighborhood', 'centre center', 'organise organize', 'organises organizes', 'organisation organization', 'metre meter', 'moustache mustache', 'cafe café', 'pe p', 'tv t', 'site sight', 'steel steal', 'jeans genes', 'wales whales', 'savanna savannah', 'colouring coloring', 'alright allright', 'cafe café']]
+_g2p = en.G2P(trf=False, british=False, fallback=espeak.EspeakFallback(british=False))
+VOICES = {'main': 'am_michael', 'second': 'af_heart', 'spare': 'am_fenrir'}
 
 def _timed_model():
     """
@@ -47,9 +47,9 @@ _ear = sherpa_onnx.OfflineRecognizer.from_transducer(encoder=P + 'encoder.int8.o
 def phonemes(text):
     t = text.replace('’', "'")
     for k, v in DAYS.items(): t = t.replace(k, v)
-    t = re.sub(r"\bCan(?='s\b| has\b)", '[Can](/ʤˈan/)', t)
+    t = re.sub(r"\bCan(?='s\b| has\b)", '[Can](/ʤˈɑn/)', t)
     for k, v in SAY.items(): t = re.sub(rf"(?<![\w\[/]){re.escape(k)}(?![\w\]])", f'[{k}](/{v}/)', t)
-    return _gb(t if t[-1] in '.!?' else t + '.')[0].strip()
+    return _g2p(t if t[-1] in '.!?' else t + '.')[0].strip()
 
 def speak(p, voice, speed, slow=()):
     """(ses, simge başına başlangıç anı). İlk ve son simge sessizliktir; slow: uzatılacak noktalama simgeleri."""
@@ -58,7 +58,7 @@ def speak(p, voice, speed, slow=()):
     a, d = _net.run(None, {'tokens': [[0, *ids, 0]], 'style': style.astype(np.float32).reshape(1, -1), 'speed': np.array([speed], np.float32), 'extra': extra})
     a, d = a.ravel().astype(np.float32), d.ravel(); return a, np.concatenate([[0], np.cumsum(d)]) * len(a) / d.sum()
 
-TAIL = 'ðˈats ˈɔːl.'
+TAIL = 'ðˈæts ˈɔl.'
 def silence(a, lo, hi):
     """[lo, hi] arasındaki en uzun sessizliğin (ortası, süresi). Sesler model süresinden yaklaşık 40 ms önce başlar."""
     lo, hi = max(0, int(lo)), int(hi); lv = level(a[lo:hi + 120], 120); on = lv > max(.004, np.abs(a).max() * .02)
@@ -148,7 +148,7 @@ def best(text, voice):
     top = (None, -1, '', voice)
     if len(text.split()) < 4:
         mate = 'spare' if voice == 'main' else voice
-        tries = [(voice, .85, 0), (voice, .85, 1), (voice, .8, 3), (mate, .85, 0), (mate, .8, 1), (voice, .92, 2), (mate, .8, 3), (voice, .75, 0), (voice, .75, 1), (mate, .92, 2)]
+        tries = [(voice, .85, 0), (voice, .85, 1), (voice, .8, 3), (voice, .92, 2), (voice, .75, 0), (voice, .75, 1), (voice, .7, 3), (mate, .85, 0), (mate, .8, 1), (mate, .75, 3)]
         tries = [(v, s, LEADS[i]) for v, s, i in tries]
         if voice == 'main': tries += [('second', .85, LEADS[0]), ('second', .8, LEADS[1])]
     else: tries = [(voice, .9, ''), (voice, .84, ''), (voice, .96, ''), (voice, .78, ''), (voice, .9, LEADS[1])]
