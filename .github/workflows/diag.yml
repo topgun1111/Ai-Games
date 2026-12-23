@@ -1,0 +1,13 @@
+name: diag
+on: {push: {branches: ['claude/AG-021-diagnose']}}
+permissions: {contents: read}
+jobs:
+  d:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24', cache: npm}
+      - run: npm ci && npx vite build && node scripts/copy-php.mjs && npx playwright install --with-deps chromium
+      - run: node diag.mjs
