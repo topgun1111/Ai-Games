@@ -47,6 +47,7 @@ Grand Tour bütün bölümlerden sorar ve konu değişince dünyayı değiştiri
 - Yeni bölüm eklemek: `CHAPTERS`, `bags`, `themes.js`, `flat.js` (`skins`), `menu.js` (`art`), `audio.js` (`songs`), `style.css` (gökyüzü).
 
 ## Dikkat
+- Arka planı `sky.js` canvas'a çizer; CSS arka planına geri dönülmez. Vivaldi'nin koyu modu CSS renklerini ters çeviriyor, okul koridorunun sonu siyah görünüyordu (2026-12-23, öğretmenin telefonu). Kutu ve düğme renkleri o tarayıcıda koyu kalır ama okunur.
 - Ayarlar `rules.ts` başındaki `PACES` tablosunda. Parkur kuralı değişirse test, her parkurun çarpmadan bitebildiğini doğrular.
 - İlerleme `localStorage` içinde `schoolyard-express` anahtarındadır; isim ya da öğrenci verisi yoktur. Ortak tahtada bütün sınıf aynı ilerlemeyi görür.
 - Gerçek telefon ve akıllı tahtada denenmedi.
