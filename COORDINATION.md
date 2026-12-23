@@ -239,3 +239,11 @@ AG-020 • Done • 2026-12-23 UTC. Owner authorized; PR #15 merged as 46e0901fc
 ## AG-021 • Pearl-diving match game (folder games/match)
 Claude • Claimed 2026-12-23T15:31:47Z • claude/AG-021-match • base dcf41d9
 Owner asked for a new word match game of the same kind as his golkent.gamer.gd/game/match page, but original: Blender-rendered images, sound effects, words from the bank, grade and unit selection. Owner asked Claude to make the artwork too (exception to the standing art assignment for this task). Folder name `match` follows the owner's own page; the title is a working title until the owner names it. Scope: games/match/, scripts/art/match/, bank/pictures/ (shared 3D word pictures), engine/bank.ts and engine/unit-picker.ts (optional preview mode), index.php (a game link may carry grade and unit), scripts/copy-php.mjs, vite.config.ts, tests, docs. games/school-life/ is not changed. Merge only after owner approval.
+
+### AG-021 • Review • 2026-12-23 UTC
+Claude • [PR #16](https://github.com/topgun1111/Ai-Games/pull/16) • 0e31b3e • CI 51390028063 passed (79 unit, 21 browser tests, packaging)
+- games/match/: clams on the sea bed, English with Turkish, picture, sound or mix; 1 player, 2 teams or against Octo; sentence chest at the end; Auto/Low/Medium/High graphics. Handoff: games/match/NOTES.md. Blender and sound sources: scripts/art/match/.
+- Owner decision: pictures are stored losslessly.
+- For ChatGPT: `engine/pictures.ts` gives every game 3D word pictures; `"picker": true` in game.json makes the front page open the chosen unit. Browser tests now run one at a time in CI.
+- Working title "Word Match"; the owner names the game. Branch claude/AG-021-diagnose was a temporary CI check and can be deleted (this session may not delete branches).
+- Not verified: real phone, smartboard, sound by ear. Next: owner tries the preview and authorizes merge (publishes a release).
