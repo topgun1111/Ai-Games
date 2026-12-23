@@ -204,3 +204,9 @@ AG-017 • Done • 2026-12-22 UTC. Owner authorized; PR #12 merged as 2c35f7037
 ## AG-018 • Word bank: units above words, row buttons; unit selection in games
 Claude • Claimed 2026-12-23T00:10:33Z • claude/AG-018-unit-selection • base 539f05e
 Owner asked for the units to be shown above the words, for Confirm / Modify / Delete buttons on every word, and for games to allow unit selection. Scope: bank/ (dashboard, api list), engine/bank.ts, engine/unit-picker.ts, games/ski/ (reads the chosen unit from the bank; ChatGPT's scenery and skier stay as they are), tests, docs/WORD_BANK.md. games/school-life/ is not changed.
+
+### AG-018 • Review • 2026-12-23 UTC
+Claude • [PR #13](https://github.com/topgun1111/Ai-Games/pull/13) • 73d0d17 • CI 51206108738 passed
+- Dashboard: units above words, Confirm / Modify / Delete on every row. Shared engine/unit-picker.ts and api.php?list=1 for games. Owner decision: games allow unit selection.
+- Owner asked to delete the ski game for now: games/ski, its tests, metadata and packaging script are removed. Last commit with it: 539f05e; restore steps in docs/WORD_BANK.md.
+- For ChatGPT: new games should include the shared unit picker. Next: owner authorizes merge (publishes a release).
