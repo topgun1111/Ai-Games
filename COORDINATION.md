@@ -288,3 +288,5 @@ Claude • Claimed 2026-12-23T18:54:27Z • claude/AG-025-school-life-sky • ba
 Owner's phone screenshot (Vivaldi): the far end of the school hall is black and the hall visibly appears piece by piece. Cause: the page background behind the 3D canvas is CSS and the browser inverts it. Scope: games/school-life/ (background drawn on a canvas, page head, style, notes) and its browser test. No overlap with AG-024.
 
 AG-025 • Review • 2026-12-23 UTC. [PR #20](https://github.com/topgun1111/Ai-Games/pull/20) at d0281ba, CI 51414032352 passed. Background of all five worlds is drawn by games/school-life/sky.js; reproduced and checked with forced dark mode in Chromium, not yet on the phone. Next: owner authorizes merge (publishes a release).
+
+AG-025 • Done • 2026-12-23 UTC. Owner authorized; PR #20 merged as 4f4ff3b36c0b1dbd4e7c7928212db580c8bb7a0b, CI 51415551836 passed, release game-deploy-4f4ff3b36c0b1dbd4e7c7928212db580c8bb7a0b published. Next: owner confirms the school hall on the phone (Vivaldi) and approves a unit in the bank there.
