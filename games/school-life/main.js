@@ -3,6 +3,7 @@ import {createMenu} from './menu'
 import {createTeams} from './teams'
 import {medals,save,saved} from './save'
 import {flat} from './flat'
+import {createSky} from './sky'
 import {BOSS_LEAD,DAYS,HATS,KARTS,PACES,LANE,LANES,bossDeck,chapterStars,dayOrder,hazard,answerStars,buildRide,hop,makePuzzle,medal,mix,move,multiplier,nearest,newPlayer,pickMissions,puzzleView,quickStars,requeue,rideType,stepRide} from './rules'
 import * as audio from './audio'
 import {SoundEngine} from '../../bank/voice.js'
@@ -11,6 +12,7 @@ const canvas=$('scene'),panel=$('panel'),{play}=audio
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // ---- Görüntü: 3D sahne arka planda yüklenir, menü hemen açılır ----
+const backdrop=createSky($('sky'))
 let level='high',slow=0
 let view={resize(){},draw(){},burst(){},bump(){},land(){},setTheme(){},setLook(){},firework(){}}
 let theme='street',team=false
@@ -65,7 +67,7 @@ let curtain=0
 /** Bölüm değişimi: perde kapanırken yeni sahne kurulur. */
 function travel(id,title){
  if(id===theme&&!title)return
- theme=id;document.body.dataset.theme=id;document.body.style.setProperty('--p',0);audio.setTheme(id)
+ theme=id;document.body.dataset.theme=id;backdrop.set(id);audio.setTheme(id)
  const c=$('curtain');c.firstElementChild.textContent=title||'';c.className='on'
  clearTimeout(curtain);curtain=setTimeout(()=>{c.className=''},title?1000:350)
  requestAnimationFrame(()=>requestAnimationFrame(dress))
@@ -94,7 +96,7 @@ function hud(){
  $('track').firstElementChild.style.width=100*done/total+'%'
  const m=multiplier(streak)
  $('combo').textContent=streak>1?streak+' in a row'+(m>1?' • ×'+m:''):'';$('combo').className='x'+m
- document.body.style.setProperty('--p',state.day=theme==='sky'&&total?done/total:0)
+ backdrop.evening(state.day=theme==='sky'&&total?done/total:0)
  $('riders').textContent=passengers?'Passengers: '+passengers:''
  $('boss').hidden=!boss;if(boss)$('boss').lastElementChild.textContent='●'.repeat(Math.max(0,boss.lead))+'○'.repeat(BOSS_LEAD-Math.max(0,boss.lead))
  $('nitro').firstElementChild.style.width=nitro+'%';$('nitro').classList.toggle('full',nitro>=100)
@@ -382,7 +384,7 @@ panel.oncancel=e=>{e.preventDefault();if(mode!=='done')panel.close()}
 $('back').onclick=()=>{
  panel.close();silence();race.stop();mode='home';$('game').hidden=$('teams').hidden=$('pause').hidden=true;menu.map(team)
  badge()
- state.angle=Math.PI-.28;Object.assign(state,{items:[],gates:null,boss:null,duel:null,guest:null,aboard:[],sign:null,day:0});boss=null;total=0;p=newPlayer();document.body.style.setProperty('--p',0)
+ state.angle=Math.PI-.28;Object.assign(state,{items:[],gates:null,boss:null,duel:null,guest:null,aboard:[],sign:null,day:0});boss=null;total=0;p=newPlayer();backdrop.evening(0)
  if(team){team=false;dress()}
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
