@@ -137,3 +137,24 @@ test('School Life • two teams race on one screen',async({page})=>{
  await page.tap('#resume');await expect(red.locator('em')).toHaveText('0 / 5')
  expect(errors).toEqual([])
 })
+test('School Life • questions are read by the recorded voice',async({page})=>{
+ // Count what really reaches the speakers' graph, and make sure the device voice is not used.
+ await page.addInitScript(()=>{
+  const w=window as unknown as {clips:number[];device:number};w.clips=[];w.device=0
+  const start=AudioBufferSourceNode.prototype.start
+  AudioBufferSourceNode.prototype.start=function(...a){if(!this.loop&&this.buffer)w.clips.push(this.buffer.duration);return start.apply(this,a as [])}
+  if(window.speechSynthesis)window.speechSynthesis.speak=()=>{w.device++}
+ })
+ const pack=page.waitForResponse(r=>/voices\/g2u1-\w+\.mp3/.test(r.url()))
+ await page.goto('/games/school-life/')
+ expect((await pack).status()).toBe(200)
+ await page.tap('#play')
+ await page.check('#open-all')
+ await page.selectOption('#pace','quiz')
+ await page.locator('.chapter[data-route="5"]').tap()
+ await expect.poll(()=>page.evaluate(()=>(window as unknown as {clips:number[]}).clips.length),{timeout:15000}).toBeGreaterThan(0)
+ const got=await page.evaluate(()=>{const w=window as unknown as {clips:number[];device:number};return [w.clips[0],w.device]})
+ expect(got[0]).toBeGreaterThan(.4)
+ expect(got[0]).toBeLessThan(4)
+ expect(got[1]).toBe(0)
+})

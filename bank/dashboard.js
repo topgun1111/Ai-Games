@@ -1,4 +1,13 @@
 // Kelime bankası paneli. Bütün banka bir kez yüklenir; arama ve süzme cihazda yapılır.
+import { SoundEngine } from './voice.js';
+
+const voice = new SoundEngine({ base: 'voices/' });
+/** Öğrencinin oyunda duyacağı sesle okur. */
+async function listen(text, who) {
+  const got = await voice.say(text, { voice: who });
+  if (got === 'device') toast('Bu metnin insan sesi kaydı yok; cihazın sesiyle okundu.');
+}
+
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...children) => {
   const n = Object.assign(document.createElement(tag), props);
@@ -189,9 +198,12 @@ function row(x) {
   const set = (values, message, back) => mark([x.id], values, message, back);
   const approve = act('approve', x.approved ? 'Onaylı ✓' : 'Onayla', () => set({ approved: !x.approved }), x.approved ? 'on' : 'ask');
   approve.setAttribute('aria-pressed', String(x.approved));
+  const hear = el('button', { className: 'hear', textContent: '🔊' });
+  hear.setAttribute('aria-label', 'Dinle: ' + x.en);
+  hear.onclick = async () => { await listen(x.en, 'main'); if (x.reply) await voice.say(x.reply, { voice: 'second' }); };
   const buttons = x.deleted ? [act('restore', 'Geri al', () => set({ deleted: false }, `“${x.en}” geri alındı.`))]
     : [approve, act('edit', 'Düzenle', () => openEditor(x)), act('delete', 'Sil', () => set({ deleted: true }, `“${x.en}” silindi.`, { deleted: false }), 'danger')];
-  const node = el('div', { className: 'row' + kindClass }, ...text, el('span', { className: 'acts' }, ...buttons));
+  const node = el('div', { className: 'row' + kindClass }, ...text, hear, el('span', { className: 'acts' }, ...buttons));
   node.dataset.id = x.id;
   return node;
 }
@@ -279,14 +291,7 @@ function checkSame() {
   if (twin) $('same').textContent = `Bankada zaten var: ${twin.en} (${twin.tr}), ${twin.grade}. sınıf ${twin.unit}. ünite.`;
 }
 $('f-en').addEventListener('input', checkSame);
-$('speak').onclick = () => {
-  if (!('speechSynthesis' in window)) return toast('Bu tarayıcı sesli okumayı desteklemiyor.');
-  const say = new SpeechSynthesisUtterance($('f-en').value);
-  say.lang = 'en-GB';
-  say.rate = .85;
-  speechSynthesis.cancel();
-  speechSynthesis.speak(say);
-};
+$('speak').onclick = () => listen($('f-en').value, 'main');
 $('editor-form').addEventListener('submit', guard('editor-error', async () => {
   const word = editing.kind === 'word';
   const item = {
