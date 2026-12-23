@@ -123,10 +123,7 @@ function render() {
   $('units').hidden = searching;
   $('units').replaceChildren(...bank.units.filter(u => u.grade === grade).map(u => {
     const n = bank.items.filter(x => x.grade === u.grade && x.unit === u.unit && waiting(x)).length;
-    const b = el('button', { onclick: () => {
-      if (u.unit === unit && matchMedia('(max-width:899px)').matches) { $('units').classList.toggle('open'); return; }
-      unit = u.unit; go();
-    } }, el('b', { textContent: u.unit }), el('span', { textContent: u.name, lang: 'en' }));
+    const b = el('button', { onclick: () => { unit = u.unit; go(); } }, el('b', { textContent: u.unit }), el('span', { textContent: u.name, lang: 'en' }));
     if (n) b.append(el('small', { textContent: n + ' bekliyor' }));
     if (u.unit === unit) b.setAttribute('aria-current', 'true');
     return b;
@@ -169,26 +166,52 @@ function render() {
   renderSelection(items);
 }
 function row(x) {
-  const b = el('button', { className: 'row' + (x.kind === 'sentence' ? ' sentence' : '') + (selecting ? ' pick' : '') });
-  if (selecting) { b.append(el('span', { className: 'box', textContent: selected.has(x.id) ? '✓' : '' })); b.setAttribute('aria-pressed', String(selected.has(x.id))); }
-  b.append(
+  const text = [
     el('span', { className: 'pic', textContent: x.emoji ?? '' }),
     el('span', { className: 'en ruled', textContent: x.en, lang: 'en' }),
-    el('span', { className: 'state ' + (x.deleted ? 'gone' : x.approved ? '' : 'wait'), textContent: x.deleted ? 'Silindi' : x.approved ? 'Onaylı' : 'Bekliyor' }),
-    el('span', { className: 'tr', textContent: x.tr + (x.reply ? `  (Cevap: ${x.reply})` : '') }));
-  b.onclick = () => {
-    if (!selecting) return openEditor(x);
-    if (!selected.delete(x.id)) selected.add(x.id);
-    render();
+    el('span', { className: 'tr', textContent: x.tr + (x.reply ? `  (Cevap: ${x.reply})` : '') })];
+  const kindClass = x.kind === 'sentence' ? ' sentence' : '';
+  if (selecting) {
+    const b = el('button', { className: 'row pick' + kindClass, onclick: () => { if (!selected.delete(x.id)) selected.add(x.id); render(); } },
+      el('span', { className: 'box', textContent: selected.has(x.id) ? '✓' : '' }), ...text,
+      el('span', { className: 'state' + (x.approved ? '' : ' wait'), textContent: x.deleted ? 'Silindi' : x.approved ? 'Onaylı' : 'Bekliyor' }));
+    b.setAttribute('aria-pressed', String(selected.has(x.id)));
+    return b;
+  }
+  // Her satırda üç düğme: onayla, düzenle, sil. Silinenlerde yalnız geri alma vardır.
+  const act = (name, label, work, className = '') => {
+    const b = el('button', { textContent: label, className });
+    b.dataset.act = name;
+    b.setAttribute('aria-label', `${label}: ${x.en}`);
+    b.addEventListener('click', guard(null, work));
+    return b;
   };
-  return b;
+  const set = (values, message, back) => mark([x.id], values, message, back);
+  const approve = act('approve', x.approved ? 'Onaylı ✓' : 'Onayla', () => set({ approved: !x.approved }), x.approved ? 'on' : 'ask');
+  approve.setAttribute('aria-pressed', String(x.approved));
+  const buttons = x.deleted ? [act('restore', 'Geri al', () => set({ deleted: false }, `“${x.en}” geri alındı.`))]
+    : [approve, act('edit', 'Düzenle', () => openEditor(x)), act('delete', 'Sil', () => set({ deleted: true }, `“${x.en}” silindi.`, { deleted: false }), 'danger')];
+  const node = el('div', { className: 'row' + kindClass }, ...text, el('span', { className: 'acts' }, ...buttons));
+  node.dataset.id = x.id;
+  return node;
 }
-function go() { $('search').value = ''; $('units').classList.remove('open'); stopSelecting(); render(); scrollTo(0, 0); }
+/** Onay ve silme çok sık kullanılır; bütün banka yeniden indirilmez, yalnız bu kayıtlar güncellenir. */
+async function mark(ids, values, message, back) {
+  const at = document.activeElement, id = at?.closest?.('.row')?.dataset.id, name = at?.dataset?.act;
+  await api('set', { ids, set: values });
+  const changed = new Set(ids);
+  for (const x of bank.items) if (changed.has(x.id)) Object.assign(x, values, { changed: true });
+  render();
+  if (id && name) document.querySelector(`.row[data-id="${id}"] [data-act="${name}"]`)?.focus({ preventScroll: true });
+  if (message) toast(message, back && (() => mark(ids, back, 'Geri alındı.')));
+  else $('toast').hidden = true; // Önceki işlemin "Geri al" düğmesi kalmasın.
+}
+function go() { $('search').value = ''; stopSelecting(); render(); }
 $('search').addEventListener('input', () => { selected.clear(); render(); });
 $('filter').addEventListener('change', () => { selected.clear(); render(); });
 $('approve-button').addEventListener('click', guard(null, async () => {
   const ids = bank.items.filter(x => x.grade === grade && x.unit === unit && live(x) && !x.approved).map(x => x.id);
-  await change('set', { ids, set: { approved: true } }, `${ids.length} kayıt onaylandı.`, () => change('set', { ids, set: { approved: false } }, 'Onay geri alındı.'));
+  await mark(ids, { approved: true }, `${ids.length} kayıt onaylandı.`, { approved: false });
 }));
 
 // ---- Seçim ----
@@ -209,7 +232,7 @@ $('select-button').onclick = () => { if (selecting) stopSelecting(); else select
 $('select-all').onclick = () => { visible().forEach(x => selected.add(x.id)); render(); };
 const bulk = (set, message, back) => guard(null, async () => {
   const ids = [...selected];
-  await change('set', { ids, set }, `${ids.length} kayıt ${message}.`, back && (() => change('set', { ids, set: back }, 'Geri alındı.')));
+  await mark(ids, set, `${ids.length} kayıt ${message}.`, back);
   stopSelecting();
   render();
 });
@@ -276,8 +299,7 @@ $('editor-form').addEventListener('submit', guard('editor-error', async () => {
 }));
 $('editor-delete').addEventListener('click', guard('editor-error', async () => {
   const { id, deleted, en } = editing;
-  await change('set', { ids: [id], set: { deleted: !deleted } }, `“${en}” ${deleted ? 'geri alındı' : 'silindi'}.`,
-    deleted ? undefined : () => change('set', { ids: [id], set: { deleted: false } }, 'Geri alındı.'));
+  await mark([id], { deleted: !deleted }, `“${en}” ${deleted ? 'geri alındı' : 'silindi'}.`, deleted ? undefined : { deleted: false });
   $('editor').close();
 }));
 $('editor-reset').addEventListener('click', guard('editor-error', async () => {

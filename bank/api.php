@@ -5,6 +5,7 @@ declare(strict_types=1);
  * OYUNLAR İÇİN (herkese açık, yalnız okur):
  *   api.php?grade=2&unit=1   -> o ünitenin onaylı kelime ve cümleleri
  *   api.php?grade=2          -> sınıfın bütün üniteleri
+ *   api.php?list=1           -> ünite seçimi için: üniteler ve kayıt sayıları (kelimeler gelmez)
  *   ...&drafts=1             -> onay bekleyenler de gelir (deneme için)
  *
  * PANEL İÇİN: POST, JSON gövde {"action": "..."} ve "X-Word-Bank: 1" başlığı. Parola ister.
@@ -36,9 +37,10 @@ function public_read(): never
     $grade = $number('grade', 12);
     $unit = $number('unit', 99);
     $drafts = ($_GET['drafts'] ?? '') === '1';
+    $list = ($_GET['list'] ?? '') === '1';
     $changes = bank_changes();
     $seedTimes = array_map('filemtime', bank_seed_files());
-    $etag = '"' . md5(bank_json([$changes['rev'], (int) @filemtime(bank_dir() . '/changes.json'), $seedTimes, $grade, $unit, $drafts, 1])) . '"';
+    $etag = '"' . md5(bank_json([$changes['rev'], (int) @filemtime(bank_dir() . '/changes.json'), $seedTimes, $grade, $unit, $drafts, $list, 2])) . '"';
     header('Cache-Control: no-cache');
     header('ETag: ' . $etag);
     if (trim((string) ($_SERVER['HTTP_IF_NONE_MATCH'] ?? '')) === $etag) {
@@ -62,6 +64,10 @@ function public_read(): never
             $public['approved'] = $x['approved'];
         }
         $units[$key][$x['kind'] === 'word' ? 'words' : 'sentences'][] = $public;
+    }
+    if ($list) {
+        $units = array_map(static fn($u) => ['grade' => $u['grade'], 'unit' => $u['unit'], 'name' => $u['name'], 'nameTr' => $u['nameTr'],
+            'words' => count($u['words']), 'sentences' => count($u['sentences'])], $units);
     }
     out(['schema' => 1, 'rev' => $changes['rev'], 'units' => array_values($units)]);
 }
