@@ -43,6 +43,17 @@ if (picker.ready) pack = wordQuestions(await picker.load(), {limit: 10, filter: 
 - `picker.ready` yanlışsa PHP yoktur ya da hiçbir ünite onaylı değildir; oyun bunu söylemeli ya da kendi kelimeleriyle açılmalı.
 - Ünite listesi ve kayıt sayıları: `bank/api.php?list=1`.
 
+- Önizleme: `createUnitPicker(host, {drafts: true})` onaysız kayıtları da gösterir ve PHP yoksa seed dosyalarını okur. Oyun bunu ancak kullanıcı isteyince açmalı ve ekranda söylemeli.
+- `picker.choice`: seçilen `{grade, unit}`.
+- `game.json` içinde `"picker": true` olan oyunun ana sayfadaki bağlantısı o üniteyi hazır açar.
+
+### Kelime resimleri
+```ts
+const pictures = await loadPictures(units);   // engine/pictures.ts
+pictures.show(element, word.emoji!);          // boyutu CSS verir; görseli yoksa cihazın emojisi yazılır
+```
+`bank/pictures/`: bankadaki emojilerin 3D görselleri (Microsoft Fluent Emoji, MIT), ünite başına tek dosya. Seed'e emojili kelime eklenince `scripts/art/pictures.py` yeniden çalıştırılır.
+
 ### Diğer
 - `units[0].sentences`: cümleler; `sentenceWords(s)` kelime sıralama oyunu için parçalar.
 - `loadBank({..., drafts: true})`: onay bekleyenler de gelir. Yalnız geliştirme ve önizleme için. PHP yoksa (Vite) seed dosyasını okur.
@@ -69,6 +80,7 @@ Doğrulama: 4. sınıfın 10 tablosu ile 2. sınıf 2. tema ve 3. sınıf 3. tem
 Yazı tipi: Andika (SIL International), OFL 1.1, `bank/fonts/OFL.txt`.
 
 ## Sırada
+- `games/match` bankayı, ünite seçicisini, sesleri ve resimleri kullanan ilk oyundur; yeni oyun için örnek alınabilir.
 - School Life kendi listesini kullanıyor (oyun 2. sınıf 1. ünite için kurulu). Yeni oyunlar bankayı ve ortak ünite seçicisini kullanır.
 - Kayak oyunu öğretmenin isteğiyle şimdilik kaldırıldı (AG-018). Geri getirmek için: `git checkout 539f05e -- games/ski public/games/ski tests/ski.test.ts tests/browser/ski.spec.ts scripts/package-ski.mjs` ve `vite.config.ts` girişi.
 - Ünite adlarını `units.php` yerine bankadan okutmak (öğretmen isterse).

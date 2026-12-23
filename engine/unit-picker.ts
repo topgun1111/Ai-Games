@@ -9,10 +9,12 @@ export interface UnitPicker {
   readonly ready:boolean;
   /** "Grade 2 · School Life" */
   readonly title:string;
+  /** The chosen grade and unit; unit is undefined for "All units". */
+  readonly choice:{grade:number;unit?:number};
   /** Loads the chosen unit, or every ready unit of the grade for "All units". */
   load():Promise<BankUnit[]>;
 }
-export interface UnitPickerOptions extends Pick<BankOptions,'base'|'fetch'> {
+export interface UnitPickerOptions extends Pick<BankOptions,'base'|'fetch'|'drafts'> {
   /** What the game needs from a unit. Default: 4 words. */
   need?:{words?:number;sentences?:number};
   onchange?:()=>void;
@@ -31,7 +33,7 @@ export async function createUnitPicker(host:HTMLElement,o:UnitPickerOptions={}):
   try{units=await listUnits(o);}catch{/* No PHP or no connection: the game keeps its own words. */}
   const start=firstChoice(units,o.search??location.search,o.need);
   host.hidden=!start;
-  if(!start)return {ready:false,title:'',load:async()=>[]};
+  if(!start)return {ready:false,title:'',choice:{grade:0},load:async()=>[]};
   const field=(text:string)=>{const label=document.createElement('label'),select=document.createElement('select');label.append(text+' ',select);host.append(label);return select;};
   host.replaceChildren();
   const grade=field('Grade'),unit=field('Unit');
@@ -51,6 +53,7 @@ export async function createUnitPicker(host:HTMLElement,o:UnitPickerOptions={}):
   return {
     ready:true,
     get title(){const u=units.find(u=>u.grade===Number(grade.value)&&String(u.unit)===unit.value);return `Grade ${grade.value} · ${u?.name??'All units'}`;},
-    load:()=>loadBank({grade:Number(grade.value),unit:unit.value==='all'?undefined:Number(unit.value),base:o.base,fetch:o.fetch}),
+    get choice(){return {grade:Number(grade.value),unit:unit.value==='all'?undefined:Number(unit.value)};},
+    load:()=>loadBank({grade:Number(grade.value),unit:unit.value==='all'?undefined:Number(unit.value),base:o.base,fetch:o.fetch,drafts:o.drafts}),
   };
 }
