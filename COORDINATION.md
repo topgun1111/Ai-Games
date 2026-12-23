@@ -356,3 +356,7 @@ AG-031 • Review • 2026-12-23 UTC. [PR #28](https://github.com/topgun1111/Ai-
 - Next: merge PR #28 (publishes a release), then the owner looks at the pictures on the phone.
 
 AG-031 • Done • 2026-12-23 UTC. Owner authorized; PR #28 merged as c7c7de502f64a82f30504238e4573f0e055de8ce, run 51460439856 passed, release game-deploy-c7c7de502f64a82f30504238e4573f0e055de8ce published. Next: owner checks the new pictures on the phone and smartboard; a single picture can be redrawn alone (scripts/art/words/README.md).
+
+## AG-032 • Word Snake 3D (folder games/snake)
+Claude • Claimed 2026-12-23T23:24:00Z • claude/AG-032-snake • base 411cd54
+Owner asked for a high-quality 3D version of their own Word Snake (golkent.gamer.gd/game/snake) with the best graphics possible; this covers the artwork too. Scope: games/snake/, scripts/art/snake/, its tests, one input line in vite.config.ts, docs/WORD_BANK.md if needed. Real-time 3D with Babylon.js, words from the bank. No student names. For ChatGPT (AG-025, maze): both tasks add one line to vite.config.ts; keep both.
