@@ -20,13 +20,8 @@ Read [docs/DESIGN_STRATEGY.md](docs/DESIGN_STRATEGY.md) for the original game co
 **ChatGPT:** graphics, original artwork, animation and game-ready assets. **Claude:** backend and technical integration. **Teacher/project owner:** curriculum and final approvals.
 ChatGPT and Claude use the same GitHub repository as the persistent source of truth. Read [AGENTS.md](AGENTS.md), [COORDINATION.md](COORDINATION.md) and, when using Claude, [CLAUDE.md](CLAUDE.md).
 
-## Engine (v0.1.0)
-
-Browser-first TypeScript runtime with a Babylon.js 3D adapter, Canvas 2D fallback, shared quality profiles, touch and keyboard controls, session-only scoring, and locally run smartboard diagnostics. No multiplayer, analytics, accounts, permanent scores or backend required yet.
-
-Run `npm ci`, `npm test`, `npm run build`, and `npm run preview`. Open `/` for the reference scene and `/diagnostics/` for performance testing. See [docs/ENGINE.md](docs/ENGINE.md) for architecture, hosting constraints, and current verification limits.
-
-Project status: initial engine reference implementation; no approved curriculum dataset or production deployment.
+## Running
+Run `npm ci`, `npm test`, `npm run build`, then `php -S 127.0.0.1:8000 -t dist` and open it in a browser. The front page is `index.php`. Shared code for the games is in `engine/`, see [docs/ENGINE.md](docs/ENGINE.md). Publishing: [docs/GAME_DEPLOYMENT.md](docs/GAME_DEPLOYMENT.md).
 
 ## Word bank
 All games share one word and sentence bank, grouped by grade and unit, with a teacher dashboard at `bank/`. See [docs/WORD_BANK.md](docs/WORD_BANK.md).
