@@ -302,3 +302,5 @@ AG-026 • Done • 2026-12-23 UTC. Owner authorized; PR #21 merged as 1fd02412b
 ## AG-027 • Front page: grades, then units, then games with previews
 Claude • Claimed 2026-12-23T20:01:38Z • claude/AG-027-home • base 0efc32d
 Owner asked for a new index page: grades first, a grade lists its units, a unit lists its games with preview images. Scope: index.php, home/ (fonts, unit pictures), games/*/preview.webp, games/school-life/game.json (unused "featured" removed), units.php (removed; unit names now come from the word bank), scripts/copy-php.mjs, scripts/art/unit_pictures.py, tests, docs/GAME_DEPLOYMENT.md. bank/pictures/ (AG-024) is only read. Game code is not changed.
+
+AG-027 • Review • 2026-12-23 UTC. [PR #22](https://github.com/topgun1111/Ai-Games/pull/22) at 9d1221c, CI 51425676017 passed. Not checked on a real phone or smartboard. New games: add games/<name>/preview.webp (1280x720), see docs/GAME_DEPLOYMENT.md. Next: owner authorizes merge (publishes a release).
