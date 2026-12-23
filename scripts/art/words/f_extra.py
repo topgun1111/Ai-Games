@@ -1,0 +1,25 @@
+"""Sonradan eklenen resimler."""
+from props import *
+import b_actions as B, d_places as D, e_misc as E, c_things as C
+W.clear()
+F, T, H, I = FRONT, (2.2, -10, 3), (4, -10, 5), (3.2, -10, 5.5)
+tw = lambda n, f, v=F, sh=True, pad=1.07: W.__setitem__(n, (f, v, sh, pad))
+tw('fish_food', lambda: (plate(0, 0, 0, 1.25), C.fishy(-.1, .05, .32, 1.15, '#C98A4B', '#E9C38A'), [(cyl((x, -.55, .16), .2, .05, '#F9E04B', (12, 0, 0)), cyl((x, -.55, .17), .15, .052, '#FCF3B0', (12, 0, 0))) for x in (-.35, .05)], [ball((.65 + .12 * (i % 3), -.4 - .1 * (i // 3), .16), .08, '#5DB04A') for i in range(6)], fork(-1.6, 0, .03), knife(1.6, 0, .03)), (2, -7, 7.5))
+def swatch(i): [(box((x, 0, .7), (1.1, .2, 1.4), c, b=.12)) for x, c in ((-.65, '#A9D4F8'), (.65, '#173A7A'))]; arrow((-.65, .65)[i], 0, 1.5, s=.8)
+tw('light_colour', lambda: swatch(0)); tw('dark_colour', lambda: swatch(1))
+def roads(): box((0, 0, -.06), (5, 3, .12), '#7CC257'); box((-1.0, 0, .01), (2.2, 2.98, .03), '#5B6472', b=.005); [box((-1.0 + q * .37, -1.2 + i * .8, .03), (.06, .45, .02), '#FFFFFF', b=.002) for q in (-1, 1) for i in range(4)]; box((1.6, 0, .01), (.5, 2.98, .03), '#5B6472', b=.005); line([(-2.0, -.9, .25), (0, -.9, .25)], .05, '#FF3B30'); arrow(-2.1, -.9, .25, s=.45, ry=-90 + 180); arrow(.1, -.9, .25, s=.45, ry=-90)
+tw('wide', roads, (1, -8, 8), False)
+tw('rise', lambda: (E.skyc('#FFD9A0', '#8FCB6A', None), sunny(-.6, .48, 1.35, .36), prism([(-.09, 0), (.09, 0), (.09, .55), (.24, .55), (0, .95), (-.24, .55), (-.09, .55)], .08, '#E0532B', loc=(-.6, .3, 1.85), b=.02)), F, False)
+def grow_(): 
+    box((0, 0, .1), (4.2, 1.1, .3), '#8A5A35', b=.08)
+    ball((-1.6, 0, .3), .1, '#D9A05E', (1, .8, 1.3)); line([(-.6, 0, .2), (-.6, 0, .6)], .035, '#4E9A3D'); [ball((-.6 + q * .12, 0, .62), .1, '#5DB04A', (1.2, .4, .55), (0, -q * 30, 0)) for q in (-1, 1)]
+    line([(.45, 0, .2), (.47, 0, .8), (.45, 0, 1.3)], .045, '#4E9A3D'); [ball((.45 + q * .17, 0, z), .15, '#5DB04A', (1.3, .4, .5), (0, -q * 30, 0)) for q, z in ((-1, .65), (1, .85), (-1, 1.1), (1, 1.32))]
+    line([(1.55, 0, .2), (1.57, 0, 1.2), (1.55, 0, 2.1)], .055, '#4E9A3D'); [ball((1.55 + q * .2, 0, z), .18, '#5DB04A', (1.3, .4, .5), (0, -q * 30, 0)) for q, z in ((-1, .7), (1, 1.05), (-1, 1.4))]; [ball((1.55 + .33 * math.cos(a), -.03, 2.3 + .33 * math.sin(a)), .15, '#F7C948', (1, .4, 1)) for a in np.linspace(0, 6.28, 13)[:-1]]; ball((1.55, -.08, 2.3), .25, '#7D4A28', (1, .45, 1)); [arrow(x + .16, -.45, .55, '#FFB300', .4, ry=-90) for x in (-1.1, -.1, 1.0)]
+tw('grow', grow_)
+tw('follow', lambda: [k(x=-x, rot=-62, s=s, feet=((-.17, -.35, .06), (.17, .35, .12)), L=(-.4, .25, .1), Rr=(.4, -.35, .2), face='happy', **kw) for k, x, s, kw in ((woman, 1.7, .95, dict(dress='#2F6FC4', hair='bun')), (boy, .3, .9, {}), (girl, -.85, .9, {}), (boy, -2.0, .9, dict(hair='curly', hc='black', skin='c', shirt='#3C9A5F')))] and None, (1.5, -10, 2.5))
+tw('write_a_song', lambda: (chair(0, .85), girl(y=.72, sit=True, L=(-.35, -.62, .42), Rr=(.2, -.66, .46), nod=10, face='open'), desk(0, -.35, 2.2, 1.0, .95), box((0, -.45, .97), (.95, .7, .02), '#FFFFFF', b=.004), [box((0, -.2 - i * .06 - (i // 5) * .1, .982), (.8, .01, .004), '#22324A', b=0) for i in range(8)], [ball((-.3 + i * .15, -.3 + .06 * (i % 3), .99), .03, '#22324A', (1.3, 1, .4)) for i in range(4)], pencil((.12, -.38, .98), (.32, -.1, 1.42), '#2F6FC4'), [text(t, (x, 0, z), .5, c, d=.03) for t, x, z, c in (('♪', -1.0, 2.2, '#E0433F'), ('♫', 1.0, 2.35, '#2F6FC4'), ('♪', 1.4, 1.8, '#F5862B'))]), H)
+def star5(x, y, z, r, c, d=.08): prism([(math.cos(a) * q, math.sin(a) * q) for a, q in [(pi / 2 + i * pi / 5, r if i % 2 == 0 else r * .42) for i in range(10)]], d, c, loc=(x, y, z), b=.015)
+tw('famous', lambda: (box((0, -.2, .01), (1.5, 2.6, .03), '#C92B3C', b=.005), woman(dress='#F6B91F', hair='wavy', hc='red', Rr=(.55, -.15, 1.0), face='laugh', sleeve=.1), [star5(x, .3, z, r, M('#FFC928', .4, emit=.4)) for x, z, r in ((-.95, 2.4, .25), (.0, 2.95, .2), (.95, 2.55, .25))], [(man(x=q * 1.6, y=-1.0, h=1.0, s=.8, rot=-q * 125, L=(-.2, -.48, .98), Rr=(.2, -.48, .98), hc=c, shirt='#3A404B')) for q, c in ((-1, 'brown'), (1, 'black'))], [ball((q * 1.12, -.72, 1.55), .13, M('#FFFFFF', .3, emit=2.0)) for q in (-1, 1)]), T)
+tw('comfortable', lambda: (put('armchair_pillows', 0, .2, 0, 0, 1.25), girl(y=-.05, z=.12, sit=True, L=(-.45, -.3, .3), Rr=(.45, -.3, .3), face='sleep', shirt='#F59BB4', feet=((-.2, -.95, .25), (.2, -.95, .25))), box((0, -1.15, .18), (1.1, .7, .36), '#F7C948', b=.12)), T)
+tw('magical', lambda: (boy(shirt='#5B2E8C', dress='#5B2E8C', sleeve=1, hat=lambda: (cyl((0, .03, .3), .75, .05, '#3F1F66'), cyl((0, .03, .85), .46, 1.1, '#5B2E8C', r2=.02), torus((0, .03, .37), .46, .04, '#F7C948')), Rr=(.55, -.35, .8), L=(-.4, -.2, .2), face='happy'), line([(.5, -.4, 1.3), (.75, -.6, 1.75)], .03, '#2B2F38'), star5(.82, -.65, 1.9, .16, M('#FFC928', .4, emit=.8)), [ball((x, -.6, z), .04, M(c, .4, emit=.8)) for x, z, c in ((1.15, 2.1, '#FFC928'), (1.0, 2.35, '#EE7FA0'), (.6, 2.25, '#8FD8F2'), (1.3, 1.75, '#A6E3A1'), (1.1, 1.55, '#FFC928'))]))
+if __name__ == '__main__': main()

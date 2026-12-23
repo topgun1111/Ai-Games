@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import {loadPictures,type WordPictures} from '../../engine/pictures';
+import {loadPictures,pictureOf,type WordPictures} from '../../engine/pictures';
 import {createUnitPicker,type UnitPicker} from '../../engine/unit-picker';
 import {listUnits,shuffled,type BankUnit} from '../../engine/bank';
 import {Match,OctoBrain,Chest,chooseWords,deal,chestSentences,type Card,type Flip,type Mode,type Players} from './rules';
@@ -138,8 +138,8 @@ function scores(){
 }
 /** Alttaki büyük yazı: sınıfın en arkasından da okunur. */
 function say(text:string,card?:Card,both=false){
-  const pic=el('tray-pic'),showPic=!!card?.word.emoji&&(both||card.face==='pic');
-  pic.hidden=!showPic;if(showPic)pictures.show(pic,card!.word.emoji!);
+  const pic=el('tray-pic'),key=card&&pictureOf(card.word),showPic=!!key&&(both||card?.face==='pic');
+  pic.hidden=!showPic;if(showPic)pictures.show(pic,key);
   el('tray-text').textContent=text;el('tray').classList.toggle('pair',both);
   const hear=both||card?.face==='sound'||card?.face==='en'&&pick('mode')!=='sound';
   lastWord=hear?card!.word.en:'';el('again').hidden=!hear;
@@ -328,7 +328,7 @@ function results(){
   const words=[...new Map(match.cards.map(c=>[c.word.id,c.word])).values()].sort((a,b)=>(match.trouble.get(b.id)??0)-(match.trouble.get(a.id)??0));
   el('words').replaceChildren(...words.map(w=>{
     const li=make('li'),b=make('button');b.type='button';
-    if(w.emoji){const i=make('i');pictures.show(i,w.emoji);b.append(i);}
+    const key=pictureOf(w);if(key){const i=make('i');pictures.show(i,key);b.append(i);}
     b.append(make('b','',w.en),make('span','',w.tr));b.classList.toggle('practise',(match.trouble.get(w.id)??0)>=3);
     b.setAttribute('aria-label',`Hear ${w.en}`);b.onclick=()=>void audio.say(w.en);li.append(b);return li;
   }));

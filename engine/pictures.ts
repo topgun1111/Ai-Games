@@ -1,23 +1,54 @@
-/** Shared 3D word pictures (bank/pictures/, Fluent Emoji, MIT): one file per unit, looked up by the word's emoji. */
+import type {BankWord} from './bank';
+
+/**
+ * Shared 3D word pictures (bank/pictures/). Two sources, one interface:
+ * index.json: Fluent Emoji (MIT), one sheet per unit, looked up by the word's emoji.
+ * words.json: our own Blender renders for words without an emoji, looked up by record id or English spelling.
+ */
 export interface WordPictures {
-  /** Draws the picture into an element sized by CSS. Falls back to the device's own emoji. */
-  show(el:HTMLElement,emoji:string):void;
+  /** Draws a picture (see pictureOf) into an element sized by CSS. An emoji without a picture falls back to the device's own. */
+  show(el:HTMLElement,picture:string):void;
 }
+/** The picture key of a word: set by loadPictures; the emoji until then. Undefined when the word has no picture. */
+export const pictureOf=(w:BankWord):string|undefined=>w.picture??w.emoji;
+
 interface Index {v:number;size:number;cols:number;units:Record<string,{file:string;rows:number;pictures:string[]}>}
-export async function loadPictures(units:readonly {grade:number;unit:number}[],o:{base?:string;fetch?:typeof fetch}={}):Promise<WordPictures>{
-  const base=(o.base??'../../bank/pictures/').replace(/\/?$/,'/'),places=new Map<string,{url:string;x:number;y:number;cols:number;rows:number}>();
-  try{
-    const r=await (o.fetch??fetch)(base+'index.json',{cache:'no-cache'}),index=await r.json() as Index;
-    if(index.v===1)for(const {grade,unit} of units){
-      const u=index.units[`g${grade}u${unit}`];if(!u)continue;
-      const url=new URL(base+u.file,document.baseURI).href;
-      if(!await new Promise<boolean>(ok=>{const i=new Image();i.onload=()=>ok(true);i.onerror=()=>ok(false);i.src=url;}))continue;
-      u.pictures.forEach((e,i)=>places.has(e)||places.set(e,{url,x:i%index.cols,y:Math.floor(i/index.cols),cols:index.cols,rows:u.rows}));
-    }
-  }catch{/* No pictures: emoji text is used. */}
-  return {show(el,emoji){
-    const p=places.get(emoji);
-    el.textContent=p?'':emoji;
+interface Words {v:number;size:number;cols:number;sheets:Record<string,{file:string;rows:number;pictures:string[]}>;en:Record<string,string>;ids:Record<string,string|null>}
+interface Place {url:string;x:number;y:number;cols:number;rows:number}
+const OWN='w:';
+/** Name of our own picture for a word, or undefined. A record id wins, so "square" can be a shape in one unit and a place in another. */
+export function ownPicture(w:BankWord,words:Pick<Words,'en'|'ids'>):string|undefined{
+  if(Object.hasOwn(words.ids,w.id))return words.ids[w.id]??undefined;
+  if(w.emoji||w.type==='number')return undefined;
+  const key=w.en.trim().toLowerCase();
+  return Object.hasOwn(words.en,key)?words.en[key]:undefined;
+}
+/** Loads the pictures of the given units and sets `picture` on their words. */
+export async function loadPictures(units:readonly {grade:number;unit:number;words?:BankWord[]}[],o:{base?:string;fetch?:typeof fetch;image?:(url:string)=>Promise<boolean>}={}):Promise<WordPictures>{
+  const base=(o.base??'../../bank/pictures/').replace(/\/?$/,'/'),places=new Map<string,Place>();
+  const image=o.image??(url=>new Promise<boolean>(ok=>{const i=new Image();i.onload=()=>ok(true);i.onerror=()=>ok(false);i.src=url;}));
+  const read=async<T extends {v:number}>(name:string):Promise<T|null>=>{
+    try{const r=await (o.fetch??fetch)(base+name,{cache:'no-cache'}),x=await r.json() as T;return x.v===1?x:null;}catch{return null;}
+  };
+  const sheet=async(s:{file:string;rows:number;pictures:string[]},cols:number,prefix='')=>{
+    const url=typeof document==='undefined'?base+s.file:new URL(base+s.file,document.baseURI).href;
+    if(await image(url))s.pictures.forEach((p,i)=>places.has(prefix+p)||places.set(prefix+p,{url,x:i%cols,y:Math.floor(i/cols),cols,rows:s.rows}));
+  };
+  const [index,own]=await Promise.all([read<Index>('index.json'),read<Words>('words.json')]);
+  const all=units.flatMap(u=>u.words??[]),names=new Map<BankWord,string>();
+  if(own)for(const w of all){const n=ownPicture(w,own);if(n)names.set(w,n);}
+  const wanted=new Set(names.values());
+  await Promise.all([
+    ...index?units.map(({grade,unit})=>index.units[`g${grade}u${unit}`]).filter(u=>!!u).map(u=>sheet(u,index.cols)):[],
+    ...own?Object.values(own.sheets).filter(s=>s.pictures.some(p=>wanted.has(p))).map(s=>sheet(s,own.cols,OWN)):[],
+  ]);
+  for(const w of all){
+    const n=names.get(w);
+    if(n&&places.has(OWN+n))w.picture=OWN+n;else if(w.emoji)w.picture=w.emoji;else delete w.picture;
+  }
+  return {show(el,picture){
+    const p=places.get(picture);
+    el.textContent=p||picture.startsWith(OWN)?'':picture;
     el.style.backgroundImage=p?`url("${p.url}")`:'';
     if(p){el.style.backgroundSize=`${p.cols*100}% ${p.rows*100}%`;el.style.backgroundPosition=`${p.x/(p.cols-1)*100}% ${p.rows>1?p.y/(p.rows-1)*100:0}%`;}
   }};

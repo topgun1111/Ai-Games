@@ -26,6 +26,40 @@ async function listen(lines, button) {
 }
 
 const $ = id => document.getElementById(id);
+
+// Kelime resimleri: oyunlardaki eşlemenin aynısı (engine/pictures.ts). Sayfalar ancak ekrana gelince iner.
+const pictures = { index: null, words: null };
+async function loadPictureLists() {
+  const read = async name => { try { const x = await (await fetch('pictures/' + name, { cache: 'no-cache' })).json(); return x.v === 1 ? x : null; } catch { return null; } };
+  [pictures.index, pictures.words] = await Promise.all([read('index.json'), read('words.json')]);
+}
+/** Kaydın resmi: { file, x, y, cols, rows } ya da null. */
+function pictureFor(x) {
+  if (x.kind !== 'word') return null;
+  const find = (sheets, name, cols) => {
+    for (const s of sheets) { const i = s?.pictures.indexOf(name) ?? -1; if (i >= 0) return { file: s.file, x: i % cols, y: Math.floor(i / cols), cols, rows: s.rows }; }
+    return null;
+  };
+  const w = pictures.words, key = x.en.trim().toLowerCase();
+  const own = !w ? null : Object.hasOwn(w.ids, x.id) ? w.ids[x.id] : x.emoji || x.type === 'number' ? null : Object.hasOwn(w.en, key) ? w.en[key] : null;
+  if (own) return find(Object.values(w.sheets), own, w.cols);
+  const e = pictures.index;
+  return x.emoji && e ? find([e.units[`g${x.grade}u${x.unit}`], ...Object.values(e.units)], x.emoji, e.cols) : null;
+}
+function paint(node, p) {
+  node.style.backgroundImage = `url("pictures/${p.file}")`;
+  node.style.backgroundSize = `${p.cols * 100}% ${p.rows * 100}%`;
+  node.style.backgroundPosition = `${p.x / (p.cols - 1) * 100}% ${p.rows > 1 ? p.y / (p.rows - 1) * 100 : 0}%`;
+}
+/** Resmi büyük gösterir; dokununca kapanır. */
+function zoom(x, p) {
+  const big = el('div'), d = el('dialog', { className: 'zoom' }, big, el('p', { textContent: x.en, lang: 'en' }), el('button', { textContent: 'Kapat', type: 'button' }));
+  paint(big, p);
+  d.onclick = () => d.close();
+  d.onclose = () => d.remove();
+  document.body.append(d);
+  d.showModal();
+}
 const el = (tag, props = {}, ...children) => {
   const n = Object.assign(document.createElement(tag), props);
   n.append(...children);
@@ -57,7 +91,7 @@ async function api(action, data = {}) {
   return body;
 }
 async function load() {
-  bank = await api('all');
+  [bank] = await Promise.all([api('all'), pictures.words ? null : loadPictureLists()]);
   $('gate').hidden = true;
   $('app').hidden = false;
   if (!unitOf(grade, unit)) { const u = bank.units.find(u => u.grade === grade) ?? bank.units[0]; if (u) ({ grade, unit } = u); }
@@ -194,8 +228,10 @@ function render() {
   renderSelection(items);
 }
 function row(x) {
+  const p = pictureFor(x), pic = el('span', { className: p ? 'pic img' : 'pic', textContent: p ? '' : x.emoji ?? '' });
+  if (p) paint(pic, p);
   const text = [
-    el('span', { className: 'pic', textContent: x.emoji ?? '' }),
+    pic,
     el('span', { className: 'en ruled', textContent: x.en, lang: 'en' }),
     el('span', { className: 'tr', textContent: x.tr + (x.reply ? `  (Cevap: ${x.reply})` : '') })];
   const kindClass = x.kind === 'sentence' ? ' sentence' : '';
@@ -222,6 +258,7 @@ function row(x) {
   hear.onclick = () => listen([[x.en, 'main'], ...x.reply ? [[x.reply, 'second']] : []], hear);
   // Kelimenin ya da resmin kendisine dokunmak da okutur. Klavye ve ekran okuyucu 🔊 düğmesini kullanır.
   for (const n of text) n.onclick = () => { if (!getSelection()?.toString()) hear.click(); };
+  if (p) pic.addEventListener('click', () => zoom(x, p));
   const buttons = x.deleted ? [act('restore', 'Geri al', () => set({ deleted: false }, `“${x.en}” geri alındı.`))]
     : [approve, act('edit', 'Düzenle', () => openEditor(x)), act('delete', 'Sil', () => set({ deleted: true }, `“${x.en}” silindi.`, { deleted: false }), 'danger')];
   const node = el('div', { className: 'row' + kindClass }, ...text, hear, el('span', { className: 'acts' }, ...buttons));

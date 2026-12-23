@@ -96,6 +96,18 @@ test('Match • smartboard: Octo takes its turn, everything stays on the screen'
  expect(errors).toEqual([])
 })
 
+test('Match • words without an emoji are shown with our own pictures',async({page})=>{
+ await page.setViewportSize({width:1366,height:768})
+ const errors=watch(page);await page.goto(root+'games/match/?test=1&grade=2&unit=2')
+ await expect(page.locator('#units select').first()).toHaveValue('2')
+ await choose(page,'mode','pic');await choose(page,'size','24');await page.click('#dive');await ready(page)
+ const card=await page.evaluate(()=>{const c=(window as unknown as {game:Game}).game.match.cards.find(x=>x.face==='pic'&&x.word.picture?.startsWith('w:'));return c&&{id:c.id,en:c.word.en}})
+ expect(card,'an own picture is on the board').toBeTruthy()
+ await open(page,card!.id);await page.waitForTimeout(900)
+ const face=page.locator(`.clam[data-id="${card!.id}"] .face.pic`)
+ expect(await face.evaluate(e=>e.style.backgroundImage)).toMatch(/pictures\/words\//);await expect(face).toHaveText('')
+ await shot(page,'match-own-picture');expect(errors).toEqual([])
+})
 test('Match • graphics quality: low uses the small pictures, the choice is remembered',async({page})=>{
  const errors=watch(page),sea=()=>page.locator('#sea').evaluate(n=>getComputedStyle(n).backgroundImage)
  await page.setViewportSize({width:1280,height:720})

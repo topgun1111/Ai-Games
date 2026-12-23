@@ -22,3 +22,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+------------------------------------------------------------------------
+words/ and words.json: our own Blender renders (scripts/art/words/).
+Some scenes use models from KayKit Furniture Bits, Restaurant Bits and
+City Builder Bits by Kay Lousberg (www.kaylousberg.com), CC0 1.0.
+Country flags in words/ come from the Fluent Emoji set above (MIT).
