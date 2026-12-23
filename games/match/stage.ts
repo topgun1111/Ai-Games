@@ -8,12 +8,13 @@ const KINDS=[clown,tang,angel];
 
 export class Stage{
   private bubbles:Bubble[]=[];private sparks:Spark[]=[];private fish:Fish[]=[];
-  private w=0;private h=0;private dpr=1;private last=0;private times:number[]=[];private dot:HTMLCanvasElement;private images:HTMLImageElement[];
+  private w=0;private h=0;private dpr=1;private last=0;private times:number[]=[];private spent=0;private dot:HTMLCanvasElement;private images:HTMLImageElement[];
   lite=false;private next=2;
   constructor(private back:HTMLCanvasElement,private front:HTMLCanvasElement){
     this.dot=this.bubbleSprite();
     this.images=KINDS.map(src=>{const i=new Image();i.src=src;return i;});
     this.resize();addEventListener('resize',()=>this.resize());
+    document.addEventListener('visibilitychange',()=>{this.last=0;this.times=[];this.spent=0;}); // arka plandan dönünce yavaş sanılmasın
     requestAnimationFrame(t=>this.tick(t));
   }
   private bubbleSprite(){
@@ -37,12 +38,16 @@ export class Stage{
   }
   private tick(now:number){
     requestAnimationFrame(t=>this.tick(t));
-    const raw=(now-this.last)/1000,dt=Math.min(.05,raw);this.last=now;
-    if(document.hidden||raw>.5)return;
-    if(!this.lite){ // sürekli yavaşsa hafif görünüme geç
-      this.times.push(raw);
-      if(this.times.length>=90){const m=[...this.times].sort((a,b)=>a-b)[45];this.times=[];if(m>.029){this.lite=true;document.body.classList.add('lite');this.resize();}}
+    const raw=(now-this.last)/1000,dt=Math.min(.05,raw),first=!this.last;this.last=now;
+    if(document.hidden||first)return;
+    if(!this.lite){ // Sürekli yavaşsa hafif görünüme geç: 90 karede ya da çok yavaş tahtada 3 saniyede karar verir.
+      this.times.push(raw);this.spent+=raw;
+      if(this.times.length>=90||this.spent>3&&this.times.length>4){
+        const m=[...this.times].sort((a,b)=>a-b)[this.times.length>>1];this.times=[];this.spent=0;
+        if(m>.029){this.lite=true;document.body.classList.add('lite');this.resize();}
+      }
     }
+    if(raw>.5)return;
     if(calm())return;
     this.drawBack(now/1000,dt);this.drawFront(now/1000,dt);
   }
