@@ -5,6 +5,8 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import type {Match} from '../../games/match/rules'
 // Derlenmiş site gerçek PHP ile açılır; bankada yalnız 2. sınıf 2. ünite onaylıdır.
+// Bu oyunda WebGL yok; School Life için verilen yazılım-WebGL ayarları eski Chromium'da 2D çizimi kilitliyor.
+test.use({launchOptions:{executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox','--disable-dev-shm-usage']}})
 const port=31000+Math.floor(Math.random()*9000),root=`http://127.0.0.1:${port}/`
 type Game={match:Match;busy:boolean;trick():Promise<void>}
 const shot=async(page:Page,name:string)=>{if(process.env.SHOTS)await page.screenshot({path:join(process.env.SHOTS,name+'.png')})}
@@ -85,6 +87,21 @@ test('Match • smartboard: Octo takes its turn, everything stays on the screen'
  await open(page,a);await open(page,b)
  await page.waitForFunction(()=>(window as unknown as {game:Game}).game.match.tries>=2,undefined,{timeout:30000})
  await shot(page,'match-6-octo')
+ expect(errors).toEqual([])
+})
+
+test('Match • graphics quality: low uses the small pictures, the choice is remembered',async({page})=>{
+ const errors=watch(page),sea=()=>page.locator('#sea').evaluate(n=>getComputedStyle(n).backgroundImage)
+ await page.setViewportSize({width:1280,height:720})
+ await page.goto(root+'games/match/?test=1&grade=2&unit=2')
+ await page.click('#gear');await expect(page.locator('input[name=quality][value=auto]')).toBeChecked()
+ await choose(page,'quality','high');expect(await sea()).toMatch(/sea-land-(?!s-)/);await expect(page.locator('#light')).toBeVisible()
+ await shot(page,'match-7-quality')
+ await choose(page,'quality','low');expect(await sea()).toContain('sea-land-s-');await expect(page.locator('#light')).toBeHidden()
+ await page.click('#settings-ok');await page.reload()
+ await expect(page.locator('html')).toHaveAttribute('data-quality','low')
+ await choose(page,'size','8');await page.click('#dive');await ready(page)
+ expect(await page.locator('.shell').first().evaluate(n=>(n as HTMLElement).style.backgroundImage)).toMatch(/clam-\w+-s-/)
  expect(errors).toEqual([])
 })
 

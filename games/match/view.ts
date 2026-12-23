@@ -58,7 +58,7 @@ export class Clam{
   place(s:Spot,row=Math.round(s.y)){
     this.spot=s;const n=this.node.style;n.width=s.w+'px';n.height=s.h+'px';n.zIndex=String(10+row);
     this.move(s.x,s.y);
-    const big=s.w*devicePixelRatio>250;
+    const big=document.documentElement.dataset.quality!=='low';
     this.shell.style.backgroundImage=`url("${SKINS[this.skin][big?0:1]}")`;
     this.write();
   }
