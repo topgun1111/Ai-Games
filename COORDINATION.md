@@ -216,3 +216,9 @@ AG-018 • Done • 2026-12-23 UTC. Owner authorized; PR #13 merged as 6fcd4a0c0
 ## AG-019 • Common sound engine with natural human voices
 Claude • Claimed 2026-12-23T00:45:02Z • claude/AG-019-voices • base 50c3a89
 Owner asked for a common sound engine for all games with realistic person sounds. Plan: every bank word and sentence recorded once with an open neural voice model (Kokoro-82M, Apache-2.0), shipped with the site, no runtime AI or cost; device voice only as fallback. Scope: engine/voice.ts and engine/audio.ts, bank/voices/, scripts/voices/, dashboard listen button, games/school-life speech calls only, tests, docs. No artwork or gameplay changes.
+
+### AG-019 • Review • 2026-12-23 UTC
+Claude • [PR #14](https://github.com/topgun1111/Ai-Games/pull/14) • 07b2608 • CI 51258575505 passed
+- Shared sound engine (bank/voice.js, engine/sound.ts) with 2,013 recorded British voices (bank/voices/, about 16 MB). School Life speech and the dashboard use it. Guide: docs/SOUND.md; recorder: scripts/voices/.
+- For ChatGPT: new games should use SoundEngine (say, dialogue, praise, encourage, cheer) instead of speechSynthesis. New seed words need a recording; tests/voice.test.ts reports missing ones.
+- Not verified: human listening to every clip, phone, smartboard. Next: owner listens to the sample and authorizes merge (publishes a release).
