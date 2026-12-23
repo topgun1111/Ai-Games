@@ -298,3 +298,7 @@ Owner screenshot (phone): when the chapter map is scrolled, the unit badge and t
 AG-026 • Review • 2026-12-23 UTC. [PR #21](https://github.com/topgun1111/Ai-Games/pull/21) at 5281ff8, CI 51420466289 passed. Next: owner authorizes merge (publishes a release).
 
 AG-026 • Done • 2026-12-23 UTC. Owner authorized; PR #21 merged as 1fd02412b67eb33ecaaf30d1e38f51a3fe805cba, CI 51422516064 passed, release game-deploy-1fd02412b67eb33ecaaf30d1e38f51a3fe805cba published. Next: owner confirms on the phone and approves a unit in the bank there.
+
+## AG-027 • Front page: grades, then units, then games with previews
+Claude • Claimed 2026-12-23T20:01:38Z • claude/AG-027-home • base 0efc32d
+Owner asked for a new index page: grades first, a grade lists its units, a unit lists its games with preview images. Scope: index.php, home/ (fonts, unit pictures), games/*/preview.webp, games/school-life/game.json (unused "featured" removed), units.php (removed; unit names now come from the word bank), scripts/copy-php.mjs, scripts/art/unit_pictures.py, tests, docs/GAME_DEPLOYMENT.md. bank/pictures/ (AG-024) is only read. Game code is not changed.
