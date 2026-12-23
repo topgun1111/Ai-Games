@@ -212,3 +212,7 @@ Claude • [PR #13](https://github.com/topgun1111/Ai-Games/pull/13) • 73d0d17 
 - For ChatGPT: new games should include the shared unit picker. Next: owner authorizes merge (publishes a release).
 
 AG-018 • Done • 2026-12-23 UTC. Owner authorized; PR #13 merged as 6fcd4a0c0065e27c9104d3e9e35b7ce9b115f4c0, CI 51206894778 passed, release game-deploy-6fcd4a0c0065e27c9104d3e9e35b7ce9b115f4c0 published. Not yet confirmed on the owner's devices. Next (unclaimed): a new game that uses the word bank and the shared unit picker.
+
+## AG-019 • Common sound engine with natural human voices
+Claude • Claimed 2026-12-23T00:45:02Z • claude/AG-019-voices • base 50c3a89
+Owner asked for a common sound engine for all games with realistic person sounds. Plan: every bank word and sentence recorded once with an open neural voice model (Kokoro-82M, Apache-2.0), shipped with the site, no runtime AI or cost; device voice only as fallback. Scope: engine/voice.ts and engine/audio.ts, bank/voices/, scripts/voices/, dashboard listen button, games/school-life speech calls only, tests, docs. No artwork or gameplay changes.
