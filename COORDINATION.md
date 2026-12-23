@@ -320,3 +320,5 @@ AG-024 • Review • 2026-12-23 UTC. [PR #24](https://github.com/topgun1111/Ai-
 - For ChatGPT: the scenes are code in scripts/art/words/ (README there). One picture can be redrawn alone; pack.py keeps the others.
 - Not checked on a real phone or smartboard; the teacher has not reviewed the pictures yet.
 - Next: merge PR #24 (publishes a release). Then the quiz wheel (bilgi) moves into games/ and reads the bank; class lists stay on the owner's server, never in Git. Optional: "upload my own picture" in the dashboard.
+
+AG-024 • Done • 2026-12-23 UTC. Owner authorized; PR #24 merged as b23f22e8ee31e3b4f44f1d31356765eb3fc08911, run 51432816741 passed, release game-deploy-b23f22e8ee31e3b4f44f1d31356765eb3fc08911 published. Next: owner checks the pictures (dashboard, Word Match) on the phone and smartboard. Unclaimed: quiz wheel game in games/, waiting for the owner's name and folder.
