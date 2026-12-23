@@ -2,7 +2,7 @@
 import sys
 import soundfile as sf
 from voicekit import *
-from voicekit import _tts
+from voicekit import _kokoro
 rnd = np.random.default_rng(7)
 out = np.zeros(int(3.6 * SR), np.float32)
 def put(a, at, gain):
@@ -10,7 +10,7 @@ def put(a, at, gain):
 kids = ['af_heart', 'af_bella', 'af_nova', 'af_sky', 'bf_lily', 'bf_isabella', 'am_puck', 'bm_fable']
 for r, text in enumerate(['Hooray!', 'Yay!']):
     for i, v in enumerate(kids):
-        a, _ = _tts.create(phonemes(text), voice=v, speed=rnd.uniform(.72, .9), is_phonemes=True, trim=False)
+        a, _ = _kokoro.create(phonemes(text), voice=v, speed=rnd.uniform(.72, .9), is_phonemes=True, trim=False)
         a = tidy(a.astype(np.float32)); up = rnd.uniform(1.18, 1.42)  # perdeyi çocuk sesine yaklaştır
         a = np.interp(np.arange(0, len(a) - 1, up), np.arange(len(a)), a).astype(np.float32)
         put(a, r * .75 + rnd.uniform(0, .22), rnd.uniform(.35, .7))

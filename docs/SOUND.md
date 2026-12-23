@@ -14,7 +14,7 @@ sound.praise(); sound.encourage(); sound.cheer();          // tebrik, yeniden de
 sound.effect('correct');                                   // correct, wrong, click, star, win
 sound.mute(true); sound.level.voice = .8;
 ```
-- Sesler: `main` kadın (kelimeler ve cümleler), `second` erkek (sorulara verilen cevaplar).
+- Sesler İngiliz aksanlıdır: `main` kadın (kelimeler ve cümleler), `second` erkek (sorulara verilen cevaplar).
 - Metin aranırken büyük/küçük harf, kesme işareti biçimi ve sondaki nokta ya da ünlem fark etmez.
 - Kaydı olmayan metin (panelden sonradan eklenen) cihazın kendi İngilizce sesiyle okunur. `say()` bunu `'device'` döndürerek bildirir; panelde "Dinle" bir not gösterir.
 - Ses açılamazsa ya da ağ yoksa oyun durmaz; `say()` `'none'` döndürür.
@@ -27,7 +27,7 @@ sound.mute(true); sound.level.voice = .8;
 ## Yeni kayıt üretmek
 Seed dosyalarına kelime eklenince (ya da `scripts/voices/extra.json` değişince) kayıtlar yeniden üretilir; `tests/voice.test.ts` eksik kaydı yakalar. Python 3.12 ve ffmpeg gerekir:
 ```
-pip install kokoro-onnx "misaki[en]" sherpa-onnx soundfile num2words   # spacy-curated-transformers hata verirse kaldırın
+pip install kokoro-onnx "misaki[en]" sherpa-onnx soundfile num2words onnx   # spacy-curated-transformers hata verirse kaldırın
 # modeller (VOICE_MODELS klasörüne): GitHub'da thewh1teagle/kokoro-onnx "model-files-v1.0" (kokoro-v1.0.onnx, voices-v1.0.bin)
 #   ve k2-fsa/sherpa-onnx "asr-models" (sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8)
 export VOICE_MODELS=/modeller
@@ -35,6 +35,8 @@ python scripts/voices/record.py /calisma 0/2 & python scripts/voices/record.py /
 python scripts/voices/crowd.py /calisma/cheer.flac
 python scripts/voices/pack.py /calisma
 ```
+Model tek söylenen sözcüğün başına ve sonuna fazladan kısa bir ünlü kattığı için metin iki kısa cümlenin arasında söyletilir ve duraklamalardan kesilir (`synth`). Amerikan sesleri İngiliz telaffuzuyla "short" ile "shot" gibi sözcükleri karıştırdığı için kullanılmadı.
+
 Her kayıt konuşma tanıma ile dinlenip metinle karşılaştırılır; yanlışsa başka hız ve sesle yeniden denenir. Özel adların ve sözlüğün yanlış okuduğu sözcüklerin okunuşu `voicekit.py` içindeki `SAY` tablosundadır.
 
 ## Kaynak ve lisans
