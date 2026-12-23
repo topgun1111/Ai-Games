@@ -67,7 +67,8 @@ dialog p{line-height:1.45;margin:.6em 0}dialog{overflow:auto}
 #curtain div{font:1000 clamp(34px,9vmin,96px)/1 system-ui;letter-spacing:-.04em;color:#fff;-webkit-text-stroke:.14em #102e5d;paint-order:stroke fill;text-align:center;padding:0 6vw}
 
 /* Harita ve garaj */
-.screen{z-index:2;display:flex;flex-direction:column;gap:12px;padding:max(64px,9vh) 3% 14px;overflow:auto;touch-action:pan-y;background:#0b2a55b0}
+/* Liste üst düğmelerin altından başlar; kaydırınca kartlar düğmelerin arkasına girmez. Gölge üstteki şeridi boyar. */
+.screen{z-index:2;top:calc(2% + 54px);bottom:0;height:auto;display:flex;flex-direction:column;gap:12px;padding:8px 3% 14px;overflow:auto;touch-action:pan-y;background:#0b2a55b0;box-shadow:0 -100px #0b2a55b0}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .bar h2{margin:0;color:#fff;font:1000 clamp(22px,4.4vmin,44px)/1 system-ui;letter-spacing:-.03em}
 .bar span,.bar label{background:#113366;color:#fff;border-radius:14px;padding:.5em .9em;font-size:16px}#wallet,#garage-stars{color:#ffdc39}
@@ -80,7 +81,7 @@ dialog p{line-height:1.45;margin:.6em 0}dialog{overflow:auto}
 .pips i,#medals i{font-style:normal;color:#c6d1e0;font-size:23px}.pips i.on,#medals i.on{color:#ffb013}
 #medals{font-size:0}#medals i{font-size:56px;line-height:1;-webkit-text-stroke:2px #173766}
 .lock{font-size:14px;color:#51688a;padding:5px 0}
-#garage{background:none;pointer-events:none}#garage .bar,#shelf>div{pointer-events:auto}
+#garage{background:none;box-shadow:none;pointer-events:none}#garage .bar,#shelf>div{pointer-events:auto}
 #shelf{display:flex;justify-content:space-between;gap:12px;flex:1;align-items:center}#shelf>div{width:min(31%,330px);background:#0b2a55d9;border-radius:22px;padding:12px}
 #shelf h3{margin:0 0 8px;color:#fff;font-size:20px}#karts,#hats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 #shelf button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;padding:7px 4px;font-size:15px;min-width:0}#shelf b{color:inherit}#shelf small{letter-spacing:0;color:#8a5200}
@@ -100,8 +101,8 @@ dialog p{line-height:1.45;margin:.6em 0}dialog{overflow:auto}
 .team p{margin:10px 0;min-height:2.3em;display:grid;place-items:center;text-align:center;background:#fffef7;color:var(--navy);border-radius:16px;padding:.3em;font-weight:900;font-size:clamp(17px,3.7vmin,42px);line-height:1.12}
 .answers{display:grid;gap:8px}.answers button{min-height:8.6vh;min-width:0;padding:.25em;font-size:clamp(15px,3vmin,34px);line-height:1.1;overflow-wrap:anywhere;touch-action:none}
 .answers .bad{background:#ffc0bd}.answers .right{background:#78ffb6}.team.wait .answers button:not(.bad){opacity:.45}
-@media(max-aspect-ratio:1/1){#chapters{grid-template-columns:1fr 1fr;gap:10px}#shelf{align-items:flex-end}#shelf>div{width:49%;padding:8px}#shelf button{min-height:54px;font-size:13px}.team header{flex-wrap:wrap}.team{padding:8px}.road{order:3;flex-basis:100%}.answers button{min-height:8vh}#launch{display:grid;grid-template-columns:1fr 1fr}#launch .go{grid-column:1/3;grid-row:1}#boss{top:calc(11% + 112px)}.screen{padding-top:60px}}
-@media(max-height:520px){.screen{padding-top:50px;gap:7px}.chapter{min-height:112px;padding-bottom:5px}.chapter svg{min-height:52px}#shelf button{min-height:44px;font-size:13px;padding:3px}#shelf h3{display:none}#shelf i{height:12px}.team p{margin:5px 0;min-height:1.6em}.answers{grid-template-columns:repeat(3,1fr)}.answers button{min-height:15vh}}
+@media(max-aspect-ratio:1/1){#chapters{grid-template-columns:1fr 1fr;gap:10px}#shelf{align-items:flex-end}#shelf>div{width:49%;padding:8px}#shelf button{min-height:54px;font-size:13px}.team header{flex-wrap:wrap}.team{padding:8px}.road{order:3;flex-basis:100%}.answers button{min-height:8vh}#launch{display:grid;grid-template-columns:1fr 1fr}#launch .go{grid-column:1/3;grid-row:1}#boss{top:calc(11% + 112px)}.screen{top:calc(2% + 48px)}}
+@media(max-height:520px){.screen{top:calc(2% + 40px);padding-top:4px;gap:7px}.chapter{min-height:112px;padding-bottom:5px}.chapter svg{min-height:52px}#shelf button{min-height:44px;font-size:13px;padding:3px}#shelf h3{display:none}#shelf i{height:12px}.team p{margin:5px 0;min-height:1.6em}.answers{grid-template-columns:repeat(3,1fr)}.answers button{min-height:15vh}}
 @media(prefers-reduced-motion:reduce){#curtain{transition:none}}
 
 /* Ünite seçimi ve kelime bankası notu */
