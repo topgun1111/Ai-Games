@@ -230,3 +230,6 @@ AG-019 • Done • 2026-12-23 UTC. Owner authorized; PR #14 merged as 7bf49a080
 ## AG-020 • Dashboard: tap a word to hear it; say why when there is no sound
 Claude • Claimed 2026-12-23T11:15:50Z • claude/AG-020-tap-to-hear • base 8afeee0
 Scope: bank/voice.js, bank/dashboard.js, bank/dashboard.css, engine/voice-js.d.ts, docs/SOUND.md, tests/voice.test.ts, tests/browser/bank.spec.ts. Owner report: "Tap doesn't play anything". The published release plays on a tap in Chromium with the Advanced server's router and the Rust engine serves the files; the page however ignores taps on the word itself and fails silently.
+
+### AG-020 • Review • 2026-12-23 UTC
+PR #15 at f134de6, CI 51323238479: completed success. Cause: unit file fetched only on the first tap, a new tap cancelled the waiting word, shared words came from other unit files. 65 unit and 16 browser tests passed; not checked on a real phone. Next: owner authorizes merge (publishes a release).
