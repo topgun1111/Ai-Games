@@ -2,7 +2,7 @@ declare module '*/bank/voice.js' {
   export type VoiceName='main'|'second';
   export const voiceKey:(text:string)=>string;
   export class SoundEngine {
-    constructor(o?:{base?:string;fetch?:typeof fetch;context?:()=>AudioContext;onspeak?:(on:boolean)=>void});
+    constructor(o?:{base?:string;fetch?:typeof fetch;context?:()=>AudioContext;onspeak?:(on:boolean)=>void;output?:(ctx:AudioContext)=>AudioNode});
     muted:boolean; level:{voice:number;effects:number};
     readonly problem:''|'muted'|'files'|'missing'|'locked'|'decode'; readonly detail:string;
     unlock():void; mute(on:boolean):void; stop():void;

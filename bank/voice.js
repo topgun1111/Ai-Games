@@ -17,12 +17,13 @@ const EFFECTS = {
 };
 
 export class SoundEngine {
-  /** @param {{base?: string, fetch?: typeof fetch, context?: () => AudioContext, onspeak?: (on: boolean) => void}} o */
+  /** @param {{base?: string, fetch?: typeof fetch, context?: () => AudioContext, onspeak?: (on: boolean) => void, output?: (ctx: AudioContext) => AudioNode}} o */
   constructor(o = {}) {
     this.base = (o.base ?? '../../bank/voices/').replace(/\/?$/, '/');
     this.get = o.fetch ?? ((...a) => fetch(...a));
     this.make = o.context ?? (() => new (window.AudioContext || window.webkitAudioContext)());
     this.onspeak = o.onspeak ?? (() => {});
+    this.output = o.output ?? (ctx => ctx.destination);
     this.muted = false;
     this.level = { voice: 1, effects: .5 };
     this.packs = new Map();
@@ -176,6 +177,26 @@ export class SoundEngine {
     try { const a = this.ctx && await this.clip('cheer', 'crowd'); if (a && !this.muted) await this.play(a, this.level.voice * .8, () => true, false); } catch { /* isteğe bağlı */ }
   }
 
+  /**
+   * Kayıtlar yaklaşık -22 LUFS; telefon ve akıllı tahtada kısık kalıyordu (öğretmen, 2026-12-24).
+   * Sıkıştırıp yükseltir, tepeyi sınırlar: yaklaşık -14 LUFS, tepe -1 dBFS (tarayıcıda ölçüldü).
+   */
+  loud() {
+    const ctx = this.ctx, out = this.output(ctx);
+    if (!ctx.createDynamicsCompressor) return out;
+    if (this.chain?.ctx === ctx) return this.chain.node;
+    const comp = (threshold, knee, ratio, attack, release) => {
+      const c = ctx.createDynamicsCompressor();
+      Object.entries({ threshold, knee, ratio, attack, release }).forEach(([k, v]) => { c[k].value = v; });
+      return c;
+    };
+    const node = comp(-26, 10, 3.5, .004, .18), up = ctx.createGain(), end = ctx.createGain();
+    up.gain.value = 2.2;
+    end.gain.value = .92;
+    node.connect(up).connect(comp(-5, 4, 20, .001, .12)).connect(end).connect(out);
+    this.chain = { ctx, node };
+    return node;
+  }
   play(audio, volume, mine, speech = true) {
     return new Promise(done => {
       const ctx = this.ctx, s = ctx.createBufferSource(), g = ctx.createGain();
@@ -185,7 +206,7 @@ export class SoundEngine {
       const end = ok => { if (ended) return; ended = true; this.quietSince = ctx.currentTime; clearTimeout(wait); if (speech && this.now === s) { this.now = null; this.onspeak(false); } done(ok); };
       g.gain.value = volume;
       s.buffer = audio;
-      s.connect(g).connect(ctx.destination);
+      s.connect(g).connect(this.loud());
       s.onended = () => end(mine());
       // Ses kilitliyse (henüz dokunulmadı) oyun takılmasın.
       wait = setTimeout(() => { const ok = ctx.state === 'running'; try { s.stop(); } catch { /* bitti */ } end(ok && mine()); }, (lead + audio.duration) * 1000 + 700);
