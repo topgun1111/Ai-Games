@@ -294,3 +294,5 @@ AG-025 • Done • 2026-12-23 UTC. Owner authorized; PR #20 merged as 4f4ff3b36
 ## AG-026 • School Life: chapter cards no longer slide behind the top buttons
 Claude • Claimed 2026-12-23T19:31:18Z • claude/AG-026-school-life-map-scroll • base ca4593f
 Owner screenshot (phone): when the chapter map is scrolled, the unit badge and tool buttons cover the first cards. Owner asked for the fix. Scope: games/school-life/style.css and its browser test.
+
+AG-026 • Review • 2026-12-23 UTC. [PR #21](https://github.com/topgun1111/Ai-Games/pull/21) at 5281ff8, CI 51420466289 passed. Next: owner authorizes merge (publishes a release).
