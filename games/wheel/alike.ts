@@ -378,6 +378,193 @@ iraqi|iraq
 japanese|japan
 pakistani|pakistan
 russian|russia
+monday|day|week|weekday|today|timetable
+tuesday|day|week|weekday|today|timetable
+wednesday|day|week|weekday|today|timetable
+thursday|day|week|weekday|today|timetable
+friday|day|week|weekday|today|timetable
+saturday|day|week|weekend|today
+sunday|day|week|weekend|today
+today|day|now|at present|later|monday
+now|at present|later|maybe later|clock|o'clock|half past|quarter|past|to
+later|maybe later|clock|o'clock|half past|quarter|past|to
+january|february|december|winter|snowing|snowy|cold|winter holiday
+february|winter|snowing|snowy|cold|winter holiday|december
+march|spring|april|may|flower
+april|spring|raining|rainy|umbrella|may
+may|spring|flower|june
+june|july|august|summer|sunny|hot
+july|august|summer|sunny|hot|beach|seaside|summer holiday
+august|summer|sunny|hot|summer holiday
+september|school bag|october|autumn
+october|autumn|november|tree
+november|autumn|raining|rainy|tree
+december|winter|snowing|snowy|gift|winter holiday
+always|every|daily|everyday|usual|often|week|day
+often|sometimes|week|day|weekday
+sometimes|rarely|week|day
+rarely|never|week|day
+never|week
+daily|everyday|usual|brush teeth|brush|day|week
+every|star|children|classmate|friend|member
+last five minutes|time's over|clock|o'clock|half past|quarter|past|to|minute|five
+time's over|clock|o'clock|minute|hurry
+it's on time|clock|o'clock|come in|go to school|open|door|run|school bag
+hold on|time's over|minute|quiet|be quiet|stay|stop
+republic day|turkish|türkiye|children|festival|party
+national sovereignty and children's day|children|turkish|türkiye|balloon|festival|party
+commemoration of atatürk, youth and sports day|sports|turkish|türkiye|run
+democracy and national unity day|turkish|türkiye|festival
+victory day|turkish|türkiye|winner|plane
+eid al-fitr|sweet|grandmother|give|visit|festival
+festival of sacrifice|animal|farm|goat
+beautiful|pretty|woman|dress|flower|girl
+pretty|girl|flower|dress
+handsome|man|men|businessman|uniform|clothes
+ugly|scary|dangerous|angry|green
+nice|give|help|flower|like|grandmother
+good|well|great job|perfect|best|that's correct|yes, please
+bad|dislike|no, thanks|wrong
+well|play the violin|music|musical|great job|perfect|best
+cool|trendy|sunglasses|good
+great job|well|perfect|best|star|teacher
+perfect|that's correct|exam|great job|star
+best|prize|winner|cup|quality|special
+fun|jump|active|happy|play|play games
+amazing|surprise|happy|festival|excited
+delicious|tasty|cake|eat|dessert|taste
+calm|peaceful|relax|resting|rest|sleep|quiet|yoga
+peaceful|relax|resting|rest|garden|lake|tree|calm
+average|tall|short|middle-aged|men|height
+my|mine|school bag|bag|own
+your|yours|school bag|bag|give
+his|her|hers|school bag|bag
+whose|school bag|bag|his|her
+yes, please|no, thanks|maybe later|maybe|serve|give|offer|want
+no, thanks|maybe later|maybe|serve|give|offer|dislike
+maybe later|maybe|serve|give
+please|want|sorry|sweet
+sorry|sad|broken
+want|need|toy|teddy bear|like|happy
+need|umbrella|raining|rainy|sad|cold
+like|happy|ice cream|want|eat
+dislike|sad|broccoli|vegetable|full
+have|eat|have lunch|lunch|drink|have breakfast|have dinner|sandwich
+take|apple|collect|eat|bring|fruit
+bring|carry|give|lend|borrow|book|take|help
+lend|borrow|give|book|take
+forget|school bag|leave|go to school|chair
+join|run|children|play|member|social
+stay|dog|pet|sit down|quiet
+wear|put on|get dressed|clothes|coat|cold|winter|hat|outfit
+try on|dress|clothes|wear|go shopping
+own|shoes|gift|carry
+create|dress|fashion|handmade
+joke|happy|party|friend|costume
+experience|fly|travel|adventure|explore|adventurer
+attend|attend an event|conference hall|actor|sing|hall|drama
+fight|angry|shout
+invite|give|birthday party|party|birthday|letter|gift
+visit|come in|give|grandmother|open|door|flower
+recommend|menu|waiter|order
+prepare|cook|cooking|pack|cut|chef|kitchen|tidy up
+i'm seven|birthday|cake|birthday party|party
+have a nice day|hello|goodbye|good morning|sunny|happy
+close your book|close|book|open your book|read a book
+take your seat|sit down|chair|desk|student's desk|seat
+repeat after me|say it again|speak|talk|teacher|teach|listen
+say it again|speak|talk|listen|ask|try again
+try again|say it again
+match the words|word|circle it|exam
+answer the question|ask|raise a hand|speak|talk
+let's start the lesson|teach|teacher|lesson|blackboard|start|classroom
+that's correct|good|maths|perfect
+have you finished|ask|teacher|write|finish|do homework|exam
+look outside|look|window|see
+some|fruit|apple|basket|any
+any|empty|basket
+amount|water|glass|full|empty
+bit|chocolate|small|slice|amount
+on the top of|on|top|cat|pet
+contain|lunch|sandwich|box|in
+turkish|foreign language|english|blackboard|lesson
+foreign language|english|learn english|speak|talk
+life study|book|social studies|family
+religion and morals|book|read|festival of sacrifice|eid al-fitr
+word|cat|letter|match the words
+double lessons|clock|o'clock|lesson|timetable
+start|run|running|sports|race
+finish|winner|run|running|race
+assistant|secretary|help|businessman|office|computer
+department|door|corridor
+administration department|office|secretary|headmistress|headteacher|headmaster
+organise|organisation|tidy up|tidying|bookcase|bookshelf|shelf|library
+solve|find|play games|puzzle
+arrange|flower|decorate|garden
+attention|dangerous|careful|carefully|ask|teacher
+careful|carefully|carry|serve|waitress|slowly
+country|türkiye|turkish|map
+nationality|turkish|children|türkiye
+place|site|destination|map
+site|ancient|historical|museum
+destination|travel|trip|journey|map|go home
+job|policeman|chef|cook|builder|nurse|doctor
+role|task|family|cook|cooking|clean
+task|do homework|write|sheet
+focus|look|arrow
+hobby|guitar|football|art|free time|music
+member|children|friend|classmate|sports club|star
+outfit|clothes|clothing|shirt|trousers|t-shirt|jeans
+trendy|fashion|music|clothes|sunglasses|fashion show
+ordinary|fancy|dress|clothes
+different|star|ball|orange
+general|specific|round|square
+hall|conference hall|room|theatre
+social|friend|talk|speak|children|meet friends|café|have breakfast
+traditional|coffee|tea|carpet
+brand-new|car|gift|surprise|modern
+local|farmer|shop|fruit|vegetable|street fair
+easily|strong|weak
+ground|floor|grass|garden|bottom
+bright|light|lamp|turn on|yellow
+handmade|art|glass|bottle
+fresh|vegetable|healthy|carrot|tomato|broccoli|fruit
+home-made|jam|biscuit|house|dessert
+fatty|fast food|hamburger|oil|chips|takeaway
+special|surprise|star|meal|dish
+put on weight|lose weight|heavy|weight
+tip|pay|pay in cash|bill|money
+side|chips|main dish|meal|steak|beef|meat
+tasting|taste|tasty|soup|sauce|spices|bowl
+quality|best|prize|star|special
+mammal|cow|dog|puppy|animal|farm|pet
+wild|lion|savanna|animal|dangerous|jungle|zoo
+attack|wolf|hunt|dangerous|rabbit|jump|run
+move|rabbit|jump|run
+survive|plant|grow|desert|hot|sunny
+climate|weather|season|social studies|continent|sunny|planet|world
+half-term holiday|holiday|week|weekday|travel|trip|suitcase
+opportunity|open|door|come in|go out
+jolly|bus|trip|travel|happy|fun|holiday
+including|involve|children|join|member
+view|mountain|look|national park|valley|canyon
+garden|plant|water|farmer|grow|flower
+nice|son|boy|brother|mum|family
+handsome|brother|son|father|dad|uncle|thin|slim|tall
+nationality|japanese|french|american|british
+wear|uniform|sweatshirt|jumper|skirt|scarf|jacket|trousers
+fight|shouting|talk|speak
+role|tidying|tidy up|pet care|cooking
+hobby|playing football|painting|play football|play the guitar
+traditional|ancient|old
+jolly|tourism|journey|half-term holiday|sightseeing|summer holiday
+destination|sightseeing|tourism|tour|summer holiday|spring holiday
+half-term holiday|winter holiday|summer holiday|spring holiday|tourism|destination
+side|bowl|plate|tasting|order
+tip|service
+fatty|put on weight|healthy
+outfit|jumper|cap|belt|handbag
+need|put on
 `;
 const near=new Map<string,Set<string>>();
 for(const line of LINES.trim().split('\n')){const all=line.split('|');for(const w of all){const s=near.get(w)??new Set<string>();all.forEach(x=>s.add(x));near.set(w,s);}}

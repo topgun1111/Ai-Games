@@ -53,8 +53,8 @@ describe('questions',()=>{
   });
   it('a whole grade works too',()=>{const g=units.filter(u=>u.grade===5),deck=new Deck(g,'mix',true,rng(3)),all={...g[0],words:g.flatMap(u=>u.words)};for(let i=0;i<120;i++)check(deck.next()!,all);});
   it('look-alikes are kept apart',()=>{
-    for(const [a,b] of [['kid','boy'],['canteen','lunch hall'],['hair','long hair'],['teacher','teach'],['big','elephant'],['breakfast','have breakfast'],['parent','mother']])expect(alike(a,b),a+' '+b).toBe(true);
-    for(const [a,b] of [['kitchen','bedroom'],['red','blue'],['Monday','Tuesday'],['library','garden']])expect(alike(a,b),a+' '+b).toBe(false);
+    for(const [a,b] of [['kid','boy'],['canteen','lunch hall'],['hair','long hair'],['teacher','teach'],['big','elephant'],['breakfast','have breakfast'],['parent','mother'],['today','now'],['often','sometimes'],['handsome','man'],['December','winter']])expect(alike(a,b),a+' '+b).toBe(true);
+    for(const [a,b] of [['kitchen','bedroom'],['red','blue'],['Monday','Tuesday'],['library','garden'],['January','July'],['always','never']])expect(alike(a,b),a+' '+b).toBe(false);
     expect(sameSound('week','weak')).toBe(true);
   });
   it('the gap takes the longest word and keeps the capital at the start',()=>{
@@ -68,7 +68,7 @@ describe('questions',()=>{
     expect(n).toBeGreaterThan(50);
   });
   it('a word without a picture is asked by listening only',()=>{
-    const u=units.find(x=>x.grade===2&&x.unit===1)!,w=u.words.find(x=>x.en==='Monday')!;
+    const u=units.find(x=>x.grade===2&&x.unit===1)!,w={...u.words.find(x=>x.en==='Monday')!};delete w.picture; // bankanın hepsi resimli; öğretmenin eklediği kelime resimsiz olabilir
     expect(wordQuiz(w,'picture',u.words)).toBeNull();expect(wordQuiz(w,'listen',u.words)!.options.every(o=>o.text)).toBe(true);
   });
 });

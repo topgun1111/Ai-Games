@@ -57,7 +57,7 @@ if (key) pictures.show(element, key);              // boyutu CSS verir
 - `bank/pictures/index.json`: emojisi olan kelimeler (Microsoft Fluent Emoji 3D, MIT), ünite başına tek dosya, 192 px. Seed'e emojili kelime eklenince `scripts/art/pictures.py` yeniden çalıştırılır.
 - `bank/pictures/words.json`: emojisi olmayan kelimeler için kendi Blender resimlerimiz, 384 px, kayıpsız. Eşleme önce kayıt kimliğine, sonra İngilizce yazılışa bakar; böylece "square" bir ünitede yüz şekli, ötekinde meydandır. Öğretmenin eklediği kelime de yazılışı tutuyorsa resim alır. Üretimi: [scripts/art/words/README.md](../scripts/art/words/README.md).
 
-Panelde her kelimenin yanında oyundaki resmi görünür; dokununca büyür. Aylar, günler, bayramlar, sayılar, dil bilgisi kelimeleri ve kişisel yargı bildiren sıfatlar bilerek resimsizdir.
+Panelde her kelimenin yanında oyundaki resmi görünür; dokununca büyür. Sayılar dışında bankadaki bütün kelimelerin resmi vardır (AG-031). Göreceli kelimeler (always, my, general gibi) bir işaretle anlatılır; resimli soruda karışmamaları için yeni kelime eklerken `games/wheel/alike.ts` ve `rules.ts` içindeki `VAGUE` listesine de bakın.
 
 ### Diğer
 - `units[0].sentences`: cümleler; `sentenceWords(s)` kelime sıralama oyunu için parçalar.

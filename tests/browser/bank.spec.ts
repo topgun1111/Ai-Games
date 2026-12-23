@@ -177,7 +177,7 @@ test('Word bank • each word shows its game picture; a tap makes it bigger',asy
  const row=page.locator('.row',{has:page.locator('.en',{hasText:/^library$/})});await expect(row.locator('.pic')).toHaveClass(/img/)
  const file=await row.locator('.pic').evaluate(e=>/url\("(.+)"\)/.exec(getComputedStyle(e).backgroundImage)![1])
  expect(file).toMatch(/pictures\/words\/g2u1/);expect((await page.request.get(file)).ok()).toBe(true)
- await expect(page.locator('.row',{has:page.locator('.en',{hasText:/^Monday$/})}).locator('.pic')).not.toHaveClass(/img/)
+ await expect(page.locator('.row',{has:page.locator('.en',{hasText:/^Monday$/})}).locator('.pic')).toHaveClass(/img/)
  await shot(page,'pictures-list');await row.locator('.pic').click();await expect(page.locator('dialog.zoom')).toBeVisible();await shot(page,'pictures-zoom')
  await page.locator('dialog.zoom').click();await expect(page.locator('dialog.zoom')).toHaveCount(0)
 })
