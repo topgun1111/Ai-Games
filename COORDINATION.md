@@ -354,3 +354,5 @@ AG-031 • Review • 2026-12-23 UTC. [PR #28](https://github.com/topgun1111/Ai-
 - 181 new pictures; all 846 bank words without an emoji or a number have one. New scenes: scripts/art/words/g_time.py, h_people.py, i_things.py (README there). Unchanged sheets keep their files.
 - Not checked: real phone, smartboard. The teacher has not reviewed the pictures yet.
 - Next: merge PR #28 (publishes a release), then the owner looks at the pictures on the phone.
+
+AG-031 • Done • 2026-12-23 UTC. Owner authorized; PR #28 merged as c7c7de502f64a82f30504238e4573f0e055de8ce, run 51460439856 passed, release game-deploy-c7c7de502f64a82f30504238e4573f0e055de8ce published. Next: owner checks the new pictures on the phone and smartboard; a single picture can be redrawn alone (scripts/art/words/README.md).
