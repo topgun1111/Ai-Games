@@ -347,3 +347,5 @@ Owner: "Sound Level is too low". Scope: bank/voice.js (voice goes through a comp
 ## AG-031 • Pictures for the words that had none
 Claude • Claimed 2026-12-23T22:06:16Z • claude/AG-031-more-pictures • base a7e054a
 Owner asked for images for the bank words without one (days, months, national days, opinion adjectives, classroom phrases, adverbs, possessives and others skipped in AG-024). Scope: scripts/art/words/ (new scene files, match_words.py, pack.py, README), bank/pictures/words/ and words.json, games/wheel/alike.ts (similar-word lines), tests/pictures.test.ts, docs/WORD_BANK.md. No overlap with AG-030 (sound) or AG-025 (maze).
+
+AG-030 • Done • 2026-12-23 UTC. Owner approved; PR #27 merged as e2b72c275bec3c49758e286caa816c965f959979, run 51450617167 passed, release game-deploy-e2b72c275bec3c49758e286caa816c965f959979 published. Loudness measured from the running game (voice about -15 LUFS, was -23). Not checked by ear on a phone or smartboard. Next: owner listens; Word Match and School Life music and effects are unchanged.
