@@ -334,3 +334,8 @@ AG-025 • ChatGPT • chatgpt/AG-025 • 2026-12-23 20:50 UTC • Active, scope
 AG-025 • ChatGPT • chatgpt/AG-025 • 2026-12-23 21:02 UTC • PR #25 fa37ed1 • extending to tests/browser/home.spec.ts to assert third card and grade/unit link after run 51435367087.
 
 AG-025 • ChatGPT • chatgpt/AG-025 • 2026-12-23 21:09 UTC • Review • PR #25 ebc57be7889176cdf8cc22f4d0b303911954d374. games/maze, Vite input and browser maze/home tests. GitHub run 51437384780 passed including build, browser tests and packaging. Local simulation win/loss, 52/52 g2u1 seed prompts indexed. Next: owner review before merge/release, physical smartboard and phone speaker check pending.
+
+AG-029 • Done • 2026-12-24 UTC. PR #26 merged as ff392962a25027d549387aeaed4b6ca806a8045e, run 51444914542 passed, release game-deploy-ff392962a25027d549387aeaed4b6ca806a8045e published. Word Wheel is in games/wheel; read its NOTES.md first.
+- Checked: 95 unit tests, all browser tests, 2592 generated questions for overflow on three screen sizes, forced dark mode. Not checked: real phone, smartboard, sound by ear.
+- For ChatGPT (PR #25, maze): tests/browser/home.spec.ts now counts the games/ folder, so keep the main version of that line; keep both input lines in vite.config.ts.
+- Unclaimed ideas: saving wheel scores to class lists on the owner's own server (never in Git), "upload my own picture" in the dashboard.
