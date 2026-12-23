@@ -277,3 +277,6 @@ Claude • [PR #19](https://github.com/topgun1111/Ai-Games/pull/19) • ac3512d 
 ## AG-024 • Word bank: 3D pictures for the words that have none
 Claude • Claimed 2026-12-23T18:32:46Z • claude/AG-024-word-pictures • base 89d6744
 Owner asked for accurate pictures of all bank words, grades 1-5, rendered in Blender (no photo service), shared by every game. Scope: bank/pictures/, engine/pictures.ts, scripts/art/words/, tests for pictures, docs/WORD_BANK.md. Words that a picture cannot show (months, holidays, grammar words) stay without one. Next task after this: the quiz wheel game (bilgi) moves into games/ and reads the bank.
+
+AG-023 (Match drawn words) • Done • 2026-12-23 UTC. Owner authorized; PR #18 merged as bac6bdf. Its release and the next two stayed drafts because ledger commits reached main during the builds. Released together with PR #19 by a manual run on main: 51409199604 passed, release game-deploy-c94d388554c0a6736a9efc9a30cb81ccf137b8b4 published. Next: owner confirms the words on the phone.
+- Both chats: check `actions/runs?status=in_progress` before pushing a ledger commit. If a release stays a draft, run the "Browser engine" workflow by hand on main.
