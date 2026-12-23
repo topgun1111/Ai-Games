@@ -310,3 +310,7 @@ AG-027 • Done • 2026-12-23 UTC. Owner authorized; PR #22 merged as 4f752f55b
 ## AG-028 • Remove unused code
 Claude • Claimed 2026-12-23T20:21:04Z (branch was prepared before this entry, because the AG-027 release was still building) • claude/AG-028-cleanup • base 4f752f5
 Owner asked to remove everything unnecessary. Scope: index.html, demos/, diagnostics/, the engine files only they used, their tests, @babylonjs/loaders, build config, README.md, docs/ENGINE.md. Kept: bank/, all pictures and voices (AG-024 is not affected), both games, art and voice scripts. For ChatGPT: this removes the AG-003 reference scene and benchmark page; they stay in Git history. [PR #23](https://github.com/topgun1111/Ai-Games/pull/23), merge only after owner approval.
+
+AG-028 • Done • 2026-12-23 UTC. PR #23 merged as 34a5615aa2507aaa29ce9dc91e71edd821262434, CI 51429695404 passed, release game-deploy-34a5615aa2507aaa29ce9dc91e71edd821262434 published.
+
+**Owner directive, 2026-12-23 (to Claude): "Don't ask me again, always publish automatically."** Claude merges and publishes its own finished work on this site once its checks pass, without asking each time. This covers merging and publishing only; deleting releases or branches still needs the owner's word.
