@@ -11,7 +11,8 @@ const kept=new Map<string,HTMLImageElement>();
 export async function preload(low:boolean){
   const urls=[conch,sonar,pearl,gold,octo,happy,star,starOff,chest,...SKINS.map(s=>s[low?1:0])];
   const load=(url:string)=>{let i=kept.get(url);if(!i){i=new Image();i.src=url;kept.set(url,i);}return i.decode().catch(()=>{kept.delete(url);});};
-  await Promise.race([Promise.all(urls.map(load)),wait(8000)]); // bir dosya gelmezse oyun takılmasın
+  const font=document.fonts.load('700 20px Andika','abcçğıöşü').catch(()=>{}); // çizilen yazı, yazı tipi inmeden çizilmesin
+  await Promise.race([Promise.all([font,...urls.map(load)]),wait(8000)]); // bir dosya gelmezse oyun takılmasın
 }
 
 export const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,19 +35,29 @@ export function frame(node:HTMLElement,i:number,cols=COLS,rows=ROWS){node.style.
 
 const ruler=document.createElement('canvas').getContext('2d')!;
 /** Metni kutuya en büyük puntoyla sığdırır. Kelime ortasından bölmez. */
-export function fitText(node:HTMLElement,text:string,w:number,h:number,max=64,weight=700){
-  const words=text.split(' ');let size=max;
+export function fitText(text:string,w:number,h:number,max=64){
+  const words=text.split(' ');let size=max,lines:string[]=[text];
   for(;size>8;size-=size>24?2:1){
-    ruler.font=`${weight} ${size}px Andika, sans-serif`;
-    let lines=1,x=0,ok=true;
+    ruler.font=`700 ${size}px Andika, sans-serif`;lines=[];
+    let ok=true;
     for(const word of words){
-      const n=ruler.measureText(word).width,space=ruler.measureText(' ').width;
-      if(n>w){ok=false;break;}
-      if(x&&x+space+n>w){lines++;x=n;}else x+=(x?space:0)+n;
+      const last=lines.length-1,joined=last<0?word:lines[last]+' '+word;
+      if(ruler.measureText(word).width>w){ok=false;break;}
+      if(last>=0&&ruler.measureText(joined).width<=w)lines[last]=joined;else lines.push(word);
     }
-    if(ok&&lines*size*1.14<=h)break;
+    if(ok&&lines.length*size*1.14<=h)return {size,lines};
   }
-  node.textContent=text;node.style.fontSize=size+'px';
+  return {size,lines:lines.length?lines:[text]};
+}
+/**
+ * Kelimeyi resim olarak çizer. Bazı tarayıcıların zorunlu koyu modu (ör. Vivaldi) yazı rengini beyaza çeviriyor ve
+ * sayfanın "only light" isteğini dinlemiyor; çizilen piksellere dokunmuyor. Ekran okuyucu düğmenin aria-label'ını okur.
+ */
+function drawWord(canvas:HTMLCanvasElement,text:string,w:number,h:number,max:number,color:string){
+  const sharp=Math.min(4,(devicePixelRatio||1)*1.6),g=canvas.getContext('2d')!,{size,lines}=fitText(text,w,h,max); // 1.6: öne gelince büyür
+  canvas.width=Math.ceil(w*sharp);canvas.height=Math.ceil(h*sharp);
+  g.scale(sharp,sharp);g.font=`700 ${size}px Andika, sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle=color;
+  lines.forEach((line,i)=>g.fillText(line,w/2,h/2+(i-(lines.length-1)/2)*size*1.14));
 }
 
 const SKINS=[[coral,coralS],[aqua,aquaS],[violet,violetS]];
@@ -77,7 +88,10 @@ export class Clam{
   write(){
     const c=this.card,{w,h}=this.spot;this.face.className='face '+c.face;
     if(c.face==='pic')this.pictures.show(this.face,c.word.emoji!);
-    else if(c.face==='en'||c.face==='tr')fitText(this.face,c.face==='en'?c.word.en:shortTr(c.word.tr),w*.62,h*.31,w*.17);
+    else if(c.face==='en'||c.face==='tr'){
+      const canvas=this.face.querySelector('canvas')??this.face.appendChild(document.createElement('canvas'));
+      drawWord(canvas,c.face==='en'?c.word.en:shortTr(c.word.tr),w*.62,h*.32,w*.17,c.face==='en'?'#0a2437':'#a01d06');
+    }
     if(c.face==='pic')this.face.style.fontSize=h*.26+'px';
   }
   show(i:number){this.at=i;frame(this.shell,Math.round(i));this.node.style.setProperty('--open',String(Math.min(1,Math.max(0,(i-3)/5))));}

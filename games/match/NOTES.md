@@ -34,6 +34,6 @@ python sounds.py ../../../games/match/sound
 Bütün sahne ve karakterler bu oyun için Blender koduyla modellendi. Sesler ve müzik koddan üretildi; hazır kayıt yoktur. Kelime sesleri: `docs/SOUND.md`. Kelime resimleri: Fluent Emoji, MIT (`bank/pictures/LICENSE.txt`). Yazı tipleri: Grandstander ve Andika, OFL 1.1.
 
 ## Dikkat
-- `color-scheme: only light` kaldırılmaz: tarayıcının zorunlu koyu modu istiridyedeki yazıları beyaza çeviriyordu (2026-12-23, öğretmenin telefonu, Vivaldi).
+- `color-scheme: only light` kaldırılmaz: tarayıcının zorunlu koyu modu istiridyedeki yazıları beyaza çeviriyordu (2026-12-23, öğretmenin telefonu, Vivaldi). Vivaldi bu isteği dinlemediği için kelimeler canvas'a çizilir (`drawWord`) ve takım işaretleri resimdir; kapaktaki yazıyı CSS rengine geri döndürmeyin. Denemek için Chrome: `--blink-settings=forceDarkModeEnabled=true`.
 - Akıllı tahta: Chrome/Edge 88 ya da Firefox 98 ve üstü gerekir. Ekran kartsız, 4 kat yavaşlatılmış 1920x1080 denemede 24 istiridyeyle 34 kare/sn (kalite kendiliğinden düştü).
 - Gerçek telefon ve akıllı tahtada denenmedi; sesler kulakla değil ölçümle denetlendi.

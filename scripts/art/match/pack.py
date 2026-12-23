@@ -39,6 +39,9 @@ for t in ('red', 'blue'): sheet([f'props/sub-{t}-{i:02d}' for i in range(6)], 6,
 chest()
 for k in ('clown', 'tang', 'angel'): sheet([f'props/fish-{k}-{i:02d}' for i in range(8)], 8, f'fish-{k}', (240, 180))
 for n in ('pearl', 'pearl-gold', 'star', 'star-off', 'sonar'): one(f'props/{n}', n, (256, 256), True)
+for n, rgb in (('red', (1.0, .20, .12)), ('blue', (.12, .36, .98))):  # takım işareti: boyanmış inci (CSS rengi değil, koyu mod çevirmesin)
+    a = np.asarray(load('props/pearl')).astype('f4') / 255; l = a[..., :3].mean(-1, keepdims=True); hi = np.clip((l - .86) / .14, 0, 1)
+    a[..., :3] = np.clip(np.array(rgb) * (.25 + .85 * l) * (1 - hi) + hi, 0, 1); im = Image.fromarray((a * 255).astype('u1')); im = im.crop(im.getbbox()); im.thumbnail((128, 128), Image.LANCZOS); im.save(f'{out}/mark-{n}.webp', lossless=True, method=6)
 one('props/conch', 'conch', (256, 256), True); one('props/sign', 'sign', (900, 640), True, dark=.58)  # açık renk yazı okunsun diye ahşap koyulaştırılır
 for n in ('land', 'port'):
     if os.path.exists(f'{src}/sea/{n}.png'): (lambda im: (im.save(f'{out}/sea-{n}.webp', lossless=True, method=6), im.resize((im.width * 2 // 3, im.height * 2 // 3), Image.LANCZOS).save(f'{out}/sea-{n}-s.webp', lossless=True, method=6)))(Image.open(f'{src}/sea/{n}.png').convert('RGB'))
