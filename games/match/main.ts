@@ -3,7 +3,7 @@ import {loadPictures,type WordPictures} from '../../engine/pictures';
 import {createUnitPicker,type UnitPicker} from '../../engine/unit-picker';
 import {listUnits,shuffled,type BankUnit} from '../../engine/bank';
 import {Match,OctoBrain,Chest,chooseWords,deal,chestSentences,type Card,type Flip,type Mode,type Players} from './rules';
-import {Clam,calm,el,frame,layout,make,smooth,tween,wait} from './view';
+import {Clam,calm,el,frame,layout,make,preload,smooth,tween,wait} from './view';
 import {GameAudio,type Level} from './audio';
 import {Stage,type Quality} from './stage';
 
@@ -77,6 +77,7 @@ async function start(){
       pictures=await loadPictures(units);
       void audio.voice.prepare(units);
     }
+    await preload(stage.quality==='low');
     if(me===run)await round(me);
   }catch{note('The word bank did not answer. Check the connection and try again.');}
   finally{button.disabled=false;}

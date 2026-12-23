@@ -38,6 +38,9 @@ test('Match • phone: approved unit, two teams, a miss, the octopus, a whole bo
  await page.click('#dive');await ready(page)
  await expect(page.locator('.clam')).toHaveCount(8)
  await expect(page.locator('#team0')).toHaveClass(/on/)
+ // Pictures are ready before the first tap, and a browser's forced dark mode may not recolour the words.
+ expect(await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>/\/conch-/.test(r.name)))).toBe(true)
+ expect(await page.evaluate(()=>getComputedStyle(document.documentElement).colorScheme)).toMatch(/only/)
  // Wrong pair: both close and the turn passes.
  const [a,b]=await page.evaluate(()=>{const c=(window as unknown as {game:Game}).game.match.cards;return [c[0].id,c.find(x=>x.pair!==c[0].pair)!.id]})
  await open(page,a);await expect(page.locator(`.clam[data-id="${a}"]`)).toHaveClass(/up/)

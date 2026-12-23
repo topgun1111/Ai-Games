@@ -4,7 +4,8 @@
 @font-face{font-family:Andika;font-weight:400;font-display:swap;src:url(../../bank/fonts/andika-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF}
 @font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(../../bank/fonts/andika-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2026}
 @font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(../../bank/fonts/andika-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF}
-:root{--ink:#0b2b40;--deep:#063650;--pearl:#fff8ea;--coral:#e8432a;--coral-dark:#a3260f;--blue:#1c5fd6;--blue-dark:#0f3a8c;--brass:#e8ad45;--soft:cubic-bezier(.2,.9,.3,1.2)}
+/* Tarayıcının zorunlu koyu modu yazıları ters çevirip okunmaz yapıyordu; oyun kendi renklerini korur. */
+:root{color-scheme:only light;--ink:#0b2b40;--deep:#063650;--pearl:#fff8ea;--coral:#e8432a;--coral-dark:#a3260f;--blue:#1c5fd6;--blue-dark:#0f3a8c;--brass:#e8ad45;--soft:cubic-bezier(.2,.9,.3,1.2)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html{font-size:clamp(15px,min(2.25vh,4.1vw),34px)}html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}

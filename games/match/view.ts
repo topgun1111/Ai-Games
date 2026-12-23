@@ -3,6 +3,17 @@ import type {WordPictures} from '../../engine/pictures';
 import coral from './img/clam-coral.webp';import aqua from './img/clam-aqua.webp';import violet from './img/clam-violet.webp';
 import coralS from './img/clam-coral-s.webp';import aquaS from './img/clam-aqua-s.webp';import violetS from './img/clam-violet-s.webp';
 
+import conch from './img/conch.webp';import sonar from './img/sonar.webp';import chest from './img/chest.webp';import pearl from './img/pearl.webp';import gold from './img/pearl-gold.webp';
+import octo from './img/octo.webp';import happy from './img/octo-happy.webp';import star from './img/star.webp';import starOff from './img/star-off.webp';
+
+const kept=new Map<string,HTMLImageElement>();
+/** Turdan önce resimleri indirir ve bellekte tutar; yoksa stil dosyasındaki resim ilk gösterildiğinde (ya da her gizlenip açılışında) boş kalabiliyor. */
+export async function preload(low:boolean){
+  const urls=[conch,sonar,pearl,gold,octo,happy,star,starOff,chest,...SKINS.map(s=>s[low?1:0])];
+  const load=(url:string)=>{let i=kept.get(url);if(!i){i=new Image();i.src=url;kept.set(url,i);}return i.decode().catch(()=>{kept.delete(url);});};
+  await Promise.race([Promise.all(urls.map(load)),wait(8000)]); // bir dosya gelmezse oyun takılmasın
+}
+
 export const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const wait=(ms:number)=>new Promise<void>(r=>setTimeout(r,ms));
 export const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
