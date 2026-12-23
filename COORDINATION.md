@@ -265,3 +265,5 @@ AG-022 • Done • 2026-12-23 UTC. Owner authorized; PR #17 merged as b44de4660
 ## AG-023 • Match: draw the clam words so forced dark mode cannot recolour them
 Claude • Claimed 2026-12-23T18:08:27Z • claude/AG-023-drawn-words • base 68d34ac
 Owner's phone (Vivaldi, release b44de46): words still white, so this browser ignores color-scheme "only light"; the listen shell is fixed. Scope: games/match/ (view.ts, style, team marks), scripts/art/match/pack.py, browser test.
+
+AG-023 • Review • 2026-12-23 UTC. PR #18, run 51403481816 df6f2ad completed success. Next: owner authorizes merge (publishes a release), then confirms on the phone.
