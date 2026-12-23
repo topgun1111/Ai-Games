@@ -235,3 +235,7 @@ Scope: bank/voice.js, bank/dashboard.js, bank/dashboard.css, engine/voice-js.d.t
 PR #15 at f134de6, CI 51323238479: completed success. Cause: unit file fetched only on the first tap, a new tap cancelled the waiting word, shared words came from other unit files. 65 unit and 16 browser tests passed; not checked on a real phone. Next: owner authorizes merge (publishes a release).
 
 AG-020 • Done • 2026-12-23 UTC. Owner authorized; PR #15 merged as 46e0901fc8b4de2b6516655b12598e6679a1726e, CI 51324064122 passed, release game-deploy-46e0901fc8b4de2b6516655b12598e6679a1726e published. Not yet confirmed on the owner's phone. Next (unclaimed): a new game that uses the word bank, the unit picker and SoundEngine.
+
+## AG-021 • Pearl-diving match game (folder games/match)
+Claude • Claimed 2026-12-23T15:31:47Z • claude/AG-021-match • base dcf41d9
+Owner asked for a new word match game of the same kind as his golkent.gamer.gd/game/match page, but original: Blender-rendered images, sound effects, words from the bank, grade and unit selection. Owner asked Claude to make the artwork too (exception to the standing art assignment for this task). Folder name `match` follows the owner's own page; the title is a working title until the owner names it. Scope: games/match/, scripts/art/match/, bank/pictures/ (shared 3D word pictures), engine/bank.ts and engine/unit-picker.ts (optional preview mode), index.php (a game link may carry grade and unit), scripts/copy-php.mjs, vite.config.ts, tests, docs. games/school-life/ is not changed. Merge only after owner approval.
