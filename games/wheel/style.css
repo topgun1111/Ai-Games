@@ -15,13 +15,13 @@ p,h1,h2,ol,ul,fieldset{margin:0;padding:0;border:0}i{display:block;font-style:no
 :focus-visible{outline:4px solid #fff;outline-offset:3px}
 #stage{position:fixed;inset:0;background:#0a3f49 url(./img/stage-land.webp) center 60%/cover}[data-quality=low] #stage{background-image:url(./img/stage-land-s.webp)}
 .screen{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-h1,h2,.big,.plain,.name,output,#spin,#worth,#flash b,.step b,.step span{font-family:Lilita,Andika,sans-serif;font-weight:400;letter-spacing:.01em}
+h1,h2,.big,.plain,.name,output,.spin,#worth,#flash b,.step b,.step span{font-family:Lilita,Andika,sans-serif;font-weight:400;letter-spacing:.01em}
 /* Levhalar: Blender'da hazırlanmış ceviz ve pirinç */
 .panel{border:2.3rem solid transparent;border-image:url(./img/panel.webp) 92 fill/2.3rem stretch;filter:drop-shadow(0 14px 18px #0009)}
 .big,.plain{display:inline-flex;align-items:center;justify-content:center;min-height:3.4rem;padding:.2rem 1.4rem;border:1rem solid transparent;border-image:url(./img/plate_red.webp) 62 fill/1rem stretch;color:#fff;font-size:1.45rem;line-height:1;text-decoration:none;text-shadow:0 2px 3px #3c0308}
 .plain{border-image-source:url(./img/plate_on.webp)}
 .big:active,.plain:active,.option:active{transform:translateY(3px)}.big:disabled{opacity:.6}
-@media (hover:hover){.big:hover,.plain:hover,.option:not(:disabled):hover,#spin:not(:disabled):hover{filter:brightness(1.14)}}
+@media (hover:hover){.big:hover,.plain:hover,.option:not(:disabled):hover,.spin:not(:disabled):hover{filter:brightness(1.14)}}
 /* Üst düğmeler */
 #tools{position:fixed;z-index:70;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));display:flex;gap:.5rem;pointer-events:none}#tools span{flex:1}
 #tools button{pointer-events:auto;width:max(44px,2.7rem);height:max(44px,2.7rem);padding:.56rem;border-radius:50%;background:#2a0a10c9;color:var(--cream)}#tools button:hover{background:var(--wine)}
@@ -42,6 +42,7 @@ fieldset input:checked+span{background:#b5162a;box-shadow:inset 0 0 0 2.5px var(
 #note{padding:.4rem .75rem;border-radius:.6rem;background:#0008;font-weight:700;text-align:center}
 #closed{width:min(36rem,96vw);text-align:center}#closed h2{margin-bottom:.5rem}#closed div{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin:1.1rem 0 .3rem}#closed :is(.big,.plain){font-size:1.15rem}
 /* Oyun: yatayda çark solda, takımlar sağda */
+#spot{grid-area:1/1}#side{grid-area:1/2}
 #play{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr) clamp(15rem,30vw,27rem);gap:0 .5rem}
 #spot{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
 #wheel{position:relative;flex:none;cursor:pointer;touch-action:manipulation}
@@ -57,10 +58,16 @@ fieldset input:checked+span{background:#b5162a;box-shadow:inset 0 0 0 2.5px var(
 .who{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:.5rem;min-width:0;text-shadow:0 2px 3px #000b}
 .name{font-size:1.15rem;line-height:1.05}.team output{font-size:2.3rem;line-height:1;grid-row:1/3;grid-column:2;font-variant-numeric:tabular-nums}
 .pips{display:flex;flex-wrap:wrap;gap:.16rem;margin-top:.3rem}.pips i::before{content:"\25CF";font:700 .95rem/.8 Andika,sans-serif;color:var(--cream)}.pips .off{opacity:.28}
+/* Tek kişilik oyun: canlar */
+.hearts{display:flex;gap:.25rem;margin-top:.35rem}.hearts i{width:1.7rem;height:1.55rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21C5 15 1.500 11.500 1.500 7A5.500 5.500 0 0 1 12 4.500 5.500 5.500 0 0 1 22.500 7C22.500 11.500 19 15 12 21z' fill='%23e3122d' stroke='%23fff3de' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}.hearts .off{opacity:.3;filter:grayscale(1)}
+#ask .hearts{justify-content:flex-start}
+#solo{align-self:center;line-height:1.3}#solo b{display:block;padding-bottom:.25rem}#solo p{display:flex;align-items:center;gap:.5rem;font-weight:700}#solo .hearts{margin:0}#solo #best{color:#ffe3a8}
 .gain output{animation:pop .55s var(--soft)}.drop output{animation:drop .6s}@keyframes pop{45%{transform:scale(1.45);color:#ffe27a}}@keyframes drop{30%{transform:translateY(.4rem) scale(.8);color:#ff9d8a}}
 #tell{min-height:1.4em;font-weight:700;font-size:1.25rem;line-height:1.15;text-align:center;text-shadow:0 2px 4px #000c}
-#spin{flex:none;width:clamp(6.6rem,20vh,11rem);aspect-ratio:1;background:url(./img/round_red.webp) center/106% no-repeat;border-radius:50%;color:#fff;font-size:clamp(1.5rem,4.3vh,2.5rem);text-shadow:0 3px 4px #4a0008}
-#spin:disabled{filter:grayscale(.7) brightness(.7)}#spin:active{transform:scale(.95)}[data-wait] #spin{animation:beat 1.3s infinite}@keyframes beat{50%{transform:scale(1.06)}}
+/* İki SPIN düğmesi: çarkın sol ve sağ alt köşesinde */
+.spin{grid-area:1/1;align-self:end;z-index:2;margin:.8rem;width:clamp(6.6rem,20vh,11rem);aspect-ratio:1;background:url(./img/round_red.webp) center/106% no-repeat;border-radius:50%;color:#fff;font-size:clamp(1.5rem,4.3vh,2.5rem);text-shadow:0 3px 4px #4a0008}
+#spin-left{justify-self:start}#spin-right{justify-self:end}
+.spin:disabled{filter:grayscale(.7) brightness(.7)}.spin:active{transform:scale(.95)}[data-wait] .spin{animation:beat 1.3s infinite}@keyframes beat{50%{transform:scale(1.06)}}
 [data-teams="4"] .team{min-height:4.5rem}[data-teams="4"] .team .kid{height:5.6rem;margin:-1.5rem 0 -.6rem}[data-teams="4"] .team output{font-size:1.9rem}
 /* Çarkın sonucu */
 #flash{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;text-align:center;background:radial-gradient(closest-side,#000c,#0007 70%,#0000);pointer-events:none;animation:in .25s both}
@@ -107,13 +114,14 @@ dialog{max-width:min(38rem,98vw);padding:0;margin:auto;background:none;color:var
   #stage{background-image:url(./img/stage-port.webp);background-position:center}[data-quality=low] #stage{background-image:url(./img/stage-port-s.webp)}
   #play{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);gap:.2rem}#side{display:contents}
   #cards{grid-row:1;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.4rem;padding:max(4.2rem,calc(env(safe-area-inset-top) + 4rem)) .5rem 0}
-  #spot{grid-row:2}#foot,#tell{grid-row:3}
+  #spot{grid-area:2/1}#tell{grid-area:3/1}
   .team,[data-teams="4"] .team{grid-template-columns:1fr;min-height:0;padding-top:4.75rem;border-width:.7rem;border-image-width:.7rem}.team.on{transform:none}.team::before{inset:-.3rem;border-radius:.7rem}
   .team .kid,[data-teams="4"] .team .kid{position:absolute;left:50%;top:-1.6rem;height:6.2rem;margin:0;transform:translateX(-50%)}@keyframes hopc{50%{transform:translate(-50%,-10%)}}.team .kid[data-mood=happy]{animation-name:hopc}[data-teams="1"] .team .kid[data-mood=happy]{animation-name:hop}
-  .who{grid-template-columns:1fr;text-align:center}.name{font-size:1rem}.team output,[data-teams="4"] .team output{grid-row:auto;grid-column:auto;font-size:1.65rem}[data-teams="4"] .team output{font-size:1.25rem}[data-teams="4"] .name{font-size:.8rem}.pips{justify-content:center;margin:.1rem 0}
+  .who{grid-template-columns:1fr;text-align:center}.name{font-size:1rem}.team output,[data-teams="4"] .team output{grid-row:auto;grid-column:auto;font-size:1.65rem}[data-teams="4"] .team output{font-size:1.25rem}[data-teams="4"] .name{font-size:.8rem}.pips{justify-content:center;margin:.1rem 0}.hearts{justify-content:center}#solo .hearts{justify-content:flex-start}
   [data-teams="1"] .team{grid-template-columns:5rem auto;justify-content:center;padding-top:0}[data-teams="1"] .team .kid{position:static;transform:none;margin:-1.4rem 0 -.5rem}
-  #tell{padding:0 1rem;align-self:start;margin-bottom:max(9.6rem,calc(env(safe-area-inset-bottom) + 9.2rem))}
-  #spin{position:fixed;left:50%;bottom:max(.7rem,env(safe-area-inset-bottom));margin-left:-4rem;width:8rem;font-size:1.8rem}
+  /* Altta: solda ve sağda SPIN, ortada kimin çevireceği */
+  .spin{grid-area:3/1;width:min(8rem,32vw);margin:.4rem .6rem .7rem;font-size:1.8rem}
+  #tell{align-self:center;justify-self:center;width:calc(100% - 2*min(8rem,32vw) - 2rem);overflow-wrap:anywhere}
   #quiz .panel,.pics .panel{grid-template:auto auto auto/minmax(0,1fr)!important;width:99vw;gap:1.1rem}#next{min-width:6.6rem}
   #quiz .panel{border-width:1.7rem;border-image-width:1.7rem}
   #card{width:min(64vw,30vh)}.texts #options{max-height:none;grid-auto-rows:minmax(3.4rem,5.4rem);align-content:start}.pics .option{width:min(100%,24vh)}.two{grid-template-columns:1fr;gap:clamp(8px,1.6vh,15px)}

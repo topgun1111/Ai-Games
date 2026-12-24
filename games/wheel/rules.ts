@@ -24,20 +24,29 @@ export const sliceAt=(angle:number)=>Math.floor(norm(Math.PI-angle)/ARC)%SLICES.
 
 // ---- Oyun ----
 export type Outcome={kind:'question';points:number}|{kind:'bonus';before:number}|{kind:'bankrupt';before:number}|{kind:'lose'};
+/** Tek kişilik oyun: 3 can, en çok 20 çevirme. */
+export const SOLO={hearts:3,turns:20};
 export class Game{
   turn=0;readonly scores:number[];readonly right:number[];readonly left:number[];pending=0;
-  constructor(readonly teams:number,readonly rounds:number){this.scores=Array(teams).fill(0);this.right=Array(teams).fill(0);this.left=Array(teams).fill(rounds);}
-  get done(){return this.left.every(n=>n===0);}
+  /** Oyun boyunca ulaşılan en yüksek puan: BANKRUPT rekoru silmez. */ top=0;
+  /** hearts: yalnız tek kişilik oyunda; 0 verilirse can yoktur (takım oyunu). */
+  readonly solo:boolean;
+  constructor(readonly teams:number,readonly rounds:number,public hearts=0){this.solo=hearts>0;this.scores=Array(teams).fill(0);this.right=Array(teams).fill(0);this.left=Array(teams).fill(rounds);}
+  get done(){return this.solo&&this.hearts===0||this.left.every(n=>n===0);}
   get round(){return Math.min(this.rounds,this.rounds-this.left[this.turn]+1);}
   /** Çark durdu. BONUS puanı ikiye katlar ve aynı takım yeniden çevirir; BANKRUPT ve LOSE A TURN hakkı bitirir. */
   land(i:number):Outcome{
     const s=SLICES[i],t=this.turn,before=this.scores[t];
     if(s.kind==='points'){this.pending=s.points;return {kind:'question',points:s.points};}
-    if(s.kind==='bonus'){this.scores[t]*=2;return {kind:'bonus',before};}
+    if(s.kind==='bonus'){this.scores[t]*=2;this.top=Math.max(this.top,this.scores[t]);return {kind:'bonus',before};}
     this.left[t]--;if(s.kind==='bankrupt'){this.scores[t]=0;return {kind:'bankrupt',before};}
+    if(this.solo)this.hearts--;
     return {kind:'lose'};
   }
-  answer(ok:boolean){const t=this.turn;if(ok){this.scores[t]+=this.pending;this.right[t]++;}this.pending=0;this.left[t]--;}
+  answer(ok:boolean){
+    const t=this.turn;if(ok){this.scores[t]+=this.pending;this.right[t]++;this.top=Math.max(this.top,this.scores[t]);}else if(this.solo)this.hearts--;
+    this.pending=0;this.left[t]--;
+  }
   /** Sırayı hakkı kalan sonraki takıma verir. */
   next(){for(let i=1;i<=this.teams;i++){const t=(this.turn+i)%this.teams;if(this.left[t]>0){this.turn=t;return;}}}
   /** Birinciden sonuncuya takımlar; eşit puan aynı sırayı alır. */
@@ -125,7 +134,7 @@ export function replyQuiz(s:BankSentence,pool:readonly BankSentence[],random:Rng
 /** Soru destesi: önce sorulmamış kelime ve cümleler, türler sırayla değişir. */
 export class Deck{
   private used=new Set<string>();private turn=0;private words:BankWord[];private sentences:BankSentence[];
-  constructor(units:readonly BankUnit[],private mode:Mode,private sound=true,private random:Rng=Math.random){
+  constructor(units:readonly BankUnit[],readonly mode:Mode,private sound=true,private random:Rng=Math.random){
     const once=<T extends {en:string;tr:string}>(l:T[])=>{const s=new Set<string>();return l.filter(x=>{const k=(x.en+'|'+x.tr).toLowerCase();return !s.has(k)&&!!s.add(k);});};
     this.words=once(units.flatMap(u=>u.words));this.sentences=once(units.flatMap(u=>u.sentences));
   }
