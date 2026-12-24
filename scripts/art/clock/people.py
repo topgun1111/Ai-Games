@@ -17,7 +17,8 @@ def elif_(**k): return person(**{**dict(h=.78, hair='pigtails', hc='brown', girl
 def efe(**k): return person(**{**dict(h=.8, hair='spiky', hc='black', skin='b', shirt='#2FA36B', pants='#2B4C8C', shoes='#F2B53A'), **k})
 def grandpa(**k): return person(**{**dict(h=1.08, hair='bald', hc='white', beard='moustache', glasses=True, old=True, shirt='#B9803F', pants='#4A4F6A', shoes='#5A3420', build=1.14, coat='#3E7F6B', collar='#FFFFFF'), **k})
 def mum(**k): return person(**{**dict(h=1.05, hair='bun', hc='red', girl=True, dress='#2F8FB8', shoes='#8E2445', collar='#FFFFFF'), **k})
-def friend(**k): return person(**{**dict(h=.78, hair='curly', hc='black', skin='d', shirt='#F2B53A', pants='#8E3B46'), **k})
+def _curls(): ball((0, .07, .09), .47, M('#1E1716', .8), (1.02, 1, .98))
+def friend(**k): return person(**{**dict(hat=_curls, h=.78, hair='curly', hc='black', skin='d', shirt='#F2B53A', pants='#8E3B46'), **k})
 def teacher(**k): return person(**{**dict(h=1.08, hair='bob', hc='black', girl=True, dress='#C0407A', shoes='#5A1D3A', skin='b', glasses=True), **k})
 PJ = dict(shirt='#9ED3F2', pants='#9ED3F2', skirt=None, sleeve=1, collar='#FFFFFF', shoes='#FFFFFF')
 def spoon(x, y, z, rx=0, rot=0):
@@ -63,7 +64,7 @@ def dinner(p):
     plate(x + .62, y - .52, z, r=.22); [ball((x + .62 + a, y - .52 + b, z + .08), .08, M('#D9954A', .8), (1.2, .8, .7), seg=12) for a, b in ((-.06, 0), (.07, .03), (0, -.07))]
 def march(x, y, rot, p, who, c, **k):
     a = p * 2 - 1; stand(x, y, 0, .5, c); f = ((-.19, -.24 * a, .15 + .05 * max(0, a)), (.19, .24 * a, .15 + .05 * max(0, -a)))
-    if who is elif_: f = ((-.17, -.1 * a, .06), (.17, .1 * a, .06))
+    if who in (elif_, mum): f = ((-.17, -.1 * a, .06), (.17, .1 * a, .06))
     who(x=x, y=y, z=.0, rot=rot, feet=f, L=(-.44, .42 * a, .12 + .1 * abs(a)), Rr=(.44, -.42 * a, .12 + .1 * abs(a)), tilt=4 * a, reach=.8, **k)
 def pack(x, y, z, rot, c, d):
     with G(x, y, z, rot): box((0, .42, 0), (.62, .32, .72), M(c, .6, coat=.2), b=.11); box((0, .6, -.1), (.46, .1, .36), M(d, .6), b=.05); box((0, .59, .26), (.5, .08, .14), M(d, .6), b=.03); [line([(s * .2, .3, .35), (s * .27, 0, .42), (s * .24, -.3, .22), (s * .27, -.28, -.1)], .045, M(d, .6)) for s in (-1, 1)]
@@ -112,3 +113,59 @@ def water(p):
 def rm(n, pad=.0): x0, x1, z0, z1 = RM[n]; return (x0, x1, z0, z1)
 EVENTS = dict(wake=(wake, 'bedroom', 6.9), breakfast=(breakfast, 'kitchen', 7.75), school=(school_go, (-3.3, 3.3, -.35, 2.75), 8.6), lesson=(lesson, 'classroom', 10.3), lunch=(lunch, 'lunch', 12.5),
               water=(water, (-1.0, 3.75, -.45, 3.0), 3.7 + 12), homework=(homework, 'living', 5.3 + 12), dinner=(dinner, 'kitchen', 6.9 + 12), brush=(brush, 'bathroom', 8.1 + 12), bed=(bedtime, 'bedroom', 9.1 + 12), read=(read, 'living', 10.1 + 12))
+
+# ---- AG-035 tam sürüm: beş yeni iş -------------------------------------
+def dogtoy(x, y, z, rot, p, c='#C98A4B', c2='#FFF3DA'):
+    """Tornadan çıkmış ahşap köpek; kuyruk ve kulaklar p ile sallanır, ayaklar yürür."""
+    m, w = wood(c, .4, .4), wood(c2, .4, .4); a = p * 2 - 1
+    with G(x, y, z, rot):
+        o = ball((0, .1, .5), .3, m, (.88, 1.45, .9)); ball((0, -.18, .46), .23, w, (.8, .9, .9))
+        for sx in (-1, 1):
+            for yy, k in ((-.18, 1), (.4, -1)): dy = .13 * a * k * sx; line([(sx * .15, yy, .42), (sx * .16, yy + dy * .5, .24), (sx * .16, yy + dy, .08)], [.095, .085, .08], m); ball((sx * .16, yy + dy - .04, .07), .1, w, (.9, 1.2, .7), seg=16)
+        with G(0, -.42, .92, 0, 1, rx=S(-6, 6, p), ry=S(-7, 7, p)):
+            ball((0, 0, 0), .29, m, (1, .95, .95)); ball((0, -.24, -.07), .165, w, (1.05, 1, .8)); ball((0, -.39, -.01), .06, '#2A1C18', (1.2, .8, .8), seg=14)
+            for sx in (-1, 1): ball((sx * .11, -.26, .08), .038, '#2A1C18', seg=12); line([(sx * .22, .02, .17), (sx * .33, -.02, .05), (sx * .35, -.05, -.14)], [.09, .1, .07], wood('#8A5426', .4, .4))
+            line([(-.08, -.36, -.13), (0, -.39, -.16), (.08, -.36, -.13)], .014, '#2A1C18'); ball((0, -.37, -.2), .05, '#F06A7A', (.8, .5, 1.1), seg=12)
+        line([(0, .5, .58), (.1 * a, .68, .75), (.28 * a, .72, .98)], [.07, .06, .045], m); torus((0, -.3, .7), .19, .04, M('#E8433A', .35, coat=.5), (28, 0, 0))
+def hair(p):
+    x, y = -6.35, 1.75; hx, hy, hz = S(.70, .74, p), -.3, S(1.02, .66, p)
+    elif_(x=x, y=y, z=YU, L=(-.42, -.2, .1), Rr=(hx, hy, hz), reach=.98, tilt=S(9, 4, p), face='happy', shirt='#F2B53A', skirt='#2F8FB8')
+    z0 = YU + .78 * .72 - .03
+    with G(x + hx - .02, y + hy - .08, z0 + hz, 0, 1.35, ry=S(-34, -26, p)):
+        line([(0, 0, -.12), (0, 0, .06), (0, 0, .2)], [.05, .045, .05], wood('#E8433A', .25, .8)); ball((0, 0, .38), .17, wood('#E8433A', .25, .8), (.75, .4, 1.25)); [cyl((-.1, -.02 + j * .06, .28 + i * .07), .012, .1, '#3A2A20', (0, 90, 0), 0, seg=6) for i in range(4) for j in (-1, 0, 1)]
+def cook(p):
+    a = p * pi; x, y, z = T
+    mum(x=x, y=2.35, z=YB, L=(-.42, -.62, .5), Rr=(.2 + .13 * math.cos(a), -.72, .86 + .03 * math.sin(a)), reach=1.0, face='happy', tilt=S(-4, 4, p), nod=S(10, 4, p), apron='#FFFFFF')
+    lathe([(0, 0), (.36, 0), (.42, .08), (.42, .4), (.45, .43), (.38, .43), (.36, .1), (0, .06)], M('#D5483E', .2, coat=.6), loc=(x + .16, y + .12, z)); [torus((x + .16 + s * .47, y + .12, z + .3), .08, .024, M('#D5483E', .2), (90, 0, 0)) for s in (-1, 1)]; cyl((x + .16, y + .12, z + .34), .355, .02, M('#F0A63A', .4), b=.003); r = random.Random(2); [ball((x + .16 + r.uniform(-.24, .24), y + .12 + r.uniform(-.24, .24), z + .355), .05, M(r.choice(('#E8542F', '#6FB04A', '#FFE3A3')), .5), seg=10) for _ in range(10)]
+    sx = x + .2 + .13 * math.cos(a); line([(sx - .02, y + .1 + .12 * math.sin(a), z + .3), (sx, y + .3, z + .62), (sx + .02, y + .42, z + .84)], .03, raw('#C98B4E', 'z'))
+    with G(x - .62, y - .1, z, 14): box((0, 0, .03), (.62, .42, .05), raw('#A66A38'), b=.015); [cyl((-.18 + i * .1, 0, .09), .075, .035, M('#F07C2B', .45), (0, 72, 0), .008, seg=20) for i in range(4)]; line([(.2, -.02, .1), (.05, -.02, .1), (.0, -.02, .1)], .001, '#FFFFFF')
+    ball((x + .78, y - .28, z + .12), .13, M('#E8433A', .25, coat=.6), (1, 1, .9)); ball((x + .6, y - .5, z + .11), .12, M('#E8433A', .25, coat=.6), (1, 1, .9)); [ball((x + a_, y + b_, z + .02 + c_), .035, M('#4E9B47', .6), (1.3, 1, .5), seg=10) for a_, b_, c_ in ((.78, -.28, .22), (.6, -.5, .2))]
+def tv(p):
+    f = S(0, 1, p)
+    with G(-7.5, .95, YB, 52):
+        box((0, 0, .26), (1.35, .62, .5), wood('#8A5426'), b=.05); [ball((s * .3, -.34, .28), .045, brass(), seg=12) for s in (-1, 1)]
+        with G(0, 0, .98):
+            box((0, 0, .02), (1.35, .5, .95), wood('#E8745A', .3, .7), b=.1); box((-.14, -.255, .03), (.9, .03, .68), M('#22303F', .2, coat=.6), b=.05)
+            box((-.14, -.28, .03), (.82, .015, .6), glow('#7FCDEE', .95, 'house'), b=.03); g = glow('#FFC21E', 1.3, 'house'); ball((-.36 + .1 * f, -.295, .15 + .04 * f), .1, g, (1, .12, 1), seg=20); prism([(-.4, 0), (.4, 0), (.4, .08), (.15, .2), (-.1, .1), (-.4, .17)], .01, glow('#4FB43C', .9, 'house'), loc=(-.14, -.292, -.26), b=.002); ball((-.02 + .16 * f, -.3, -.1 + .1 * math.sin(p * pi)), .085, glow('#E84B5F', 1.2, 'house'), (1, .15, 1), seg=20)
+            [cyl((.5, -.26, .24 - i * .2), .065, .05, brass(), (90, 0, 0), .01, seg=20) for i in (0, 1)]; [line([(s * .05, 0, .5), (s * .2, 0, .75), (s * .34, 0, .98)], .018, brass()) or ball((s * .34, 0, .98), .04, brass(), seg=12) for s in (-1, 1)]
+    l = lamp((-6.95, .7, YB + 1.05), 9, 'house', .25, (.6, .85, 1))
+    efe(x=-5.0, y=1.2, z=YB + .06, rot=-34, sit=True, L=V3((-.3, -.6, .45), (-.42, -.4, .95), p), Rr=(.42, -.45, .35), reach=.95, face='laugh' if p > .45 else 'smile', tilt=S(-4, 5, p))
+    with G(-6.05, 1.25, YB, 0): lathe([(0, 0), (.46, 0), (.52, .12), (.46, .26), (0, .3)], M('#F2B53A', .85))
+    elif_(x=-6.05, y=1.25, z=YB - .28, rot=-46, sit=True, feet=((-.2, -.92, .34), (.2, -.92, .34)), L=(-.4, -.45, .35), Rr=V3((.34, -.5, .45), (.2, -.45, .98), p), reach=.95, face='smile' if p < .5 else 'laugh', nod=S(4, -4, p))
+    with G(-5.62, .72, YB): lathe([(0, 0), (.16, 0), (.23, .2), (.2, .2), (0, .12)], wood('#E8433A', .3, .6)); r = random.Random(4); [ball((r.uniform(-.13, .13), r.uniform(-.13, .13), .2 + r.uniform(0, .06)), .055, M('#FFF1C9', .7), seg=10) for _ in range(16)]
+def football(p):
+    a = p * 2 - 1; stand(-1.75, -1.7, 0, .52, '#1F8A8C'); stand(1.75, -1.7, 0, .52, '#D5483E'); k, q = max(0, 1 - p * 2.2), max(0, p * 2.2 - 1.2)
+    efe(x=-1.75, y=-1.7, z=.02, rot=52, feet=((-.19, .05, .06), (.19, -.42 * k + .06, .08 + .2 * k)), L=(-.52, .2 - .3 * k, .4), Rr=(.5, -.2 + .4 * k, .36), reach=.85, lean=-6 * k, face='laugh', tilt=4 * a)
+    friend(x=1.75, y=-1.7, z=.02, rot=-52, feet=((-.19, -.42 * q + .06, .08 + .2 * q), (.19, .05, .06)), L=(-.5, -.2 + .4 * q, .36), Rr=(.52, .2 - .3 * q, .4), reach=.85, lean=-6 * q, face='laugh' if q > .2 else 'smile', tilt=4 * a)
+    bx = S(-1.12, 1.12, p); bz = .24 + .85 * math.sin(p * pi)
+    with G(bx, -2.1, bz, 0, 1, ry=p * 200):
+        ball((0, 0, 0), .23, M('#FFFFFF', .3, coat=.6)); ink = M('#1B2F52', .35, coat=.5); ph = 1.618
+        for v in [Vector(v).normalized() for v in [(0, s, t * ph) for s in (-1, 1) for t in (-1, 1)] + [(s, t * ph, 0) for s in (-1, 1) for t in (-1, 1)] + [(t * ph, 0, s) for s in (-1, 1) for t in (-1, 1)]]: o = ball(v * .182, .072, ink, (1, 1, .75), seg=12); o.rotation_euler = v.to_track_quat('Z', 'Y').to_euler()
+def dogwalk(p):
+    a = p * 2 - 1; march(-.95, -1.95, 40, p, mum, '#D5483E', face='happy', hat=None); f = _hand(-.95, -1.95, 0, 40, (.44, -.42 * a, .12 + .1 * abs(a)), 1.05)
+    stand(1.05, -2.05, 0, .62, '#1F8A8C'); dogtoy(1.05, -2.0, .08, 44, p)
+    c = (1.05 + math.sin(math.radians(44)) * .3, -2.0 - math.cos(math.radians(44)) * .3, .8); m = tuple((i + j) / 2 for i, j in zip(f, c)); line([f, (m[0], m[1], m[2] - .22), c], .022, M('#E8433A', .4))
+def _hand(x, y, z, rot, t, h, reach=.8):
+    """person() içindeki elin dünya yeri."""
+    T_ = .74 * (.75 + .25 * h); sh = Vector((.29, 0, T_ - .13)); d = Vector(t) - sh; d = d.normalized() * min(reach, d.length); q = sh + d; r = math.radians(rot); return (x + q.x * math.cos(r) - q.y * math.sin(r), y + q.x * math.sin(r) + q.y * math.cos(r), z + .72 * h - .03 + q.z)
+EVENTS.update(hair=(hair, 'bathroom', 7.65), dog=(dogwalk, (-3.3, 3.3, -.35, 2.95), 11.4), football=(football, (-3.3, 3.3, -.35, 2.75), 14.2), cook=(cook, 'kitchen', 17.8), tv=(tv, 'living', 19.8))

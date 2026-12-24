@@ -9,7 +9,8 @@ def phrase(t):
     return {0: f"{h} o'clock", 5: f'five past {h}', 10: f'ten past {h}', 15: f'quarter past {h}', 20: f'twenty past {h}', 25: f'twenty-five past {h}', 30: f'half past {h}',
             35: f'twenty-five to {n}', 40: f'twenty to {n}', 45: f'quarter to {n}', 50: f'ten to {n}', 55: f'five to {n}'}[m]
 EV = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'games', 'clock', 'events.json')))
-SAY = ["Great!", "Well done!", "Perfect!", "That's right!", "Try again.", "Listen, and set the clock.", "Look, and find the time.", "Good morning, Clock Town!", "Good night, Clock Town!", "Watch your day!", "In the morning.", "In the evening."]
+SAY = ["Great!", "Well done!", "Perfect!", "That's right!", "Try again.", "Listen, and set the clock.", "Look, and find the time.", "Good morning, Clock Town!", "Good night, Clock Town!", "Watch your day!", "In the morning.", "In the evening.",
+       "What time is it?", "Red team, your turn!", "Blue team, your turn!", "Red team wins!", "Blue team wins!", "It's a draw!"]
 def jobs():
     for e in EV:
         for t in range(e['from'], e['to'] + 1, 5): yield f"{e['say']} at {phrase(t)}.", e['voice']
@@ -19,7 +20,7 @@ def jobs():
 if __name__ == '__main__':
     work, job = sys.argv[1:3]; os.makedirs(work, exist_ok=True); log = work + '/log.json'; done = json.load(open(log)) if os.path.exists(log) else {}
     if job == 'record':
-        import voicekit as k; k.VOICES.update(elif_='af_heart', efe='am_puck', grandpa='am_fenrir'); todo = [j for j in dict.fromkeys(jobs()) if j[1] + '|' + j[0] not in done]; print(len(todo), flush=True)
+        import voicekit as k; k.VOICES.update(elif_='af_heart', efe='am_puck', grandpa='am_fenrir', mum='af_bella'); todo = [j for j in dict.fromkeys(jobs()) if j[1] + '|' + j[0] not in done]; print(len(todo), flush=True)
         for i, (t, v) in enumerate(todo):
             a, s, h, used = k.best(t, v); n = f'{len(done):04d}.flac'; sf.write(f'{work}/{n}', a, k.SR); done[v + '|' + t] = dict(file=n, score=round(s, 2), heard=h, used=str(used)); json.dump(done, open(log, 'w'), indent=0)
             if i % 20 == 0: print(i, t, s, flush=True)

@@ -7,6 +7,7 @@ def mix_at(h):
         if a['h'] <= h <= b['h']:
             f = (h - a['h']) / (b['h'] - a['h']); f = f * f * (3 - 2 * f); L = lambda u, v: u + (v - u) * f
             return {k: tuple(L(u, v) for u, v in zip(a[k], b[k])) if isinstance(a[k], list) else L(a[k], b[k]) for k in a if k != 'h'}
+FRAMES = dict(football=20)   # hızlı top: çok kare, oyunda karıştırılmadan oynar
 def exr(path): i = bpy.context.scene.render.image_settings; i.file_format = 'OPEN_EXR'; i.color_mode = 'RGBA'; i.color_depth = '16'; i.exr_codec = 'ZIP'; bpy.context.scene.render.filepath = path
 def region(where):
     """Dünya dikdörtgeninin (y=0 düzlemi) görüntüdeki kırpma alanı, 0..1, alt sol köşeden."""
@@ -16,7 +17,9 @@ def region(where):
 class Temp:
     def __enter__(s): s.old = set(bpy.data.objects); return s
     def __exit__(s, *a):
-        for o in [o for o in bpy.data.objects if o not in s.old]: bpy.data.objects.remove(o, do_unlink=True)
+        new = [o for o in bpy.data.objects if o not in s.old]
+        for g in LAMPS: LAMPS[g][:] = [(o, p) for o, p in LAMPS[g] if o not in new]
+        for o in new: bpy.data.objects.remove(o, do_unlink=True)
 def event(name, p):
     q = bpy.data.objects.get('QUILT'); q.hide_render = name in ('wake', 'bed'); random.seed(7); EVENTS[name][0](p)
 if __name__ == '__main__':
@@ -43,13 +46,14 @@ if __name__ == '__main__':
     if job == 'events':
         only = [v[5:].split(',') for v in a if v.startswith('only=')]; a = [v for v in a if '=' not in v]; W, sp, n = int(a[0]), int(a[1]), int(a[2]); s = scene(W, sp); S_ = build(); r = s.render; H = round(W * 9 / 16); meta = {}
         for name, (fn, where, h) in EVENTS.items():
-            x0, x1, y0, y1 = region(where); X0, X1, Y0, Y1 = round(x0 * W), round(x1 * W), round((1 - y1) * H), round((1 - y0) * H); meta[name] = dict(x=X0, y=Y0, w=X1 - X0, h=Y1 - Y0, hour=h, frames=n)
+            x0, x1, y0, y1 = region(where); X0, X1, Y0, Y1 = round(x0 * W), round(x1 * W), round((1 - y1) * H), round((1 - y0) * H); meta[name] = dict(x=X0, y=Y0, w=X1 - X0, h=Y1 - Y0, hour=h, frames=FRAMES.get(name, n))
             json.dump(meta, open(f'{out}/events.json', 'w'), indent=1)
             if only and name not in only[0]: continue
             lights(S_, mix_at(h)); r.use_border = r.use_crop_to_border = True; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = X0 / W, X1 / W, 1 - Y1 / H, 1 - Y0 / H; t = time.time()
-            for i in range(n):
+            n_ = FRAMES.get(name, n)
+            for i in range(n_):
                 f = f'{out}/{name}_{i}.exr'
                 if os.path.exists(f): continue
-                with Temp(): event(name, i / (n - 1)); exr(f); bpy.ops.render.render(write_still=True)
+                with Temp(): event(name, i / (n_ - 1)); exr(f); bpy.ops.render.render(write_still=True)
                 bpy.data.orphans_purge(do_recursive=True) if False else None
             bpy.data.objects['QUILT'].hide_render = False; print('OK', name, round(time.time() - t), flush=True)

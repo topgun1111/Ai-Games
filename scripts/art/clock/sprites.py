@@ -109,6 +109,8 @@ def head_elif(): head('pigtails', 'brown', 'a', 'laugh', girl=True)
 @job(300, 1.5)
 def head_efe(): head('spiky', 'black', 'b', 'happy')
 @job(300, 1.5)
+def head_mum(): head('bun', 'red', 'a', 'happy', girl=True)
+@job(300, 1.5)
 def head_grandpa(): head('bald', 'white', 'a', 'smile', glasses=True, beard='moustache', old=True)
 @job(300, 2.6)
 def lens():

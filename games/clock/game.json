@@ -1,1 +1,11 @@
-{"title":"Clock Town","description":"Kocaman saatin akrebini ve yelkovanını çevir, oyuncak kasabanın bir gününü yaşat: cümleyi dinleyip saati kur ya da kasabada işi bulup saatini söyle. o'clock, half past, quarter past / to, past / to.","picker":false,"units":[{"grade":3,"unit":4},{"grade":4,"unit":5},{"grade":5,"unit":2}]}
+{
+  "title": "Clock Town",
+  "description": "Kocaman saati çevir, oyuncak kasabanın bir gününü yaşat! Cümleyi dinleyip saati kur, işi kasabada bul ya da saati oku: o'clock, half past, quarter past / to, past / to. Tek kişi ya da iki takım.",
+  "picker": true,
+  "units": [
+    {"grade": 3, "unit": 4},
+    {"grade": 4, "unit": 5},
+    {"grade": 5, "unit": 2},
+    {"grade": 5, "unit": 4}
+  ]
+}

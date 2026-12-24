@@ -112,7 +112,7 @@ export class Stage{
     const m=this.meta.events[e.id],t=this.tex['ev_'+e.id];if(!m||!t||e.a<=0)return;const gl=this.gl,u=this.use('event'),k=this.cam.s/this.meta.w,p=this.screen({x:(m.x+m.w/2)/this.meta.w,y:(m.y+m.h/2)/this.meta.h});
     // p: 0..1..0 ileri geri; iki komşu kare karıştırılır
     const f=Math.min(m.n-1.001,Math.max(0,e.p)*(m.n-1)),i=Math.floor(f),fr=(j:number)=>[(j%m.cols)/m.cols,Math.floor(j/m.cols)/m.rows,1/m.cols,1/m.rows] as const;
-    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t.t);gl.uniform1i(u('t0'),0);gl.uniform4f(u('f0'),...fr(i));gl.uniform4f(u('f1'),...fr(i+1));const x=f-i;gl.uniform1f(u('u_mix'),x*x*(3-2*x));gl.uniform1f(u('u_a'),e.a);gl.uniform1f(u('u_scale'),m.scale);gl.uniform3fv(u('u_gain'),new Float32Array(this.gain(time,m.hour)));gl.uniform2f(u('u_px'),1/m.w,1/m.h);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t.t);gl.uniform1i(u('t0'),0);gl.uniform4f(u('f0'),...fr(i));gl.uniform4f(u('f1'),...fr(i+1));const x=f-i;gl.uniform1f(u('u_mix'),m.n>8?Math.round(x):x*x*(3-2*x));gl.uniform1f(u('u_a'),e.a);gl.uniform1f(u('u_scale'),m.scale);gl.uniform3fv(u('u_gain'),new Float32Array(this.gain(time,m.hour)));gl.uniform2f(u('u_px'),1/m.w,1/m.h);
     this.quad(u,p.x,p.y,m.w*k/2,m.h*k/2);
   }
   /** Kadran; r = pirinç çemberin yarıçapı */
