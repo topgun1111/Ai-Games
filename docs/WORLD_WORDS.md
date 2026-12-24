@@ -20,6 +20,7 @@ Bütün dünyaya açık oyunların (`?world=1`, ana sayfa) ortak kelime kaynağ�
 ```
    - `type`: noun, verb, adjective, adverb, number, phrase, other. Cümlede: question, statement, instruction, social.
    - Kimlik kelimeden üretilir (`cowboy hat` → `cowboy-hat`). Aynı yazılıp farklı anlama gelen kelimeye `"id"` verin (`bat-animal`). `"pic"`: başka kelimenin resmini paylaşmak için.
+   - Havuzdaki kelimelerin kimliği ve konusu değiştirilmez; başka oyunlar ve öğretmenin gizledikleri bunlara bağlıdır. Yeni kelime eklenir.
    - Kelime havuzda varsa ikinci kez eklenmez; yalnız oyunun adı `games` listesine yazılır.
    - Var olan konuyu kullanmak için kimliğini ve adını aynen yazın.
 2. Yeni kelimelerin resimleri: saydam PNG, adı kelimenin kimliği (`lasso.png`), en az 400 px. Örnek üretim: `scripts/art/cowboy/pics.py`.

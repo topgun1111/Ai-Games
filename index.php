@@ -174,7 +174,7 @@ foreach (find_games() as $game) {
         $tree[$g][$u][] = $game;
         $grades[$g][$u] ??= ['', ''];   // bankada olmayan ünitenin oyunu da kaybolmaz
     }
-    if (!$game['places']) {
+    if (!$game['places'] && $game['world'] === null) { // yalnız dünya sayfası için olan oyun burada görünmez
         $loose[] = $game;
     }
 }
