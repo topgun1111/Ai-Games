@@ -487,6 +487,163 @@
      "type": "phrase",
      "group": "Greetings and social language",
      "origin": "meb"
+    },
+    {
+     "id": "g3u1-w55",
+     "en": "idea",
+     "tr": "fikir",
+     "type": "noun",
+     "group": "Greetings and social language",
+     "emoji": "💡",
+     "origin": "meb"
+    },
+    {
+     "id": "g3u1-w56",
+     "en": "rule",
+     "tr": "kural",
+     "type": "noun",
+     "group": "Places at school",
+     "origin": "meb"
+    },
+    {
+     "id": "g3u1-w57",
+     "en": "careful",
+     "tr": "dikkatli",
+     "type": "adjective",
+     "group": "Greetings and social language",
+     "origin": "meb"
+    },
+    {
+     "id": "g3u1-w58",
+     "en": "weekend",
+     "tr": "hafta sonu",
+     "type": "noun",
+     "group": "Months",
+     "origin": "meb"
+    },
+    {
+     "id": "g3u1-w59",
+     "en": "year",
+     "tr": "yıl",
+     "type": "noun",
+     "group": "Months",
+     "origin": "added"
+    },
+    {
+     "id": "g3u1-w60",
+     "en": "month",
+     "tr": "ay",
+     "type": "noun",
+     "group": "Months",
+     "origin": "added"
+    },
+    {
+     "id": "g3u1-w61",
+     "en": "library",
+     "tr": "kütüphane",
+     "type": "noun",
+     "group": "Places at school",
+     "origin": "meb"
+    },
+    {
+     "id": "g3u1-w62",
+     "en": "canteen",
+     "tr": "kantin",
+     "type": "noun",
+     "group": "Places at school",
+     "alt": [
+      "cafeteria"
+     ],
+     "origin": "added"
+    },
+    {
+     "id": "g3u1-w63",
+     "en": "playground",
+     "tr": "oyun alanı",
+     "type": "noun",
+     "group": "Places at school",
+     "emoji": "🛝",
+     "origin": "added"
+    },
+    {
+     "id": "g3u1-w64",
+     "en": "party hat",
+     "tr": "parti şapkası",
+     "type": "noun",
+     "group": "Birthday celebrations",
+     "origin": "added"
+    },
+    {
+     "id": "g3u1-w65",
+     "en": "invitation card",
+     "tr": "davetiye",
+     "type": "noun",
+     "group": "Birthday celebrations",
+     "emoji": "💌",
+     "origin": "added"
+    },
+    {
+     "id": "g3u1-w66",
+     "en": "visit",
+     "tr": "ziyaret etmek",
+     "type": "verb",
+     "group": "Verbs",
+     "origin": "added"
+    },
+    {
+     "id": "g3u1-w67",
+     "en": "sing",
+     "tr": "şarkı söylemek",
+     "type": "verb",
+     "group": "Verbs",
+     "alt": [
+      "singing"
+     ],
+     "emoji": "🎤",
+     "origin": "added"
+    },
+    {
+     "id": "g3u1-w68",
+     "en": "dance",
+     "tr": "dans etmek",
+     "type": "verb",
+     "group": "Verbs",
+     "emoji": "💃",
+     "origin": "added"
+    },
+    {
+     "id": "g3u1-w69",
+     "en": "celebrate",
+     "tr": "kutlamak",
+     "type": "verb",
+     "group": "Verbs",
+     "emoji": "🎉",
+     "origin": "added"
+    },
+    {
+     "id": "g3u1-w70",
+     "en": "flag",
+     "tr": "bayrak",
+     "type": "noun",
+     "group": "National and religious days",
+     "emoji": "🇹🇷",
+     "origin": "added"
+    },
+    {
+     "id": "g3u1-w71",
+     "en": "poem",
+     "tr": "şiir",
+     "type": "noun",
+     "group": "National and religious days",
+     "origin": "added"
+    },
+    {
+     "id": "g3u1-w72",
+     "en": "parade",
+     "tr": "geçit töreni",
+     "type": "noun",
+     "group": "National and religious days",
+     "origin": "added"
     }
    ],
    "sentences": [
@@ -701,6 +858,104 @@
      "reply": "Thanks! You too!",
      "replyTr": "Teşekkürler! Sana da!",
      "origin": "meb"
+    },
+    {
+     "id": "g3u1-s23",
+     "en": "It's great to see you!",
+     "tr": "Seni görmek harika!",
+     "type": "social",
+     "group": "Greetings and social language",
+     "reply": "You too!",
+     "replyTr": "Seni de!",
+     "origin": "meb"
+    },
+    {
+     "id": "g3u1-s24",
+     "en": "Who wants to tell me the months?",
+     "tr": "Kim bana ayları söylemek ister?",
+     "type": "question",
+     "group": "Months",
+     "reply": "Me, please!",
+     "replyTr": "Ben, lütfen!",
+     "origin": "added"
+    },
+    {
+     "id": "g3u1-s25",
+     "en": "Let's talk about our school.",
+     "tr": "Hadi okulumuz hakkında konuşalım.",
+     "type": "social",
+     "group": "School rules",
+     "origin": "added"
+    },
+    {
+     "id": "g3u1-s26",
+     "en": "You must follow the rules.",
+     "tr": "Kurallara uymalısın.",
+     "type": "instruction",
+     "group": "School rules",
+     "origin": "meb"
+    },
+    {
+     "id": "g3u1-s27",
+     "en": "How many caretakers are there at school?",
+     "tr": "Okulda kaç hademe var?",
+     "type": "question",
+     "group": "People at school",
+     "reply": "There are two caretakers.",
+     "replyTr": "İki hademe var.",
+     "origin": "added"
+    },
+    {
+     "id": "g3u1-s28",
+     "en": "There are twelve months in a year.",
+     "tr": "Bir yılda on iki ay vardır.",
+     "type": "statement",
+     "group": "Months",
+     "origin": "added"
+    },
+    {
+     "id": "g3u1-s29",
+     "en": "You mustn't shout in the library.",
+     "tr": "Kütüphanede bağırmamalısın.",
+     "type": "instruction",
+     "group": "School rules",
+     "origin": "added"
+    },
+    {
+     "id": "g3u1-s30",
+     "en": "Can you sing a song for Children's Day?",
+     "tr": "Çocuk Bayramı için şarkı söyleyebilir misin?",
+     "type": "question",
+     "group": "National and religious days",
+     "reply": "Yes, I can.",
+     "replyTr": "Evet, söyleyebilirim.",
+     "origin": "added"
+    },
+    {
+     "id": "g3u1-s31",
+     "en": "We read poems on Republic Day.",
+     "tr": "Cumhuriyet Bayramı'nda şiir okuruz.",
+     "type": "statement",
+     "group": "National and religious days",
+     "origin": "added"
+    },
+    {
+     "id": "g3u1-s32",
+     "en": "Here is your invitation card.",
+     "tr": "İşte davetiyen.",
+     "type": "statement",
+     "group": "Birthday celebrations",
+     "reply": "Thank you! I'll come.",
+     "replyTr": "Teşekkürler! Geleceğim.",
+     "origin": "added"
+    },
+    {
+     "id": "g3u1-s33",
+     "en": "Make a wish!",
+     "tr": "Bir dilek tut!",
+     "type": "social",
+     "group": "Birthday celebrations",
+     "origin": "added"
     }
    ]
   },
@@ -1691,6 +1946,216 @@
      "type": "phrase",
      "group": "Classroom language",
      "origin": "meb"
+    },
+    {
+     "id": "g3u2-w114",
+     "en": "page",
+     "tr": "sayfa",
+     "type": "noun",
+     "group": "Classroom objects",
+     "emoji": "📄",
+     "origin": "meb"
+    },
+    {
+     "id": "g3u2-w115",
+     "en": "question",
+     "tr": "soru",
+     "type": "noun",
+     "group": "Word games",
+     "emoji": "❓",
+     "origin": "meb"
+    },
+    {
+     "id": "g3u2-w116",
+     "en": "pencil case",
+     "tr": "kalem kutusu",
+     "type": "noun",
+     "group": "Classroom objects",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-w117",
+     "en": "sharpener",
+     "tr": "kalemtıraş",
+     "type": "noun",
+     "group": "Classroom objects",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-w118",
+     "en": "scissors",
+     "tr": "makas",
+     "type": "noun",
+     "group": "Classroom objects",
+     "emoji": "✂️",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-w119",
+     "en": "glue",
+     "tr": "yapıştırıcı",
+     "type": "noun",
+     "group": "Classroom objects",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-w120",
+     "en": "crayon",
+     "tr": "pastel boya",
+     "type": "noun",
+     "group": "Classroom objects",
+     "emoji": "🖍️",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-w121",
+     "en": "laptop",
+     "tr": "dizüstü bilgisayar",
+     "type": "noun",
+     "group": "Classroom devices",
+     "emoji": "💻",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-w122",
+     "en": "printer",
+     "tr": "yazıcı",
+     "type": "noun",
+     "group": "Classroom devices",
+     "emoji": "🖨️",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-w123",
+     "en": "speaker",
+     "tr": "hoparlör",
+     "type": "noun",
+     "group": "Classroom devices",
+     "emoji": "🔊",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-w124",
+     "en": "headphones",
+     "tr": "kulaklık",
+     "type": "noun",
+     "group": "Classroom devices",
+     "emoji": "🎧",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-w125",
+     "en": "projector",
+     "tr": "projeksiyon cihazı",
+     "type": "noun",
+     "group": "Classroom devices",
+     "emoji": "📽️",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-w126",
+     "en": "art",
+     "tr": "görsel sanatlar",
+     "type": "noun",
+     "group": "School subjects",
+     "emoji": "🎨",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-w127",
+     "en": "science",
+     "tr": "fen bilimleri",
+     "type": "noun",
+     "group": "School subjects",
+     "emoji": "🔬",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-w128",
+     "en": "dice",
+     "tr": "zar",
+     "type": "noun",
+     "group": "Word games",
+     "emoji": "🎲",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-w129",
+     "en": "listen",
+     "tr": "dinlemek",
+     "type": "verb",
+     "group": "Classroom instructions",
+     "origin": "meb"
+    },
+    {
+     "id": "g3u2-w130",
+     "en": "repeat",
+     "tr": "tekrar etmek",
+     "type": "verb",
+     "group": "Classroom instructions",
+     "origin": "meb"
+    },
+    {
+     "id": "g3u2-w131",
+     "en": "spell",
+     "tr": "harf harf söylemek",
+     "type": "verb",
+     "group": "Classroom instructions",
+     "origin": "meb"
+    },
+    {
+     "id": "g3u2-w132",
+     "en": "cloudy",
+     "tr": "bulutlu",
+     "type": "adjective",
+     "group": "Weather",
+     "emoji": "☁️",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-w133",
+     "en": "foggy",
+     "tr": "sisli",
+     "type": "adjective",
+     "group": "Weather",
+     "emoji": "🌫️",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-w134",
+     "en": "stormy",
+     "tr": "fırtınalı",
+     "type": "adjective",
+     "group": "Weather",
+     "emoji": "⛈️",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-w135",
+     "en": "cold",
+     "tr": "soğuk",
+     "type": "adjective",
+     "group": "Weather",
+     "emoji": "🥶",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-w136",
+     "en": "hot",
+     "tr": "sıcak",
+     "type": "adjective",
+     "group": "Weather",
+     "emoji": "🥵",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-w137",
+     "en": "rainbow",
+     "tr": "gökkuşağı",
+     "type": "noun",
+     "group": "Weather",
+     "emoji": "🌈",
+     "origin": "added"
     }
    ],
    "sentences": [
@@ -1897,6 +2362,114 @@
      "reply": "You're welcome!",
      "replyTr": "Rica ederim!",
      "origin": "meb"
+    },
+    {
+     "id": "g3u2-s23",
+     "en": "What lesson is it now?",
+     "tr": "Şimdi hangi ders?",
+     "type": "question",
+     "group": "School subjects",
+     "reply": "It's English.",
+     "replyTr": "İngilizce.",
+     "origin": "meb"
+    },
+    {
+     "id": "g3u2-s24",
+     "en": "Open page twenty-five, please!",
+     "tr": "Yirmi beşinci sayfayı açın, lütfen!",
+     "type": "instruction",
+     "group": "Classroom instructions",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-s25",
+     "en": "Can I come in?",
+     "tr": "Girebilir miyim?",
+     "type": "question",
+     "group": "Social language",
+     "reply": "Yes, come in!",
+     "replyTr": "Evet, gir!",
+     "origin": "meb"
+    },
+    {
+     "id": "g3u2-s26",
+     "en": "There is a pen on the desk.",
+     "tr": "Sıranın üstünde bir tükenmez kalem var.",
+     "type": "statement",
+     "group": "Classroom objects",
+     "origin": "meb"
+    },
+    {
+     "id": "g3u2-s27",
+     "en": "It's rainy today.",
+     "tr": "Bugün hava yağmurlu.",
+     "type": "statement",
+     "group": "Weather",
+     "origin": "meb"
+    },
+    {
+     "id": "g3u2-s28",
+     "en": "How do you spell 'pencil'?",
+     "tr": "'Pencil' nasıl yazılır?",
+     "type": "question",
+     "group": "Classroom language",
+     "reply": "P-E-N-C-I-L.",
+     "replyTr": "P-E-N-C-I-L.",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-s29",
+     "en": "Turn off the computer, please!",
+     "tr": "Bilgisayarı kapat, lütfen!",
+     "type": "instruction",
+     "group": "Classroom instructions",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-s30",
+     "en": "Can I ask a question?",
+     "tr": "Bir soru sorabilir miyim?",
+     "type": "question",
+     "group": "Classroom language",
+     "reply": "Yes, of course.",
+     "replyTr": "Evet, tabii.",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-s31",
+     "en": "What does this word mean?",
+     "tr": "Bu kelime ne demek?",
+     "type": "question",
+     "group": "Classroom language",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-s32",
+     "en": "What is your favourite lesson?",
+     "tr": "En sevdiğin ders hangisi?",
+     "type": "question",
+     "group": "School subjects",
+     "reply": "It's Science.",
+     "replyTr": "Fen bilimleri.",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-s33",
+     "en": "Is it foggy today?",
+     "tr": "Bugün hava sisli mi?",
+     "type": "question",
+     "group": "Weather",
+     "reply": "No, it's sunny.",
+     "replyTr": "Hayır, güneşli.",
+     "origin": "added"
+    },
+    {
+     "id": "g3u2-s34",
+     "en": "Look! There's a rainbow in the sky.",
+     "tr": "Bak! Gökyüzünde bir gökkuşağı var.",
+     "type": "statement",
+     "group": "Weather",
+     "origin": "added"
     }
    ]
   },
@@ -2352,6 +2925,273 @@
      "group": "Accessories",
      "emoji": "🧦",
      "origin": "meb"
+    },
+    {
+     "id": "g3u3-w52",
+     "en": "eye",
+     "tr": "göz",
+     "type": "noun",
+     "group": "Body parts",
+     "emoji": "👁️",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w53",
+     "en": "ear",
+     "tr": "kulak",
+     "type": "noun",
+     "group": "Body parts",
+     "emoji": "👂",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w54",
+     "en": "hand",
+     "tr": "el",
+     "type": "noun",
+     "group": "Body parts",
+     "emoji": "✋",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w55",
+     "en": "arm",
+     "tr": "kol",
+     "type": "noun",
+     "group": "Body parts",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w56",
+     "en": "leg",
+     "tr": "bacak",
+     "type": "noun",
+     "group": "Body parts",
+     "emoji": "🦵",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w57",
+     "en": "finger",
+     "tr": "parmak",
+     "type": "noun",
+     "group": "Body parts",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w58",
+     "en": "knee",
+     "tr": "diz",
+     "type": "noun",
+     "group": "Body parts",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w59",
+     "en": "shoulder",
+     "tr": "omuz",
+     "type": "noun",
+     "group": "Body parts",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w60",
+     "en": "elbow",
+     "tr": "dirsek",
+     "type": "noun",
+     "group": "Body parts",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w61",
+     "en": "lips",
+     "tr": "dudaklar",
+     "type": "noun",
+     "group": "Body parts",
+     "emoji": "👄",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w62",
+     "en": "tongue",
+     "tr": "dil",
+     "type": "noun",
+     "group": "Body parts",
+     "emoji": "👅",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w63",
+     "en": "kind",
+     "tr": "nazik, iyi kalpli",
+     "type": "adjective",
+     "group": "Personality",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w64",
+     "en": "clever",
+     "tr": "akıllı",
+     "type": "adjective",
+     "group": "Personality",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w65",
+     "en": "brave",
+     "tr": "cesur",
+     "type": "adjective",
+     "group": "Personality",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w66",
+     "en": "shy",
+     "tr": "utangaç",
+     "type": "adjective",
+     "group": "Personality",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w67",
+     "en": "funny",
+     "tr": "komik",
+     "type": "adjective",
+     "group": "Personality",
+     "emoji": "🤡",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w68",
+     "en": "angry",
+     "tr": "kızgın",
+     "type": "adjective",
+     "group": "Personality",
+     "emoji": "😠",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w69",
+     "en": "excited",
+     "tr": "heyecanlı",
+     "type": "adjective",
+     "group": "Personality",
+     "emoji": "🤩",
+     "origin": "meb"
+    },
+    {
+     "id": "g3u3-w70",
+     "en": "tired",
+     "tr": "yorgun",
+     "type": "adjective",
+     "group": "Personality",
+     "emoji": "🥱",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w71",
+     "en": "scarf",
+     "tr": "atkı",
+     "type": "noun",
+     "group": "Accessories",
+     "emoji": "🧣",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w72",
+     "en": "hat",
+     "tr": "şapka",
+     "type": "noun",
+     "group": "Accessories",
+     "emoji": "👒",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w73",
+     "en": "gloves",
+     "tr": "eldiven",
+     "type": "noun",
+     "group": "Accessories",
+     "emoji": "🧤",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w74",
+     "en": "belt",
+     "tr": "kemer",
+     "type": "noun",
+     "group": "Accessories",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w75",
+     "en": "tie",
+     "tr": "kravat",
+     "type": "noun",
+     "group": "Accessories",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w76",
+     "en": "button",
+     "tr": "düğme",
+     "type": "noun",
+     "group": "Accessories",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w77",
+     "en": "shorts",
+     "tr": "şort",
+     "type": "noun",
+     "group": "Clothes",
+     "emoji": "🩳",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w78",
+     "en": "raincoat",
+     "tr": "yağmurluk",
+     "type": "noun",
+     "group": "Clothes",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w79",
+     "en": "pyjamas",
+     "tr": "pijama",
+     "type": "noun",
+     "group": "Clothes",
+     "alt": [
+      "pajamas"
+     ],
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w80",
+     "en": "swimsuit",
+     "tr": "mayo",
+     "type": "noun",
+     "group": "Clothes",
+     "emoji": "🩱",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w81",
+     "en": "slippers",
+     "tr": "terlik",
+     "type": "noun",
+     "group": "Footwear",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-w82",
+     "en": "sandals",
+     "tr": "sandalet",
+     "type": "noun",
+     "group": "Footwear",
+     "emoji": "👡",
+     "origin": "added"
     }
    ],
    "sentences": [
@@ -2559,6 +3399,96 @@
      "group": "Social language",
      "reply": "Anytime!",
      "replyTr": "Ne zaman istersen!",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-s23",
+     "en": "My friend is kind and clever.",
+     "tr": "Arkadaşım nazik ve akıllı.",
+     "type": "statement",
+     "group": "Personality",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-s24",
+     "en": "Is your sister shy?",
+     "tr": "Kız kardeşin utangaç mı?",
+     "type": "question",
+     "group": "Personality",
+     "reply": "No, she isn't. She's funny.",
+     "replyTr": "Hayır, değil. O komiktir.",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-s25",
+     "en": "Why are you angry?",
+     "tr": "Neden kızgınsın?",
+     "type": "question",
+     "group": "Personality",
+     "reply": "My toy is broken.",
+     "replyTr": "Oyuncağım kırıldı.",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-s26",
+     "en": "Are you tired?",
+     "tr": "Yorgun musun?",
+     "type": "question",
+     "group": "Social language",
+     "reply": "Yes, I am.",
+     "replyTr": "Evet, yorgunum.",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-s27",
+     "en": "Touch your shoulders!",
+     "tr": "Omuzlarına dokun!",
+     "type": "instruction",
+     "group": "Body parts",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-s28",
+     "en": "Can has got big ears and a small mouth.",
+     "tr": "Can'ın kulakları büyük, ağzı küçük.",
+     "type": "statement",
+     "group": "Body parts",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-s29",
+     "en": "Where are my slippers?",
+     "tr": "Terliklerim nerede?",
+     "type": "question",
+     "group": "Footwear",
+     "reply": "They're under the bed.",
+     "replyTr": "Yatağın altında.",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-s30",
+     "en": "It's rainy. Put on your raincoat!",
+     "tr": "Hava yağmurlu. Yağmurluğunu giy!",
+     "type": "instruction",
+     "group": "Clothes",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-s31",
+     "en": "She's wearing pyjamas.",
+     "tr": "O pijama giyiyor.",
+     "type": "statement",
+     "group": "Clothes",
+     "origin": "added"
+    },
+    {
+     "id": "g3u3-s32",
+     "en": "Whose gloves are these?",
+     "tr": "Bu eldivenler kimin?",
+     "type": "question",
+     "group": "Accessories",
+     "reply": "They're Elif's gloves.",
+     "replyTr": "Elif'in eldivenleri.",
      "origin": "added"
     }
    ]
@@ -3037,6 +3967,220 @@
      "type": "adverb",
      "group": "Adverbs",
      "origin": "meb"
+    },
+    {
+     "id": "g3u4-w53",
+     "en": "family tree",
+     "tr": "soyağacı",
+     "type": "noun",
+     "group": "Family members",
+     "origin": "meb"
+    },
+    {
+     "id": "g3u4-w54",
+     "en": "siblings",
+     "tr": "kardeşler",
+     "type": "noun",
+     "group": "Family members",
+     "origin": "meb"
+    },
+    {
+     "id": "g3u4-w55",
+     "en": "brother",
+     "tr": "erkek kardeş, ağabey",
+     "type": "noun",
+     "group": "Family members",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-w56",
+     "en": "sister",
+     "tr": "kız kardeş, abla",
+     "type": "noun",
+     "group": "Family members",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-w57",
+     "en": "baby",
+     "tr": "bebek",
+     "type": "noun",
+     "group": "Family members",
+     "emoji": "👶",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-w58",
+     "en": "husband",
+     "tr": "koca, eş (erkek)",
+     "type": "noun",
+     "group": "Family members",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-w59",
+     "en": "wife",
+     "tr": "eş (kadın)",
+     "type": "noun",
+     "group": "Family members",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-w60",
+     "en": "wash hands",
+     "tr": "elleri yıkamak",
+     "type": "verb",
+     "group": "Daily routines",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-w61",
+     "en": "brush hair",
+     "tr": "saçı taramak",
+     "type": "verb",
+     "group": "Daily routines",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-w62",
+     "en": "have a shower",
+     "tr": "duş almak",
+     "type": "verb",
+     "group": "Daily routines",
+     "alt": [
+      "take a shower"
+     ],
+     "emoji": "🚿",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-w63",
+     "en": "go shopping",
+     "tr": "alışverişe gitmek",
+     "type": "verb",
+     "group": "Daily routines",
+     "emoji": "🛍️",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-w64",
+     "en": "do exercise",
+     "tr": "egzersiz yapmak",
+     "type": "verb",
+     "group": "Hobbies",
+     "emoji": "🤸",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-w65",
+     "en": "ride a bike",
+     "tr": "bisiklete binmek",
+     "type": "verb",
+     "group": "Hobbies",
+     "emoji": "🚴",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-w66",
+     "en": "play tennis",
+     "tr": "tenis oynamak",
+     "type": "verb",
+     "group": "Hobbies",
+     "emoji": "🎾",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-w67",
+     "en": "listen to music",
+     "tr": "müzik dinlemek",
+     "type": "verb",
+     "group": "Hobbies",
+     "emoji": "🎧",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-w68",
+     "en": "paint",
+     "tr": "boya ile resim yapmak",
+     "type": "verb",
+     "group": "Hobbies",
+     "emoji": "🧑‍🎨",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-w69",
+     "en": "draw",
+     "tr": "resim çizmek",
+     "type": "verb",
+     "group": "Hobbies",
+     "alt": [
+      "drawing"
+     ],
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-w70",
+     "en": "set the table",
+     "tr": "sofrayı kurmak",
+     "type": "verb",
+     "group": "Chores",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-w71",
+     "en": "sweep the floor",
+     "tr": "yeri süpürmek",
+     "type": "verb",
+     "group": "Chores",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-w72",
+     "en": "water the plants",
+     "tr": "bitkileri sulamak",
+     "type": "verb",
+     "group": "Chores",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-w73",
+     "en": "feed the cat",
+     "tr": "kediyi beslemek",
+     "type": "verb",
+     "group": "Chores",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-w74",
+     "en": "do the laundry",
+     "tr": "çamaşır yıkamak",
+     "type": "verb",
+     "group": "Chores",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-w75",
+     "en": "vacuum the floor",
+     "tr": "yeri elektrikli süpürgeyle süpürmek",
+     "type": "verb",
+     "group": "Chores",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-w76",
+     "en": "walk the dog",
+     "tr": "köpeği gezdirmek",
+     "type": "verb",
+     "group": "Chores",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-w77",
+     "en": "usually",
+     "tr": "genellikle",
+     "type": "adverb",
+     "group": "Adverbs",
+     "origin": "added"
     }
    ],
    "sentences": [
@@ -3242,6 +4386,98 @@
      "group": "Social language",
      "reply": "It's my pleasure!",
      "replyTr": "Rica ederim, benim için bir zevk!",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-s23",
+     "en": "Is it your brother's birthday today?",
+     "tr": "Bugün erkek kardeşinin doğum günü mü?",
+     "type": "question",
+     "group": "Family members",
+     "reply": "Yes, he's ten years old.",
+     "replyTr": "Evet, on yaşında.",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-s24",
+     "en": "What does your mother do every evening?",
+     "tr": "Annen her akşam ne yapar?",
+     "type": "question",
+     "group": "Daily routines",
+     "reply": "She reads a book every evening.",
+     "replyTr": "Her akşam kitap okur.",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-s25",
+     "en": "This is my family tree.",
+     "tr": "Bu benim soyağacım.",
+     "type": "statement",
+     "group": "Family members",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-s26",
+     "en": "Have you got any siblings?",
+     "tr": "Kardeşin var mı?",
+     "type": "question",
+     "group": "Family members",
+     "reply": "Yes, I've got two sisters.",
+     "replyTr": "Evet, iki kız kardeşim var.",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-s27",
+     "en": "I wash my hands before lunch.",
+     "tr": "Öğle yemeğinden önce ellerimi yıkarım.",
+     "type": "statement",
+     "group": "Daily routines",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-s28",
+     "en": "My brother sets the table every day.",
+     "tr": "Erkek kardeşim her gün sofrayı kurar.",
+     "type": "statement",
+     "group": "Chores",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-s29",
+     "en": "Who walks the dog in your family?",
+     "tr": "Ailende köpeği kim gezdirir?",
+     "type": "question",
+     "group": "Chores",
+     "reply": "My dad does.",
+     "replyTr": "Babam gezdirir.",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-s30",
+     "en": "We usually go shopping on Saturday.",
+     "tr": "Genellikle cumartesi günü alışverişe gideriz.",
+     "type": "statement",
+     "group": "Daily routines",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-s31",
+     "en": "What do you do in your free time?",
+     "tr": "Boş zamanında ne yaparsın?",
+     "type": "question",
+     "group": "Hobbies",
+     "reply": "I listen to music and paint.",
+     "replyTr": "Müzik dinlerim ve resim yaparım.",
+     "origin": "added"
+    },
+    {
+     "id": "g3u4-s32",
+     "en": "Can your sister ride a bike?",
+     "tr": "Kız kardeşin bisiklete binebilir mi?",
+     "type": "question",
+     "group": "Hobbies",
+     "reply": "No, she can't.",
+     "replyTr": "Hayır, binemez.",
      "origin": "added"
     }
    ]
@@ -3544,6 +4780,213 @@
      "type": "adverb",
      "group": "Time expressions",
      "origin": "meb"
+    },
+    {
+     "id": "g3u5-w34",
+     "en": "rooster",
+     "tr": "horoz",
+     "type": "noun",
+     "group": "Farm animals",
+     "emoji": "🐓",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-w35",
+     "en": "chick",
+     "tr": "civciv",
+     "type": "noun",
+     "group": "Farm animals",
+     "emoji": "🐥",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-w36",
+     "en": "lamb",
+     "tr": "kuzu",
+     "type": "noun",
+     "group": "Farm animals",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-w37",
+     "en": "goose",
+     "tr": "kaz",
+     "type": "noun",
+     "group": "Farm animals",
+     "emoji": "🪿",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-w38",
+     "en": "bee",
+     "tr": "arı",
+     "type": "noun",
+     "group": "Farm animals",
+     "emoji": "🐝",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-w39",
+     "en": "dog",
+     "tr": "köpek",
+     "type": "noun",
+     "group": "Farm animals",
+     "emoji": "🐶",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-w40",
+     "en": "frog",
+     "tr": "kurbağa",
+     "type": "noun",
+     "group": "Countryside",
+     "emoji": "🐸",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-w41",
+     "en": "butterfly",
+     "tr": "kelebek",
+     "type": "noun",
+     "group": "Countryside",
+     "emoji": "🦋",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-w42",
+     "en": "wheat",
+     "tr": "buğday",
+     "type": "noun",
+     "group": "Countryside",
+     "emoji": "🌾",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-w43",
+     "en": "corn",
+     "tr": "mısır",
+     "type": "noun",
+     "group": "Countryside",
+     "emoji": "🌽",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-w44",
+     "en": "sunflower",
+     "tr": "ayçiçeği",
+     "type": "noun",
+     "group": "Countryside",
+     "emoji": "🌻",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-w45",
+     "en": "seed",
+     "tr": "tohum",
+     "type": "noun",
+     "group": "Countryside",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-w46",
+     "en": "honey",
+     "tr": "bal",
+     "type": "noun",
+     "group": "Countryside",
+     "emoji": "🍯",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-w47",
+     "en": "wool",
+     "tr": "yün",
+     "type": "noun",
+     "group": "Countryside",
+     "emoji": "🧶",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-w48",
+     "en": "hay",
+     "tr": "saman",
+     "type": "noun",
+     "group": "Countryside",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-w49",
+     "en": "fence",
+     "tr": "çit",
+     "type": "noun",
+     "group": "Countryside",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-w50",
+     "en": "pond",
+     "tr": "gölet",
+     "type": "noun",
+     "group": "Countryside",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-w51",
+     "en": "hill",
+     "tr": "tepe",
+     "type": "noun",
+     "group": "Countryside",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-w52",
+     "en": "river",
+     "tr": "nehir",
+     "type": "noun",
+     "group": "Countryside",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-w53",
+     "en": "forest",
+     "tr": "orman",
+     "type": "noun",
+     "group": "Countryside",
+     "emoji": "🌲",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-w54",
+     "en": "mountain",
+     "tr": "dağ",
+     "type": "noun",
+     "group": "Countryside",
+     "emoji": "⛰️",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-w55",
+     "en": "scarecrow",
+     "tr": "korkuluk",
+     "type": "noun",
+     "group": "Countryside",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-w56",
+     "en": "shovel",
+     "tr": "kürek",
+     "type": "noun",
+     "group": "Farm activities and chores",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-w57",
+     "en": "ride a horse",
+     "tr": "ata binmek",
+     "type": "verb",
+     "group": "Farm activities and chores",
+     "emoji": "🏇",
+     "origin": "added"
     }
    ],
    "sentences": [
@@ -3738,6 +5181,104 @@
      "type": "social",
      "group": "Social language",
      "origin": "meb"
+    },
+    {
+     "id": "g3u5-s22",
+     "en": "Let me see!",
+     "tr": "Bir bakayım!",
+     "type": "social",
+     "group": "Social language",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-s23",
+     "en": "How many chicks are there on the farm?",
+     "tr": "Çiftlikte kaç civciv var?",
+     "type": "question",
+     "group": "Farm animals",
+     "reply": "There are twelve chicks.",
+     "replyTr": "On iki civciv var.",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-s24",
+     "en": "The rooster wakes up early.",
+     "tr": "Horoz erken uyanır.",
+     "type": "statement",
+     "group": "Farm animals",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-s25",
+     "en": "Bees make honey.",
+     "tr": "Arılar bal yapar.",
+     "type": "statement",
+     "group": "Countryside",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-s26",
+     "en": "We get wool from sheep.",
+     "tr": "Yünü koyunlardan elde ederiz.",
+     "type": "statement",
+     "group": "Farm animals",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-s27",
+     "en": "What do cows eat?",
+     "tr": "İnekler ne yer?",
+     "type": "question",
+     "group": "Farm animals",
+     "reply": "They eat grass and hay.",
+     "replyTr": "Ot ve saman yerler.",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-s28",
+     "en": "Where are the ducks?",
+     "tr": "Ördekler nerede?",
+     "type": "question",
+     "group": "Countryside",
+     "reply": "They're swimming in the pond.",
+     "replyTr": "Gölette yüzüyorlar.",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-s29",
+     "en": "There is a scarecrow in the field.",
+     "tr": "Tarlada bir korkuluk var.",
+     "type": "statement",
+     "group": "Countryside",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-s30",
+     "en": "Is your village near the mountain?",
+     "tr": "Köyün dağa yakın mı?",
+     "type": "question",
+     "group": "Countryside",
+     "reply": "Yes, it is.",
+     "replyTr": "Evet, yakın.",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-s31",
+     "en": "Look at that butterfly!",
+     "tr": "Şu kelebeğe bak!",
+     "type": "social",
+     "group": "Social language",
+     "reply": "It's beautiful!",
+     "replyTr": "Çok güzel!",
+     "origin": "added"
+    },
+    {
+     "id": "g3u5-s32",
+     "en": "My uncle is riding a horse now.",
+     "tr": "Amcam şu anda ata biniyor.",
+     "type": "statement",
+     "group": "Farm activities and chores",
+     "origin": "added"
     }
    ]
   },
@@ -4074,6 +5615,257 @@
      "type": "other",
      "group": "Quantity",
      "origin": "meb"
+    },
+    {
+     "id": "g3u6-w37",
+     "en": "customer",
+     "tr": "müşteri",
+     "type": "noun",
+     "group": "Eating outside",
+     "origin": "meb"
+    },
+    {
+     "id": "g3u6-w38",
+     "en": "pass",
+     "tr": "uzatmak, vermek",
+     "type": "verb",
+     "group": "Eating outside",
+     "origin": "meb"
+    },
+    {
+     "id": "g3u6-w39",
+     "en": "chef",
+     "tr": "aşçı, şef",
+     "type": "noun",
+     "group": "Eating outside",
+     "emoji": "🧑‍🍳",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w40",
+     "en": "pay",
+     "tr": "ödemek",
+     "type": "verb",
+     "group": "Eating outside",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w41",
+     "en": "meat",
+     "tr": "et",
+     "type": "noun",
+     "group": "Food and drinks",
+     "emoji": "🥩",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w42",
+     "en": "chips",
+     "tr": "patates kızartması",
+     "type": "noun",
+     "group": "Food and drinks",
+     "alt": [
+      "French fries"
+     ],
+     "emoji": "🍟",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w43",
+     "en": "pizza",
+     "tr": "pizza",
+     "type": "noun",
+     "group": "Food and drinks",
+     "emoji": "🍕",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w44",
+     "en": "hamburger",
+     "tr": "hamburger",
+     "type": "noun",
+     "group": "Food and drinks",
+     "emoji": "🍔",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w45",
+     "en": "ice cream",
+     "tr": "dondurma",
+     "type": "noun",
+     "group": "Food and drinks",
+     "emoji": "🍦",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w46",
+     "en": "chocolate",
+     "tr": "çikolata",
+     "type": "noun",
+     "group": "Food and drinks",
+     "emoji": "🍫",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w47",
+     "en": "yoghurt",
+     "tr": "yoğurt",
+     "type": "noun",
+     "group": "Food and drinks",
+     "alt": [
+      "yogurt"
+     ],
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w48",
+     "en": "jam",
+     "tr": "reçel",
+     "type": "noun",
+     "group": "Food and drinks",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w49",
+     "en": "sugar",
+     "tr": "şeker",
+     "type": "noun",
+     "group": "Food and drinks",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w50",
+     "en": "black pepper",
+     "tr": "karabiber",
+     "type": "noun",
+     "group": "Food and drinks",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w51",
+     "en": "lemonade",
+     "tr": "limonata",
+     "type": "noun",
+     "group": "Food and drinks",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w52",
+     "en": "coffee",
+     "tr": "kahve",
+     "type": "noun",
+     "group": "Food and drinks",
+     "emoji": "☕",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w53",
+     "en": "popcorn",
+     "tr": "patlamış mısır",
+     "type": "noun",
+     "group": "Food and drinks",
+     "emoji": "🍿",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w54",
+     "en": "plate",
+     "tr": "tabak",
+     "type": "noun",
+     "group": "Table",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w55",
+     "en": "glass",
+     "tr": "bardak",
+     "type": "noun",
+     "group": "Table",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w56",
+     "en": "fork",
+     "tr": "çatal",
+     "type": "noun",
+     "group": "Table",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w57",
+     "en": "spoon",
+     "tr": "kaşık",
+     "type": "noun",
+     "group": "Table",
+     "emoji": "🥄",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w58",
+     "en": "knife",
+     "tr": "bıçak",
+     "type": "noun",
+     "group": "Table",
+     "emoji": "🔪",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w59",
+     "en": "bowl",
+     "tr": "kâse",
+     "type": "noun",
+     "group": "Table",
+     "emoji": "🥣",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w60",
+     "en": "napkin",
+     "tr": "peçete",
+     "type": "noun",
+     "group": "Table",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w61",
+     "en": "hungry",
+     "tr": "aç",
+     "type": "adjective",
+     "group": "Meals",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w62",
+     "en": "thirsty",
+     "tr": "susamış",
+     "type": "adjective",
+     "group": "Meals",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w63",
+     "en": "delicious",
+     "tr": "lezzetli",
+     "type": "adjective",
+     "group": "Meals",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w64",
+     "en": "spicy",
+     "tr": "acı, baharatlı",
+     "type": "adjective",
+     "group": "Meals",
+     "emoji": "🌶️",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-w65",
+     "en": "salty",
+     "tr": "tuzlu",
+     "type": "adjective",
+     "group": "Meals",
+     "origin": "added"
     }
    ],
    "sentences": [
@@ -4280,6 +6072,112 @@
      "reply": "Here you are.",
      "replyTr": "Buyur.",
      "origin": "meb"
+    },
+    {
+     "id": "g3u6-s23",
+     "en": "Can I have some cake, please?",
+     "tr": "Biraz pasta alabilir miyim, lütfen?",
+     "type": "question",
+     "group": "Food and drinks",
+     "reply": "Yes, you can. Here you are.",
+     "replyTr": "Evet, alabilirsin. Buyur.",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-s24",
+     "en": "Breakfast time!",
+     "tr": "Kahvaltı vakti!",
+     "type": "social",
+     "group": "Meals",
+     "origin": "meb"
+    },
+    {
+     "id": "g3u6-s25",
+     "en": "I've got bread and cheese for lunch.",
+     "tr": "Öğle yemeği için ekmek ve peynirim var.",
+     "type": "statement",
+     "group": "Meals",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-s26",
+     "en": "Are you ready to order?",
+     "tr": "Sipariş vermeye hazır mısınız?",
+     "type": "question",
+     "group": "Eating outside",
+     "reply": "Yes, I'll have a pizza, please.",
+     "replyTr": "Evet, bir pizza alacağım, lütfen.",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-s27",
+     "en": "Anything to drink?",
+     "tr": "İçecek bir şey ister misiniz?",
+     "type": "question",
+     "group": "Eating outside",
+     "reply": "Yes, some lemonade, please.",
+     "replyTr": "Evet, biraz limonata, lütfen.",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-s28",
+     "en": "How much is the hamburger?",
+     "tr": "Hamburger ne kadar?",
+     "type": "question",
+     "group": "Eating outside",
+     "reply": "It's ninety liras.",
+     "replyTr": "Doksan lira.",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-s29",
+     "en": "This soup is too salty.",
+     "tr": "Bu çorba çok tuzlu.",
+     "type": "statement",
+     "group": "Food and drinks",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-s30",
+     "en": "I don't like spicy food.",
+     "tr": "Acı yemek sevmem.",
+     "type": "statement",
+     "group": "Food and drinks",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-s31",
+     "en": "Can I have a glass of water, please?",
+     "tr": "Bir bardak su alabilir miyim, lütfen?",
+     "type": "question",
+     "group": "Food and drinks",
+     "reply": "Sure!",
+     "replyTr": "Elbette!",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-s32",
+     "en": "The chef is making pasta.",
+     "tr": "Şef makarna yapıyor.",
+     "type": "statement",
+     "group": "Eating outside",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-s33",
+     "en": "We need a fork and a knife.",
+     "tr": "Bir çatala ve bir bıçağa ihtiyacımız var.",
+     "type": "statement",
+     "group": "Table",
+     "origin": "added"
+    },
+    {
+     "id": "g3u6-s34",
+     "en": "Fast food isn't healthy.",
+     "tr": "Hazır yemek sağlıklı değildir.",
+     "type": "statement",
+     "group": "Eating outside",
+     "origin": "added"
     }
    ]
   }

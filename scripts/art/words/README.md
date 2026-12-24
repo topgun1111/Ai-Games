@@ -1,4 +1,4 @@
-# Kelime resimleri (AG-024, AG-031)
+# Kelime resimleri (AG-024, AG-031, AG-034)
 
 Emojisi olmayan kelimeler için Blender'da hazırlanan, hepsi aynı tarzda resimler. Sonuç `bank/pictures/words/` ve `bank/pictures/words.json`.
 
@@ -7,6 +7,7 @@ Emojisi olmayan kelimeler için Blender'da hazırlanan, hepsi aynı tarzda resim
 - `props.py`: sıra, bardak, tahta, kedi, köpek gibi ortak eşyalar.
 - `a_people` · `b_actions` · `c_things` · `d_places` · `e_misc` · `f_extra`: resimler.
 - `g_time` (günler, aylar, bayramlar, sıklık, saat) · `h_people` (görünüş, duygu, sınıf cümleleri, my/your) · `i_things` (yer, yemek, giysi, doğa, ülke): sonradan eklenen resimler. `W['kitchen']` = "kitchen" resmi.
+- `j_life` (beden, giysi, ev işleri, oyunlar, sınıf, zaman) · `k_world` (meslekler, yerler, ev eşyası, mutfak, çiftlik, deney, doğa): AG-034 resimleri.
 - `match_words.py` → `map.json`: hangi kelime hangi resmi kullanır. Aynı yazılıp farklı anlama gelenler `I` listesinde kayıt kimliğiyle ayrılır.
 - `pack.py`: PNG'leri sayfalara toplar (kayıpsız WebP, resim başına 384 px, sayfada en çok 12 resim).
 

@@ -1,5 +1,6 @@
 """Kayıtları ünite paketlerine (mp3) çevirir ve bank/voices/index.json dosyasını yazar.
-Kullanım: python pack.py CALISMA_KLASORU"""
+Kullanım: python pack.py CALISMA_KLASORU
+Çalışma klasöründe kaydı olmayan metin için bankadaki hazır kayıt aynen kullanılır; yeni kelime eklerken eskileri yeniden üretmek gerekmez."""
 import hashlib, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 import json, os, glob
@@ -11,12 +12,15 @@ def mp3(f):
     # Parçalar uç uca eklenince de geçerli mp3 olsun diye başlık yazılmaz.
     return subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', '24000', '-c:a', 'libmp3lame', '-b:a', '48k', '-write_xing', '0', '-id3v2_version', '0', '-map_metadata', '-1', '-f', 'mp3', '-'], check=True, capture_output=True).stdout
 jobs = list(ns['jobs']()); files = {ns['name'](t, v) for _, t, v in jobs}
-missing = [f for f in files if not os.path.exists(f'{work}/{f}.flac')]
+old = {}
+for f, (file, a, n) in ns['packed']().items():
+    if f in files or f == ns['name']('cheer', 'crowd'): old[f] = open(f'{out}/{file}', 'rb').read()[a:a + n]
+fresh = {f for f in files if os.path.exists(f'{work}/{f}.flac')}; missing = files - fresh - set(old)
 if missing: sys.exit(f'{len(missing)} kayıt eksik; önce record.py bitmeli')
-with ThreadPoolExecutor(4) as pool: data = dict(zip(files, pool.map(lambda f: mp3(f'{work}/{f}.flac'), files)))
+with ThreadPoolExecutor(4) as pool: data = {**old, **dict(zip(fresh, pool.map(lambda f: mp3(f'{work}/{f}.flac'), fresh)))}
 packs = {}
 for pack, t, v in jobs: packs.setdefault(pack, {}).setdefault(v, {})[ns['key'](t)] = data[ns['name'](t, v)]
-packs['feedback'].setdefault('crowd', {})['cheer'] = mp3(work + '/cheer.flac')
+packs['feedback'].setdefault('crowd', {})['cheer'] = mp3(work + '/cheer.flac') if os.path.exists(work + '/cheer.flac') else old[ns['name']('cheer', 'crowd')]
 os.makedirs(out, exist_ok=True)
 for f in glob.glob(out + '/*.mp3'): os.remove(f)
 index = {'v': 1, 'packs': {}}

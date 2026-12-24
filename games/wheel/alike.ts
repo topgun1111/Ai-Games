@@ -565,6 +565,392 @@ tip|service
 fatty|put on weight|healthy
 outfit|jumper|cap|belt|handbag
 need|put on
+hello|goodbye|good morning|have a nice day|friend|raise your hand|raise a hand
+yes|good|that's correct|perfect|yes, please|well|no
+no|bad|no, thanks|yes|dislike
+stand up|sit down|chair|get up
+sit down|take your seat|chair|seat|wait|stand up
+listen|ear|quiet|be quiet|headphones|listen to music
+look|find|eye|eyes
+circle|round|ball|orange|sun|moon|planet|circle it|square|triangle|rectangle
+square|rectangle|box|circle|triangle
+star|night|space|good|best|favourite
+heart|love|like|kind
+rainbow|weather|sky|rainy|raining|cloudy
+house|home|cottage|farmhouse|garden|roof|village|flat
+teddy bear|bear|toy|brown
+turtle|slow|slowly|pet|shell|reptile
+hamster|mouse|pet|rabbit|animal
+parrot|bird|pet
+duck|goose|chick|bird|chicken|pond
+goose|duck|swan|bird|chicken
+chick|chicken|rooster|duck|bird|yellow
+rooster|chicken|chick|hen|bird
+chicken|meat|fried|lay eggs|rooster
+lay eggs|nest|egg|chicken|rooster
+watermelon|melon|fruit|summer
+melon|watermelon|fruit|pineapple
+peach|orange|apple|fruit
+kiwi|fruit
+pineapple|fruit|melon
+lemon|sour|lemonade|yellow|orange
+onion|garlic|vegetable
+corn|wheat|vegetable|yellow
+aubergine|vegetable|purple
+peas|bean|beans|vegetable|green
+ice cream|dessert|sweet|cold|cake|milkshake|frozen
+chocolate|sweet|dessert|brown|bit|biscuit
+cake|birthday|celebrate|dessert
+school bus|bus driver|take the bus|bus stop|school|train
+take the bus|bus stop|bus driver|travel|train|go to school
+bus stop|train station|street
+train|train station|travel|bus stop
+librarian|teacher|secretary|reporter|headmistress
+school nurse|doctor|dentist|vet|scientist
+caretaker|sweep the floor|clean|gardener|mechanic
+flag|turkish|türkiye|parade|national days|country|republic day|victory day|nationality
+celebrate|party|birthday|birthday party|festival|parade|surprise
+parade|republic day|national sovereignty and children's day|children|festival|line up|together
+poem|letter|write a song|book|read|page|diary
+tomorrow|today|day|now|later|next week
+next week|week|weekend|month|tomorrow|day|later|timetable
+weekend|month|week|year
+month|year|week|day|timetable|always|usually
+year|month|timetable|season
+alphabet|word|letter|spell|english
+spell|word|letter|alphabet|match the words
+bag|handbag|school bag
+picture|art gallery|poster|photograph|paint|painting|painter
+page|paper|sheet|letter|poem
+paper|page|sheet
+question|ask|answer the question|answer|whose|exam
+exam|answer the question|finish|homework|have you finished|circle it|write|task
+homework|do homework|study|exam|write|book|house
+rule|exam|good|bad|that's correct|poster|notice board|task
+repeat|repeat after me|say it again|speak|talk|teacher|teach|listen
+colour|colour it|colouring book|draw|crayon|coloured pencil|paint
+draw|colour|paint|painting|write
+paint|painter|painting|art|art club|draw|colour|picture|colour it
+point to|star|show|look
+raise your hand|raise a hand|ask|answer the question|hello
+socks|shoes|boots|slippers
+slippers|shoes|sandals|boots|foot|pink
+sandals|shoes|slippers|boots|summer
+pyjamas|sleep|sleepy|good night|go to bed|shirt|night
+swimsuit|swim|swimming|dress|clothes
+tie|suit|shirt|uniform|clothes|striped|businessman
+suit|tie|businessman|handsome|uniform|jacket|man|clothes|husband
+button|circle|round|clothes
+raincoat|rainy|raining|jacket|umbrella
+striped|shirt|t-shirt|spotted|clothes
+spotted|shirt|t-shirt|striped|red|clothes
+tight|loose|small|short|green|t-shirt
+loose|tight|big|dress|green
+take off|put on|jacket|coat|wear|get dressed|shirt|t-shirt
+cloudy|weather|foggy|sky|rainy|cloud
+foggy|cloudy|weather|sky
+stormy|rainy|raining|weather|cloudy|windy
+angry|sad|bad|fight|red
+excited|happy|amazing|surprise|funny
+funny|happy|joke|excited|laugh
+tired|sleepy|sleep|lazy|good night|night|midnight
+sleepy|sleep|tired|good night|go to bed|lazy|night
+sleep|sleepy|tired|good night|go to bed|bed|sleeping bag
+kind|nice|help|give|friend|sad|flower|share
+clever|book|study|glasses|idea|maths|light bulb
+brave|strong|dragon|hero|adventurer|fight
+shy|hide|girl|long hair|quiet|whisper
+love|heart|like|hug|kind|cute|red
+hug|love|happy|smile
+twins|brother|friend|boy|siblings|children|classmate|pupil
+siblings|brother|sister|children|family|friend|twins|kid|child
+family tree|family|grandparent|parent|tree|grandfather|grandmother|siblings
+husband|wife|couple|man|woman|father|suit|handsome|uncle
+wife|husband|couple|woman|man|mother|aunt|dress
+cute|cat|dog|pet|puppy|love|like|kind
+cousin|friend|child|boy
+stairs|climb|floor|carpet
+carpet|red|floor|sitting room|traditional
+mirror|glass|bathroom|round
+television|watch tv|watch cartoons|computer|documentary|cinema|cartoon
+documentary|watch tv|television|elephant|animal|savanna|watch cartoons|film club|zoo
+key|door|open|close
+under|table|desk|in|on|behind|ball
+next to|near|behind|in front of|between|box
+between|next to|near|box|in
+behind|near|next to|under
+play|play games|video game|computer game|sofa|toy
+idea|light|light bulb|lamp|clever|solve
+light bulb|light|lamp|idea|bright|turn on|turn off
+party hat|party|birthday party|birthday|cone
+invitation card|letter|card|invite|like|love|postman
+visit|visit grandparents|grandmother|grandparent
+laptop|computer|it|technology club
+printer|computer|paper|poster
+speaker|loudly|noise|music|noisy
+headphones|listen to music|music|listen
+listen to music|headphones|music|listen|relax|free time
+projector|film club|camera|cinema
+dice|board game|marbles|play games
+art|paint|painter|painting|draw
+science|microscope|scientist|experiment|laboratory
+lips|mouth|smile|red
+tongue|mouth|tasty|taste|pink|red
+knee|leg|legs|foot|shorts|boy
+shoulder|elbow|arm|back|body|boy|t-shirt
+elbow|arm|shoulder|hand|body|boy
+stomach|body|boy|hungry|t-shirt
+cheek|face|ear|head|chin|smile|mouth
+toe|foot|feet|leg
+freckles|face|smile|happy|red hair|girl
+brown eyes|blue eyes|green eyes|eyes|eye|long hair|girl|face|hair|long hair|brown hair|dark hair
+ponytail|hair|long hair|plaits|brown hair|dark hair|girl|neck
+plaits|ponytail|long hair|girl|hair|curly hair|kid
+red hair|long hair|hair|woman|red|freckles|curly hair
+wash hands|wash|wash face|soap|clean|hand
+soap|wash|wash hands|clean
+brush hair|brush|hair|long hair|girl|purple
+get up|wake up|bed|bedroom|make the bed|early|morning|go to bed|minute
+early|late|on time|it's on time|clock|o'clock|morning|wake up|get up
+late|early|on time|it's on time|clock|o'clock|run|hurry|past|minute
+midnight|night|at night|good night|clock|o'clock|moon|evening
+on time|clock|o'clock|early|late|come in|door
+second|minute|clock|time's over|last five minutes|hour|watch
+usually|often|always|sometimes|daily|everyday|usual|week|month|day|weekday
+do exercise|sports|active|jump|dance|play|pe|gym
+play tennis|play table tennis|sports|coach
+play volleyball|ball|sports|play basketball
+set the table|dining room|plate|dinner|table|knife|fork|waitress
+sweep the floor|clean|tidy up|tidy the room|vacuum the floor|caretaker|floor
+vacuum the floor|clean|sweep the floor|floor|tidy up
+water the plants|water|plant|flower|gardener|gardening|grow
+feed the cat|feed|cat|pet|take care of|pet care
+do the laundry|washing machine|wash|clothes|clean
+washing machine|do the laundry|dishwasher|oven|microwave|fridge
+walk the dog|dog|pet|follow|puppy
+wash the car|car|drive|clean|wash
+wash the dishes|clean
+tidy the room|tidy up|clean|toys
+seed|plant|grow|hand|soil|nuts
+soil|plant|seed|grow|ground|brown
+hay|wheat|farm|yellow|feed
+wheat|corn|flour|hay|field
+sunflower|flower|yellow|plant|sun
+fence|garden|farm|flower|wooden
+pond|lake|duck|river|frog
+hill|mountain|valley|grass|field|tree
+mountain|hill|national park|canyon|valley|climb
+scarecrow|farmer|field|farm|hat|gardener
+shovel|garden|soil|gardening|plant
+wool|sheep|ball|knitting|purple|lamb
+lamb|sheep|goat|farm|animal|small
+bee|insect|honey|fly|butterfly
+butterfly|insect|fly|bee|blue
+ant|insect|spider|bee|black
+spider|insect|ant|scary|black
+frog|amphibian|green|turtle|jump|pond
+amphibian|frog|jump|reptile|pond|swim
+dog|walk the dog
+customer|shop assistant|shop|go shopping|pay|pay in cash|woman
+shop assistant|shop|customer|greengrocer|supermarket|pay
+pass|give|share|bring|salt|table
+share|give|help|friend|lend|pass|join
+chips|fast food|potato|fish and chips|fry|fatty
+fry|cook|chips|pan|cooking|boil|heat|oven
+pan|cook|fry|pot|frying|egg|cooking
+pot|boil|cook|soup|pan|cover
+pizza|fast food|takeaway|slice
+hamburger|fast food|takeaway|sandwich|fatty
+popcorn|cinema|salty
+black pepper|spicy|spices|salt|black|pepper
+spicy|pepper|spices|black pepper|red|hot
+salty|salt|sad|taste|sugar|black pepper
+sour|lemon|sad|taste|lemonade
+napkin|plate|fork|knife|set the table|table
+tray|cup|waiter|waitress|serve|order|service|coffee|tea|breakfast
+jar|jam|bottle|honey|red
+mushroom|vegetable|red
+peel|potato|cut|slice|knife
+grate|cheese|cut|slice
+frozen|freeze|ice|cold|fresh|vegetable
+bake|bakery|baker|oven|cake
+pour|water|drink|glass|fill|float|add
+add|mix|pour|cook|cooking
+milkshake|drink|fruit juice|lemonade|dessert
+wait|sit down|chair|time's over|last five minutes|minute|take your seat|late
+erase|board|blackboard|clean|write|duster|rubber|teacher
+whisper|talk|ask|quiet|quietly|be quiet|speak|friend
+thank you|please|sorry|hand
+line up|follow|children|friend|parade|together|wait|walk
+together|friend|children|family|join|line up|siblings|help|love|every
+calculator|maths|computer|solve|numbers
+stapler|paper clip|red|school material
+paper clip|stapler|school material
+french|france
+italian|italy
+spanish|spain
+chinese|china
+azerbaijani|azerbaijan
+brazilian|brazil
+egyptian|egypt
+indian|india
+world|earth|map|globe|continent|planet|foreign language|language|climate
+language|foreign language|speak|talk|world|english
+capital|city|map|country|place|star|destination
+map|country|capital
+skate|ice skating|skateboard|skateboarding|scooter|shoes
+skateboard|skateboarding|scooter|skate
+skateboarding|skateboard|scooter|surfing
+ice skating|skate|skiing|winter|shoes
+skiing|ski|winter|winter holiday|snowing|mountain
+ski|skiing|winter|winter holiday|snowing|mountain
+surf|surfing|ocean|swim|beach|seaside
+surfing|swimming|beach|surf|ocean
+hiking|boots|camping|travel|mountain|walk
+bowling|ball|sports|marbles
+play the drums|drum|music|musical
+drum|play the drums|music
+violin|play the violin|guitar
+trumpet|music|flute
+flute|music|trumpet
+robot|robotics club|computer|astronaut
+robotics club|technology club|robot|science club
+photography club|photograph|camera|take pictures|photographer|film club
+book club|library|book|read|reading|dictionary
+princess|prince|queen|dress|actress|puppet show
+prince|princess|king|man|puppet show
+witch|magical|magic wand|scary|costume
+pirate|costume|hero|scary|captain
+ghost|scary|monster|white
+dragon|monster|scary|brave|crocodile|green
+monster|ghost|dragon|scary|purple
+mermaid|princess|swim|fish
+magic wand|magical|witch|star
+our|my|their|your|friend|school bag|bag|classmate|together|ours
+ours|yours|theirs|mine|hers|his|our
+their|our|his|her|friend|classmate|school bag|bag|theirs
+theirs|ours|hers|his|yours|mine|their
+go camping|camping|tent|campfire|have a picnic
+campfire|fire|camping|tent|barbecue|sleeping bag|go camping
+sleeping bag|sleep|camping|tent|bed|good night|go camping
+torch|light|camping|lamp|bright
+fire|hot|campfire|fire station|fireman
+fire station|fireman|garage|fire|police station
+go fishing|fishing|fish
+collect stamps|collecting stamps|collect|letter|find|hobby|post office
+origami|fold|bird|paper|art
+puppet show|theatre|drama|drama club|actor|play games|cartoon
+puzzle|do puzzles|solve|board game|play games
+board game|puzzle|dice
+play hide and seek|hide|tree|find|play|friend|go to the playground
+hide|play hide and seek|rabbit|scary|find
+skip rope|jump|active|play|sports
+play hopscotch|jump|numbers|play|go to the playground
+spinning top|play|toy|play with marbles|marbles
+karate|fight|sports|uniform
+park|garden|national park|path|playground|lake|river|tree
+cinema|film club|theatre|watch cartoons|movie
+theatre|drama|drama club|actor|actress|cinema|puppet show
+microscope|science|science club|laboratory|experiment|telescope|scientist
+laboratory|science|scientist|experiment|microscope
+telescope|star|space|microscope|sky|planet
+magnet|metal|red
+battery|light bulb|power
+thermometer|temperature|hot|cold|weather
+planet|space|universe|star|earth|moon|sun
+rocket|space|astronaut|satellite|fly
+ice|cold|freeze|frozen|glass|iceberg
+sun|sunny|hot|summer|star|weather|yellow
+float|sink|duck|water|swim|swimming
+sink|float|rock|water|dive
+recycle|environment club|rubbish|bin|green
+heavy|strong|weak|light|big|elephant|carry
+light|heavy|feather
+feather|bird|wing|light|write
+dentist|doctor|nurse|tooth|teeth|vet|scientist
+engineer|builder|mechanic|job|repair|worker
+builder|engineer|job|mechanic|yellow
+mechanic|repair|engineer|builder|job
+painter|paint|art|art club|paintbrush|colour
+baker|chef|cook|bread|bakery|bake|cooking
+bakery|baker|bread|shop|café|greengrocer|supermarket|restaurant
+greengrocer|shop|fruit|vegetable|local|farmer|shop assistant|apple|street fair
+hairdresser|cut|hair|long hair|scissors|brush hair
+tailor|dress|create|fashion|grandfather|clothes
+bus driver|drive|pilot|school bus
+footballer|football|play football|sports|coach|sports field
+photographer|camera|photograph|take pictures|take a photograph|picture|photography club
+reporter|microphone|speak|camera|singer|actress
+postman|letter|post office|envelope|invitation card
+gardener|farmer|gardening|garden|flower|caretaker|grow
+judge|teacher|headmaster|lawyer
+astronaut|space|rocket|pilot|robot
+airport|plane|pilot|travel|journey|train station
+factory|city|work
+bank|post office|museum|pay|money
+hotel|hospital|flat|city|tower
+skyscraper|city|tower|flat|modern|town|hotel
+stadium|sports field|sports centre|football|gym
+supermarket|shop|go shopping|shop assistant
+pharmacy|hospital|shop|doctor|bakery
+train station|train|airport|bus stop
+traffic lights|stop|red|green|street
+zebra crossing|street|zebra|walk|path|traffic lights
+street|zebra crossing|town|city|car|path
+fountain|water|park|square
+statue|museum|ancient|castle|historical
+curtain|window|red|drama
+microwave|oven|fridge|kitchen|dishwasher
+kettle|tea|boil|hot|water
+noisy|noise|shouting|shout|crowded|loudly|music
+clean|sitting room|tidy up|dirty|bright
+dirty|clean|rubbish|sitting room|bad
+cheap|expensive|t-shirt|shop|pay|go shopping
+expensive|cheap|ring|gift|silver|fancy|pay
+security guard|policeman|pilot|gate|police station|caretaker
+homework|sheet
+knitting|wool|grandmother|scarf|jumper|armchair
+baking|cooking|bake|cook
+painting|art gallery|art|paint
+reading|read|book|book club|magazine|board game
+gardening|garden|flower|plant|water the plants
+diary|book|notebook|magazine|write
+evening|night|morning|midnight
+have a shower|bathroom|washing
+fox|wolf|dog|orange|animal
+deer|goat|animal|zebra|giraffe
+camel|horse|desert|animal|savanna
+hippo|rhino|elephant|animal|river
+rhino|hippo|elephant|horn|animal
+panda|bear|koala|animal
+koala|panda|bear|animal
+kangaroo|jump|animal|deer
+squirrel|animal|fox|nuts
+hedgehog|animal|squirrel
+bat|bird|fly|animal|night
+owl|bird|eagle|parrot|animal
+flamingo|bird|pink|parrot|animal|seagull
+dolphin|whale|shark|seal|ocean|swim
+octopus|whale|shark|ocean
+horn|cow|goat|animal|farm|tusk|ear
+shell|turtle|seashell|reptile
+cave|rock|bear|canyon|mountain
+nest|bird|egg|tree|lay eggs
+universe|space|planet|star|sky|night|sun|earth
+space|universe|night|star|sky|planet|telescope
+earth|world|planet|continent|map|climate|universe
+moon|night|planet|sky|star|space
+satellite|space|rocket|telescope|robot
+comet|star|rocket|space|sky|planet
+volcano|mountain|hot|fire|rock
+waterfall|river|lake|canyon|national park|rock
+iceberg|ice|cold|ocean|rock|sky
+passport|ticket|travel|journey|notebook|red|book
+ticket|passport|cinema
+ship|ocean|travel|journey|island|train
+helicopter|plane|fly|pilot
+sunscreen|bottle|summer|beach|soap
+flying car|car|drive|fly|modern|future|toy car
 `;
 const near=new Map<string,Set<string>>();
 for(const line of LINES.trim().split('\n')){const all=line.split('|');for(const w of all){const s=near.get(w)??new Set<string>();all.forEach(x=>s.add(x));near.set(w,s);}}

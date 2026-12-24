@@ -1,5 +1,6 @@
 """Bankadaki her kelime, cümle ve cevabı bir kez kaydeder. Yarıda kesilirse kaldığı yerden sürer.
-Kullanım: python record.py CALISMA_KLASORU [PARCA/PARCA_SAYISI]   Örnek: iki çekirdek için 0/2 ve 1/2.   Ek metinler: extra.json"""
+Kullanım: python record.py CALISMA_KLASORU [PARCA/PARCA_SAYISI]   Örnek: iki çekirdek için 0/2 ve 1/2.   Ek metinler: extra.json
+Bankada kaydı olan metin yeniden söyletilmez; yenilemek için: tekrar="metin" (birden çok yazılabilir)."""
 import glob, hashlib, json, os, sys
 import soundfile as sf
 from voicekit import *
@@ -21,11 +22,21 @@ def jobs():
             for t in list_: yield pack, t, voice
 def name(t, voice): return hashlib.sha1(f'{voice}|{key(t)}'.encode()).hexdigest()[:16]
 
+def packed():
+    """Bankadaki hazır kayıtlar: ad -> (dosya, başlangıç, uzunluk). pack.py bunları aynen kullanır."""
+    f = here + '/../../bank/voices/index.json'; out = {}
+    if os.path.exists(f):
+        for p in json.load(open(f, encoding='utf8'))['packs'].values():
+            for v, clips in p['clips'].items():
+                for k, (a, n) in clips.items(): out.setdefault(name(k, v), (p['file'], a, n))
+    return out
+
 if __name__ == '__main__':
-    part, parts = map(int, (sys.argv[2] if len(sys.argv) > 2 else '0/1').split('/'))
+    again = {key(a[7:]) for a in sys.argv if a.startswith('tekrar=')}; sys.argv = [a for a in sys.argv if not a.startswith('tekrar=')]
+    part, parts = map(int, (sys.argv[2] if len(sys.argv) > 2 else '0/1').split('/')); ready = packed()
     log = f'{work}/log-{part}-{parts}.json'; done = json.load(open(log)) if os.path.exists(log) else {}
     known = {k for f in glob.glob(work + '/log*.json') for k in json.load(open(f))}
-    todo = {name(t, v): (t, v) for _, t, v in jobs()}; left = [k for k in todo if k not in known and int(k, 16) % parts == part]
+    todo = {name(t, v): (t, v) for _, t, v in jobs() if name(t, v) not in ready or key(t) in again}; left = [k for k in todo if k not in known and int(k, 16) % parts == part]
     print(len(todo), 'kayıt,', len(left), 'kaldı', flush=True)
     for i, k in enumerate(left):
         t, v = todo[k]; a, s, h, used = best(t, v)
