@@ -404,3 +404,7 @@ AG-035 • Done • 2026-12-24 UTC. Owner saw the demo and asked for the full ve
 - Full version: 16 activities, listen / find / read tasks, five levels, 1 player or 2 teams, verbs approved in the word bank, graphics setting, preview, 19 unit and 2 browser tests. Read games/clock/NOTES.md first.
 - Not checked: speed on a real phone or smartboard, voices by ear.
 - Next: owner tries it on the phone and the board.
+
+## AG-036 • Front page for the whole world; grades and units behind a button
+Claude • Claimed 2026-12-24T15:35:16Z • claude/AG-036-world-home • base 3819e6a
+Owner decision (2026-12-24): the site is no longer only for students in Türkiye. The public front page is for everyone and is not organised by unit or theme. The grade and unit pages stay, behind a separate button, because the owner will use them (with videos to come) in class. Scope: index.php, engine/unit-picker.ts, games/{wheel,match,snake,clock}/ (a "world" mode without Turkish, grade or unit), game.json files, scripts/copy-php.mjs, home and unit picker tests, docs, project objective in AGENTS.md and README.md. No new artwork. No overlap with AG-025 (games/maze), except tests/browser/home.spec.ts: PR #25 also edits it.
