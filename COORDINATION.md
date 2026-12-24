@@ -419,3 +419,8 @@ AG-036 • Done • 2026-12-24 UTC. Owner approved in chat; PR #34 merged as 65e
 - Next: owner tries the new front page; videos on the unit pages (owner still to say YouTube links or files).
 
 Owner decision • 2026-12-24 UTC. The videos for the unit pages are cancelled; do not build a video area. The grade and unit pages stay as they are behind the "Türkiye" button. "With videos to come" in AGENTS.md is out of date; remove it in the next pull request (a change to that file alone would publish a release).
+
+## AG-037 • World word pool, and a cowboy number game (folder games/cowboy)
+Claude • Claimed 2026-12-24T18:11:47Z • claude/AG-037-world-pool-cowboy • base e5b2d3f
+Owner decision (2026-12-24): the site now has two halves. Games for the whole world use a separate word pool (no Turkish); every new world game adds its words there with pictures and sound, and later games may use them. The bank by grade and unit stays for the classes in Türkiye. Then: a cowboy game with top graphics, a question and three targets with answers, first topic numbers up to 100; this covers the artwork too.
+Scope: bank/world/, scripts/world/, bank/api.php, lib.php and dashboard (a page for the pool), engine/ (world branch of the unit picker, pictures), scripts/voices/, games/cowboy/, scripts/art/cowboy/, tests, one input line in vite.config.ts, docs, AGENTS.md. For ChatGPT (AG-025, maze): both tasks add one line to vite.config.ts; keep both.
