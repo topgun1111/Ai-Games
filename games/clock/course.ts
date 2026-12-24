@@ -9,7 +9,7 @@ const SOURCES=[[3,2],[3,4],[4,4],[4,5],[5,2],[5,4]] as const;
 /** Bir gün için gereken en az onaylı iş. */
 export const ENOUGH=8;
 const key=(s:string)=>s.trim().toLocaleLowerCase('en');
-export interface Course{jobs:Job[];/** Öğretmenin onayladığı kelimelerden mi, hazır listeden mi */approved:boolean}
+export interface Course{jobs:Job[];/** Öğretmenin onayladığı kelimelerden mi, hazır listeden mi */approved:boolean;/** Banka cevap verdi mi (PHP yoksa false) */reached?:boolean}
 /** Seçilen sınıfa kadar onaylanmış fiiller işleri belirler; 8 işten azsa hazır listenin tamamı kullanılır. Türkçe karşılık bankadandır. */
 export function choose(units:readonly BankUnit[],place:{grade:number}):Course{
   const words=units.filter(u=>u.grade<=place.grade).sort((a,b)=>b.grade-a.grade).flatMap(u=>u.words).filter(w=>w.approved),jobs:Job[]=[];
@@ -17,7 +17,7 @@ export function choose(units:readonly BankUnit[],place:{grade:number}):Course{
   return jobs.length>=ENOUGH?{jobs,approved:true}:{jobs:JOBS,approved:false};
 }
 export async function loadCourse(place:Place,o:{base?:string;fetch?:typeof fetch}={}):Promise<Course>{
-  const got=await Promise.all(SOURCES.filter(([g])=>g<=place.grade).map(([grade,unit])=>loadBank({grade,unit,...o}).catch(()=>[] as BankUnit[])));return choose(got.flat(),place);
+  const got=await Promise.all(SOURCES.filter(([g])=>g<=place.grade).map(([grade,unit])=>loadBank({grade,unit,...o}).catch(()=>[] as BankUnit[])));return {...choose(got.flat(),place),reached:got.some(u=>u.length>0)};
 }
 export async function loadNames(o:{base?:string;fetch?:typeof fetch}={}):Promise<Place[]>{
   try{const u=await listUnits(o);return PLACES.map(p=>({...p,name:u.find(x=>x.grade===p.grade&&x.unit===p.unit)?.name||p.name}));}catch{return PLACES;}

@@ -233,7 +233,7 @@ function menu(){
 function unitList(){$('unit').replaceChildren(...places.map(p=>new Option(`Grade ${p.grade} · ${p.name}`,`${p.grade}-${p.unit}`)));$<HTMLSelectElement>('unit').value=`${place.grade}-${place.unit}`;}
 $('unit').onchange=()=>{place=places.find(p=>`${p.grade}-${p.unit}`===$<HTMLSelectElement>('unit').value)??places[0];store.unit=`${place.grade}-${place.unit}`;store.level=place.level;keep();menu();void ready();};
 /** Bankayı önceden okur ve onaylı iş azsa öğretmene söyler. */
-async function ready(){const p=place,c=await loadCourse(p);if(p!==place)return;course=c;courseKey=`${p.grade}-${p.unit}`;$('hint').hidden=c.approved;$('hint').textContent='Bankada bu oyun için 8 onaylı günlük iş yok; hazır listeyle açılır.';}
+async function ready(){const p=place,c=await loadCourse(p);if(p!==place)return;course=c;courseKey=`${p.grade}-${p.unit}`;$('hint').hidden=c.approved||!c.reached;$('hint').textContent='Bankada bu oyun için 8 onaylı günlük iş yok; hazır listeyle açılır.';}
 function quality(q:'high'|'low'){if(!stage||stage.quality===q)return;stage.quality=q;layout();if(q==='low')void stage.loadAll(()=>{}).catch(()=>{});else void stage.sharpen();}
 $('quality').onclick=()=>{store.quality=store.quality==='auto'?'high':store.quality==='high'?'low':'auto';if(store.quality==='auto')store.found='high';slow=frames=0;keep();audio.unlock();audio.play('tap');quality(store.quality==='auto'?'high':store.quality);menu();};
 $('play').onclick=begin;$('free').onclick=free;$('home').onclick=home;$('exit').onclick=home;$('again').onclick=()=>void begin();$('watch').onclick=()=>{run++;void replay(run);};$('ding').onclick=()=>void ding();$('who').onclick=()=>{audio.unlock();void speak();};
