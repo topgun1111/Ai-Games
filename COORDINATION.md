@@ -408,3 +408,8 @@ AG-035 • Done • 2026-12-24 UTC. Owner saw the demo and asked for the full ve
 ## AG-036 • Front page for the whole world; grades and units behind a button
 Claude • Claimed 2026-12-24T15:35:16Z • claude/AG-036-world-home • base 3819e6a
 Owner decision (2026-12-24): the site is no longer only for students in Türkiye. The public front page is for everyone and is not organised by unit or theme. The grade and unit pages stay, behind a separate button, because the owner will use them (with videos to come) in class. Scope: index.php, engine/unit-picker.ts, games/{wheel,match,snake,clock}/ (a "world" mode without Turkish, grade or unit), game.json files, scripts/copy-php.mjs, home and unit picker tests, docs, project objective in AGENTS.md and README.md. No new artwork. No overlap with AG-025 (games/maze), except tests/browser/home.spec.ts: PR #25 also edits it.
+
+AG-036 • Review • 2026-12-24 UTC. [PR #34](https://github.com/topgun1111/Ai-Games/pull/34) at c0b520b, CI 51620387457 passed. Not merged yet: waiting for the owner's yes in chat.
+- Public front page in English with Word Wheel, Word Match, Word Snake and Clock Town (`?world=1`: levels, no Turkish). Grades, units and Schoolyard Express are behind the "Türkiye" button (`index.php?siniflar=1`). Read engine/world.ts first.
+- Not checked: real phone, smartboard.
+- Next: merge PR #34 (publishes a release); then videos on the unit pages (owner still to say YouTube links or files). PR #25 (maze) will need a small change in tests/browser/home.spec.ts.
