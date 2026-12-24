@@ -413,3 +413,7 @@ AG-036 • Review • 2026-12-24 UTC. [PR #34](https://github.com/topgun1111/Ai-
 - Public front page in English with Word Wheel, Word Match, Word Snake and Clock Town (`?world=1`: levels, no Turkish). Grades, units and Schoolyard Express are behind the "Türkiye" button (`index.php?siniflar=1`). Read engine/world.ts first.
 - Not checked: real phone, smartboard.
 - Next: merge PR #34 (publishes a release); then videos on the unit pages (owner still to say YouTube links or files). PR #25 (maze) will need a small change in tests/browser/home.spec.ts.
+
+AG-036 • Done • 2026-12-24 UTC. Owner approved in chat; PR #34 merged as 65e96903db4a9fb4898524b0b1a959323afcf682, run 51622946388 passed, release game-deploy-65e96903db4a9fb4898524b0b1a959323afcf682 published.
+- Not checked: live site, real phone, smartboard.
+- Next: owner tries the new front page; videos on the unit pages (owner still to say YouTube links or files).
