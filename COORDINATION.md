@@ -389,3 +389,5 @@ AG-034 • Review • 2026-12-24 UTC. [PR #32](https://github.com/topgun1111/Ai-
 - Curriculum: MEB pages for grades 2, 3 and 5 read automatically, the last part of long pages was not read. Grade 4 stays on the 2018 programme this year.
 - Not checked: real phone, smartboard, recordings by human ear, Turkish translations by the teacher.
 - Next: merge PR #32 (not merged yet; publishes a release). Do not push to main while that build runs. Then the teacher approves the new records in the bank.
+
+AG-034 • Done • 2026-12-24 UTC. Owner approved; PR #32 merged as 731d7721377690fb5e28479cb5946d1c94238d72, run 51547891682 passed, release game-deploy-731d7721377690fb5e28479cb5946d1c94238d72 published (163 MB). Next: the teacher approves the new records in the bank, checks the Turkish meanings and listens to a few recordings on the phone and smartboard.
