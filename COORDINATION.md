@@ -453,3 +453,9 @@ AG-038 • Done • 2026-12-24 UTC. Owner approved in chat; PR #36 merged as 5ba
 Claude • Claimed 2026-12-24T22:32:11Z • claude/AG-039-packs • base f282f5e
 Owner approved (2026-12-25) packing the release, including the change in the Rust apps, because a release may hold only 800 files (718 now). Files stand one after another in about 64 MB packs; manifest schema 2 gives each file's pack and offset; the apps ask GitHub only for the parts they lack. First the apps (android-web-server, rust-server-advanced, 0.2.20) learn schema 2 and keep schema 1; this repository switches after the owner has installed them.
 Scope here: scripts/game-deployment.mjs and its test, .github/workflows/engine.yml, docs/GAME_DEPLOYMENT.md. No game files.
+
+AG-039 • Waiting for the owner • 2026-12-24 UTC. [PR #37](https://github.com/topgun1111/Ai-Games/pull/37) at 84b721f, CI 51679882108 passed on the second try (first try: the known random fruit position in tests/browser/snake.spec.ts, line 50; not related).
+- Rust Web Server Advanced 0.2.20 is published and reads packed releases (schema 2) as well as the present ones.
+- Next: when the owner says 0.2.20 is installed on the phone and the PC, set `PACKED = true` in scripts/game-deployment.mjs on this branch, merge PR #37 and check that the phone takes the packed release. Do not merge before that: it would only publish the same site again.
+- Until then a release still holds at most 800 files (718 now).
+- Not checked: a real phone with a packed release.
