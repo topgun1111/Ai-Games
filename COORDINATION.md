@@ -465,3 +465,6 @@ AG-039 • PR #37 merged as 3c68648b4549fcbf923e5e55cdf4c1854780bc27 (owner has 
 ## AG-040 • The apps must find the newest release
 Claude • Claimed 2026-12-24T23:35:08Z • claude/AG-040-latest • base 3c68648
 Found while checking AG-039: the apps take the newest of the first 5 releases in GitHub's list, but GitHub does not sort releases of one day by time, so devices can stay on an older game version. Fix: the publish step marks every release as "latest" (engine.yml) and the apps (0.2.21) ask for that one. A marked release must be published here BEFORE 0.2.21, because GitHub's "latest" is an old release until then. Scope: .github/workflows/engine.yml, docs/GAME_DEPLOYMENT.md.
+
+AG-040 • Review • 2026-12-25 UTC. [PR #38](https://github.com/topgun1111/Ai-Games/pull/38) at 17c57a3, CI 51687290274 passed. Not merged: waiting for the owner's yes in chat.
+- Next, in this order: merge PR #38; check that `releases/latest` is the new release; publish Advanced 0.2.21 (branch rust-server-advanced, code and CI ready, see its NOTES.md).
