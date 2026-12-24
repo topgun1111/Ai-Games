@@ -372,3 +372,8 @@ AG-032 • Done • 2026-12-24 UTC. PR #29 merged as 43c7a73 and published (run 
 ## AG-033 • Word Wheel: two spin buttons and a single player mode
 Claude • Claimed 2026-12-24T05:05:26Z • claude/AG-033-wheel-solo • base ec4124a
 Owner asked for spin buttons on the left and right of the wheel, and a single player mode. Scope: games/wheel/ (rules.ts, main.ts, index.html, style.css, game.json, NOTES.md), tests/wheel.test.ts, tests/browser/wheel.spec.ts. No new artwork; no student names. No overlap with AG-025 (maze).
+
+AG-033 • Review • 2026-12-24 UTC. [PR #31](https://github.com/topgun1111/Ai-Games/pull/31) at 0c21491, CI 51515953118 passed.
+- SPIN buttons left and right of the wheel; "1 player" mode with 3 hearts, 20 turns and a nameless best score on the device.
+- Not checked: real phone, smartboard.
+- Next: owner confirms, then merge PR #31 (publishes a release). Do not push to main while that build runs, or the release stays a draft.
