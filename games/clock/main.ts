@@ -123,7 +123,7 @@ $('stage').addEventListener('pointermove',e=>{
 const release=()=>{if(!grab)return;const s=grab==='hour'&&screen==='play'?step(store.level):5,to=Math.round(raw/s)*s;grab='';settled=to;void tween(140,(()=>{const a=t;return(k:number)=>{if(!grab)t=a+(to-a)*k;};})()).then(()=>{if(!grab)t=to;if(screen==='free')tell();});if(screen==='play')$('ding').classList.add('call');};
 $('stage').addEventListener('pointerup',release);$('stage').addEventListener('pointercancel',release);
 addEventListener('keydown',e=>{
-  if(/BUTTON|SELECT/.test((e.target as HTMLElement).tagName)&&e.key!=='ArrowLeft'&&e.key!=='ArrowRight'||screen==='title')return;const b=$('options').hidden?undefined:$('options').children[+e.key-1] as HTMLButtonElement|undefined;if(b){b.click();return;}if(!canTurn())return;const d=({ArrowRight:5,ArrowLeft:-5,ArrowUp:60,ArrowDown:-60} as Record<string,number>)[e.key];
+  const on=(e.target as HTMLElement).tagName;if(screen==='title'||on==='SELECT'||on==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;const b=$('options').hidden?undefined:$('options').children[+e.key-1] as HTMLButtonElement|undefined;if(b){b.click();return;}if(!canTurn())return;const d=({ArrowRight:5,ArrowLeft:-5,ArrowUp:60,ArrowDown:-60} as Record<string,number>)[e.key];
   if(d){e.preventDefault();audio.unlock();t=Math.round(t/5)*5+d;settled=t;hint=null;audio.play('tick2',.6);if(screen==='free')tell();else $('ding').classList.add('call');}
   else if(e.key==='Enter'&&screen==='play')void ding();else if(e.key===' '){e.preventDefault();void speak();}
 });

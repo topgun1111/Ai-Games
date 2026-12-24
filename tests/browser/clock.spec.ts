@@ -64,5 +64,5 @@ test('Clock Town • smartboard: dragging the hands, reading, hint, free clock',
  for(const i of [1,2]){s=await state(page);await fits(page,false);await shot(page,'clock-5-'+s.tasks[i].kind);if(s.tasks[i].kind==='read'){await expect(page.locator('#options button')).toHaveCount(3);await expect(page.locator('#ding')).toBeHidden();await answer(page,i,false);await expect(page.locator('#options .no')).toHaveCount(1);await ready(page,i)}await answer(page,i,true);if(i===1)await ready(page,2)}
  await expect(page.locator('#result')).toBeVisible({timeout:60000});await page.click('#exit')
  await page.click('#free');await expect(page.locator('#line')).toHaveText("It's seven o'clock.");for(let i=0;i<3;i++)await page.keyboard.press('ArrowRight');await expect(page.locator('#line')).toHaveText("It's quarter past seven.")
- await page.keyboard.press('ArrowUp');await expect(page.locator('#line')).toHaveText("It's quarter past eight.");await page.waitForTimeout(400);await shot(page,'clock-6-free');expect(errors).toEqual([])
+ await page.locator('#sound').focus();await page.keyboard.press('ArrowUp');await expect(page.locator('#line')).toHaveText("It's quarter past eight.");await page.waitForTimeout(400);await shot(page,'clock-6-free');expect(errors).toEqual([])
 })
