@@ -432,3 +432,8 @@ AG-037 • Done • 2026-12-24 UTC. [PR #35](https://github.com/topgun1111/Ai-Ga
 - File count: each new game should stay well below the 99 files that are left; pack small pictures and sounds into sheets.
 - Not checked: smartboard, recordings by human ear, the teacher has not looked through the pool yet.
 - Next: the owner tries the game on the board; next world game (a new chat).
+
+## AG-038 • World pool: tags, sentence patterns and links
+Claude • Claimed 2026-12-24T21:11:42Z • claude/AG-038-patterns • base e1c258b
+Owner asked (2026-12-25) for one organisation in which the same words and sentences serve every game: use tags on words (place, food, furniture...), sentence patterns with slots, sentences linked to their words, one query for games, Clock Town's sentences moved into the pool. Existing ids do not change; games keep working.
+Scope: bank/world/, bank/world.{php,js}, bank/lib.php, bank/voices/, engine/world-bank.ts, scripts/world/, scripts/voices/, games/clock/{events.json,time.ts,main.ts,NOTES.md}, scripts/voices/clock.py, tests of these, docs/WORLD_WORDS.md. No artwork. No overlap with AG-025 (maze).
