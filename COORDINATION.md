@@ -437,3 +437,9 @@ AG-037 • Done • 2026-12-24 UTC. [PR #35](https://github.com/topgun1111/Ai-Ga
 Claude • Claimed 2026-12-24T21:11:42Z • claude/AG-038-patterns • base e1c258b
 Owner asked (2026-12-25) for one organisation in which the same words and sentences serve every game: use tags on words (place, food, furniture...), sentence patterns with slots, sentences linked to their words, one query for games, Clock Town's sentences moved into the pool. Existing ids do not change; games keep working.
 Scope: bank/world/, bank/world.{php,js}, bank/lib.php, bank/voices/, engine/world-bank.ts, scripts/world/, scripts/voices/, games/clock/{events.json,time.ts,main.ts,NOTES.md}, scripts/voices/clock.py, tests of these, docs/WORLD_WORDS.md. No artwork. No overlap with AG-025 (maze).
+
+AG-038 • Review • 2026-12-24 UTC. [PR #36](https://github.com/topgun1111/Ai-Games/pull/36) at c87b7a1, CI 51673765321 passed. Not merged yet: waiting for the owner's yes in chat.
+- Word tags, 51 sentence patterns (1149 sentences, 1201 new recordings), 23 written sentences, links between sentences and words, one query for games (`engine/world-bank.ts`), Patterns tab and tag filter on the teacher page, Clock Town reads its sentences from the pool. Read docs/WORLD_WORDS.md first.
+- Not checked: real phone, smartboard, recordings by human ear ("Horses can ..." may start with a weak h).
+- File count: about 720 of 800. Before the next games: one package per game in the release, which also needs a change in the Rust clients (not started; the owner has heard the idea).
+- Next: merge PR #36 (publishes a release), then the next world game (ideas given to the owner: Taxi Town, Monster Cafe, Moving Day, Who Took the Cake, Word Wizard, Sentence Express).
