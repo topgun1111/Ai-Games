@@ -459,3 +459,9 @@ AG-039 • Waiting for the owner • 2026-12-24 UTC. [PR #37](https://github.com
 - Next: when the owner says 0.2.20 is installed on the phone and the PC, set `PACKED = true` in scripts/game-deployment.mjs on this branch, merge PR #37 and check that the phone takes the packed release. Do not merge before that: it would only publish the same site again.
 - Until then a release still holds at most 800 files (718 now).
 - Not checked: a real phone with a packed release.
+
+AG-039 • PR #37 merged as 3c68648b4549fcbf923e5e55cdf4c1854780bc27 (owner has installed 0.2.20); run 51685170996 passed; the release holds the 718 files in 4 packs.
+
+## AG-040 • The apps must find the newest release
+Claude • Claimed 2026-12-24T23:35:08Z • claude/AG-040-latest • base 3c68648
+Found while checking AG-039: the apps take the newest of the first 5 releases in GitHub's list, but GitHub does not sort releases of one day by time, so devices can stay on an older game version. Fix: the publish step marks every release as "latest" (engine.yml) and the apps (0.2.21) ask for that one. A marked release must be published here BEFORE 0.2.21, because GitHub's "latest" is an old release until then. Scope: .github/workflows/engine.yml, docs/GAME_DEPLOYMENT.md.
