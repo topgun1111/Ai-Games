@@ -443,3 +443,8 @@ AG-038 • Review • 2026-12-24 UTC. [PR #36](https://github.com/topgun1111/Ai-
 - Not checked: real phone, smartboard, recordings by human ear ("Horses can ..." may start with a weak h).
 - File count: about 720 of 800. Before the next games: one package per game in the release, which also needs a change in the Rust clients (not started; the owner has heard the idea).
 - Next: merge PR #36 (publishes a release), then the next world game (ideas given to the owner: Taxi Town, Monster Cafe, Moving Day, Who Took the Cake, Word Wizard, Sentence Express).
+
+AG-038 • Done • 2026-12-24 UTC. Owner approved in chat; PR #36 merged as 5ba4ee0e67be57a8228a2bea16df76a352f0e3bf, run 51675306309 passed, release game-deploy-5ba4ee0e67be57a8228a2bea16df76a352f0e3bf published and checked complete (718 files of 800, 256 MB).
+- New world games: read docs/WORLD_WORDS.md first and ask the pool with askLines / askWords.
+- Not checked: live site, real phone, smartboard, recordings by human ear ("Horses can ...").
+- Next (not claimed, owner has not decided): one package per game in the release, which also needs the Rust clients; then the next world game.
