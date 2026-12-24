@@ -448,3 +448,8 @@ AG-038 • Done • 2026-12-24 UTC. Owner approved in chat; PR #36 merged as 5ba
 - New world games: read docs/WORLD_WORDS.md first and ask the pool with askLines / askWords.
 - Not checked: live site, real phone, smartboard, recordings by human ear ("Horses can ...").
 - Next (not claimed, owner has not decided): one package per game in the release, which also needs the Rust clients; then the next world game.
+
+## AG-039 • Releases as a few packs instead of one asset per file
+Claude • Claimed 2026-12-24T22:32:11Z • claude/AG-039-packs • base f282f5e
+Owner approved (2026-12-25) packing the release, including the change in the Rust apps, because a release may hold only 800 files (718 now). Files stand one after another in about 64 MB packs; manifest schema 2 gives each file's pack and offset; the apps ask GitHub only for the parts they lack. First the apps (android-web-server, rust-server-advanced, 0.2.20) learn schema 2 and keep schema 1; this repository switches after the owner has installed them.
+Scope here: scripts/game-deployment.mjs and its test, .github/workflows/engine.yml, docs/GAME_DEPLOYMENT.md. No game files.
