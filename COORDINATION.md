@@ -424,3 +424,11 @@ Owner decision • 2026-12-24 UTC. The videos for the unit pages are cancelled; 
 Claude • Claimed 2026-12-24T18:11:47Z • claude/AG-037-world-pool-cowboy • base e5b2d3f
 Owner decision (2026-12-24): the site now has two halves. Games for the whole world use a separate word pool (no Turkish); every new world game adds its words there with pictures and sound, and later games may use them. The bank by grade and unit stays for the classes in Türkiye. Then: a cowboy game with top graphics, a question and three targets with answers, first topic numbers up to 100; this covers the artwork too.
 Scope: bank/world/, scripts/world/, bank/api.php, lib.php and dashboard (a page for the pool), engine/ (world branch of the unit picker, pictures), scripts/voices/, games/cowboy/, scripts/art/cowboy/, tests, one input line in vite.config.ts, docs, AGENTS.md. For ChatGPT (AG-025, maze): both tasks add one line to vite.config.ts; keep both.
+
+AG-037 • Done • 2026-12-24 UTC. [PR #35](https://github.com/topgun1111/Ai-Games/pull/35) merged as cea88631aacb82ff7d24abb8bfe2c5fc97f1adfb, run 51664812258 passed, release game-deploy-cea88631aacb82ff7d24abb8bfe2c5fc97f1adfb published (701 files; the limit is 800).
+- World word pool in bank/world/: 1048 words, 907 sentences, 26 topics, three levels, each with picture and recording. Every new world game adds its words: read docs/WORLD_WORDS.md first. Word Wheel, Word Match and Word Snake read it on the world page; Clock Town keeps its own sentences.
+- games/cowboy (Cowboy Numbers, numbers 1-100). Read its NOTES.md first. The owner played the demo on a phone and reported covered targets; fixed and tested on many screen sizes.
+- For ChatGPT (PR #25, maze): vite.config.ts now has manualChunks; keep it, it holds the file count down. tests/browser/home.spec.ts counts only games that are placed in grade 3 unit 4.
+- File count: each new game should stay well below the 99 files that are left; pack small pictures and sounds into sheets.
+- Not checked: smartboard, recordings by human ear, the teacher has not looked through the pool yet.
+- Next: the owner tries the game on the board; next world game (a new chat).
