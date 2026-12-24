@@ -1,6 +1,6 @@
 import {test,expect,type Page} from '@playwright/test'
 import {spawn,type ChildProcess} from 'node:child_process'
-import {mkdtempSync,rmSync} from 'node:fs'
+import {mkdtempSync,readFileSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {build} from 'esbuild'
 import {join} from 'node:path'
@@ -21,7 +21,7 @@ test('Word bank • set password, approve, edit, add, delete and restore',async(
  test.setTimeout(60000)
  const errors:string[]=[]
  page.on('pageerror',e=>errors.push(e.message))
- page.on('console',m=>{if(m.type()==='error'&&!/40[013]/.test(m.text()))errors.push(m.text())})
+ page.on('console',m=>{if(m.type()==='error'&&!/40[013]/.test(m.text())&&!m.location().url.endsWith('/favicon.ico'))errors.push(m.text())})
  // The unit's sound file is fetched when the unit opens, before any tap.
  const pack=page.waitForResponse(r=>/voices\/g2u1-\w+\.mp3/.test(r.url()))
  await page.goto(url)
@@ -176,7 +176,8 @@ test('Word bank • each word shows its game picture; a tap makes it bigger',asy
  await page.locator('#grades button').nth(1).click();await page.locator('#units button').first().click()
  const row=page.locator('.row',{has:page.locator('.en',{hasText:/^library$/})});await expect(row.locator('.pic')).toHaveClass(/img/)
  const file=await row.locator('.pic').evaluate(e=>/url\("(.+)"\)/.exec(getComputedStyle(e).backgroundImage)![1])
- expect(file).toMatch(/pictures\/words\/g2u1/);expect((await page.request.get(file)).ok()).toBe(true)
+ const sheets=Object.values(JSON.parse(readFileSync('bank/pictures/words.json','utf8')).sheets) as {file:string;pictures:string[]}[]
+ expect(file).toContain('pictures/'+sheets.find(s=>s.pictures.includes('library'))!.file);expect((await page.request.get(file)).ok()).toBe(true)
  await expect(page.locator('.row',{has:page.locator('.en',{hasText:/^Monday$/})}).locator('.pic')).toHaveClass(/img/)
  await shot(page,'pictures-list');await row.locator('.pic').click();await expect(page.locator('dialog.zoom')).toBeVisible();await shot(page,'pictures-zoom')
  await page.locator('dialog.zoom').click();await expect(page.locator('dialog.zoom')).toHaveCount(0)

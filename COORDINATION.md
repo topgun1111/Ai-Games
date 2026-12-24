@@ -383,3 +383,19 @@ AG-033 • Done • 2026-12-24 UTC. Owner approved; PR #31 merged as 802199c7d9b
 ## AG-034 • Word bank: more words and sentences, with pictures and voices
 Claude • Claimed 2026-12-24T06:40:18Z • claude/AG-034-more-words • base cf55b21
 Owner asked to check the current curriculum again, add more words and sentences to the bank (grades 1-5), and make pictures and recordings for them. Scope: bank/seed/, bank/pictures/, bank/voices/, scripts/art/words/, scripts/voices/, games/wheel/alike.ts and rules.ts (similar and vague word lists only), their tests, docs/WORD_BANK.md. Existing record ids do not change; new records are appended and wait for the teacher's approval. No overlap with AG-025 (maze).
+
+AG-034 • Review • 2026-12-24 UTC. [PR #32](https://github.com/topgun1111/Ai-Games/pull/32) at da33858, CI 51542097483 passed (111 unit tests, packaging, all browser tests).
+- 775 word records and 343 sentences added (bank: 2275 and 994); 163 new Blender pictures, 812 new recordings. Older recordings of "close" (verb) and present-tense "read" fixed. Shared pictures regrouped: heaviest unit downloads 8 MB instead of 13 MB.
+- Curriculum: MEB pages for grades 2, 3 and 5 read automatically, the last part of long pages was not read. Grade 4 stays on the 2018 programme this year.
+- Not checked: real phone, smartboard, recordings by human ear, Turkish translations by the teacher.
+- Next: merge PR #32 (not merged yet; publishes a release). Do not push to main while that build runs. Then the teacher approves the new records in the bank.
+
+AG-034 • Done • 2026-12-24 UTC. Owner approved; PR #32 merged as 731d7721377690fb5e28479cb5946d1c94238d72, run 51547891682 passed, release game-deploy-731d7721377690fb5e28479cb5946d1c94238d72 published (163 MB). Next: the teacher approves the new records in the bank, checks the Turkish meanings and listens to a few recordings on the phone and smartboard.
+
+## AG-035 • Clock Town (folder games/clock)
+Claude • Claimed 2026-12-24T09:21:03Z • claude/AG-035-clock-town • base 800cf5a
+Owner asked for this original game (telling the time and daily routines: o'clock, half past, quarter past / to, past / to) and wants to see a demo first; this covers the artwork too. Scope: games/clock/, scripts/art/clock/, scripts/voices/clock.py, tests/clock.test.ts, one input line in vite.config.ts. Not merged or published until the owner has seen the demo.
+
+AG-035 • Demo • 2026-12-24 UTC. Branch claude/AG-035-clock-town at fabd033; a private demo page was given to the owner. Read games/clock/NOTES.md first. 7 unit tests; full games played automatically at 390x844 and 1366x768 without errors.
+- Not checked: speed on a real phone or smartboard, voices by ear.
+- Next: owner's feedback on the demo and the game's name; then word bank link, preview picture, browser test, PR and publishing.
