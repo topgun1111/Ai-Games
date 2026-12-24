@@ -150,11 +150,16 @@ function bank_all(array $changes): array
     return ['grades' => $grades, 'units' => $units, 'items' => $items];
 }
 
-/** Dünya havuzunun kayıt kimlikleri (world/words.json). */
+/** Dünya havuzunun kayıt kimlikleri: kelime, cümle, kalıp ve kalıptan kurulan cümle (world/words.json, patterns.json). */
 function bank_world_ids(): array
 {
     $pool = json_decode((string) @file_get_contents(__DIR__ . '/world/words.json'), true);
-    return is_array($pool) ? array_column([...$pool['words'] ?? [], ...$pool['sentences'] ?? []], 'id') : [];
+    $made = json_decode((string) @file_get_contents(__DIR__ . '/world/patterns.json'), true)['patterns'] ?? [];
+    $ids = is_array($pool) ? array_column([...$pool['words'] ?? [], ...$pool['sentences'] ?? [], ...$made], 'id') : [];
+    foreach ($made as $p) {
+        array_push($ids, ...array_column($p['lines'] ?? [], 'id'));
+    }
+    return $ids;
 }
 
 /** Havuzda gizlenen kayıtlar. */

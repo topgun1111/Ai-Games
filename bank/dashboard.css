@@ -136,7 +136,8 @@ dialog h2{font-size:1.3rem}dialog h3{font-size:1.05rem;margin-top:6px}
 .world .topics small{color:var(--muted)}
 .world .topics button[aria-current]{font-weight:700;border-color:var(--action);background:color-mix(in srgb,var(--rule) 26%,var(--sheet))}
 .world .body.single{display:block}
-.world .tools{grid-template-columns:1fr 1fr}
+.world .tools{grid-template-columns:repeat(3,1fr)}.world .tools .tabs{grid-column:1/-1}
+.world .row.pattern .en{font-weight:700}.world .row.made{padding-left:34px}
 .world .row.off :is(.pic,.en,.tr){opacity:.45}
 .world .row.off .en{text-decoration:line-through}
-@media(max-width:700px){.world .topics{flex-wrap:nowrap;overflow-x:auto}}
+@media(max-width:700px){.world .topics{flex-wrap:nowrap;overflow-x:auto}.world .tools{grid-template-columns:1fr 1fr}.world #tag{grid-column:1/-1}}

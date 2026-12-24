@@ -25,6 +25,14 @@ def jobs():
         for s in d['sentences']:
             yield 'w-' + s['topic'], s['en'], 'main', ''
             if 'reply' in s: yield 'w-' + s['topic'], s['reply'], 'second', ''
+    made = here + '/../../bank/world/patterns.json'  # havuzun kalıplarından kurulan cümleler: konu başına bir paket (p-food)
+    if os.path.exists(made):
+        for p in json.load(open(made, encoding='utf8'))['patterns']:
+            pack = 'p-' + p['topic']
+            if 'ask' in p: yield pack, p['ask'], 'main', ''
+            for s in p['lines']:
+                yield pack, s['en'], 'main', ''
+                if 'reply' in s: yield pack, s['reply'], 'second', ''
     for pack, by in json.load(open(here + '/extra.json', encoding='utf8')).items():
         for voice, list_ in by.items():
             for t in list_: yield pack, t, voice, ''

@@ -44,6 +44,7 @@ $v = static fn(string $f): string => $f . '?v=' . (int) @filemtime(__DIR__ . '/'
       </div>
       <div class="tools">
         <div class="tabs" id="tabs" role="group" aria-label="Kayıt türü"></div>
+        <select id="tag" aria-label="Kelimenin etiketi"></select>
         <select id="game" aria-label="Kelimeyi ekleyen oyun"></select>
         <select id="filter" aria-label="Duruma göre göster">
           <option value="all">Hepsi</option>

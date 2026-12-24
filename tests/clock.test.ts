@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {GAP,JOBS,MINUTES,SAME_ROOM,check,day,hourAngle,minuteAngle,options,part,phrase,points,reach,sentence,shown,times,type Level} from '../games/clock/time';
+import {GAP,JOBS,MINUTES,SAME_ROOM,check,day,hourAngle,minuteAngle,options,part,phrase,points,reach,sentence,shown,times,visible,type Level} from '../games/clock/time';
 import {ENOUGH,PLACES,choose,firstPlace,loadCourse} from '../games/clock/course';
 import {readFileSync} from 'node:fs';
 import type {BankUnit} from '../engine/bank';
@@ -25,6 +25,11 @@ describe('Clock Town',()=>{
   it('has a recording for everything that can be said',()=>{
     const v=voice as Record<string,unknown>;for(const j of JOBS){expect(v[j.ask]).toBeTruthy();for(let at=j.from;at<=j.to;at+=5)expect(v[sentence({job:j,at,kind:'listen'})],`${j.id} ${at}`).toBeTruthy();}
     for(let t=0;t<720;t+=5)expect(v[`It's ${phrase(t)}.`]).toBeTruthy();
+  });
+  it('takes its sentences from the world pool and leaves out what is hidden there',()=>{
+    const made=(JSON.parse(readFileSync('bank/world/patterns.json','utf8')) as {patterns:{id:string;ask?:string;lines:{en:string;fill:string[]}[]}[]}).patterns;
+    for(const j of JOBS){const p=made.find(p=>p.id==='p-clock-'+j.id)!;expect(p.ask).toBe(j.ask);for(const l of p.lines)expect(l.en).toBe(sentence({job:j,at:Number(l.fill[0].slice(5)),kind:'listen'}));}
+    expect(visible(JOBS,new Set(['p-clock-tv'])).map(j=>j.id)).toEqual(JOBS.map(j=>j.id).filter(i=>i!=='tv'));expect(visible(JOBS,new Set(JOBS.map(j=>'p-clock-'+j.id)))).toBe(JOBS);
   });
   it('checks the set time and knows morning from evening',()=>{const k={job:JOBS[0],at:420,kind:'listen'} as const;expect(check(420,k)).toBe('right');expect(check(420+1440*3,k)).toBe('right');expect(check(1140,k)).toBe('other-half');expect(check(425,k)).toBe('wrong');});
   it('moves both hands like a real clock',()=>{expect(hourAngle(210)).toBeCloseTo(Math.PI*2*3.5/12);expect(minuteAngle(210)).toBeCloseTo(Math.PI);expect(hourAngle(930)).toBeCloseTo(hourAngle(210));});
