@@ -32,9 +32,10 @@ pip install kokoro-onnx "misaki[en]" sherpa-onnx soundfile num2words onnx   # sp
 #   ve k2-fsa/sherpa-onnx "asr-models" (sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8)
 export VOICE_MODELS=/modeller
 python scripts/voices/record.py /calisma 0/2 & python scripts/voices/record.py /calisma 1/2   # iki çekirdek; yarıda kesilirse sürer
-python scripts/voices/crowd.py /calisma/cheer.flac
 python scripts/voices/pack.py /calisma
 ```
+Bankada kaydı olan metin yeniden söyletilmez; `pack.py` onu aynen kullanır. Bir kaydı yenilemek için `record.py /calisma tekrar="teacher"`. Tezahürat yalnız değişecekse `crowd.py /calisma/cheer.flac` ile üretilir.
+
 Model tek söylenen sözcüğün başına ve sonuna fazladan kısa bir ünlü kattığı için metin iki kısa cümlenin arasında söyletilir, öndeki duraklama uzatılır ve sözcük sessizlikten kesilir (`synth`). Ses ile telaffuz sözlüğü aynı aksandan olmalıdır; Amerikan sesi İngiliz telaffuzuyla "short" ile "shot" gibi sözcükleri karıştırdı. Başka ses için `voicekit.py` içinde `VOICES`, aksan değişecekse `_g2p`, `SAY` ve `TAIL` değiştirilir. Kullanılanlar: am_michael (main), af_heart (second), am_fenrir (yedek).
 
 Her kayıt konuşma tanıma ile dinlenip metinle karşılaştırılır; yanlışsa başka hız ve sesle yeniden denenir. Tanıyıcı eksik sesleri kendi tamamladığı için ilk yumuşak ses (s, f, h...) ve sondaki "s" ayrıca ölçülür. Yine de hiçbir kayıt insan kulağıyla tek tek denetlenmedi; yanlış duyulan sözcüğü öğretmen bildirince `SAY` tablosuna okunuşu eklenip o kayıt yenilenir. Özel adların ve sözlüğün yanlış okuduğu sözcüklerin okunuşu `voicekit.py` içindeki `SAY` tablosundadır.

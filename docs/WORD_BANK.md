@@ -80,7 +80,9 @@ Kelime: `id, en, tr, type, group, emoji?, alt?`. Cümle: `id, en, tr, type, grou
 | 2, 3, 5 | Türkiye Yüzyılı Maarif Modeli | [2](https://tymm.meb.gov.tr/ogretim-programlari/ingilizce-dersi-temel-egitim/3), [3](https://tymm.meb.gov.tr/ogretim-programlari/ingilizce-dersi-temel-egitim/4), [5](https://tymm.meb.gov.tr/ogretim-programlari/ingilizce-dersi-temel-egitim/6) |
 | 4 | Önceki program (2018), 10 ünite. Maarif 4. sınıfa henüz geçmedi | Program PDF'i, s. 39-48 (adres dosyada) |
 
-Doğrulama: 4. sınıfın 10 tablosu ile 2. sınıf 2. tema ve 3. sınıf 3. tema özgün metinle tek tek karşılaştırıldı. Diğer temalar resmî sayfalardan otomatik okumayla alındı. Program Türkçe karşılık vermez; çeviriler ve `added` cümleler bizimdir, öğretmen kontrolü gerekir. Program metni `Turkey` yazar; bankada `Türkiye` kullanıldı (`alt`: Turkey).
+Doğrulama: 4. sınıfın 10 tablosu ile 2. sınıf 2. tema ve 3. sınıf 3. tema özgün metinle tek tek karşılaştırıldı. Diğer temalar resmî sayfalardan otomatik okumayla alındı. Program Türkçe karşılık vermez; çeviriler ve `added` cümleler bizimdir, öğretmen kontrolü gerekir. **24.12.2026 (AG-034) karşılaştırması:** 2, 3 ve 5. sınıfın resmî sayfaları bankayla yeniden karşılaştırıldı (2. sınıf 1. tema önceden, 3. sınıf 3. tema özgün metinle doğrulanmıştı). Hedef kelime listelerinde birkaç eksik çıktı (alphabet, hen gibi; bir bölümü `alt` alanında zaten vardı); asıl eksikler sosyal dil ve cümle kalıplarıydı. 775 kelime kaydı ve 343 cümle eklendi. `origin: meb` yalnız sayfada geçtiği görülen kayıtlardadır; konuya göre bizim eklediklerimiz `added` olarak işaretlidir ve öğretmen onayı bekler. Resmî sayfalar otomatik okumayla alındığı ve sayfaların son bölümü okunamadığı için liste eksiksiz sayılmamalıdır. MEB'in 4. sınıf Maarif sayfası (`ingilizce-dersi-temel-egitim/5`) yayımlandı ama 2026-2027'de 4. sınıfta eski program sürüyor.
+
+Program metni `Turkey` yazar; bankada `Türkiye` kullanıldı (`alt`: Turkey).
 
 Yazı tipi: Andika (SIL International), OFL 1.1, `bank/fonts/OFL.txt`.
 

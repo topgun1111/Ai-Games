@@ -24,6 +24,12 @@ describe('word pictures',()=>{
     }
   });
   it('the ids in the exceptions exist',()=>{for(const id of Object.keys(words.ids))expect(byId(id),id).toBeTruthy();});
+  it('a unit does not download many pictures it does not use',()=>{
+    for(const u of units){
+      const mine=new Set(u.words.map(w=>ownPicture(w,words)).filter(n=>!!n)),sheets=Object.values(words.sheets).filter(s=>s.pictures.some(p=>mine.has(p)));
+      expect(sheets.reduce((n,s)=>n+readFileSync(dir+s.file).length,0),`g${u.grade}u${u.unit}`).toBeLessThan(10e6);expect(sheets.length).toBeLessThanOrEqual(16);
+    }
+  });
   it('one spelling, two meanings: two pictures',()=>{
     const p=(id:string)=>ownPicture(byId(id),words);
     expect(p('g5u3-w21')).toBe('square_face');expect(p('g5u5-w02')).toBe('square');   // kare yüz / meydan
@@ -38,7 +44,7 @@ describe('word pictures',()=>{
     expect(pictureOf(w('teacher'))).toBe(w('teacher').emoji);expect(pictureOf(w('Monday'))).toBe('w:monday');
     const el={textContent:'',style:{} as Record<string,string>};
     pictures.show(el as unknown as HTMLElement,'w:library');
-    expect(el.textContent).toBe('');expect(el.style.backgroundImage).toContain('words/g2u1');
+    expect(el.textContent).toBe('');expect(el.style.backgroundImage).toContain(Object.values(words.sheets).find(s=>s.pictures.includes('library'))!.file);
   });
   it('a word the teacher added gets the picture of its spelling',()=>{
     const own=(en:string,o:Partial<BankWord>={})=>ownPicture({id:'own-0123456789ab',en,tr:'x',type:'noun',group:'x',approved:true,...o},words);
