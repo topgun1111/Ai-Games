@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clock Town</title>
+<meta name="claude:search" content="A playable English game about telling the time. You turn the hands of a giant clock and a wooden toy town lives through its day: people wake up, go to school, eat and go to bed as the light changes. Players listen to a sentence and set the clock, or look for an activity and find its time. ESL clock game, daily routines game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#1b2f52">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="Clock Town"></canvas>
+<div id="ui">
+  <section id="loading"><b>Clock Town</b><div class="bar"><i id="bar"></i></div><p id="loadnote">Winding up the town…</p></section>
+
+  <section id="title" hidden>
+    <img id="logo" alt="Clock Town">
+    <div id="menu">
+      <p class="lead">Turn the clock, wake the town!</p>
+      <div id="levels" role="radiogroup" aria-label="Level"></div>
+      <div class="row">
+        <button id="play" class="big">Play</button>
+        <button id="free" class="plain">Free clock</button>
+        <button id="mode" class="check" aria-pressed="false"><i></i>Listening only</button>
+      </div>
+    </div>
+  </section>
+
+  <header id="top" hidden>
+    <button id="home" class="round" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z"/></svg></button>
+    <ol id="prizes" aria-label="Gears"></ol>
+    <button id="sound" class="round" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M17.4 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="m15 9.5 5 5m0-5-5 5"/></svg></button>
+  </header>
+
+  <section id="card" hidden aria-live="polite">
+    <button id="who" aria-label="Listen again"><img id="face" alt=""><span class="ear"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M17.4 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></span></button>
+    <div><p id="line"></p><p id="note"></p></div>
+  </section>
+
+  <button id="ding" hidden aria-label="Ding! Check the time"><img id="bell" alt=""><span>Ding!</span></button>
+  <p id="caption" hidden></p>
+
+  <section id="result" hidden>
+    <div class="sheet"><h2 id="rtitle"></h2><div id="rprizes"></div><ul id="rlist"></ul>
+      <div class="row"><button id="again" class="big">New day</button><button id="watch" class="plain">Watch again</button><button id="exit" class="plain">Home</button></div></div>
+  </section>
+</div>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+[
+{"id":"wake","who":"Elif","voice":"elif_","say":"I wake up","ask":"What time does Elif wake up?","tr":"uyanmak","verb":"wake up","from":390,"to":435,"room":"bedroom","bank":["g4u5-w01","g4u5-s04"]},
+{"id":"breakfast","who":"Efe","voice":"efe","say":"We have breakfast","ask":"What time do Elif and Efe have breakfast?","tr":"kahvaltı yapmak","verb":"have breakfast","from":440,"to":490,"room":"kitchen","bank":["g4u5-w04"]},
+{"id":"school","who":"Elif","voice":"elif_","say":"We go to school","ask":"What time do Elif and Efe go to school?","tr":"okula gitmek","verb":"go to school","from":495,"to":540,"room":"square","bank":["g4u5-w08"]},
+{"id":"lesson","who":"Efe","voice":"efe","say":"We have English","ask":"What time do they have English?","tr":"İngilizce dersi","verb":"have English","from":570,"to":660,"room":"classroom","bank":["g3u2-w29"]},
+{"id":"lunch","who":"Efe","voice":"efe","say":"I have lunch","ask":"What time does Efe have lunch?","tr":"öğle yemeği yemek","verb":"have lunch","from":720,"to":780,"room":"lunch","bank":["g4u5-w05"]},
+{"id":"water","who":"Grandpa","voice":"grandpa","say":"I water the plants","ask":"What time does Grandpa water the plants?","tr":"bitkileri sulamak","verb":"water the plants","from":900,"to":990,"room":"square","bank":["g4u6-s14"]},
+{"id":"homework","who":"Elif","voice":"elif_","say":"I do my homework","ask":"What time does Elif do her homework?","tr":"ödev yapmak","verb":"do homework","from":1000,"to":1080,"room":"living","bank":["g4u5-w09"]},
+{"id":"dinner","who":"Grandpa","voice":"grandpa","say":"We have dinner","ask":"What time do they have dinner?","tr":"akşam yemeği yemek","verb":"have dinner","from":1095,"to":1170,"room":"kitchen","bank":["g4u5-w06"]},
+{"id":"brush","who":"Efe","voice":"efe","say":"I brush my teeth","ask":"What time does Efe brush his teeth?","tr":"dişlerini fırçalamak","verb":"brush teeth","from":1185,"to":1230,"room":"bathroom","bank":["g3u4-w21"]},
+{"id":"bed","who":"Elif","voice":"elif_","say":"I go to bed","ask":"What time does Elif go to bed?","tr":"yatmak","verb":"go to bed","from":1240,"to":1290,"room":"bedroom","bank":["g4u5-w14"]},
+{"id":"read","who":"Grandpa","voice":"grandpa","say":"I read a book","ask":"What time does Grandpa read a book?","tr":"kitap okumak","verb":"read a book","from":1300,"to":1350,"room":"living","bank":["g3u4-w31"]}
+]
