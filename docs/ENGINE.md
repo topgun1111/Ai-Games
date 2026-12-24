@@ -3,6 +3,7 @@
 | File | What it gives a game |
 |---|---|
 | `bank.ts` | Reads the word bank by grade and unit, picks distractors, builds questions. See [WORD_BANK.md](WORD_BANK.md). |
+| `world-bank.ts` | Word pool of the games for the whole world: topics and levels, no Turkish. See [WORLD_WORDS.md](WORLD_WORDS.md). |
 | `unit-picker.ts` | The grade and unit menu, also filled from the link (`?grade=3&unit=5`). |
 | `pictures.ts` | 3D word pictures from `bank/pictures/`. |
 | `sound.ts` | Recorded voice and effects. See [SOUND.md](SOUND.md). |

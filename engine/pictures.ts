@@ -1,9 +1,11 @@
 import type {BankWord} from './bank';
+import {POOL_PICTURE as POOL} from './world-bank';
 
 /**
- * Shared 3D word pictures (bank/pictures/). Two sources, one interface:
+ * Shared 3D word pictures (bank/pictures/). Three sources, one interface:
  * index.json: Fluent Emoji (MIT), one sheet per unit, looked up by the word's emoji.
  * words.json: our own Blender renders for words without an emoji, looked up by record id or English spelling.
+ * ../world/pictures.json: the word pool of the games for the whole world, looked up by the picture name of the record.
  */
 export interface WordPictures {
   /** Draws a picture (see pictureOf) into an element sized by CSS. An emoji without a picture falls back to the device's own. */
@@ -24,9 +26,10 @@ export function ownPicture(w:BankWord,words:Pick<Words,'en'|'ids'>):string|undef
   return Object.hasOwn(words.en,key)?words.en[key]:undefined;
 }
 /** Loads the pictures of the given units and sets `picture` on their words. */
-export async function loadPictures(units:readonly {grade:number;unit:number;words?:BankWord[]}[],o:{base?:string;fetch?:typeof fetch;image?:(url:string)=>Promise<boolean>}={}):Promise<WordPictures>{
+export async function loadPictures(units:readonly {grade:number;unit:number;words?:BankWord[];pack?:string}[],o:{base?:string;fetch?:typeof fetch;image?:(url:string)=>Promise<boolean>}={}):Promise<WordPictures>{
   const base=(o.base??'../../bank/pictures/').replace(/\/?$/,'/'),places=new Map<string,Place>();
   const image=o.image??(url=>new Promise<boolean>(ok=>{const i=new Image();i.onload=()=>ok(true);i.onerror=()=>ok(false);i.src=url;}));
+  if(units.length&&units.every(u=>u.pack))return poolPictures(units,base,o.fetch??fetch,image);
   const read=async<T extends {v:number}>(name:string):Promise<T|null>=>{
     try{const r=await (o.fetch??fetch)(base+name,{cache:'no-cache'}),x=await r.json() as T;return x.v===1?x:null;}catch{return null;}
   };
@@ -46,9 +49,23 @@ export async function loadPictures(units:readonly {grade:number;unit:number;word
     const n=names.get(w);
     if(n&&places.has(OWN+n))w.picture=OWN+n;else if(w.emoji)w.picture=w.emoji;else delete w.picture;
   }
+  return painter(places);
+}
+/** Pictures of the world pool: only the sheets that hold a word of these topics. */
+async function poolPictures(units:readonly {words?:BankWord[]}[],pictures:string,get:typeof fetch,image:(url:string)=>Promise<boolean>):Promise<WordPictures>{
+  const base=pictures.replace(/[^/]+\/$/,'world/'),places=new Map<string,Place>(),all=units.flatMap(u=>u.words??[]),wanted=new Set(all.map(w=>w.picture));
+  const list=await get(base+'pictures.json',{cache:'no-cache'}).then(r=>r.json() as Promise<{v:number;cols:number;sheets:Record<string,{file:string;rows:number;pictures:string[]}>}>).catch(()=>null);
+  if(list?.v===1)await Promise.all(Object.values(list.sheets).filter(s=>s.pictures.some(p=>wanted.has(POOL+p))).map(async s=>{
+    const url=typeof document==='undefined'?base+s.file:new URL(base+s.file,document.baseURI).href;
+    if(await image(url))s.pictures.forEach((p,i)=>places.set(POOL+p,{url,x:i%list.cols,y:Math.floor(i/list.cols),cols:list.cols,rows:s.rows}));
+  }));
+  for(const w of all)if(!w.picture||!places.has(w.picture))delete w.picture;
+  return painter(places);
+}
+function painter(places:Map<string,Place>):WordPictures{
   return {show(el,picture){
     const p=places.get(picture);
-    el.textContent=p||picture.startsWith(OWN)?'':picture;
+    el.textContent=p||picture.startsWith(OWN)||picture.startsWith(POOL)?'':picture;
     el.style.backgroundImage=p?`url("${p.url}")`:'';
     if(p){el.style.backgroundSize=`${p.cols*100}% ${p.rows*100}%`;el.style.backgroundPosition=`${p.x/(p.cols-1)*100}% ${p.rows>1?p.y/(p.rows-1)*100:0}%`;}
   }};

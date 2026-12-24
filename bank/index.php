@@ -145,6 +145,9 @@ $v = static fn(string $f): string => $f . '?v=' . (int) @filemtime(__DIR__ . '/'
 
 <dialog id="menu"><div>
   <h2>Ayarlar</h2>
+  <h3>Dünya sayfasındaki oyunlar</h3>
+  <p class="muted">Bütün dünyaya açık oyunlar bu bankayı değil, ayrı bir kelime havuzunu kullanır.</p>
+  <div class="actions"><a class="button" href="world.php">Dünya kelime havuzunu aç</a></div>
   <h3>Ünite</h3>
   <div class="actions"><button id="menu-unit-edit">Bu ünitenin adını değiştir</button><button id="menu-unit-new">Yeni ünite ekle</button></div>
   <h3>Yedek</h3>

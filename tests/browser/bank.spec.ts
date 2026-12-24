@@ -214,3 +214,17 @@ test('Word bank • says why when the server does not send the sound files',asyn
  await expect(page.locator('#toast-text')).toContainText('Ses dosyası indirilemedi (HTTP 404)')
  await shot(page,'9-no-sound')
 })
+
+test('World pool • the teacher listens, hides a word and brings it back',async({page})=>{
+ test.setTimeout(60000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message))
+ await page.goto(url+'world.php');await expect(page.locator('#gate-text')).toContainText('parolasıyla')
+ await page.goto(url);await page.fill('#gate-password','teacher-123');await page.click('#gate-button');await expect(page.locator('#title')).toBeVisible()
+ await page.click('#menu-button');await page.getByRole('link',{name:'Dünya kelime havuzunu aç'}).click()
+ await expect(page.locator('#topics button')).toHaveCount(26);await shot(page,'world-1')
+ await page.locator('#topics button',{hasText:'Animals'}).click();await expect(page.locator('.row[data-id="cat"] .pic.img')).toBeVisible();await shot(page,'world-2')
+ const hidden=async()=>(await (await page.request.get(url+'api.php?world=1')).json()).hidden
+ await page.locator('.row[data-id="cat"]').getByRole('button',{name:'Gizle: cat'}).click();await expect(page.locator('.row.off')).toHaveCount(1);expect(await hidden()).toEqual(['cat'])
+ await page.click('#toast-undo');await expect(page.locator('.row.off')).toHaveCount(0);expect(await hidden()).toEqual([])
+ await page.selectOption('#game','cowboy');await page.locator('#topics button',{hasText:'Cowboys'}).click();await expect(page.locator('.row[data-id="lasso"]')).toBeVisible()
+ expect(errors).toEqual([])
+})

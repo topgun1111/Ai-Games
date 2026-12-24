@@ -6,7 +6,7 @@ declare module '*/bank/voice.js' {
     muted:boolean; level:{voice:number;effects:number};
     readonly problem:''|'muted'|'files'|'missing'|'locked'|'decode'; readonly detail:string;
     unlock():void; mute(on:boolean):void; stop():void;
-    prepare(units?:readonly (string|{grade:number;unit:number})[]):Promise<void>;
+    prepare(units?:readonly (string|{grade:number;unit:number;pack?:string})[]):Promise<void>;
     has(text:string,voice?:VoiceName):Promise<boolean>;
     say(text:string,o?:{voice?:VoiceName;device?:boolean}):Promise<'recorded'|'device'|'none'>;
     dialogue(lines:readonly (readonly [string,VoiceName?])[]):Promise<void>;

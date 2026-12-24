@@ -79,7 +79,7 @@ export class SoundEngine {
 
   /** Oyun başlamadan ünitelerin seslerini indirir. Verilmese de çalışır; ilk ses biraz geç gelir. */
   async prepare(units = []) {
-    this.near = units.map(u => typeof u === 'string' ? u : `g${u.grade}u${u.unit}`);
+    this.near = units.map(u => typeof u === 'string' ? u : u.pack ?? `g${u.grade}u${u.unit}`);
     const list = await this.index();
     if (!list) return;
     const load = names => Promise.all(names.filter(p => list.packs[p]).map(p => this.pack(list, p).catch(() => {})));

@@ -6,7 +6,8 @@ declare(strict_types=1);
  *
  * seed/grade-N.json : müfredattan hazırlanan başlangıç içeriği. Sürümle gelir, panel bunu DEĞİŞTİRMEZ.
  * data/word-bank/   : paneldeki bütün değişiklikler. Sitenin ana klasöründedir; yeni sürüm gelince silinmez.
- *   changes.json    : eklenen, düzenlenen, onaylanan ve silinen kayıtlar (kayıt kimliğine göre)
+ *   changes.json    : eklenen, düzenlenen, onaylanan ve silinen kayıtlar (kayıt kimliğine göre);
+ *                     "world": dünya kelime havuzunda (world/) panelden gizlenen kayıtlar
  *   auth.php        : parola özeti (parolanın kendisi saklanmaz)
  *   backup-*.json   : otomatik yedekler
  *
@@ -99,14 +100,14 @@ function bank_changes(): array
 {
     $file = bank_dir() . '/changes.json';
     if (!is_file($file)) {
-        return ['schema' => 1, 'rev' => 0, 'items' => [], 'units' => []];
+        return ['schema' => 1, 'rev' => 0, 'items' => [], 'units' => [], 'world' => []];
     }
     $data = json_decode((string) file_get_contents($file), true);
     if (!is_array($data) || !is_array($data['items'] ?? null) || !is_array($data['units'] ?? null)) {
         // Bozuk dosyanın üstüne yazıp değişiklikleri kaybetmektense dur.
         throw new BankError('changes.json okunamadı. data/word-bank içindeki son yedeği geri koyun.', 500);
     }
-    return $data;
+    return $data + ['world' => []];
 }
 
 /**
@@ -147,6 +148,19 @@ function bank_all(array $changes): array
     }
     uasort($units, static fn($a, $b) => [$a['grade'], $a['unit']] <=> [$b['grade'], $b['unit']]);
     return ['grades' => $grades, 'units' => $units, 'items' => $items];
+}
+
+/** Dünya havuzunun kayıt kimlikleri (world/words.json). */
+function bank_world_ids(): array
+{
+    $pool = json_decode((string) @file_get_contents(__DIR__ . '/world/words.json'), true);
+    return is_array($pool) ? array_column([...$pool['words'] ?? [], ...$pool['sentences'] ?? []], 'id') : [];
+}
+
+/** Havuzda gizlenen kayıtlar. */
+function bank_world_hidden(array $changes): array
+{
+    return array_values(array_map('strval', array_keys(array_filter($changes['world'] ?? [], static fn($x) => ($x['hidden'] ?? false) === true))));
 }
 
 function bank_text(mixed $v, string $label, int $max, bool $required = true): string
@@ -234,7 +248,8 @@ function bank_edit(callable $edit): mixed
             }
         }
         // Boş diziler JSON'da nesne kalsın; okuyan kod için fark etmez, dosya tutarlı olur.
-        bank_write($file, bank_json(['schema' => 1, 'rev' => $changes['rev'], 'items' => (object) $changes['items'], 'units' => (object) $changes['units']]));
+        bank_write($file, bank_json(['schema' => 1, 'rev' => $changes['rev'], 'items' => (object) $changes['items'], 'units' => (object) $changes['units'],
+            'world' => (object) ($changes['world'] ?? [])]));
         return $result;
     });
 }

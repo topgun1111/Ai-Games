@@ -18,6 +18,13 @@ def jobs():
             for s in u['sentences']:
                 yield pack, s['en'], 'main', ''
                 if 'reply' in s: yield pack, s['reply'], 'second', ''
+    pool = here + '/../../bank/world/words.json'  # dünya kelime havuzu: konu başına bir paket (w-animals)
+    if os.path.exists(pool):
+        d = json.load(open(pool, encoding='utf8'))
+        for w in d['words']: yield 'w-' + w['topic'], w['en'], 'main', VERBS.get(w['en'], '') if w['type'] == 'verb' else ''
+        for s in d['sentences']:
+            yield 'w-' + s['topic'], s['en'], 'main', ''
+            if 'reply' in s: yield 'w-' + s['topic'], s['reply'], 'second', ''
     for pack, by in json.load(open(here + '/extra.json', encoding='utf8')).items():
         for voice, list_ in by.items():
             for t in list_: yield pack, t, voice, ''

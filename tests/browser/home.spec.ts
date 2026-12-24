@@ -32,7 +32,7 @@ for(const [name,width,height] of [['small phone',320,640],['phone',390,844],['sm
   await page.getByRole('link',{name:'3. Sınıf'}).click()
   await expect(page.locator('.units li')).toHaveCount(6);await fits()
   await page.getByRole('link',{name:/Family Life/}).click()
-  await expect(page.locator('.games img')).toHaveCount(readdirSync('games').length);await fits()
+  await expect(page.locator('.games img')).toHaveCount(readdirSync('games').filter(g=>(JSON.parse(readFileSync(`games/${g}/game.json`,'utf8')).units??[]).some((u:{grade:number;unit:number})=>u.grade===3&&u.unit===4)).length);await fits()
   await expect(page.getByRole('link',{name:/Word Match/})).toHaveAttribute('href','games/match/?grade=3&unit=4')
   await expect(page.getByRole('link',{name:/Word Wheel/})).toHaveAttribute('href','games/wheel/?grade=3&unit=4')
   await page.getByRole('link',{name:'3. Sınıf',exact:true}).click()
