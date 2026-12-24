@@ -8,7 +8,9 @@ def phrase(t):
     h, m = t // 60 % 12, t % 60; n = H[(h + 1) % 12]; h = H[h]
     return {0: f"{h} o'clock", 5: f'five past {h}', 10: f'ten past {h}', 15: f'quarter past {h}', 20: f'twenty past {h}', 25: f'twenty-five past {h}', 30: f'half past {h}',
             35: f'twenty-five to {n}', 40: f'twenty to {n}', 45: f'quarter to {n}', 50: f'ten to {n}', 55: f'five to {n}'}[m]
-EV = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'games', 'clock', 'events.json')))
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+EV = json.load(open(ROOT + '/games/clock/events.json')); POOL = {p['id']: p for p in json.load(open(ROOT + '/scripts/world/packs/clock.json'))['patterns']}
+for e in EV: p = POOL['clock-' + e['id']]; e['say'], e['ask'] = p['en'].replace(' at {en:1}.', ''), p['ask']  # cümleler dünya havuzundadır
 SAY = ["Great!", "Well done!", "Perfect!", "That's right!", "Try again.", "Listen, and set the clock.", "Look, and find the time.", "Good morning, Clock Town!", "Good night, Clock Town!", "Watch your day!", "In the morning.", "In the evening.",
        "What time is it?", "Red team, your turn!", "Blue team, your turn!", "Red team wins!", "Blue team wins!", "It's a draw!"]
 def jobs():

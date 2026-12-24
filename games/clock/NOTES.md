@@ -12,9 +12,10 @@ Yeni bir sohbet önce bu dosyayı okusun. AG-035, 2026-12-24. Durum: **tam sür�
 - Günün sonunda bütün gün baştan oynar, sonra cümleler Türkçeleriyle listelenir. "Free clock": serbest saat; tahtada saat anlatmak için. "Listening only": cümle yazılmaz.
 
 ## Kelime bankası
+- Cümleler ve soruları dünya havuzundadır: `scripts/world/packs/clock.json`, kalıp `clock-<iş>`; `time.ts` oradan okur. Öğretmenin havuzda gizlediği kalıbın işi dünya sayfasında oynanmaz (`visible`). Havuzda çeyrek saatlik cümleler ortak erkek sesiyle de kayıtlıdır; oyun beş dakikalıkları kendi kişilerinin sesiyle `voice/` içinden çalar.
 - `course.ts`: seçilen sınıfa kadar **onaylı** fiiller hangi işlerin geleceğini, bankadaki Türkçe de listedeki karşılığı belirler. Onaylı iş 8'den azsa 16 işlik hazır liste kullanılır ve menüde söylenir.
 - Üniteler: 3. sınıf 4, 4. sınıf 5, 5. sınıf 2 ve 4 (`PLACES`, `game.json`). Üniteye göre seviye önerilir; bağlantıyla açılış: `?grade=4&unit=5`.
-- Yeni iş eklemek: `events.json` satırı, `scripts/art/clock/people.py` sahnesi, sesler.
+- Yeni iş eklemek: `events.json` satırı, havuzda `clock-<iş>` kalıbı, `scripts/art/clock/people.py` sahnesi, sesler.
 
 ## Dosyalar
 - `time.ts`: kurallar, gün planı, şıklar, puan. `events.json`: 16 iş ve saat aralıkları. `light.json`: saate göre ışık. Test: `tests/clock.test.ts`, `tests/browser/clock.spec.ts`.

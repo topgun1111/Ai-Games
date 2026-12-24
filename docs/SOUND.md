@@ -25,7 +25,7 @@ sound.mute(true); sound.level.voice = .8;
 - `scripts/voices/`: kayıtları üreten araçlar.
 
 ## Yeni kayıt üretmek
-Seed dosyalarına ya da dünya havuzuna (`w-<konu>` paketleri, [WORLD_WORDS.md](WORLD_WORDS.md)) kelime eklenince (ya da `scripts/voices/extra.json` değişince) kayıtlar yeniden üretilir; `tests/voice.test.ts` eksik kaydı yakalar. Python 3.12 ve ffmpeg gerekir:
+Seed dosyalarına ya da dünya havuzuna (`w-<konu>` ve kalıplar için `p-<konu>` paketleri, [WORLD_WORDS.md](WORLD_WORDS.md)) kelime eklenince (ya da `scripts/voices/extra.json` değişince) kayıtlar yeniden üretilir; `tests/voice.test.ts` eksik kaydı yakalar. Python 3.12 ve ffmpeg gerekir:
 ```
 pip install kokoro-onnx "misaki[en]" sherpa-onnx soundfile num2words onnx   # spacy-curated-transformers hata verirse kaldırın
 # modeller (VOICE_MODELS klasörüne): GitHub'da thewh1teagle/kokoro-onnx "model-files-v1.0" (kokoro-v1.0.onnx, voices-v1.0.bin)

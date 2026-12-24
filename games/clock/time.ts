@@ -1,11 +1,16 @@
 /** Saat oyununun kuralları: ekran ve ses bilmez. Testi tests/clock.test.ts. Zamanlar gece yarısından dakika. */
 import events from './events.json';
+import pack from '../../scripts/world/packs/clock.json';
 /** listen: cümleyi duy, saati kur · find: işi kasabada bul · read: kurulu saati oku, seç */
 export type Kind='listen'|'find'|'read';
 export type Level=1|2|3|4|5;
 export interface Job{id:string;who:string;voice:string;say:string;ask:string;tr:string;verb:string;from:number;to:number;room:string}
 export interface Task{job:Job;at:number;kind:Kind}
-export const JOBS=events as Job[];
+/** Cümleler dünya havuzundadır (kalıp clock-<iş>); burada yalnız işin kasabadaki yeri durur. */
+const lines=new Map(pack.patterns.map(p=>[p.id,p as {en:string;ask?:string}]));
+export const JOBS=events.map(e=>{const p=lines.get('clock-'+e.id)!;return {...e,say:p.en.replace(/ at \{en:1\}\.$/,''),ask:p.ask!};}) as Job[];
+/** Öğretmenin havuzda gizlediği kalıbın işi oynanmaz. Çok az iş kalırsa bütün liste kullanılır. */
+export const visible=(jobs:Job[],hidden:ReadonlySet<string>)=>{const left=jobs.filter(j=>!hidden.has('p-clock-'+j.id));return left.length<4?jobs:left;};
 export const DAY=1440;
 const H='twelve one two three four five six seven eight nine ten eleven twelve'.split(' ');
 export const mod=(a:number,n:number)=>((a%n)+n)%n;

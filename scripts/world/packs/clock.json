@@ -1,0 +1,23 @@
+{
+ "game": "clock",
+ "topics": {"routines": "Every day", "time": "Days and months"},
+ "patterns": [
+  {"id": "clock", "use": "time", "topic": "time", "level": 1, "type": "question", "en": "What time is it?", "reply": "It's {en:1}.", "fill": [["$time 0-715/5"]]},
+  {"id": "clock-wake", "use": "time", "topic": "routines", "level": 1, "type": "statement", "ask": "What time does Elif wake up?", "en": "I wake up at {en:1}.", "fill": [["$time 390-435/15"]]},
+  {"id": "clock-hair", "use": "time", "topic": "routines", "level": 1, "type": "statement", "ask": "What time does Elif brush her hair?", "en": "I brush my hair at {en:1}.", "fill": [["$time 435-480/15"]]},
+  {"id": "clock-breakfast", "use": "time", "topic": "routines", "level": 1, "type": "statement", "ask": "What time do Elif and Efe have breakfast?", "en": "We have breakfast at {en:1}.", "fill": [["$time 440-490/15"]]},
+  {"id": "clock-school", "use": "time", "topic": "routines", "level": 1, "type": "statement", "ask": "What time do Elif and Efe go to school?", "en": "We go to school at {en:1}.", "fill": [["$time 495-540/15"]]},
+  {"id": "clock-lesson", "use": "time", "topic": "routines", "level": 1, "type": "statement", "ask": "What time do they have English?", "en": "We have English at {en:1}.", "fill": [["$time 570-660/15"]]},
+  {"id": "clock-dog", "use": "time", "topic": "routines", "level": 1, "type": "statement", "ask": "What time does Mum walk the dog?", "en": "I walk the dog at {en:1}.", "fill": [["$time 660-715/15"]]},
+  {"id": "clock-lunch", "use": "time", "topic": "routines", "level": 1, "type": "statement", "ask": "What time does Efe have lunch?", "en": "I have lunch at {en:1}.", "fill": [["$time 720-780/15"]]},
+  {"id": "clock-football", "use": "time", "topic": "routines", "level": 1, "type": "statement", "ask": "What time do the boys play football?", "en": "We play football at {en:1}.", "fill": [["$time 800-895/15"]]},
+  {"id": "clock-water", "use": "time", "topic": "routines", "level": 1, "type": "statement", "ask": "What time does Grandpa water the plants?", "en": "I water the plants at {en:1}.", "fill": [["$time 900-990/15"]]},
+  {"id": "clock-homework", "use": "time", "topic": "routines", "level": 1, "type": "statement", "ask": "What time does Elif do her homework?", "en": "I do my homework at {en:1}.", "fill": [["$time 980-1080/15"]]},
+  {"id": "clock-cook", "use": "time", "topic": "routines", "level": 1, "type": "statement", "ask": "What time does Mum cook dinner?", "en": "I cook dinner at {en:1}.", "fill": [["$time 1050-1085/15"]]},
+  {"id": "clock-dinner", "use": "time", "topic": "routines", "level": 1, "type": "statement", "ask": "What time do they have dinner?", "en": "We have dinner at {en:1}.", "fill": [["$time 1095-1170/15"]]},
+  {"id": "clock-tv", "use": "time", "topic": "routines", "level": 1, "type": "statement", "ask": "What time do Elif and Efe watch TV?", "en": "We watch TV at {en:1}.", "fill": [["$time 1155-1215/15"]]},
+  {"id": "clock-brush", "use": "time", "topic": "routines", "level": 1, "type": "statement", "ask": "What time does Efe brush his teeth?", "en": "I brush my teeth at {en:1}.", "fill": [["$time 1185-1230/15"]]},
+  {"id": "clock-bed", "use": "time", "topic": "routines", "level": 1, "type": "statement", "ask": "What time does Elif go to bed?", "en": "I go to bed at {en:1}.", "fill": [["$time 1240-1290/15"]]},
+  {"id": "clock-read", "use": "time", "topic": "routines", "level": 1, "type": "statement", "ask": "What time does Grandpa read a book?", "en": "I read a book at {en:1}.", "fill": [["$time 1300-1350/15"]]}
+ ]
+}
