@@ -391,3 +391,7 @@ AG-034 • Review • 2026-12-24 UTC. [PR #32](https://github.com/topgun1111/Ai-
 - Next: merge PR #32 (not merged yet; publishes a release). Do not push to main while that build runs. Then the teacher approves the new records in the bank.
 
 AG-034 • Done • 2026-12-24 UTC. Owner approved; PR #32 merged as 731d7721377690fb5e28479cb5946d1c94238d72, run 51547891682 passed, release game-deploy-731d7721377690fb5e28479cb5946d1c94238d72 published (163 MB). Next: the teacher approves the new records in the bank, checks the Turkish meanings and listens to a few recordings on the phone and smartboard.
+
+## AG-035 • Clock Town (folder games/clock)
+Claude • Claimed 2026-12-24T09:21:03Z • claude/AG-035-clock-town • base 800cf5a
+Owner asked for this original game (telling the time and daily routines: o'clock, half past, quarter past / to, past / to) and wants to see a demo first; this covers the artwork too. Scope: games/clock/, scripts/art/clock/, scripts/voices/clock.py, tests/clock.test.ts, one input line in vite.config.ts. Not merged or published until the owner has seen the demo.
