@@ -227,10 +227,12 @@ el('to-menu').onclick=()=>{tap();toMenu();};
 const pauseBox=el<HTMLDialogElement>('pause-box');
 function pause(){if(screen!=='play'||paused||!game||game.over)return;paused=true;audio.voice.stop();pauseBox.showModal();}
 el('leave').onclick=()=>{tap();pause();};
-pauseBox.onclose=()=>{paused=false;};
-el('resume').onclick=()=>{tap();pauseBox.close();};
-el('restart').onclick=()=>{tap();pauseBox.close();void start();};
-el('quit').onclick=()=>{tap();pauseBox.close();toMenu();};
+// Pencerenin close olayı gecikmeli gelir; düğmeler oyunu hemen sürdürür.
+const resume=()=>{paused=false;pauseBox.close();};
+pauseBox.onclose=()=>{if(!pauseBox.open)paused=false;};
+el('resume').onclick=()=>{tap();resume();};
+el('restart').onclick=()=>{tap();resume();void start();};
+el('quit').onclick=()=>{tap();resume();toMenu();};
 document.addEventListener('visibilitychange',()=>{audio.refresh();if(document.hidden)pause();});
 
 // ---- Kumanda ----
