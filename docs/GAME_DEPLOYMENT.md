@@ -10,7 +10,7 @@ No change to live domain routing. Physical device testing and activation of the 
 A GitHub release may hold 1,000 assets, so one asset per file stops at about 800 files. `packageDeployment` can instead put the files one after another, in path order, into `pack-<sha256>` assets of about 64 MB. The manifest is then `schema: 2` and every file has its pack in `asset` and its place in `offset`; identical files are stored once. The Rust apps ask GitHub only for the byte ranges of files they lack, so a small change stays a small download, and unpack everything into normal folders: nothing changes for the games or the browser.
 
 - Needs Rust Web Server Advanced **0.2.20** on the phone and the PC. Older apps refuse schema 2 and keep the version they have.
-- Switch: `PACKED` in `scripts/game-deployment.mjs`. It is `false` until the owner says that 0.2.20 is installed on both devices; then set it to `true`. A build of more than 800 files is packed in any case.
+- Switch: `PACKED` in `scripts/game-deployment.mjs`, on since 2026-12-25 (the owner said that 0.2.20 is installed). `false` goes back to one asset per file; a build of more than 800 files is packed in any case.
 - On ordinary PHP hosting neither format is needed: upload the contents of `dist` and keep the server's own `data` folder.
 
 ## PHP in releases (AG-012)

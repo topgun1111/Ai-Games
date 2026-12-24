@@ -3,9 +3,9 @@ import { createReadStream, constants } from 'node:fs';
 import { copyFile, lstat, mkdir, open, readdir, realpath, rename, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve, sep } from 'node:path';
 
-// Paketli yayın (şema 2) Rust Web Server Advanced 0.2.20 ister. Öğretmen telefonda ve PC'de 0.2.20'yi kurunca true yapılır.
-// false iken de 800 dosyayı aşan site paketli yayınlanır; eski uygulamalar o yayını almaz, önceki sürümde kalır.
-export const PACKED = false;
+// Paketli yayın (şema 2) Rust Web Server Advanced 0.2.20 ister; öğretmen 25.12.2026 tarihinde kurduğunu söyledi.
+// false yapılırsa eski biçime dönülür; o zaman da 800 dosyayı aşan site paketli yayınlanır; eski uygulamalar o yayını almaz, önceki sürümde kalır.
+export const PACKED = true;
 const MAX_LOOSE = 800, MAX_FILES = 20000, MAX_FILE = 512 * 1024 * 1024, MAX_TOTAL = 4 * 1024 * 1024 * 1024, PACK = 64 * 1024 * 1024;
 const extensions = new Set('html htm js mjs css json wasm png jpg jpeg gif webp avif svg ico mp3 wav ogg oga opus m4a aac mp4 webm glb gltf bin ktx ktx2 basis woff woff2 ttf otf txt php'.split(' '));
 const forbidden = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i;
