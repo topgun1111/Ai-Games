@@ -365,3 +365,6 @@ AG-032 • Review • 2026-12-24 UTC. [PR #29](https://github.com/topgun1111/Ai-
 - games/snake (Babylon.js, real-time 3D), art and sound sources in scripts/art/snake. Read games/snake/NOTES.md first. 109 unit tests, 3 browser tests for this game.
 - Not checked: speed on a real phone, smartboard or PC with a graphics card; sound by ear.
 - Next: merge PR #29 (publishes a release), then the owner tries it on the phone.
+
+AG-032 • Done • 2026-12-24 UTC. PR #29 merged as 43c7a73 and published (run 51510343878, second attempt; the first hit the 5 s limit of a wheel test on a slow runner).
+- Open: PR #30 raises that limit to 30 s (vitest.config.ts only). Owner still to try the game on a real phone and board.
