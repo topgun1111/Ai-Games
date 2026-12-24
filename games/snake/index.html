@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="only light"><meta name="theme-color" content="#1c3a1c"><title>Word Snake</title><link rel="icon" href="./icon.webp"><link rel="stylesheet" href="./style.css"></head>
+<body data-screen="load">
+<canvas id="view" aria-label="Word Snake game"></canvas>
+<div id="floats" aria-hidden="true"></div>
+
+<main id="load" class="screen"><h1 class="title">Word Snake</h1><div id="bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><i></i></div><p id="load-text">Loading the jungle…</p></main>
+
+<main id="menu" class="screen" hidden>
+  <h1 class="title">Word Snake</h1>
+  <form id="sign" class="paper">
+    <div id="units" class="units"></div>
+    <fieldset id="mode" class="chips four"><legend>Words on the fruit</legend>
+      <label><input type="radio" name="mode" value="tr" checked><span>Türkçe</span></label>
+      <label><input type="radio" name="mode" value="pic"><span>Pictures</span></label>
+      <label><input type="radio" name="mode" value="en"><span>English</span></label>
+      <label><input type="radio" name="mode" value="listen"><span>Listening</span></label>
+    </fieldset>
+    <fieldset id="time" class="chips"><legend>Time</legend>
+      <label><input type="radio" name="time" value="60" checked><span>60 s</span></label>
+      <label><input type="radio" name="time" value="90"><span>90 s</span></label>
+      <label><input type="radio" name="time" value="120"><span>120 s</span></label>
+    </fieldset>
+    <button id="start" class="go" type="submit">Play</button>
+    <p id="note" role="status" hidden></p>
+  </form>
+  <section id="closed" class="paper" hidden><h2>Kelimeler henüz onaylanmadı</h2><p id="closed-text"></p><div class="row"><a id="open-bank" class="go" href="../../bank/">Kelime bankasını aç</a><button id="try-drafts" type="button" class="plain">Onaysız kelimelerle dene</button></div></section>
+  <div id="wardrobe">
+    <fieldset id="skins"><legend class="hide">Snake</legend></fieldset>
+    <fieldset id="worlds" class="chips"><legend class="hide">World</legend>
+      <label><input type="radio" name="theme" value="day" checked><span>Day</span></label>
+      <label><input type="radio" name="theme" value="sunset"><span>Sunset</span></label>
+      <label><input type="radio" name="theme" value="night"><span>Night</span></label>
+    </fieldset>
+  </div>
+</main>
+
+<div id="play" class="screen" hidden>
+  <div id="score" class="tag"><small>Score</small><output>0</output><b id="combo" hidden></b></div>
+  <button id="target" type="button" aria-live="polite"><i id="target-pic" hidden></i><span id="target-text"></span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 19v10h8l10 8V11L16 19z" fill="currentColor"/><path d="M32 17q5 7 0 14M37 12q9 12 0 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg></button>
+  <div id="clock" class="tag"><small>Time</small><output>60</output></div>
+  <p id="toast" role="status" hidden></p>
+  <p id="count" hidden></p>
+  <div id="stick" hidden><i></i></div>
+  <button id="dash" type="button" aria-label="Dash"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43"/><circle id="energy" cx="50" cy="50" r="43" pathLength="100"/><path d="M30 34l17 16-17 16M50 34l17 16-17 16"/></svg></button>
+  <div id="power" hidden><i></i></div>
+</div>
+
+<section id="result" class="screen" hidden><div class="paper">
+  <h2 id="result-title">Time is up!</h2>
+  <div id="stars" role="img"></div>
+  <p id="final"></p><p id="record" hidden>New best score!</p>
+  <dl><div><dt>Correct words</dt><dd id="r-right"></dd></div><div><dt>Best combo</dt><dd id="r-combo"></dd></div><div><dt>Best score</dt><dd id="r-best"></dd></div></dl>
+  <div id="words"></div>
+  <div class="row"><button id="again" class="go" type="button">Play again</button><button id="to-menu" class="plain" type="button">Menu</button></div>
+</div></section>
+
+<nav id="tools"><a id="home" href="../../" aria-label="All games"><svg viewBox="0 0 48 48"><path d="M7 23L24 8l17 15M12 20v20h24V20"/></svg></a><button id="leave" type="button" aria-label="Pause" hidden><svg viewBox="0 0 48 48"><path d="M17 11v26M31 11v26"/></svg></button><span></span>
+  <button id="sound" type="button" data-level="2" aria-label="Sound"><svg viewBox="0 0 48 48"><path d="M8 19v10h7l10 8V11L15 19z"/><path class="w1" d="M31 18q4 6 0 12"/><path class="w2" d="M36 13q8 11 0 22"/><path class="x" d="M32 19l10 10M42 19L32 29"/></svg></button>
+  <button id="settings" type="button" aria-label="Settings"><svg viewBox="0 0 48 48"><path d="M8 15h18M34 15h6M8 33h6M22 33h18"/><circle cx="30" cy="15" r="4"/><circle cx="18" cy="33" r="4"/></svg></button>
+  <button id="how" type="button" aria-label="How to play"><svg viewBox="0 0 48 48"><path d="M17 18q1-8 8-8 8 0 8 7 0 5-6 8-2 2-2 5"/><path d="M25 38v.5"/></svg></button>
+  <button id="full" type="button" aria-label="Full screen"><svg viewBox="0 0 48 48"><path d="M10 18v-8h8M30 10h8v8M38 30v8h-8M18 38h-8v-8"/></svg></button>
+</nav>
+
+<dialog id="how-box"><div class="paper"><h2>How to play</h2><ol>
+  <li>Listen to the English word at the top.</li>
+  <li>Find the fruit with the right sticker and eat it: <b>+100</b>. Right answers in a row count double, triple and more.</li>
+  <li>Wrong fruit: <b>−50</b>, and your snake is dizzy for 2 seconds.</li>
+  <li>Berries give <b>+10</b>, caterpillars <b>+20</b>. A magnet pulls them all to you.</li>
+  <li>Lost? Follow the blue butterfly.</li>
+</ol><p><b>Mouse:</b> the snake follows the pointer, hold the button to dash. <b>Touch:</b> drag your finger. <b>Keyboard:</b> arrow keys and space.</p><button class="go" type="button" data-close>OK</button></div></dialog>
+
+<dialog id="settings-box"><div class="paper"><h2>Settings</h2>
+  <fieldset id="quality" class="chips five"><legend>Graphics</legend>
+    <label><input type="radio" name="quality" value="auto" checked><span>Auto</span></label>
+    <label><input type="radio" name="quality" value="low"><span>Low</span></label>
+    <label><input type="radio" name="quality" value="medium"><span>Medium</span></label>
+    <label><input type="radio" name="quality" value="high"><span>High</span></label>
+    <label><input type="radio" name="quality" value="ultra"><span>Ultra</span></label>
+  </fieldset><p id="quality-now"></p>
+  <fieldset id="steer" class="chips"><legend>Touch steering</legend>
+    <label><input type="radio" name="steer" value="auto" checked><span>Auto</span></label>
+    <label><input type="radio" name="steer" value="stick"><span>Joystick</span></label>
+    <label><input type="radio" name="steer" value="follow"><span>Follow finger</span></label>
+  </fieldset>
+  <fieldset id="guide" class="chips"><legend>Blue butterfly helps</legend>
+    <label><input type="radio" name="guide" value="0"><span>Always</span></label>
+    <label><input type="radio" name="guide" value="5" checked><span>After 5 s</span></label>
+    <label><input type="radio" name="guide" value="999"><span>After a mistake</span></label>
+  </fieldset>
+  <button class="go" type="button" data-close>OK</button></div></dialog>
+
+<dialog id="pause-box"><div class="paper"><h2>Paused</h2><div class="row"><button id="resume" class="go" type="button">Continue</button><button id="restart" class="plain" type="button">Start again</button><button id="quit" class="plain" type="button">Menu</button></div></div></dialog>
+<section id="sorry" class="screen" hidden><div class="paper"><h2>Oyun açılamadı</h2><p id="sorry-text"></p><div class="row"><button class="go" type="button" onclick="location.reload()">Yeniden dene</button><a class="plain" href="../../">Oyunlar</a></div></div></section>
+<script type="module" src="./main.ts"></script></body></html>
