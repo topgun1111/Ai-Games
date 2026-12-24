@@ -3,7 +3,7 @@ import {spawn,type ChildProcess} from 'node:child_process'
 import {mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
-// Dünya sayfasından açılan oyunlar: Türkçe, sınıf ve ünite görünmez. Gerçek PHP ve onaylı iki sınıfla.
+// Dünya sayfasından açılan oyunlar: Türkçe, sınıf ve ünite görünmez; kelimeler dünya havuzundan gelir. Gerçek PHP ile.
 const port=30000+Math.floor(Math.random()*9000),root=`http://127.0.0.1:${port}/`
 let php:ChildProcess,dir=''
 const turkish=new Set<string>()
@@ -26,8 +26,8 @@ const dialogs=async(page:Page,ids:string[])=>{for(const id of ids){await page.ev
 
 test('World • Word Wheel asks for a level and stays in English',async({page})=>{
  await page.goto(root+'index.php');await page.locator('a[href="games/wheel/?world=1"]').click()
- await expect(page.getByLabel('Level').locator('option')).toHaveText(['1','2']);await english(page);await dialogs(page,['settings','how'])
- await page.getByLabel('Level').selectOption('5');await page.locator('#start').click()
+ await expect(page.getByLabel('Level').locator('option')).toHaveText(['1','2','3']);await english(page);await dialogs(page,['settings','how'])
+ await page.getByLabel('Level').selectOption('2');await page.locator('#start').click()
  await expect(page.locator('#play')).toBeVisible({timeout:20000});await english(page)
 })
 test('World • Word Match has pictures and sound, no Turkish',async({page})=>{
@@ -57,6 +57,11 @@ test('World • Clock Town has levels only',async({page})=>{
  await page.locator('#play').click();await expect(page.locator('#card')).toBeVisible();await english(page)
 })
 test('World • without ready words a game says so in English',async({page})=>{
- await page.route('**/api.php?list=1',r=>r.fulfill({json:{schema:1,units:[]}}))
+ await page.route('**/world/words.json',r=>r.fulfill({json:{v:1,topics:[],words:[],sentences:[]}}))
  await page.goto(root+'games/wheel/?world=1');await expect(page.locator('#closed')).toContainText('Coming soon');await english(page)
+})
+test('World • the words come from the pool, never from the bank of the classes',async({page})=>{
+ const asked:string[]=[];page.on('request',r=>asked.push(r.url()));
+ await page.goto(root+'games/wheel/?world=1');await expect(page.getByLabel('Level')).toBeVisible();await page.locator('#start').click();await expect(page.locator('#play')).toBeVisible({timeout:20000})
+ expect(asked.some(u=>u.includes('bank/world/words.json'))).toBe(true);expect(asked.some(u=>/api\.php\?(list|grade)|bank\/seed|bank\/pictures\//.test(u))).toBe(false)
 })

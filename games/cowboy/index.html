@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cowboy Numbers</title>
+<meta name="description" content="A shooting gallery in the Wild West for learning English numbers from 1 to 100. Listen to the sheriff, read the question and hit the right target.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#3a1d12">
+<link rel="icon" href="./art/star.webp">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body data-screen="load">
+<canvas id="view" aria-label="Cowboy Numbers game"></canvas>
+<div id="shade" aria-hidden="true"></div>
+<div id="cross" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="20"/><path d="M32 4v16M32 44v16M4 32h16M44 32h16"/><circle class="dot" cx="32" cy="32" r="2.5"/></svg></div>
+
+<section id="load"><b>Cowboy Numbers</b><div class="bar" role="progressbar" aria-label="Loading"><i id="bar"></i></div><p id="load-text">Saddling up…</p></section>
+
+<main id="menu" hidden>
+  <img id="logo" alt="Cowboy Numbers">
+  <img id="menu-host" alt="" aria-hidden="true">
+  <form id="sign">
+    <fieldset id="level" class="chips"><legend>Numbers</legend>
+      <label><input type="radio" name="level" value="1" checked><span>1–20</span></label>
+      <label><input type="radio" name="level" value="2"><span>1–50</span></label>
+      <label><input type="radio" name="level" value="3"><span>1–100</span></label>
+    </fieldset>
+    <fieldset id="players" class="chips"><legend>Players</legend>
+      <label><input type="radio" name="players" value="1" checked><span>1 player</span></label>
+      <label><input type="radio" name="players" value="2"><span>2 teams</span></label>
+    </fieldset>
+    <button id="start" type="submit">Play</button>
+    <div class="small"><label><input id="moving" type="checkbox" checked><i></i>Moving targets</label><label><input id="low" type="checkbox"><i></i>Faster graphics</label></div>
+    <p id="best" hidden></p>
+  </form>
+</main>
+
+<div id="play" hidden>
+  <section id="board" aria-live="polite">
+    <img id="host" alt="">
+    <button id="again-say" type="button" aria-label="Listen again"><svg viewBox="0 0 48 48"><path class="fill" d="M8 19v10h7l10 8V11L15 19z"/><path d="M31 18q4 6 0 12M36 13q8 11 0 22"/></svg></button>
+    <div id="ask"><p id="text"></p><div id="big"></div></div>
+  </section>
+  <div id="score"><output id="points">0</output><b id="streak" hidden></b></div>
+  <div id="teams" hidden><div class="team red"><b>Red</b><output>0</output></div><div class="team blue"><b>Blue</b><output>0</output></div></div>
+  <ol id="stars" aria-label="Stars"></ol>
+  <p id="title" role="status" hidden></p>
+  <div id="floats" aria-hidden="true"></div>
+</div>
+
+<section id="result" hidden><div class="paper">
+  <h2 id="rank"></h2><img id="badge" alt="">
+  <p id="final"></p><p id="record" hidden>New best score!</p>
+  <div id="practise" hidden><h3>Practise these numbers</h3><ul id="numbers"></ul></div>
+  <div class="row"><button id="again" type="button" class="go">Play again</button><button id="to-menu" type="button" class="plain">Menu</button></div>
+</div></section>
+
+<nav id="tools">
+  <a id="home" href="../../index.php" aria-label="All games"><svg viewBox="0 0 48 48"><path d="M7 23 24 8l17 15M12 20v20h24V20"/></svg></a>
+  <button id="leave" type="button" aria-label="Back to the menu" hidden><svg viewBox="0 0 48 48"><path d="M29 11 16 24l13 13"/></svg></button>
+  <button id="sound" type="button" aria-label="Sound: all on"><svg viewBox="0 0 48 48"><path class="fill" d="M8 19v10h7l10 8V11L15 19z"/><path class="w1" d="M31 18q4 6 0 12"/><path class="w2" d="M36 13q8 11 0 22"/><path class="off" d="m31 19 10 10m0-10L31 29"/></svg></button>
+</nav>
+<section id="sorry" hidden><div class="paper"><h2>Something went wrong</h2><p>The browser could not start 3D graphics, or the files did not load. Check the connection, update the browser and try again.</p><div class="row"><button class="go" type="button" onclick="location.reload()">Try again</button></div></div></section>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

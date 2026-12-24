@@ -5,7 +5,9 @@ export interface BankWord {id:string;en:string;tr:string;type:string;group:strin
   /** Picture key, set by loadPictures (engine/pictures.ts). Read it with pictureOf(). */
   picture?:string}
 export interface BankSentence {id:string;en:string;tr:string;type:string;group:string;reply?:string;replyTr?:string;approved:boolean}
-export interface BankUnit {grade:number;unit:number;name:string;nameTr:string;topics:string[];grammar:string[];words:BankWord[];sentences:BankSentence[]}
+export interface BankUnit {grade:number;unit:number;name:string;nameTr:string;topics:string[];grammar:string[];words:BankWord[];sentences:BankSentence[];
+  /** Voice pack of a topic of the world pool (engine/world-bank.ts); units of the bank use g<grade>u<unit>. */
+  pack?:string}
 /** One entry of the unit list; counts are teacher-approved records only. */
 export interface UnitInfo {grade:number;unit:number;name:string;nameTr:string;words:number;sentences:number}
 export interface BankOptions {

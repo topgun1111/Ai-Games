@@ -1,6 +1,6 @@
 # Kelime ve cümle bankası
 
-Bütün oyunların ortak İngilizce kelime ve cümle kaynağı. Kayıtlar sınıf ve üniteye göre gruplanır. Yeni bir sohbet önce bu dosyayı okusun.
+Türkiye'deki sınıfların (sınıf ve ünite sayfaları) İngilizce kelime ve cümle kaynağı. Dünya sayfasındaki oyunlar bunu değil, ayrı havuzu kullanır: [WORLD_WORDS.md](WORLD_WORDS.md). Yeni bir sohbet önce bu dosyayı okusun.
 
 ## Dosyalar
 - `bank/seed/grade-N.json`: müfredattan hazırlanan başlangıç içeriği. Panel bunu değiştirmez.
@@ -47,8 +47,8 @@ if (picker.ready) pack = wordQuestions(await picker.load(), {limit: 10, filter: 
 - `picker.choice`: seçilen `{grade, unit}`.
 - `game.json` içinde `"picker": true` olan oyunun ana sayfadaki bağlantısı o üniteyi hazır açar.
 
-### Dünya sayfası (AG-036)
-Ana sayfa bütün dünyaya açıktır ve oyunları `?world=1` ile açar. O kipte `createUnitPicker` sınıf ve ünite yerine tek bir **Level** listesi gösterir: Level 1, onaylı kelimesi olan en küçük sınıftır. Her yüklemede o sınıfın rastgele en çok üç ünitesi karışık gelir (bütün sınıfın resim ve sesleri çok büyük olurdu). Kelimeler yine yalnız öğretmenin onayladıklarıdır. Türkçe metin `lang="tr"`, İngilizcesi `class="world"` ile işaretlenir; ortak kod `engine/world.ts`, test `tests/browser/world.spec.ts`.
+### Dünya sayfası
+Ana sayfa bütün dünyaya açıktır ve oyunları `?world=1` ile açar. O kipte `createUnitPicker` tek bir **Level** listesi gösterir ve kelimeleri bu bankadan değil [dünya kelime havuzundan](WORLD_WORDS.md) alır (AG-037). Türkçe metin `lang="tr"`, İngilizcesi `class="world"` ile işaretlenir; ortak kod `engine/world.ts`, test `tests/browser/world.spec.ts`.
 
 ### Kelime resimleri
 ```ts

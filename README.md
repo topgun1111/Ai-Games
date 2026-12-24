@@ -23,5 +23,6 @@ ChatGPT and Claude use the same GitHub repository as the persistent source of tr
 ## Running
 Run `npm ci`, `npm test`, `npm run build`, then `php -S 127.0.0.1:8000 -t dist` and open it in a browser. The front page is `index.php`. Shared code for the games is in `engine/`, see [docs/ENGINE.md](docs/ENGINE.md). Publishing: [docs/GAME_DEPLOYMENT.md](docs/GAME_DEPLOYMENT.md).
 
-## Word bank
-All games share one word and sentence bank, grouped by grade and unit, with a teacher dashboard at `bank/`. See [docs/WORD_BANK.md](docs/WORD_BANK.md).
+## Words
+- **Games for the whole world** share the word pool in `bank/world/`: topics and levels, each word with a picture and a recording. Every new game adds its words. See [docs/WORLD_WORDS.md](docs/WORLD_WORDS.md).
+- **Classes in Türkiye** use a separate bank grouped by grade and unit, with a teacher dashboard at `bank/`. See [docs/WORD_BANK.md](docs/WORD_BANK.md).

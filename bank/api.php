@@ -7,6 +7,7 @@ declare(strict_types=1);
  *   api.php?grade=2          -> sınıfın bütün üniteleri
  *   api.php?list=1           -> ünite seçimi için: üniteler ve kayıt sayıları (kelimeler gelmez)
  *   ...&drafts=1             -> onay bekleyenler de gelir (deneme için)
+ *   api.php?world=1          -> dünya kelime havuzunda gizlenen kayıtlar (havuzun kendisi: world/words.json)
  *
  * PANEL İÇİN: POST, JSON gövde {"action": "..."} ve "X-Word-Bank: 1" başlığı. Parola ister.
  */
@@ -34,6 +35,10 @@ function public_read(): never
         }
         return (int) $v;
     };
+    if (($_GET['world'] ?? '') === '1') {
+        header('Cache-Control: no-cache');
+        out(['schema' => 1, 'hidden' => bank_world_hidden(bank_changes())]);
+    }
     $grade = $number('grade', 12);
     $unit = $number('unit', 99);
     $drafts = ($_GET['drafts'] ?? '') === '1';
@@ -215,6 +220,22 @@ function admin(array $in): never
                 return ['ok' => true];
             }));
 
+        case 'world': // Dünya havuzu: gizlenenler
+            out(['hidden' => bank_world_hidden(bank_changes())]);
+
+        case 'world-set': // Havuzdaki kaydı oyunlardan gizler ya da geri açar.
+            $ids = ids($in);
+            $hidden = $in['hidden'] ?? null;
+            if (!is_bool($hidden) || array_diff($ids, bank_world_ids())) {
+                throw new BankError('Kayıt bulunamadı. Sayfayı yenileyin.', 404);
+            }
+            out(bank_edit(static function (array &$changes) use ($ids, $hidden, $now): array {
+                foreach ($ids as $id) {
+                    $changes['world'][$id] = ['hidden' => $hidden, 'at' => $now];
+                }
+                return ['ok' => true];
+            }));
+
         case 'unit':
             [$g, $u] = bank_place($in);
             $unit = ['grade' => $g, 'unit' => $u, 'name' => bank_text($in['name'] ?? '', 'Ünite adı', 80), 'nameTr' => bank_text($in['nameTr'] ?? '', 'Türkçe adı', 80, false)];
@@ -247,7 +268,7 @@ function admin(array $in): never
         case 'export':
             out(['format' => 'word-bank', 'date' => date('c'), 'changes' => (static function () {
                 $c = bank_changes();
-                return ['items' => (object) $c['items'], 'units' => (object) $c['units']];
+                return ['items' => (object) $c['items'], 'units' => (object) $c['units'], 'world' => (object) $c['world']];
             })()]);
 
         case 'import': // Başka cihazdan gelen dosya. Aynı kayıt iki yerde varsa son düzenlenen kalır.
@@ -274,6 +295,15 @@ function admin(array $in): never
                     need_unit($bank, $clean);
                     if (!isset($changes['items'][$id]) || $at($x) > $at($changes['items'][$id])) {
                         $changes['items'][$id] = $clean + ['at' => $at($x)];
+                        $count++;
+                    }
+                }
+                foreach (is_array($file['changes']['world'] ?? null) ? $file['changes']['world'] : [] as $id => $x) {
+                    if (!preg_match('/^[a-z0-9][a-z0-9-]{0,79}$/D', (string) $id) || !is_bool($x['hidden'] ?? null)) {
+                        throw new BankError('Yedekte tanınmayan bir kayıt var; hiçbir şey değiştirilmedi.');
+                    }
+                    if (!isset($changes['world'][$id]) || $at($x) > $at($changes['world'][$id])) {
+                        $changes['world'][$id] = ['hidden' => $x['hidden'], 'at' => $at($x)];
                         $count++;
                     }
                 }
