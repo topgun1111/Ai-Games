@@ -47,6 +47,7 @@ async function hide(x, on) {
     toast(on ? `“${x.en}” artık oyunlarda çıkmaz.` : `“${x.en}” yeniden oyunlarda.`, on ? () => hide(x, false) : undefined);
   } catch (e) { if (!e.gate) toast(e.message); }
 }
+const tagged = x => (x.tags ?? (x.words ?? []).flatMap(id => pool.words.find(w => w.id === id)?.tags ?? [])).includes($('tag').value);
 const name = id => pool.words.find(w => w.id === id)?.en ?? id;
 /** Kalıp: boşluklu cümle; dokununca ondan kurulan cümleler açılır. */
 function patternRow(p, all) {
@@ -66,10 +67,9 @@ function row(x) {
 }
 function render() {
   const tag = $('tag').value, q = fold($('search').value.trim()), game = $('game').value, only = $('filter').value === 'hidden';
-  const fits = x => (!game || x.games.includes(game)) && (!only || hidden.has(x.id)) && (!tag || (x.tags ?? []).includes(tag)), here = k => k === 'patterns' ? patterns() : pool[k].filter(x => fits(x) && (tag && !q || (q ? fold([x.en, x.reply ?? '', ...x.alt ?? []].join(' ')).includes(q) : x.topic === topic)));
+  const fits = x => (!game || x.games.includes(game)) && (!only || hidden.has(x.id)) && (!tag || tagged(x)), here = k => k === 'patterns' ? patterns() : pool[k].filter(x => fits(x) && (tag && !q || (q ? fold([x.en, x.reply ?? '', ...x.alt ?? []].join(' ')).includes(q) : x.topic === topic)));
   // Aramada ve gizlenenlerde kalıbın yalnız uyan cümleleri görünür.
-  const patterns = () => pool.patterns.filter(p => !tag && (!game || p.games.includes(game)) && (q || only || p.topic === topic)).map(p => { const own = !q && only && hidden.has(p.id); return { ...p, lines: own ? p.lines : p.lines.filter(l => (!only || hidden.has(l.id)) && (!q || fold(l.en + ' ' + (l.reply ?? '')).includes(q))), own }; }).filter(p => p.own || p.lines.length && (!only || !q || p.lines.length));
-  if (tag) kind = 'words';
+  const patterns = () => pool.patterns.filter(p => (!game || p.games.includes(game)) && (q || only || tag || p.topic === topic)).map(p => { const own = !q && !tag && only && hidden.has(p.id); return { ...p, lines: own ? p.lines : p.lines.filter(l => (!only || hidden.has(l.id)) && (!tag || tagged({ words: l.fill })) && (!q || fold(l.en + ' ' + (l.reply ?? '')).includes(q))), own }; }).filter(p => p.own || p.lines.length);
   $('topics').hidden = !!q || !!tag;
   $('topics').replaceChildren(...pool.topics.map(t => { const n = pool.words.filter(w => w.topic === t.id && fits(w)).length, b = el('button', { onclick: () => { topic = t.id; render(); } }, el('span', { textContent: t.name, lang: 'en' }), el('small', { textContent: String(n) })); if (t.id === topic) b.setAttribute('aria-current', 'true'); return b; }));
   $('title').textContent = q ? 'Arama sonuçları' : tag ? TAGS[tag] ?? tag : pool.topics.find(t => t.id === topic)?.name ?? ''; $('title').lang = q || tag ? 'tr' : 'en';

@@ -9,6 +9,41 @@ Bütün dünyaya açık oyunların (`?world=1`, ana sayfa) ortak kelime kaynağ�
 
 İkisi birbirini etkilemez: havuzda onay beklemek yoktur, Türkiye bankasındaki bir değişiklik buraya geçmez.
 **Yeni bir dünya oyunu kelimelerini resim ve sesleriyle bu havuza ekler; sonraki oyunlar havuzdakileri kullanır ve kendi kelimelerini ekler.**
+**Hiçbir dünya oyunu kendi klasöründe kelime ya da cümle tutmaz; havuzdan ister** (öğretmenin onayı, 25.12.2026). Oyun yalnız kendi sahnesinin bilgisini tutar.
+
+## Üç katman
+1. **Kelime**: tek kayıt, tek resim, tek ses. `topic` menüdeki yeridir ve değişmez; `tags` ne işe yaradığını söyler ve birden çok olabilir: `restaurant` konusu yiyecek, etiketleri `place` ve `town`. `form` (mass, plural, name), `plural` ve `opposite` da kelimededir.
+2. **Kalıp**: boşluklu cümle, örneğin `I'd like {one:1}, please.` Boşluğa hangi kelimelerin girebileceği kalıpta yazar; cümleler kurulurken üretilir ve hepsi bütün hâlinde kaydedilir (kelime kelime ses birleştirilmez).
+3. **Doğal cümle**: kalıba uymayanlar. İçindeki havuz kelimeleri (`words`) kendiliğinden bağlanır.
+
+## Oyunda cümle istemek
+```ts
+import {loadLines,askLines,askWords,nearLines} from '../../engine/world-bank';
+const pool = await loadLines();
+const orders = askLines(pool, {use: 'order', level: 1, count: 10});   // bu seviye ve altı, karışık
+const line = orders[0];                    // {en, reply, fill: ['pancake'], words, pack: 'p-food', ...}
+const wrong = nearLines(line, pool, 2);    // aynı kalıptan, en çok bir boşluğu farklı yanlış şıklar
+const places = askWords(pool, {tag: 'town', level: 2, count: 8});
+void sound.prepare([line.pack]); await sound.say(line.en); await sound.say(line.reply!, {voice: 'second'});
+```
+- `fill` boşluklara giren değerlerdir, sırasıyla. Oyun doğru cevabı buradan bilir: `p-route` için `['left','bank','next-to','zoo']`, saat için `['time:450']` (gece yarısından dakika).
+- `only: [...]`: yalnız sahnesinde olan nesnelerle kurulan cümleler. `words: [...]`: içinde bu kelimelerden biri geçenler (doğal cümleler de gelir).
+- `use`: order, like, where, place, direction, person, find, count, opposite, weather, day, can, now, story, travel, time.
+- Aradığınız birleşim yoksa (`take` cümle sayısını sınırlar) kalıbın `fill` ya da `take` değerini büyütün, kurun ve eksik sesleri kaydedin. Oyunun içinde cümle birleştirmeyin; sesi olmaz.
+
+## Kalıp eklemek
+Paket dosyasına (`packs/<oyun>.json`; ortak olanlar `packs/core.json`) `patterns` listesi yazılır:
+```json
+{"id": "put", "use": "place", "topic": "where", "level": 2, "type": "instruction",
+ "en": "Put {the:1} {en:2} {the:3}, please.",
+ "fill": [["lamp clock book", "on", "table desk shelf"], ["key scarf @toy -balloon", "in", "box bag"]], "take": 52}
+```
+- `fill`: her satır bir grup; satırda boşluk başına bir liste. Kelime kimlikleri, `@etiket`, `-çıkarılan`, `$side $he $she`, `$time 390-435/15`. Anlamsız cümle çıkmasın diye gruplar elle ayrılır ("on the wall" yalnız saat, resim, ayna).
+- Biçimler: `a` (a/an), `one` (an egg, some honey), `own` (a beard, long hair), `the`, `many` (cherries), `like` (cherries, pizza), `en` (olduğu gibi), `my` (wash my face), `ing-whose` (washing her face), `place` (to Japan, to the park). Büyük harfle başlarsa (`The`) cümle başıdır.
+- `reply` cevap (kadın sesi), `ask` bu cümlenin sorusu. Cümlenin seviyesi kalıbın ve kelimelerinin en yükseğidir.
+- Kurduktan sonra `bank/world/patterns.json` içindeki cümleleri **okuyun**; İngilizcesi doğru ama tuhaf olanları gruplardan ayıklayın.
+- Etiket ve dil bilgisi: `scripts/world/tags.json`. Yeni kelimeyi uygun etiketlere, sayılamıyorsa `mass`, hep çoğulsa `plural`, çoğulu düzensizse `plurals` listesine yazın. Yeni etiketin Türkçe adı `bank/world.js` içindeki `TAGS` tablosuna eklenir.
+- Kelime cümleye yanlış bağlanıyorsa ("close to", "how old") `scripts/world/patterns.py` içindeki `CAREFUL`.
 
 ## Yeni oyunun kelimelerini eklemek
 1. `scripts/world/packs/<oyun>.json` yazın:
@@ -39,13 +74,14 @@ const pictures = await loadPictures(units); void sound.prepare(units);
 ```
 - Seviye menüsü isteyen oyun: `createUnitPicker` dünya kipinde tek bir Level listesi gösterir ve o seviyeden rastgele en çok üç konu verir. Wheel, Match ve Snake böyle çalışır; oyun kodunda ayrı yol gerekmez.
 - Konu bir `BankUnit` olarak gelir. `tr` alanında İngilizcesi durur: anlam karşılaştıran kurallar çalışır, ekrana Türkçe çıkamaz.
-- Ses: `sound.say(word.en)`; paket adı `w-<konu>`.
+- Ses: `sound.say(word.en)`; paket adı `w-<konu>`, kalıplardan kurulanlar `p-<konu>`.
 
 ## Dosyalar
 - `scripts/world/packs/*.json`: elle yazılan kaynak. `starter.json`: Türkiye bankasındaki evrensel kelimelerden bir kez seçilen başlangıç paketi.
-- `scripts/world/build.py` → `bank/world/words.json`, `pictures.json`, `pictures/*.webp` (resim 384 px, sayfada en çok 24). Üretilmiş dosyadır; elle değiştirilmez.
+- `scripts/world/tags.json` ve `patterns.py`: etiketler ve kalıpların kurulması.
+- `scripts/world/build.py` → `bank/world/patterns.json`, `bank/world/words.json`, `pictures.json`, `pictures/*.webp` (resim 384 px, sayfada en çok 24). Üretilmiş dosyadır; elle değiştirilmez.
 - `engine/world-bank.ts`, testi `tests/world-bank.test.ts`.
-- `bank/world.php`, `world.js`: öğretmen sayfası (kelime bankası > Ayarlar > Dünya kelime havuzunu aç). Dinleme, resmi büyütme ve **Gizle**: gizlenen kayıt oyunlarda çıkmaz. Gizleme `data/word-bank/changes.json` içinde `world` alanında durur, yedekle taşınır.
+- `bank/world.php`, `world.js`: öğretmen sayfası (kelime bankası > Ayarlar > Dünya kelime havuzunu aç). Kelimeler, Cümleler, Kalıplar sekmeleri ve etiket süzgeci. Dinleme, resmi büyütme ve **Gizle**: gizlenen kayıt oyunlarda çıkmaz; gizlenen kelimenin kalıplardaki cümleleri de çıkmaz, gizlenen kalıbın bütün cümleleri gider. Gizleme `data/word-bank/changes.json` içinde `world` alanında durur, yedekle taşınır.
 - `bank/api.php?world=1`: gizlenenler. PHP yoksa havuz yine çalışır, yalnız gizleme uygulanmaz.
 
 ## Kaynak

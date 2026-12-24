@@ -229,6 +229,7 @@ test('World pool • the teacher listens, hides a word and brings it back',async
  await page.selectOption('#game','');await page.locator('#topics button',{hasText:'Food'}).click();await page.getByRole('button',{name:/^Kalıplar/}).click()
  const order=page.locator('.row[data-id="p-order"]');await expect(order.locator('.en')).toHaveText("I'd like ___, please.");await order.getByRole('button',{name:/cümle/}).click();await expect(page.locator('.row.made').first()).toContainText("I'd like");await shot(page,'world-3')
  await order.getByRole('button',{name:/^Gizle/}).click();await expect(page.locator('.row.off')).toHaveCount(1);expect(await hidden()).toEqual(['p-order']);await page.click('#toast-undo');await expect(page.locator('.row.off')).toHaveCount(0)
- await page.selectOption('#tag','town');await expect(page.locator('.row[data-id="restaurant"]')).toBeVisible();await expect(page.locator('.row[data-id="museum"]')).toContainText('Şehirde yer');await shot(page,'world-4')
+ await page.selectOption('#tag','town');await page.getByRole('button',{name:/^Kelimeler/}).click();await expect(page.locator('.row[data-id="restaurant"]')).toBeVisible();await expect(page.locator('.row[data-id="museum"]')).toContainText('Şehirde yer');await shot(page,'world-4')
+ await page.getByRole('button',{name:/^Cümleler/}).click();await expect(page.locator('#list')).toContainText('museum')
  expect(errors).toEqual([])
 })
