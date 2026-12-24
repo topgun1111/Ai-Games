@@ -86,4 +86,5 @@ jobs:
             echo "Main changed during build; leaving this draft unpublished."
             exit 0
           fi
-          gh release edit "$tag" --draft=false --latest=false
+          # The apps ask GitHub for the latest release; its list does not sort releases of one day by time.
+          gh release edit "$tag" --draft=false --latest
