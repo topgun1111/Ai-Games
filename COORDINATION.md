@@ -377,3 +377,5 @@ AG-033 • Review • 2026-12-24 UTC. [PR #31](https://github.com/topgun1111/Ai-
 - SPIN buttons left and right of the wheel; "1 player" mode with 3 hearts, 20 turns and a nameless best score on the device.
 - Not checked: real phone, smartboard.
 - Next: owner confirms, then merge PR #31 (publishes a release). Do not push to main while that build runs, or the release stays a draft.
+
+AG-033 • Done • 2026-12-24 UTC. Owner approved; PR #31 merged as 802199c7d9b9d1cf0d08f1e5fc25da4cba312212, run 51517571116 passed, release game-deploy-802199c7d9b9d1cf0d08f1e5fc25da4cba312212 published. Next: owner tries both spin buttons and "1 player" on a real phone and smartboard; hearts and turns are in SOLO (games/wheel/rules.ts).
