@@ -383,3 +383,9 @@ AG-033 • Done • 2026-12-24 UTC. Owner approved; PR #31 merged as 802199c7d9b
 ## AG-034 • Word bank: more words and sentences, with pictures and voices
 Claude • Claimed 2026-12-24T06:40:18Z • claude/AG-034-more-words • base cf55b21
 Owner asked to check the current curriculum again, add more words and sentences to the bank (grades 1-5), and make pictures and recordings for them. Scope: bank/seed/, bank/pictures/, bank/voices/, scripts/art/words/, scripts/voices/, games/wheel/alike.ts and rules.ts (similar and vague word lists only), their tests, docs/WORD_BANK.md. Existing record ids do not change; new records are appended and wait for the teacher's approval. No overlap with AG-025 (maze).
+
+AG-034 • Review • 2026-12-24 UTC. [PR #32](https://github.com/topgun1111/Ai-Games/pull/32) at da33858, CI 51542097483 passed (111 unit tests, packaging, all browser tests).
+- 775 word records and 343 sentences added (bank: 2275 and 994); 163 new Blender pictures, 812 new recordings. Older recordings of "close" (verb) and present-tense "read" fixed. Shared pictures regrouped: heaviest unit downloads 8 MB instead of 13 MB.
+- Curriculum: MEB pages for grades 2, 3 and 5 read automatically, the last part of long pages was not read. Grade 4 stays on the 2018 programme this year.
+- Not checked: real phone, smartboard, recordings by human ear, Turkish translations by the teacher.
+- Next: merge PR #32 (not merged yet; publishes a release). Do not push to main while that build runs. Then the teacher approves the new records in the bank.
