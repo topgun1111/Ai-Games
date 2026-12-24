@@ -399,3 +399,8 @@ Owner asked for this original game (telling the time and daily routines: o'clock
 AG-035 • Demo • 2026-12-24 UTC. Branch claude/AG-035-clock-town at fabd033; a private demo page was given to the owner. Read games/clock/NOTES.md first. 7 unit tests; full games played automatically at 390x844 and 1366x768 without errors.
 - Not checked: speed on a real phone or smartboard, voices by ear.
 - Next: owner's feedback on the demo and the game's name; then word bank link, preview picture, browser test, PR and publishing.
+
+AG-035 • Done • 2026-12-24 UTC. Owner saw the demo and asked for the full version; [PR #33](https://github.com/topgun1111/Ai-Games/pull/33) merged as f3c850860ab67b168d40743f4395f6be4a0b616c, run 51604887361 passed, release game-deploy-f3c850860ab67b168d40743f4395f6be4a0b616c published.
+- Full version: 16 activities, listen / find / read tasks, five levels, 1 player or 2 teams, verbs approved in the word bank, graphics setting, preview, 19 unit and 2 browser tests. Read games/clock/NOTES.md first.
+- Not checked: speed on a real phone or smartboard, voices by ear.
+- Next: owner tries it on the phone and the board.
