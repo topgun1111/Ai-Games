@@ -379,3 +379,7 @@ AG-033 • Review • 2026-12-24 UTC. [PR #31](https://github.com/topgun1111/Ai-
 - Next: owner confirms, then merge PR #31 (publishes a release). Do not push to main while that build runs, or the release stays a draft.
 
 AG-033 • Done • 2026-12-24 UTC. Owner approved; PR #31 merged as 802199c7d9b9d1cf0d08f1e5fc25da4cba312212, run 51517571116 passed, release game-deploy-802199c7d9b9d1cf0d08f1e5fc25da4cba312212 published. Next: owner tries both spin buttons and "1 player" on a real phone and smartboard; hearts and turns are in SOLO (games/wheel/rules.ts).
+
+## AG-034 • Word bank: more words and sentences, with pictures and voices
+Claude • Claimed 2026-12-24T06:40:18Z • claude/AG-034-more-words • base cf55b21
+Owner asked to check the current curriculum again, add more words and sentences to the bank (grades 1-5), and make pictures and recordings for them. Scope: bank/seed/, bank/pictures/, bank/voices/, scripts/art/words/, scripts/voices/, games/wheel/alike.ts and rules.ts (similar and vague word lists only), their tests, docs/WORD_BANK.md. Existing record ids do not change; new records are appended and wait for the teacher's approval. No overlap with AG-025 (maze).
