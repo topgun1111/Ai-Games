@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 import {loadPictures,pictureOf,type WordPictures} from '../../engine/pictures';
 import {createUnitPicker,type UnitPicker} from '../../engine/unit-picker';
+import {closedNote,storeKey,world} from '../../engine/world';
 import {listUnits,type BankUnit,type BankWord} from '../../engine/bank';
 import {Deck,Game,SLICES,SOLO,pickSlice,type Mode,type Quiz} from './rules';
 import {Wheel} from './wheel';
@@ -19,7 +20,7 @@ let game:Game,deck:Deck,quiz:Quiz|null=null,run=0,busy=true,answered=true,goOn=(
 const missed=new Map<string,{text:string;word?:BankWord}>();
 
 // ---- Ayarlar (yalnız bu cihazda; öğrenci bilgisi yok) ----
-const KEY='word-wheel',saved=(()=>{try{return JSON.parse(localStorage.getItem(KEY)??'{}') as Record<string,unknown>;}catch{return {};}})();
+const KEY=storeKey('word-wheel'),saved=(()=>{try{return JSON.parse(localStorage.getItem(KEY)??'{}') as Record<string,unknown>;}catch{return {};}})();
 const pick=(name:string)=>document.querySelector<HTMLInputElement>(`input[name=${name}]:checked`)!.value;
 /** Tek kişilik oyunun en iyi puanı: ünite ve soru türü başına, yalnız bu cihazda, adsız. */
 const best=(saved.best&&typeof saved.best==='object'?saved.best:{}) as Record<string,number>;
@@ -31,7 +32,7 @@ if(saved.sound===0||saved.sound===1)audio.set(saved.sound);
 function setQuality(q:'low'|'high',byDevice:boolean){
   quality=q;auto=byDevice;document.documentElement.dataset.quality=q;
   for(const i of document.querySelectorAll<HTMLInputElement>('input[name=quality]'))i.checked=i.value===(auto?'auto':q);
-  el('quality-now').textContent=auto?`Şu an: ${q==='low'?'Low':'High'}`:'';layout();
+  el('quality-now').textContent=auto?`${world?'Now':'Şu an'}: ${q==='low'?'Low':'High'}`:'';layout();
 }
 function show(screen:'menu'|'play'|'result'){
   document.body.dataset.screen=screen;for(const id of ['menu','play','result'])el(id).hidden=id!==screen;
@@ -56,6 +57,7 @@ async function openPicker(){
   picker=await createUnitPicker(el('units'),{need:{words:4},drafts,onchange:()=>{note('');who();}});who();
   el('sign').hidden=!picker.ready;el('closed').hidden=picker.ready;
   if(!picker.ready){
+    if(world){closedNote(el('closed'));return;}
     let reached=true;try{await listUnits();}catch{reached=false;}
     el('closed').querySelector('h2')!.textContent=reached?'Kelimeler henüz onaylanmadı':'Kelime bankası açılamadı';
     el('closed-text').textContent=reached?'Oyun yalnız öğretmenin onayladığı kelimeleri kullanır. Bankada bir üniteyi açıp “Onayla” düğmesine basın, sonra bu sayfayı yenileyin.':'Bu adreste PHP çalışmıyor ya da bağlantı yok. Başlangıç kelimeleriyle deneyebilirsiniz.';
@@ -135,7 +137,7 @@ async function flash(kind:string,small:string,big:string,rest:string,ms:number){
 // ---- Soru ----
 function ask(me:number){
   const q=quiz=deck.next();
-  if(!q){note('This unit does not have enough words for the game.');show('menu');return;}
+  if(!q){note(`This ${world?'level':'unit'} does not have enough words for the game.`);show('menu');return;}
   answered=false;audio.hush(true);
   const box=el('quiz');box.className=`${q.kind} ${q.options[0].picture?'pics':'texts'} ${COLOURS[game.turn]}`;
   el('worth').textContent=`${game.pending}`;el('ask').textContent=q.ask;

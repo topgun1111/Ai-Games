@@ -134,3 +134,5 @@ dialog{max-width:min(38rem,98vw);padding:0;margin:auto;background:none;color:var
   #quiz{padding-top:.4rem}#quiz .panel{width:min(76rem,calc(100vw - 8rem));border-width:1.4rem;border-image-width:1.4rem;gap:.4rem 1rem}#quiz header{min-height:3rem}#next{min-height:3rem}.pics .option{width:min(100%,34vh)}#result:not([hidden]){flex-direction:row;padding-top:3rem}#result .panel{width:min(34rem,52vw)}
 }
 @media (prefers-reduced-motion:reduce){*,::before{animation-duration:.01s!important;animation-iteration-count:1!important}}
+/* İki kapı: engine/world.ts */
+html[data-world] [lang=tr],html:not([data-world]) .world{display:none!important}

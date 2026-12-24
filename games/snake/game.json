@@ -1,6 +1,7 @@
 {
   "title": "Word Snake",
   "description": "Yılanını ormanda gezdir, İngilizce kelimeyi dinle ve doğru meyveyi ye. Türkçesi, resmi, İngilizcesi ya da yalnız sesiyle; 60 saniyede en yüksek puan.",
+  "world": {"description": "Steer your snake through the jungle. Listen to the word, find the right fruit and eat it. How many points can you get in 60 seconds?"},
   "picker": true,
   "units": [
     {"grade": 1, "unit": 1},

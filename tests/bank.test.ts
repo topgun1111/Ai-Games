@@ -6,7 +6,8 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {Session} from '../engine/content';
 import {distractors,listUnits,loadBank,sentenceWords,wordQuestions,type BankUnit,type BankWord,type UnitInfo} from '../engine/bank';
-import {firstChoice,isReady} from '../engine/unit-picker';
+import {firstChoice,levelsOf,isReady} from '../engine/unit-picker';
+import {homeUrl,isWorld} from '../engine/world';
 // @ts-expect-error düz JavaScript denetleyici
 import {checkSeed} from '../scripts/check-bank.mjs';
 
@@ -191,6 +192,13 @@ describe('game helpers',()=>{
     expect(firstChoice(units,'?grade=2&unit=1')).toBe(units[2]);expect(firstChoice(units,'?grade=x')).toBe(units[2]);
     expect(firstChoice(units,'',{sentences:5})).toBe(units[3]);expect(firstChoice([units[0]])).toBeUndefined();
     expect(isReady(units[1])).toBe(false);
+  });
+  it('has levels instead of grades and units for the public front page',()=>{
+    const at=(grade:number,n:number,words:number):UnitInfo=>({grade,unit:n,name:'',nameTr:'',words,sentences:0});
+    expect(levelsOf([at(5,1,9),at(2,1,3),at(2,2,9),at(3,1,0)])).toEqual([2,5]);
+    expect(isWorld('?world=1')).toBe(true);expect(isWorld('?grade=2&unit=1')).toBe(false);
+    expect(homeUrl('?world=1')).toBe('../../index.php');expect(homeUrl('')).toBe('../../index.php?siniflar=1');
+    expect(homeUrl('?grade=2&unit=1')).toBe('../../index.php?sinif=2&unite=1');expect(homeUrl('?grade=<b>&unit=1')).toBe('../../index.php?siniflar=1');
   });
   it('uses the shipped files only as drafts when PHP is missing',async()=>{
     const get=(async(u:string)=>u.includes('api.php')?new Response('<?php'):new Response(readFileSync('bank/seed/grade-2.json')))as unknown as typeof fetch;

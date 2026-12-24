@@ -10,7 +10,7 @@
   <form id="sign" class="paper">
     <div id="units" class="units"></div>
     <fieldset id="mode" class="chips four"><legend>Words on the fruit</legend>
-      <label><input type="radio" name="mode" value="tr" checked><span>Türkçe</span></label>
+      <label lang="tr"><input type="radio" name="mode" value="tr" checked><span>Türkçe</span></label>
       <label><input type="radio" name="mode" value="pic"><span>Pictures</span></label>
       <label><input type="radio" name="mode" value="en"><span>English</span></label>
       <label><input type="radio" name="mode" value="listen"><span>Listening</span></label>
@@ -90,5 +90,5 @@
   <button class="go" type="button" data-close>OK</button></div></dialog>
 
 <dialog id="pause-box"><div class="paper"><h2>Paused</h2><div class="row"><button id="resume" class="go" type="button">Continue</button><button id="restart" class="plain" type="button">Start again</button><button id="quit" class="plain" type="button">Menu</button></div></div></dialog>
-<section id="sorry" class="screen" hidden><div class="paper"><h2>Oyun açılamadı</h2><p id="sorry-text"></p><div class="row"><button class="go" type="button" onclick="location.reload()">Yeniden dene</button><a class="plain" href="../../">Oyunlar</a></div></div></section>
+<section id="sorry" class="screen" hidden><div class="paper"><h2 lang="tr">Oyun açılamadı</h2><h2 class="world">The game did not open</h2><p id="sorry-text"></p><div class="row"><button class="go" type="button" onclick="location.reload()"><span lang="tr">Yeniden dene</span><span class="world">Try again</span></button><a class="plain" href="../../"><span lang="tr">Oyunlar</span><span class="world">All games</span></a></div></div></section>
 <script type="module" src="./main.ts"></script></body></html>

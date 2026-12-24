@@ -1,6 +1,7 @@
 {
   "title": "Clock Town",
   "description": "Kocaman saati çevir, oyuncak kasabanın bir gününü yaşat! Cümleyi dinleyip saati kur, işi kasabada bul ya da saati oku: o'clock, half past, quarter past / to, past / to. Tek kişi ya da iki takım.",
+  "world": {"description": "Turn the hands of a giant clock and bring a toy town to life. Learn o'clock, half past, quarter past and quarter to. One player or two teams."},
   "picker": true,
   "units": [
     {"grade": 3, "unit": 4},

@@ -5,6 +5,7 @@ import type {Texture} from '@babylonjs/core/Materials/Textures/texture';
 import {listUnits,type BankUnit} from '../../engine/bank';
 import {loadPictures,pictureOf,type WordPictures} from '../../engine/pictures';
 import {createUnitPicker,type UnitPicker} from '../../engine/unit-picker';
+import {closedNote,homeUrl,storeKey,world} from '../../engine/world';
 import {artUrl,Loader,type Models} from './assets';
 import {SnakeAudio,type Level} from './audio';
 import {Fx} from './fx';
@@ -22,7 +23,8 @@ let picker:UnitPicker,drafts=query.get('drafts')==='1',units:BankUnit[]=[],unitK
 let game:Game|null=null,mode:Mode='tr',screen:'load'|'menu'|'play'|'result'='load',paused=false,run=0;
 
 // ---- Ayarlar (yalnız bu cihazda; öğrenci bilgisi yok) ----
-const KEY='word-snake';
+const KEY=storeKey('word-snake');
+for(const a of document.querySelectorAll<HTMLAnchorElement>('a[href="../../"]'))a.href=homeUrl(location.search);
 const saved=(()=>{try{return JSON.parse(localStorage.getItem(KEY)??'{}') as Record<string,unknown>;}catch{return {};}})();
 const best=(saved.best??{}) as Record<string,number>;
 const pick=(name:string)=>document.querySelector<HTMLInputElement>(`input[name=${name}]:checked`)?.value??'';
@@ -40,6 +42,7 @@ async function boot(){
     l.querySelector('input')!.setAttribute('aria-label',k);(l.querySelector('span') as HTMLElement).style.backgroundImage=`url("${artUrl(k+'_body.webp')}")`;el('skins').append(l);
   }
   for(const name of ['mode','time','skin','theme','steer','guide']){const i=[...document.querySelectorAll<HTMLInputElement>(`input[name=${name}]`)].find(x=>x.value===saved[name]);if(i)i.checked=true;}
+  if(world&&pick('mode')==='tr')document.querySelector<HTMLInputElement>('input[name=mode][value=pic]')!.checked=true;
   for(const name of ['skin','theme'])if(query.get(name)){const i=[...document.querySelectorAll<HTMLInputElement>(`input[name=${name}]`)].find(x=>x.value===query.get(name));if(i)i.checked=true;}
   if(saved.sound===0||saved.sound===1)audio.set(saved.sound);soundIcon();
   stage=new Stage(el<HTMLCanvasElement>('view'));stage.quality=quality;
@@ -95,6 +98,7 @@ async function openPicker(){
   picker=await createUnitPicker(el('units'),{need:NEED,drafts,onchange:()=>{note('');tap();}});
   el('sign').hidden=!picker.ready;el('closed').hidden=picker.ready;
   if(!picker.ready){
+    if(world){closedNote(el('closed'));return;}
     let reached=true;try{await listUnits();}catch{reached=false;}
     el('closed').querySelector('h2')!.textContent=reached?'Kelimeler henüz onaylanmadı':'Kelime bankası açılamadı';
     el('closed-text').textContent=reached?'Oyun yalnız öğretmenin onayladığı kelimeleri kullanır. Bankada bir üniteyi açıp “Onayla” düğmesine basın, sonra bu sayfayı yenileyin.':'Bu adreste PHP çalışmıyor ya da bağlantı yok. Başlangıç kelimeleriyle deneyebilirsiniz.';
@@ -130,8 +134,8 @@ async function start(){
       units=loaded;pictures=await loadPictures(units);unitKey=key;void audio.voice.prepare(units);
     }
     mode=pick('mode') as Mode;
-    const deck=new Deck(units.flatMap(u=>u.words),mode);
-    if(!deck.playable){note('This unit does not have enough words for the game.');show('menu');return;}
+    const deck=new Deck(units.flatMap(u=>u.words).filter(w=>!world||!!pictureOf(w)),mode);
+    if(!deck.playable){note(`This ${world?'level':'unit'} does not have enough words for the game.`);show('menu');return;}
     if(me===run)await round(deck,me);
   }catch(e){console.error(e);note('The word bank did not answer. Check the connection and try again.');show('menu');}
   finally{button.disabled=false;}
@@ -155,7 +159,7 @@ async function round(deck:Deck,me:number){
 }
 function say(){if(game&&mode!=='en')void audio.voice.say(game.target.en);}
 function ask(){
-  const w=game!.target,t=el('target'),text=mode==='listen'?'Listen!':mode==='en'?w.tr:w.en,key=pictureOf(w);
+  const w=game!.target,t=el('target'),text=mode==='listen'?'Listen!':mode==='en'?(world?'Find the word':w.tr):w.en,key=pictureOf(w);
   el('target-text').textContent=text;t.setAttribute('aria-label',mode==='en'?text:text+', listen again');
   const showPic=(mode==='tr'||mode==='en')&&!!key&&!!pictures;el('target-pic').hidden=!showPic;if(showPic)pictures!.show(el('target-pic'),key!);
   (t.querySelector('svg') as unknown as HTMLElement).style.display=mode==='en'?'none':'';
@@ -188,11 +192,11 @@ function handle(e:Event){
     audio.play('crunch');audio.play('right',.9,1+.06*Math.min(5,e.combo-1));if(mode==='en')void audio.voice.say(f.word.en);
     fx.splash(f.x,1.6,f.z,c,34,1.25);fx.sparks(f.x,2,f.z,new Color3(1,.85,.3),18,1.4);fx.hoop(f.x,f.z,new Color3(1,.9,.5),5.5,.7);
     setTimeout(()=>snake.swallow(1.05),240);
-    float('+'+e.points,new V(f.x,3.5,f.z),'big');toast(`${f.word.en} = ${f.word.tr}`);
+    float('+'+e.points,new V(f.x,3.5,f.z),'big');toast(world?f.word.en:`${f.word.en} = ${f.word.tr}`);
   }else if(e.kind==='wrong'){
     const f=e.fruit;audio.play('wrong');shake=1;fx.splash(f.x,1.6,f.z,JUICE[f.kind],12,.8);
     float('−'+e.points,new V(f.x,3.5,f.z),'bad');
-    toast(mode==='listen'?`That was ${f.word.en} (${f.word.tr}). Listen again!`:`${f.word.tr} = ${f.word.en}. Find: ${mode==='en'?e.target.tr:e.target.en}`,true,2800);
+    toast(world?`That was ${f.word.en}. ${mode==='listen'?'Listen again!':mode==='en'?'Look at the picture!':'Find: '+e.target.en}`:mode==='listen'?`That was ${f.word.en} (${f.word.tr}). Listen again!`:`${f.word.tr} = ${f.word.en}. Find: ${mode==='en'?e.target.tr:e.target.en}`,true,2800);
     const me=run;setTimeout(()=>{if(me===run&&!g.over)say();},700);
   }else if(e.kind==='berry'||e.kind==='worm'){
     const worm=e.kind==='worm',c=worm?WORM_COLORS[e.color].toGammaSpace():BERRY_COLORS[e.color],now=performance.now();
@@ -215,7 +219,7 @@ async function finish(){
   el('final').textContent=String(g.score);el('record').hidden=!record;el('r-right').textContent=String(g.correct);el('r-combo').textContent=String(g.best);el('r-best').textContent=String(Math.max(old,g.score));
   const list=(title:string,words:BankUnit['words'],cls:string)=>{
     if(!words.length)return;const h=document.createElement('h3'),ul=document.createElement('ul');h.textContent=title;ul.className=cls;
-    for(const w of words){const li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('span');b.type='button';b.append(document.createElement('b'),s);b.firstChild!.textContent=w.en;s.textContent=w.tr;b.onclick=()=>{audio.unlock();void audio.voice.say(w.en);};li.append(b);ul.append(li);}
+    for(const w of words){const li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('span');b.type='button';b.append(document.createElement('b'),s);b.firstChild!.textContent=w.en;s.textContent=world?'':w.tr;b.onclick=()=>{audio.unlock();void audio.voice.say(w.en);};li.append(b);ul.append(li);}
     el('words').append(h,ul);
   };
   el('words').replaceChildren();list('Practise these again',[...g.deck.missed.values()],'miss');list('You know these',[...g.deck.right.values()],'ok');
@@ -374,5 +378,5 @@ function blobs(g:Game){
   for(const b of g.berries)fx.mark(b.x+.06,.03,b.z+.05,b.size*1.35*b.grow,c,'shade');
   for(const w of g.worms)for(const j of [0,12,24])fx.mark(w.trail[j].x,.03,w.trail[j].z,w.size*1.6*w.grow,c,'shade');
 }
-function sorry(e:unknown){console.error(e);el('load').hidden=true;el('sorry').hidden=false;el('sorry-text').textContent='Tarayıcı 3B çizimi (WebGL) açamadı ya da dosyalar inmedi. Bağlantıyı denetleyin, tarayıcıyı güncelleyin ve “donanım hızlandırma” ayarının açık olduğuna bakın. ('+String((e as Error)?.message??e).slice(0,160)+')';}
+function sorry(e:unknown){console.error(e);el('load').hidden=true;el('sorry').hidden=false;el('sorry-text').textContent=(world?'The browser could not start 3D graphics (WebGL), or the files did not load. Check the connection and update the browser. (':'Tarayıcı 3B çizimi (WebGL) açamadı ya da dosyalar inmedi. Bağlantıyı denetleyin, tarayıcıyı güncelleyin ve “donanım hızlandırma” ayarının açık olduğuna bakın. (')+String((e as Error)?.message??e).slice(0,160)+')';}
 void boot().catch(sorry);

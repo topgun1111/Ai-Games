@@ -123,3 +123,9 @@ describe('match: layout and files',()=>{
     expect(all).toHaveLength(units.length);expect(all.find(u=>u.grade===2&&u.unit===2)!.words).toBe(units.find(u=>u.grade===2&&u.unit===2)!.words.length);
   });
 });
+describe('world page',()=>{
+  it('never deals a Turkish card',()=>{
+    const words=units.flatMap(u=>u.words).slice(0,24);
+    for(const mode of ['tr','pic','sound','mix'] as const)expect(deal(words,mode,seeded(4),true).some(c=>c.face==='tr'),mode).toBe(false);
+  });
+});

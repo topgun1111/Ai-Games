@@ -12,7 +12,9 @@ No change to live domain routing. Physical device testing and activation of the 
 The clients always open the release's `index.html`. When a root `index.php` exists, the build therefore writes an `index.html` that redirects to `index.php`.
 
 ## Front page: grades, units, games
-`index.php` shows the grades, `index.php?sinif=2` that grade's units, and `index.php?sinif=2&unite=1` the unit's games with preview pictures. Grades and unit names come from the word bank (`bank/`), so a name changed in the dashboard changes here too. A game appears under a unit when its `games/<name>/game.json` lists it:
+`index.php` is the public page for players anywhere (AG-036): English, no grades, units or themes. It lists the games that have `"world": {"description": "..."}` in `game.json` and opens them with `?world=1`; see `engine/world.ts` for what a game must do then (no Turkish, a level instead of a unit). If the preview shows Turkish words, add `games/<name>/preview-world.webp`. A game without `world` appears only under its units.
+
+The grade and unit pages for classes in Türkiye are behind the "Türkiye" button: `index.php?siniflar=1` shows the grades, `index.php?sinif=2` that grade's units, and `index.php?sinif=2&unite=1` the unit's games with preview pictures. Grades and unit names come from the word bank (`bank/`), so a name changed in the dashboard changes here too. A game appears under a unit when its `games/<name>/game.json` lists it:
 
     { "title": "...", "description": "...", "picker": true, "units": [ { "grade": 2, "unit": 1 } ] }
 

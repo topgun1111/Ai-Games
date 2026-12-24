@@ -2,9 +2,10 @@
 declare(strict_types=1);
 
 /**
- * Ana sayfa: sınıf -> ünite -> oyunlar.
+ * Ana sayfa. Site bütün dünyaya açıktır; sınıf ve üniteler ayrı bir düğmenin arkasındadır.
  *
- * index.php                   -> sınıflar (kaplı defterler)
+ * index.php                   -> herkes için oyunlar, İngilizce; sınıf, ünite ve Türkçe yok
+ * index.php?siniflar=1        -> Türkiye: sınıflar (kaplı defterler)
  * index.php?sinif=2           -> 2. sınıfın üniteleri
  * index.php?sinif=2&unite=1   -> o ünitenin oyunları, önizleme resimleriyle
  *
@@ -12,8 +13,11 @@ declare(strict_types=1);
  * games/<oyun-adi>/          : her oyunun kendi klasörü (index.html veya index.php)
  * games/<oyun-adi>/game.json : başlık, açıklama ve oyunun ait olduğu üniteler. Örnek:
  *   { "title": "Oyun adı", "units": [ { "grade": 2, "unit": 1 }, { "grade": 3, "unit": 4 } ] }
+ *   "world": { "description": "..." } -> oyun ana sayfada da görünür (games/<oyun-adi>/?world=1). O kipte
+ *   Türkçe göstermemeli, ünite sormamalıdır; bkz. engine/world.ts. Olmayan oyun yalnız ünitelerde görünür.
  *   "picker": true -> oyunda ünite seçilebilir; ünite sayfasındaki bağlantı o üniteyi hazır açar.
  * games/<oyun-adi>/preview.webp (ya da .png, .jpg) : 1280x720 önizleme. Yoksa ünitenin resmi görünür.
+ * games/<oyun-adi>/preview-world.webp : asıl önizlemede Türkçe görünüyorsa ana sayfa için İngilizcesi.
  * home/units/g2u1.webp       : ünite resmi (scripts/art/unit_pictures.py). Yoksa yalnız numara görünür.
  *
  * Veritabanı, oturum, çerez veya izleme kullanmaz. Hiçbir şey yazmaz.
@@ -65,8 +69,11 @@ function picture(string $path): string
     return is_file($file) && !is_link($file) ? $path . '?v=' . filemtime($file) : '';
 }
 
-function preview(string $name): string
+function preview(string $name, bool $world = false): string
 {
+    if ($world && ($src = picture("games/$name/preview-world.webp"))) {
+        return $src;
+    }
     foreach (['webp', 'png', 'jpg'] as $ext) {
         if ($src = picture("games/$name/preview.$ext")) {
             return $src;
@@ -94,6 +101,7 @@ function read_meta(string $dir): array
         'text'   => plain($data['description'] ?? '', 240),
         'picker' => ($data['picker'] ?? false) === true,
         'demo'   => ($data['status'] ?? '') === 'demo',
+        'world'  => is_array($data['world'] ?? null) ? plain($data['world']['description'] ?? '', 240) : null,
         'order'  => is_int($data['order'] ?? null) ? $data['order'] : 1000,
         'places' => array_values($places),
     ];
@@ -120,13 +128,13 @@ function find_games(): array
     return $games;
 }
 
-function show_games(array $games, ?int $grade = null, ?int $unit = null): void
+function show_games(array $games, ?int $grade = null, ?int $unit = null, bool $world = false): void
 {
     echo "<ul class=\"games\">\n";
     foreach ($games as $g) {
-        $src = preview($g['name']);
+        $src = preview($g['name'], $world);
         $sticker = $src === '' && $grade ? picture("home/units/g{$grade}u$unit.webp") : '';
-        echo '<li><a href="games/', e(rawurlencode($g['name'])), '/', $g['picker'] && $grade ? "?grade=$grade&amp;unit=$unit" : '', '">';
+        echo '<li><a href="games/', e(rawurlencode($g['name'])), '/', $world ? '?world=1' : ($g['picker'] && $grade ? "?grade=$grade&amp;unit=$unit" : ''), '">';
         echo '<span class="shot">';
         if ($src !== '') {
             echo '<img src="', e($src), '" alt="" width="1280" height="720">';
@@ -135,11 +143,12 @@ function show_games(array $games, ?int $grade = null, ?int $unit = null): void
         }
         echo '</span><span class="about"><strong>', e($g['title']), '</strong>';
         if ($g['demo']) {
-            echo '<em>Deneme</em>';
+            echo '<em>', $world ? 'Demo' : 'Deneme', '</em>';
         }
-        echo '</span><span class="play">Oyna</span>';
-        if ($g['text'] !== '') {
-            echo '<span class="text">', e($g['text']), '</span>';
+        echo '</span><span class="play">', $world ? 'Play' : 'Oyna', '</span>';
+        $text = $world ? (string) $g['world'] : $g['text'];
+        if ($text !== '') {
+            echo '<span class="text">', e($text), '</span>';
         }
         echo "</a></li>\n";
     }
@@ -156,7 +165,11 @@ function chosen(string $key, array $list): ?int
 $grades = load_units();
 $tree = [];    // [sınıf][ünite] => oyunlar
 $loose = [];   // üniteye bağlanmamış oyunlar
+$open = [];    // ana sayfadaki oyunlar: herkes için
 foreach (find_games() as $game) {
+    if ($game['world'] !== null) {
+        $open[] = $game;
+    }
     foreach ($game['places'] as [$g, $u]) {
         $tree[$g][$u][] = $game;
         $grades[$g][$u] ??= ['', ''];   // bankada olmayan ünitenin oyunu da kaybolmaz
@@ -176,9 +189,10 @@ $unit = $grade === null ? null : chosen('unite', $grades[$grade]);
 if ((isset($_GET['sinif']) && $grade === null) || (isset($_GET['unite']) && $unit === null)) {
     http_response_code(404);
 }
+$world = !array_intersect_key($_GET, ['siniflar' => 1, 'sinif' => 1, 'unite' => 1]);
 [$name, $nameTr] = $unit === null ? ['', ''] : $grades[$grade][$unit];
-$title = $grade === null ? 'İngilizce Oyunları'
-    : $grade . '. Sınıf' . ($unit === null ? '' : ", Ünite $unit" . ($name === '' ? '' : ": $name"));
+$title = $world ? 'English Games' : ($grade === null ? 'İngilizce Oyunları'
+    : $grade . '. Sınıf' . ($unit === null ? '' : ", Ünite $unit" . ($name === '' ? '' : ": $name")));
 $cover = static fn(int $g): int => ($g - 1) % 5 + 1;   // defter kabının rengi
 
 header('Content-Type: text/html; charset=UTF-8');
@@ -188,12 +202,15 @@ header('Referrer-Policy: no-referrer');
 header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'");
 ?>
 <!doctype html>
-<html lang="tr">
+<html lang="<?= $world ? 'en' : 'tr' ?>">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="only light">
 <title><?= e($title) ?></title>
+<?php if ($world): ?>
+<meta name="description" content="Free games for learning English: words, listening, sentences and telling the time. Play in the browser, alone or in teams. No sign-up.">
+<?php endif; ?>
 <style>
 @font-face{font-family:Grandstander;src:url(home/fonts/grandstander-latin-ext-800-normal.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20C0}
 @font-face{font-family:Grandstander;src:url(home/fonts/grandstander-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
@@ -252,6 +269,15 @@ img{display:block}
   .stickers img:nth-child(3){left:20%;top:58%}
 }
 
+/* Herkes için oyunlar */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.door{display:inline-flex;align-items:center;min-height:48px;padding:6px 18px;border-radius:6px;background:#fff;font-weight:700}
+.door:hover{text-decoration:underline;text-underline-offset:3px}
+.top h1{flex:0 1 auto}
+@media(max-width:759px){.door span{display:none}}
+.home .back{margin-bottom:10px;--deep:var(--ink)}
+.home .top+p{margin:4px 0 0}
+
 /* Defterin içi */
 .band{background:var(--kap);color:#fff}
 .band .wrap{padding-top:14px;padding-bottom:20px}
@@ -309,9 +335,22 @@ footer a{display:inline-block;margin-top:14px;padding:14px 0;color:var(--soft);t
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<?php if ($grade === null): ?>
+<?php if ($world): ?>
 <body>
 <main class="wrap home">
+<div class="top"><h1><?= e($title) ?></h1><a class="door" href="?siniflar=1" lang="tr">Türkiye<span>: Sınıflar ve üniteler</span></a></div>
+<p>Pick a game and play. Free, no sign-up.</p>
+<?php
+    if ($open) {
+        show_games($open, null, null, true);
+    } else {
+        echo "<p class=\"empty\">Games are coming soon.</p>\n";
+    }
+?>
+<?php elseif ($grade === null): ?>
+<body>
+<main class="wrap home">
+<a class="back" href="index.php" lang="en">All games</a>
 <h1><?= e($title) ?></h1>
 <p>Sınıfını seç.</p>
 <nav class="covers" aria-label="Sınıflar">
@@ -339,7 +378,7 @@ footer a{display:inline-block;margin-top:14px;padding:14px 0;color:var(--soft);t
 <?php elseif ($unit === null): ?>
 <body class="c<?= $cover($grade) ?>">
 <header class="band" style="view-transition-name:kap<?= $grade ?>"><div class="wrap">
-<a class="back" href="index.php">Sınıflar</a>
+<a class="back" href="?siniflar=1">Sınıflar</a>
 <h1><?= $grade ?>. Sınıf</h1>
 <p>Üniteni seç.</p>
 </div></header>
@@ -376,7 +415,7 @@ footer a{display:inline-block;margin-top:14px;padding:14px 0;color:var(--soft);t
 ?>
 </div>
 <?php endif; ?>
-<?php if ($grade === null && is_file(__DIR__ . '/bank/index.php')): ?>
+<?php if (!$world && $grade === null && is_file(__DIR__ . '/bank/index.php')): ?>
 <footer><a href="bank/">Öğretmen: kelime bankası</a></footer>
 <?php endif; ?>
 </main>

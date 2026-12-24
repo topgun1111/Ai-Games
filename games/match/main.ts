@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 import {loadPictures,pictureOf,type WordPictures} from '../../engine/pictures';
 import {createUnitPicker,type UnitPicker} from '../../engine/unit-picker';
+import {closedNote,storeKey,world} from '../../engine/world';
 import {listUnits,shuffled,type BankUnit} from '../../engine/bank';
 import {Match,OctoBrain,Chest,chooseWords,deal,chestSentences,type Card,type Flip,type Mode,type Players} from './rules';
 import {Clam,calm,el,frame,layout,make,preload,smooth,tween,wait} from './view';
@@ -16,11 +17,12 @@ const usedWords=new Set<string>(),usedLocks=new Set<string>();
 const TEAMS={solo:['You'],teams:['Red team','Blue team'],octo:['You','Octo']};
 
 // ---- Ayarlar (yalnız bu cihazda; öğrenci bilgisi yok) ----
-const KEY='word-match';
+const KEY=storeKey('word-match');
 const saved=(()=>{try{return JSON.parse(localStorage.getItem(KEY)??'{}') as Record<string,unknown>;}catch{return {};}})();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({players:pick('players'),mode:pick('mode'),size:pick('size'),tricks:el<HTMLInputElement>('tricks').checked,sound:audio.level,quality:stage.auto?'auto':stage.quality,found:stage.quality}));}catch{/* saklanamazsa oyun yine çalışır */}};
 const pick=(name:string)=>document.querySelector<HTMLInputElement>(`input[name=${name}]:checked`)!.value;
 for(const name of ['players','mode','size']){const i=[...document.querySelectorAll<HTMLInputElement>(`input[name=${name}]`)].find(x=>x.value===saved[name]);if(i)i.checked=true;}
+if(world&&pick('mode')==='tr')document.querySelector<HTMLInputElement>('input[name=mode][value=pic]')!.checked=true;
 if(saved.tricks===false)el<HTMLInputElement>('tricks').checked=false;
 if(saved.sound===0||saved.sound===1)audio.set(saved.sound);
 
@@ -29,7 +31,7 @@ const LEVELS=['low','medium','high'];
 function applyQuality(){
   document.documentElement.dataset.quality=stage.quality;
   for(const i of document.querySelectorAll<HTMLInputElement>('input[name=quality]'))i.checked=i.value===(stage.auto?'auto':stage.quality);
-  el('quality-now').textContent=stage.auto?`Şu an: ${{low:'Low',medium:'Medium',high:'High'}[stage.quality]}`:'';
+  el('quality-now').textContent=stage.auto?`${world?'Now':'Şu an'}: ${{low:'Low',medium:'Medium',high:'High'}[stage.quality]}`:'';
   relayout();save();
 }
 /** Otomatikte cihazın geçen sefer bulunan basamağından başlanır; yeniden "Auto" seçmek ölçümü baştan yapar. */
@@ -48,6 +50,7 @@ async function openPicker(){
   picker=await createUnitPicker(el('units'),{need:NEED,drafts,onchange:()=>note('')});
   el('sign').hidden=!picker.ready;el('closed').hidden=picker.ready;
   if(!picker.ready){
+    if(world){closedNote(el('closed'));return;}
     let reached=true;try{await listUnits();}catch{reached=false;}
     el('closed').querySelector('h2')!.textContent=reached?'Kelimeler henüz onaylanmadı':'Kelime bankası açılamadı';
     el('closed-text').textContent=reached?'Oyun yalnız öğretmenin onayladığı kelimeleri kullanır. Bankada bir üniteyi açıp “Onayla” düğmesine basın, sonra bu sayfayı yenileyin.':'Bu adreste PHP çalışmıyor ya da bağlantı yok. Başlangıç kelimeleriyle deneyebilirsiniz.';
@@ -87,12 +90,12 @@ async function start(){
 async function round(me:number){
   const mode=pick('mode') as Mode,players=pick('players') as Players,want=Number(pick('size'))/2;
   if(mode==='sound'&&audio.level===0){audio.set(1);soundIcon();}
-  const pool=units.flatMap(u=>u.words);
+  const pool=units.flatMap(u=>u.words).filter(w=>!world||mode==='sound'||!!pictureOf(w));
   if(pool.length&&pool.every(w=>usedWords.has(w.id)))usedWords.clear();
   const words=chooseWords(pool,want,mode,usedWords);
-  if(words.length<2){note('This unit does not have enough words for the game.');show('menu');return;}
+  if(words.length<2){note(`This ${world?'level':'unit'} does not have enough words for the game.`);show('menu');return;}
   words.forEach(w=>usedWords.add(w.id));
-  match=new Match(deal(words,mode),players,el<HTMLInputElement>('tricks').checked);octo=new OctoBrain();
+  match=new Match(deal(words,mode,Math.random,world),players,el<HTMLInputElement>('tricks').checked);octo=new OctoBrain();
   const skins=shuffled(match.cards.map((_,i)=>i%3));
   clams=match.cards.map(c=>new Clam(c,skins[c.id],pictures));
   for(const c of clams)c.node.onclick=()=>void choose(c.card.id);
@@ -178,7 +181,7 @@ const pause=(ms:number)=>new Promise<void>(r=>{const t=setTimeout(r,ms);skip=()=
 async function good(r:Extract<Flip,{kind:'match'}>,me:number){
   const w=r.cards[0].word,pair=r.cards.map(c=>clams[c.id]);
   audio.play(r.cards[0].gold?'gold':r.streak>2?'match3':r.streak===2?'match2':'match');
-  say(`${w.en} = ${w.tr}`,r.cards[0],true);
+  say(world?w.en:`${w.en} = ${w.tr}`,r.cards[0],true);
   const team=el('team'+match.turn),target=team.querySelector('.gem')!;
   await Promise.all(pair.map(async(c,i)=>{
     const from=c.pearlRect();stage.sparkle(from.left+from.width/2,from.top+from.height/2,r.cards[0].gold?30:18);
@@ -283,8 +286,9 @@ const lid=(i:number)=>frame(box,i,5,2);
 function chest(c:Chest,team:number,me:number,turn:number):Promise<void>{
   return new Promise(done=>{
     show('chest');lid(0);const panel=el('chest');panel.dataset.team=match.players==='teams'?String(team):'';
-    el('lock-who').textContent=match.players==='teams'?`${TEAMS.teams[team]}: put the words in order.`:'Put the words in order to open the chest.';
-    el('lock-tr').textContent=c.sentence.tr;
+    el('lock-who').textContent=match.players==='teams'?`${TEAMS.teams[team]}: put the words in order.`:world?'Listen and put the words in order to open the chest.':'Put the words in order to open the chest.';
+    // Türkçesi yerine cümlenin kendisi okunur; yoksa neyin sıralandığı belli olmaz.
+    el('lock-tr').textContent=world?'':c.sentence.tr;el('lock-tr').hidden=world;if(world)void audio.say(c.sentence.en);
     const slots=c.words.map(()=>make('span'));el('slots').replaceChildren(...slots);
     const next=el<HTMLButtonElement>('lock-next');next.textContent='Skip';
     let over=false;
@@ -329,7 +333,7 @@ function results(){
   el('words').replaceChildren(...words.map(w=>{
     const li=make('li'),b=make('button');b.type='button';
     const key=pictureOf(w);if(key){const i=make('i');pictures.show(i,key);b.append(i);}
-    b.append(make('b','',w.en),make('span','',w.tr));b.classList.toggle('practise',(match.trouble.get(w.id)??0)>=3);
+    b.append(make('b','',w.en),make('span','',world?'':w.tr));b.classList.toggle('practise',(match.trouble.get(w.id)??0)>=3);
     b.setAttribute('aria-label',`Hear ${w.en}`);b.onclick=()=>void audio.say(w.en);li.append(b);return li;
   }));
   audio.play('win');if(win>=0&&!(p==='octo'&&win===1))setTimeout(()=>void audio.voice.cheer(),500);
