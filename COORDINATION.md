@@ -368,3 +368,7 @@ AG-032 • Review • 2026-12-24 UTC. [PR #29](https://github.com/topgun1111/Ai-
 
 AG-032 • Done • 2026-12-24 UTC. PR #29 merged as 43c7a73 and published (run 51510343878, second attempt; the first hit the 5 s limit of a wheel test on a slow runner).
 - Open: PR #30 raises that limit to 30 s (vitest.config.ts only). Owner still to try the game on a real phone and board.
+
+## AG-033 • Word Wheel: two spin buttons and a single player mode
+Claude • Claimed 2026-12-24T05:05:26Z • claude/AG-033-wheel-solo • base ec4124a
+Owner asked for spin buttons on the left and right of the wheel, and a single player mode. Scope: games/wheel/ (rules.ts, main.ts, index.html, style.css, game.json, NOTES.md), tests/wheel.test.ts, tests/browser/wheel.spec.ts. No new artwork; no student names. No overlap with AG-025 (maze).
