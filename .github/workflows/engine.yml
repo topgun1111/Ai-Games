@@ -69,7 +69,7 @@ jobs:
           fi
           cd "$RUNNER_TEMP/game-release"
           # Bound command size for larger game catalogs. Manifest last, publication after all assets.
-          find . -name 'file-*' -type f -print0 | xargs -0 -r -n 40 gh release upload "$tag" --clobber
+          find . \( -name 'file-*' -o -name 'pack-*' \) -type f -print0 | xargs -0 -r -n 40 gh release upload "$tag" --clobber
           gh release upload "$tag" game-manifest.json --clobber
           gh release view "$tag" --json assets > "$RUNNER_TEMP/game-release-assets.json"
           node --input-type=module - "$RUNNER_TEMP/game-release-assets.json" <<'JS'
