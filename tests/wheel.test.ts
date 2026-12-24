@@ -1,7 +1,7 @@
 // Word Wheel kuralları: çark, puan, sıra ve İngilizce sorular. Bütün ünitelerde gerçek bankayla denenir.
 import {describe,expect,it} from 'vitest';
 import {readFileSync} from 'node:fs';
-import {ARC,Deck,Game,SLICES,angleOf,gapQuiz,pickSlice,replyQuiz,sliceAt,wordQuiz,type Mode,type Quiz} from '../games/wheel/rules';
+import {ARC,Deck,Game,SLICES,SOLO,angleOf,gapQuiz,pickSlice,replyQuiz,sliceAt,wordQuiz,type Mode,type Quiz} from '../games/wheel/rules';
 import {alike,sameSound} from '../games/wheel/alike';
 import {loadPictures,pictureOf} from '../engine/pictures';
 import type {BankUnit} from '../engine/bank';
@@ -30,6 +30,16 @@ describe('wheel',()=>{
     expect(g.land(kind('bankrupt'))).toEqual({kind:'bankrupt',before:2000});g.next();
     g.land(0);g.answer(true);g.next();expect(g.done).toBe(false);g.land(4);g.answer(true);expect(g.done).toBe(true);
     expect(g.scores).toEqual([0,700,500]);expect(g.ranking.map(x=>[x.team,x.place])).toEqual([[1,1],[2,2],[0,3]]);
+  });
+  it('single player: wrong answers and LOSE A TURN take hearts, BANKRUPT keeps the best score',()=>{
+    const g=new Game(1,SOLO.turns,SOLO.hearts);
+    g.land(3);g.answer(true);g.next();g.land(kind('bonus'));expect([g.scores[0],g.top,g.left[0],g.hearts]).toEqual([2000,2000,19,3]);
+    g.land(kind('bankrupt'));g.next();expect([g.scores[0],g.top,g.hearts,g.round]).toEqual([0,2000,3,3]);
+    g.land(kind('lose'));g.next();g.land(0);g.answer(false);g.next();expect([g.hearts,g.done]).toEqual([1,false]);
+    g.land(0);g.answer(false);expect([g.hearts,g.done]).toEqual([0,true]);
+    const all=new Game(1,SOLO.turns,SOLO.hearts);for(let i=0;i<SOLO.turns;i++){expect(all.done).toBe(false);all.land(0);all.answer(true);all.next();}
+    expect([all.done,all.hearts,all.top]).toEqual([true,3,14000]);
+    const team=new Game(2,1);team.land(0);team.answer(false);team.next();expect([team.solo,team.done]).toEqual([false,false]);
   });
 });
 describe('questions',()=>{

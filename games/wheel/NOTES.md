@@ -10,12 +10,14 @@ Yeni bir sohbet önce bu dosyayı okusun. Öğretmenin eski "bilgi" çark oyunun
 - Tarayıcı testi: `tests/browser/wheel.spec.ts` (önce `npm run build`, PHP gerekir). `?test=1` testlere oyunun durumunu açar ve çarkı hızlandırır.
 
 ## Oyun
-- 1-4 takım, takım başına 4, 6 ya da 10 hak. Süre: yok, 20 ya da 40 saniye.
+- İki SPIN düğmesi vardır (`#spin-left`, `#spin-right`): çarkın sol ve sağ alt köşesinde, ikisi de aynı işi yapar. `main.ts` içindeki `layout()` çarkı düğmelere değmeyecek boyda tutar.
+- Tek kişilik oyun ("1 player", AG-033): 3 can, en çok 20 çevirme (`rules.ts` içindeki `SOLO`). Yanlış cevap, süre bitmesi ve LOSE A TURN bir can götürür; BANKRUPT yalnız puanı siler. Rekor, oyun boyunca ulaşılan en yüksek puandır; ünite ve soru türü başına saklanır.
+- 2-4 takım, takım başına 4, 6 ya da 10 hak. Süre: yok, 20 ya da 40 saniye.
 - Puan dilimi: soru o puandadır. Doğruysa puan eklenir; doğru ya da yanlış, sıra geçer. Doğruda kendiliğinden ilerler, yanlışta "Next" beklenir.
 - BONUS puanı ikiye katlar, hak harcamaz ve takım yeniden çevirir. BANKRUPT puanı sıfırlar, LOSE A TURN hakkı götürür. Puanı 0 olan takıma BONUS ve BANKRUPT gelmez. 10000 çok seyrektir. Olasılıklar `SLICES` içindeki `weight` değerleridir.
 - Soru türleri: resme bak kelimeyi seç, dinle resmi bul, kelimeyi oku resmi bul, boşluğu doldur, soruya cevap seç. Menüden karışık, resimli, dinleme ya da cümle seçilir.
 - Aynı kelime, deste bitmeden yeniden sorulmaz. Yanlışlar sonuç ekranında resmi ve sesiyle listelenir.
-- Ayarlar `localStorage` içinde `word-wheel` anahtarındadır. Öğrenci adı, sınıf listesi ya da puan kaydı YOKTUR; bu depoya da konmaz.
+- Ayarlar `localStorage` içinde `word-wheel` anahtarındadır. Tek kişilik rekor da (`best`) burada, adsız ve yalnız o cihazda durur. Öğrenci adı, sınıf listesi ya da kişiye bağlı puan kaydı YOKTUR; bu depoya da konmaz.
 - Görüntü kalitesi Auto, Low, High. Auto, çark saniyede 24 karenin altında dönerse Low'a iner ve cihazda saklar.
 - Klavye: boşluk çevirir, 1-4 seçenek seçer.
 

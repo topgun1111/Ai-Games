@@ -2,7 +2,7 @@
 import {loadPictures,pictureOf,type WordPictures} from '../../engine/pictures';
 import {createUnitPicker,type UnitPicker} from '../../engine/unit-picker';
 import {listUnits,type BankUnit,type BankWord} from '../../engine/bank';
-import {Deck,Game,SLICES,pickSlice,type Mode,type Quiz} from './rules';
+import {Deck,Game,SLICES,SOLO,pickSlice,type Mode,type Quiz} from './rules';
 import {Wheel} from './wheel';
 import {WheelAudio,type Level} from './audio';
 import confettiUrl from './img/confetti.webp';
@@ -21,8 +21,11 @@ const missed=new Map<string,{text:string;word?:BankWord}>();
 // ---- Ayarlar (yalnız bu cihazda; öğrenci bilgisi yok) ----
 const KEY='word-wheel',saved=(()=>{try{return JSON.parse(localStorage.getItem(KEY)??'{}') as Record<string,unknown>;}catch{return {};}})();
 const pick=(name:string)=>document.querySelector<HTMLInputElement>(`input[name=${name}]:checked`)!.value;
+/** Tek kişilik oyunun en iyi puanı: ünite ve soru türü başına, yalnız bu cihazda, adsız. */
+const best=(saved.best&&typeof saved.best==='object'?saved.best:{}) as Record<string,number>;
+const spins=()=>[el<HTMLButtonElement>('spin-left'),el<HTMLButtonElement>('spin-right')];
 let quality:'low'|'high'='high',auto=true;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({teams:pick('teams'),mode:pick('mode'),rounds:pick('rounds'),timer:pick('timer'),sound:audio.level,quality:auto?'auto':quality,found:quality}));}catch{/* saklanamazsa oyun yine çalışır */}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({teams:pick('teams'),mode:pick('mode'),rounds:pick('rounds'),timer:pick('timer'),sound:audio.level,quality:auto?'auto':quality,found:quality,best}));}catch{/* saklanamazsa oyun yine çalışır */}};
 for(const name of ['teams','mode','rounds','timer']){const i=[...document.querySelectorAll<HTMLInputElement>(`input[name=${name}]`)].find(x=>x.value===saved[name]);if(i)i.checked=true;}
 if(saved.sound===0||saved.sound===1)audio.set(saved.sound);
 function setQuality(q:'low'|'high',byDevice:boolean){
@@ -35,14 +38,22 @@ function show(screen:'menu'|'play'|'result'){
   el('home').hidden=screen==='menu';if(screen!=='play'){el('quiz').hidden=true;el('flash').hidden=true;audio.hush(false);}layout();
 }
 function layout(){
-  const spot=el('spot');if(el('play').hidden)return;const r=spot.getBoundingClientRect();
-  wheel.resize(Math.max(180,Math.min(r.width*.97,r.height*.93)),quality==='low');
+  const spot=el('spot');if(el('play').hidden)return;const r=spot.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  // Çark, iki yanındaki SPIN düğmelerinin altına girmez (düğme atarken %6 büyür).
+  const free=spins().map(b=>{const k=b.getBoundingClientRect(),w=b.offsetWidth*.53+6;return 2*(Math.hypot(k.left+k.width/2-x,k.top+k.height/2-y)-w);});
+  wheel.resize(Math.max(180,Math.min(r.width*.97,r.height*.93,...free)),quality==='low');
 }
 const note=(text:string)=>{el('note').textContent=text;el('note').hidden=!text;};
 
 // ---- Menü ----
+/** Tek kişilik oyunda "Turns each" yerine canlar ve en iyi puan görünür. */
+const bestKey=()=>{const c=picker.choice;return `${c.grade}-${c.unit??'all'}-${pick('mode')}`;};
+function who(){
+  const solo=pick('teams')==='1';el('rounds').hidden=solo;el('solo').hidden=!solo;
+  const b=picker?.ready?best[bestKey()]??0:0;el('best').textContent=b?`Best score: ${b}`:'No best score yet';
+}
 async function openPicker(){
-  picker=await createUnitPicker(el('units'),{need:{words:4},drafts,onchange:()=>note('')});
+  picker=await createUnitPicker(el('units'),{need:{words:4},drafts,onchange:()=>{note('');who();}});who();
   el('sign').hidden=!picker.ready;el('closed').hidden=picker.ready;
   if(!picker.ready){
     let reached=true;try{await listUnits();}catch{reached=false;}
@@ -55,7 +66,7 @@ async function openPicker(){
 }
 const tap=()=>{audio.unlock();audio.play('tap');};
 el('try-drafts').onclick=()=>{tap();drafts=true;void openPicker();};
-for(const i of document.querySelectorAll('#sign input'))i.addEventListener('change',tap);
+for(const i of document.querySelectorAll('#sign input'))i.addEventListener('change',()=>{tap();who();});
 el('sign').onsubmit=e=>{e.preventDefault();audio.unlock();save();void start();};
 async function start(){
   const button=el<HTMLButtonElement>('start'),me=++run;button.disabled=true;
@@ -71,19 +82,24 @@ async function start(){
 function begin(){
   const me=++run,mode=pick('mode') as Mode;
   if(mode==='listening'&&audio.level===0){audio.set(1);soundIcon();}
-  deck=new Deck(units,mode,audio.level>0);game=new Game(Number(pick('teams')),Number(pick('rounds')));missed.clear();
+  deck=new Deck(units,mode,audio.level>0);game=pick('teams')==='1'?new Game(1,SOLO.turns,SOLO.hearts):new Game(Number(pick('teams')),Number(pick('rounds')));missed.clear();
   document.body.dataset.teams=String(game.teams);
   el('cards').replaceChildren(...game.scores.map((_,i)=>{
     const card=make('div',`team ${COLOURS[i]}`),who=make('div','who');card.id='team'+i;
-    who.append(make('b','name',game.teams===1?'You':NAMES[i]),make('output','','0'),make('span','pips'));card.append(make('i','kid'),who);return card;
+    who.append(make('b','name',game.teams===1?'You':NAMES[i]),make('output','','0'),make('span',game.solo?'hearts':'pips'));card.append(make('i','kid'),who);return card;
   }));
   show('play');turn(me);
 }
 function mood(team:number,m:'idle'|'happy'|'sad'){const k=el('team'+team)?.querySelector<HTMLElement>('.kid');if(k)k.dataset.mood=m;}
+function hearts(p:Element){p.replaceChildren(...Array.from({length:SOLO.hearts},(_,k)=>make('i',k<game.hearts?'':'off')));p.setAttribute('role','img');p.setAttribute('aria-label',`${game.hearts} hearts left`);}
 function board(){
   game.scores.forEach((s,i)=>{
-    const c=el('team'+i),o=c.querySelector('output')!,p=c.querySelector('.pips')!;c.classList.toggle('on',game.turn===i&&!game.done);
+    const c=el('team'+i),o=c.querySelector('output')!,p=c.querySelector('.pips,.hearts')!;c.classList.toggle('on',game.turn===i&&!game.done);
     if(o.textContent!==String(s)){const up=s>Number(o.textContent);o.textContent=String(s);c.classList.remove('gain','drop');void c.offsetWidth;c.classList.add(up?'gain':'drop');}
+    if(game.solo){
+      c.querySelector('.name')!.textContent=`Turn ${game.round} of ${game.rounds}`;
+      hearts(p);return;
+    }
     p.replaceChildren(...Array.from({length:game.rounds},(_,k)=>make('i',k<game.left[i]?'':'off')));p.setAttribute('aria-label',`${game.left[i]} turns left`);
   });
 }
@@ -93,12 +109,12 @@ function turn(me:number){
   if(game.done){void finish(me);return;}
   game.scores.forEach((_,i)=>mood(i,'idle'));board();
   el('tell').textContent=game.teams===1?'Spin the wheel!':`${teamName(game.turn)}, spin the wheel!`;
-  el<HTMLButtonElement>('spin').disabled=false;busy=false;document.body.dataset.wait='1';
+  for(const b of spins())b.disabled=false;busy=false;document.body.dataset.wait='1';
 }
 async function spin(){
   if(busy||wheel.spinning||el('play').hidden)return;
   const me=run,score=game.scores[game.turn],i=force??pickSlice(score);force=null;busy=true;delete document.body.dataset.wait;
-  audio.unlock();audio.play('spin_start',.9);el<HTMLButtonElement>('spin').disabled=true;el('tell').textContent='';
+  audio.unlock();audio.play('spin_start',.9);for(const b of spins())b.disabled=true;el('tell').textContent='';
   const {frame}=await wheel.spin(i,test?.5:calm()?1.6:4.2+Math.random()*1.4);
   if(auto&&quality==='high'&&frame>42&&!test){setQuality('low',true);save();}
   if(me!==run)return;
@@ -109,7 +125,7 @@ async function spin(){
   }
   if(s.kind==='bonus'){audio.play('bonus');mood(t,'happy');board();await flash('bonus','BONUS','× 2',`${game.scores[t]} points. Spin again!`,test?200:2100);if(me===run)turn(me);return;}
   audio.play(got.kind==='bankrupt'?'bankrupt':'lose_turn');mood(t,'sad');board();
-  await flash('bad','Oh no!',got.kind==='bankrupt'?'BANKRUPT':'LOSE A TURN',got.kind==='bankrupt'?'All your points are gone.':'Next time!',test?200:2300);
+  await flash('bad','Oh no!',got.kind==='bankrupt'?'BANKRUPT':'LOSE A TURN',got.kind==='bankrupt'?'All your points are gone.':game.solo?'You lose a heart!':'Next time!',test?200:2300);
   if(me!==run)return;game.next();if(!game.done)audio.play('turn',.7);turn(me);
 }
 async function flash(kind:string,small:string,big:string,rest:string,ms:number){
@@ -162,6 +178,7 @@ function answer(me:number,i:number){
   if(ok){for(let k=0;k<Math.min(6,Math.ceil(won/200));k++)setTimeout(()=>audio.play('coin',.6,.95+k*.04),260+k*85);}
   else{const key=q.word?.en??q.say;missed.set(key,{text:key,word:q.word});}
   el('ask').textContent=ok?(won>=10000?'Fantastic!':['Great!','Well done!','Brilliant!','That’s right!'][Math.floor(Math.random()*4)]):i<0?'Time’s up!':'Not quite.';
+  if(!ok&&game.solo){const h=make('span','hearts');hearts(h);el('ask').append(h);}
   el('quiz').classList.add(ok?'won':'lost');
   const heard=wait(test?60:380).then(()=>me===run&&quiz===q?audio.voice.say(q.say,{voice:q.sayWho}):undefined).catch(()=>undefined);
   let gone=false;const next=()=>{if(gone||me!==run)return;gone=true;goOn=()=>{};if(won>=10000&&ok)confetti();game.next();if(!game.done)audio.play('turn',.6);turn(me);};
@@ -171,18 +188,19 @@ function answer(me:number,i:number){
 }
 el('next').onclick=()=>{tap();goOn();};
 el('hear').onclick=()=>{if(quiz)void audio.voice.say(quiz.voice??quiz.say,{voice:quiz.voiceWho});};
-el('spin').onclick=()=>void spin();el('wheel').onclick=()=>void spin();
+for(const b of spins())b.onclick=()=>void spin();el('wheel').onclick=()=>void spin();
 
 // ---- Sonuç ----
 async function finish(me:number){
   board();await wait(test?50:500);if(me!==run)return;
-  const rank=game.ranking,best=rank.filter(r=>r.place===1),solo=game.teams===1;
+  const rank=game.ranking,first=rank.filter(r=>r.place===1),solo=game.solo,record=solo&&game.top>(best[unitKey+'-'+deck.mode]??0);
+  if(record){best[unitKey+'-'+deck.mode]=game.top;save();}
   el('podium').replaceChildren(...(solo?rank:[rank[1],rank[0],rank[2],rank[3]].filter(Boolean)).map(r=>{
     const d=make('div',`step p${r.place} ${COLOURS[r.team]}`),k=make('i','kid');k.dataset.mood=r.place===1&&(r.score>0||!solo)?'happy':'idle';
     d.append(k,make('b','',String(r.score)),make('span','',solo?'points':String(r.place)));return d;
   }));
-  el('result-title').textContent=solo?(game.right[0]*3>=game.rounds*2?'Great spinning!':'Good game!'):best.length>1?'It’s a draw!':`${teamName(best[0].team)} wins!`;
-  el('result-text').textContent=solo?`${game.right[0]} right answers in ${game.rounds} turns`:missed.size?'Listen again to these:':'No mistakes. Fantastic!';
+  el('result-title').textContent=solo?(record?'New best score!':game.hearts?'You did it!':'Game over!'):first.length>1?'It’s a draw!':`${teamName(first[0].team)} wins!`;
+  el('result-text').textContent=solo?`Right answers: ${game.right[0]}. Best score: ${best[unitKey+'-'+deck.mode]??0}`:missed.size?'Listen again to these:':'No mistakes. Fantastic!';
   if(solo&&missed.size)el('result-text').textContent+='. Listen again to these:';
   el('words').replaceChildren(...[...missed.values()].map(({text,word})=>{
     const li=make('li'),b=make('button') as HTMLButtonElement,key=word&&pictureOf(word);b.type='button';if(key){const p=make('i');pictures.show(p,key);b.append(p);}
@@ -191,7 +209,7 @@ async function finish(me:number){
   show('result');audio.play('big_win');confetti();setTimeout(()=>{if(me===run)void audio.voice.cheer();},700);
 }
 el('again').onclick=()=>{tap();begin();};
-const menu=()=>{run++;busy=true;quiz=null;audio.voice.stop();show('menu');};
+const menu=()=>{run++;busy=true;quiz=null;audio.voice.stop();who();show('menu');};
 el('to-menu').onclick=()=>{tap();menu();};el('home').onclick=()=>{tap();menu();};
 
 // ---- Konfeti: 48 karelik hazır görüntü, 16 kare/sn ----
