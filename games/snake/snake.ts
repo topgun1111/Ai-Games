@@ -12,7 +12,7 @@ import type {Trail} from './rules';
 
 export const SKINS=['emerald','coral','ocean','sunset','royal','candy'] as const;
 export type Skin=typeof SKINS[number];
-const TAU=Math.PI*2,NECK=.84,EYE=[.86,.74,1.764] as const,EYE_R=.50;
+const TAU=Math.PI*2,NECK=1.02,THIN=.86,EYE=[.86,.74,1.764] as const,EYE_R=.50;
 const clamp=(x:number,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=(x:number)=>x*x*(3-2*x);
 
 /** Oyuncunun yılanı: iz boyunca akan pullu gövde ve kımıldayan baş. */
@@ -82,7 +82,7 @@ export class SnakeView {
       const wave=rise?0:Math.sin((this.travelled-d)*1.05)*.30*R/.62*ease(clamp((s-.4)/4))*ease(clamp((L-s)/2+.25));
       px[i]=x-tz/l*wave;pz[i]=z+tx/l*wave;
       const tail=clamp((L-s)/(L*.40));
-      let r=R*(NECK+(1-NECK)*ease(clamp(s/2.6)))*Math.pow(tail,.72);
+      let r=R*(s<1.3*R/.62?NECK+(THIN-NECK)*ease(s/(1.3*R/.62)):THIN+(1-THIN)*ease(clamp((s-1.3*R/.62)/2.6)))*Math.pow(tail,.72);
       r*=1+.018*Math.sin(time*2.2-s*.9);
       for(const b of this.bulges){const q=(s-b.s)/(.95+b.size*.25);r*=1+b.size*.52*Math.exp(-q*q)*Math.min(1,tail*2);}
       pr[i]=Math.max(.02,r);ps[i]=s;py[i]=y;
@@ -93,11 +93,11 @@ export class SnakeView {
       let h=0;
       for(let j=i+7;j<=n;j++){
         const dx=px[i]-px[j],dz=pz[i]-pz[j],q=dx*dx+dz*dz,m=pr[i]+pr[j]+.12;
-        if(q<m*m&&ps[j]-ps[i]>2.2*R)h=Math.max(h,target[j]+1.75*pr[j]*Math.sqrt(1-q/(m*m)));
+        if(q<m*m&&ps[j]-ps[i]>6*R)h=Math.max(h,target[j]+1.75*pr[j]*Math.sqrt(1-q/(m*m)));
       }
-      target[i]=h;
+      target[i]=Math.min(h,3.6*R);
     }
-    for(let k=0;k<3;k++)for(let i=1;i<n;i++)target[i]=Math.max(target[i],(target[i-1]+target[i+1])*.5);
+    for(let k=0;k<5;k++)for(let i=1;i<n;i++)target[i]=Math.max(target[i],(target[i-1]+target[i+1])*.5-.004);
     const soft=1-Math.exp(-dt*14);
     for(let i=0;i<=n;i++){this.lift[i]+=(target[i]-this.lift[i])*soft;py[i]+=this.lift[i]+pr[i]*.86+(rise?0:.20*R*(1-clamp(ps[i]/2.4))**2);}
     let v=0;

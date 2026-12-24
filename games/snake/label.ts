@@ -13,7 +13,7 @@ export function fit(g:CanvasRenderingContext2D,text:string,w:number,h:number,max
     g.font=`800 100px ${FONT}`;
     const wide=Math.max(...lines.map(l=>g.measureText(l).width));
     // Oval etiket: iki satırda satırlar ortadan uzak, genişlik biraz daralır.
-    const size=Math.min(max,w*(lines.length>1?.90:1)/wide*100,h/(lines.length*1.02));
+    const size=Math.min(max,w*(lines.length>1?.80:1)/wide*100,h/(lines.length*1.06));
     if(size>best.size*(lines.length>1?1.12:1))best={size,lines};
   }
   return best;

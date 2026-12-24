@@ -11,7 +11,7 @@ import type {WordPictures} from '../../engine/pictures';
 import type {Models} from './assets';
 import type {Stage} from './scene';
 import {drawLabel,LABEL_H,LABEL_W} from './label';
-import {BERRIES,FRUIT_R,WORMS,type Game,type Mode} from './rules';
+import {BERRIES,FRUIT_R,FRUITS,WORMS,type Game,type Mode} from './rules';
 import type {SnakeView} from './snake';
 
 const FRUIT=['orange','apple','plum','peach','melon','lemon'];
@@ -35,7 +35,8 @@ class Swarm {
     if(c&&this.color){const q=this.used*4;this.color[q]=c.r;this.color[q+1]=c.g;this.color[q+2]=c.b;this.color[q+3]=1;}
     this.used++;
   }
-  end(){this.mesh.thinInstanceCount=this.used;this.mesh.thinInstanceBufferUpdated('matrix');if(this.color)this.mesh.thinInstanceBufferUpdated('instanceColor');this.mesh.setEnabled(this.used>0);}
+  /** Sayı hiç sıfıra inmez: sıfırken derlenen gölgelendirici kopya rengini tanımaz. */
+  end(){const on=this.used>0;if(!on)this.put(0,-50,0,0,0);this.mesh.thinInstanceCount=this.used;this.mesh.thinInstanceBufferUpdated('matrix');if(this.color)this.mesh.thinInstanceBufferUpdated('instanceColor');this.mesh.setEnabled(on);}
 }
 
 interface FruitNode {node:TransformNode;sticker:Mesh;tex:DynamicTexture;shown:number;mat:PBRMaterial;ring:number}
@@ -47,12 +48,14 @@ export class Things {
   constructor(private stage:Stage,models:Models,t:{fruits:Texture;fruits_n:Texture;leaf:Texture},plain:PBRMaterial){
     const s=stage.scene;
     const skin=new PBRMaterial('meyve',s);skin.metallic=0;skin.roughness=.36;skin.albedoTexture=t.fruits;skin.albedoColor=new Color3(2.15,2.15,2.15);skin.bumpTexture=t.fruits_n;skin.clearCoat.isEnabled=true;skin.clearCoat.intensity=.38;skin.clearCoat.roughness=.14;
-    FRUIT.forEach((name,i)=>{
+    // Sekiz meyve altı türden gelir.
+    Array.from({length:FRUITS},(_,i)=>i).forEach(i=>{
+      const k=i%6,name=FRUIT[k];
       const node=new TransformNode('meyve'+i,s),f=models.mesh('fruit_'+name,s),stem=models.mesh('stem_'+name,s),st=models.mesh('sticker_'+name,s);
-      const uv=f.getVerticesData(VertexBuffer.UVKind)!;for(let k=0;k<uv.length;k+=2){uv[k]=(i%2+uv[k])/2;uv[k+1]=(Math.floor(i/2)+uv[k+1])/3;}f.setVerticesData(VertexBuffer.UVKind,uv,false,2);
+      const uv=f.getVerticesData(VertexBuffer.UVKind)!;for(let j=0;j<uv.length;j+=2){uv[j]=(k%2+uv[j])/2;uv[j+1]=(Math.floor(k/2)+uv[j+1])/3;}f.setVerticesData(VertexBuffer.UVKind,uv,false,2);
       f.material=skin;stem.material=plain;
       const tex=new DynamicTexture('etiket'+i,{width:LABEL_W,height:LABEL_H},s,true,Texture.TRILINEAR_SAMPLINGMODE);tex.anisotropicFilteringLevel=8;tex.wrapU=tex.wrapV=Texture.CLAMP_ADDRESSMODE;
-      const m=new PBRMaterial('etiket'+i,s);m.metallic=0;m.roughness=.5;m.albedoTexture=tex;m.albedoColor=new Color3(1.5,1.5,1.5);m.emissiveTexture=tex;m.emissiveColor=new Color3(.25,.25,.25);m.clearCoat.isEnabled=true;m.clearCoat.intensity=.2;m.clearCoat.roughness=.25;m.backFaceCulling=false;
+      const m=new PBRMaterial('etiket'+i,s);m.metallic=0;m.roughness=.5;m.albedoTexture=tex;m.albedoColor=new Color3(1.2,1.2,1.2);m.emissiveTexture=tex;m.emissiveColor=new Color3(.25,.25,.25);m.clearCoat.isEnabled=true;m.clearCoat.intensity=.2;m.clearCoat.roughness=.25;m.backFaceCulling=false;
       const su=st.getVerticesData(VertexBuffer.UVKind)!;for(let k=1;k<su.length;k+=2)su[k]=1-su[k];st.setVerticesData(VertexBuffer.UVKind,su,false,2);
       st.material=m;for(const x of [f,stem,st]){x.parent=node;x.alwaysSelectAsActiveMesh=false;}
       stage.cast(f,stem);node.setEnabled(false);
@@ -72,11 +75,11 @@ export class Things {
     for(const side of [1,-1]){const x=models.mesh('wing',s);x.material=wing;x.parent=this.moth;x.scaling.x=side;stage.cast(x);this.wings.push(x);}
     this.moth.setEnabled(false);
   }
-  setNight(on:boolean,sunset:boolean){const e=on?.52:sunset?.34:.25;for(const f of this.fruits){f.mat.emissiveColor=new Color3(e,e,e);}}
+  setNight(on:boolean,sunset:boolean){const e=on?.55:sunset?.45:.40;for(const f of this.fruits){f.mat.emissiveColor=new Color3(e,e,e);}}
   private paint(i:number,game:Game){
     const f=this.fruits[i],w=game.fruits[i];f.shown=w.id;
     const id=w.id,c=document.createElement('canvas');c.width=LABEL_W;c.height=LABEL_H;
-    void drawLabel(c.getContext('2d')!,w.word,this.mode,JUICE[i],this.pictures).catch(()=>{}).then(()=>{if(f.shown!==id)return;const g=f.tex.getContext() as unknown as CanvasRenderingContext2D;g.drawImage(c,0,0);f.tex.update(false);});
+    void drawLabel(c.getContext('2d')!,w.word,this.mode,JUICE[w.kind],this.pictures).catch(()=>{}).then(()=>{if(f.shown!==id)return;const g=f.tex.getContext() as unknown as CanvasRenderingContext2D;g.drawImage(c,0,0);f.tex.update(false);});
   }
   /** Oyun dışında (menü) her şeyi gizler. */
   hide(){for(const f of this.fruits){f.node.setEnabled(false);f.shown=-1;}for(const b of [...this.berries,this.seg,this.heads,this.eyes]){b.begin();b.end();}this.magnet.setEnabled(false);this.moth.setEnabled(false);this.mothOn=0;}
@@ -87,7 +90,7 @@ export class Things {
       const n=this.fruits[i],p=n.node;
       if(n.shown!==f.id)this.paint(i,game);
       p.setEnabled(true);
-      const h=FRUIT_R*HALF[i]*.96,sway=Math.sin(time*1.5+i*1.7);
+      const h=FRUIT_R*HALF[f.kind]*.96,sway=Math.sin(time*1.5+i*1.7);
       if(f.state==='eaten'){
         // Ağza doğru küçülerek uçar.
         const t=f.gone,q=t*t,k=FRUIT_R*(1-q*.93);

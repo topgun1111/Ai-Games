@@ -7,7 +7,7 @@ import {alike} from '../wheel/alike';
 /** Meyvelerin üstünde ne yazar: Türkçesi, resmi, İngilizcesi; listen: kelime yalnız duyulur. */
 export type Mode='tr'|'pic'|'en'|'listen';
 export type Rng=()=>number;
-export const ARENA=24.4,FRUIT_R=1.95,FRUITS=6,BERRIES=74,WORMS=9;
+export const ARENA=24.4,FRUIT_R=1.95,FRUITS=8,BERRIES=74,WORMS=9;
 const SPEED=8.4,DASH=1.65,TURN=4.4,STEP=.14,WRONG_FREEZE=2,MAGNET_TIME=7,MAGNET_R=7.5,GUIDE_AFTER=5;
 const TAU=Math.PI*2;
 
@@ -82,7 +82,7 @@ export class Game {
     this.time=seconds;
     this.lay();
     const board:BankWord[]=[];
-    for(let i=0;i<FRUITS;i++){const w=deck.draw(board);if(!w)break;board.push(w);this.fruits.push(this.fruit(w,i));}
+    for(let i=0;i<FRUITS;i++){const w=deck.draw(board);if(!w)break;board.push(w);this.fruits.push(this.fruit(w,i%6));}
     for(let i=0;i<BERRIES;i++)this.berries.push(this.berry(1));
     for(let i=0;i<WORMS;i++)this.worms.push(this.worm(1));
     this.ask();
@@ -99,7 +99,7 @@ export class Game {
     for(let i=0;i<tries;i++){
       const q=Math.sqrt(this.random())*(ARENA-r-.4),a=this.random()*TAU,p={x:Math.cos(a)*q,z:Math.sin(a)*q};
       let d=Math.hypot(p.x-this.x,p.z-this.z)-far;
-      for(const f of this.fruits)if(f.state!=='eaten')d=Math.min(d,Math.hypot(p.x-f.x,p.z-f.z)-(r>1?7.2:FRUIT_R+r+.5));
+      for(const f of this.fruits)if(f.state!=='eaten')d=Math.min(d,Math.hypot(p.x-f.x,p.z-f.z)-(r>1?6.6:FRUIT_R+r+.5));
       for(const k of this.rocks)d=Math.min(d,Math.hypot(p.x-k.x,p.z-k.z)-k.r-r-.4);
       if(r>1)for(let j=0;j<this.length/STEP&&j<this.trail.length;j+=8)d=Math.min(d,Math.hypot(p.x-this.trail[j].x,p.z-this.trail[j].z)-r-1);
       if(d>gap){gap=d;best=p;}

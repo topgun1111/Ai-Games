@@ -212,11 +212,11 @@ def raspberry():
 def goldberry():
     o = rgb('#ff9d0a')
     m = lathe([(0, -.8), (.5, -.68), (.82, -.2), (.82, .25), (.5, .68), (0, .82)], 14, [o * .6, o * .8, o, o * 1.15, o * 1.2, o * 1.2])
-    ms = [m]
+    ms = [facing(m, lambda v: v)]
     for i in range(5):
-        p = leafblade(1.25, .42, -.35, -.75, rgb('#e6cf96'), i * TAU / 5, 6).move(0, 0, -.62)
+        p = leafblade(1.0, .42, -.35, -.75, rgb('#e6cf96'), i * TAU / 5, 6).move(0, 0, -.62)
         ms.append(p)
-    return facing(join(ms), lambda v: v)
+    return join(ms)
 
 
 def cherry():

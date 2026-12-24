@@ -59,7 +59,7 @@ async function boot(){
   show('menu');
   let last=performance.now();
   stage.engine.runRenderLoop(()=>{const now=performance.now(),dt=Math.min(.1,(now-last)/1000);last=now;if(!frozen){measure(now);frame(dt);}});
-  if(query.get('test')==='1')Object.assign(window,{__snake:{get game(){return game;},stage,snake,things,jungle,fx,step:(dt:number,n=1)=>{for(let i=0;i<n;i++)frame(dt,i<n-1);},freeze:(on:boolean)=>{frozen=on;},camera:(p:number[],q:number[])=>{fixed=p?[new V(...p as [number,number,number]),new V(...q as [number,number,number])]:null;},input}});
+  if(query.get('test')==='1')Object.assign(window,{__snake:{get game(){return game;},stage,snake,things,jungle,fx,step:(dt:number,n=1,draw=true)=>{for(let i=0;i<n;i++)frame(dt,!draw||i<n-1);},freeze:(on:boolean)=>{frozen=on;},camera:(p:number[],q:number[])=>{fixed=p?[new V(...p as [number,number,number]),new V(...q as [number,number,number])]:null;},input}});
 }
 let frozen=false,fixed:[V,V]|null=null;
 
@@ -187,7 +187,7 @@ function handle(e:Event){
     const f=e.fruit,c=JUICE[f.kind];
     audio.play('crunch');audio.play('right',.9,1+.06*Math.min(5,e.combo-1));if(mode==='en')void audio.voice.say(f.word.en);
     fx.splash(f.x,1.6,f.z,c,34,1.25);fx.sparks(f.x,2,f.z,new Color3(1,.85,.3),18,1.4);fx.hoop(f.x,f.z,new Color3(1,.9,.5),5.5,.7);
-    setTimeout(()=>snake.swallow(1.25),240);
+    setTimeout(()=>snake.swallow(1.05),240);
     float('+'+e.points,new V(f.x,3.5,f.z),'big');toast(`${f.word.en} = ${f.word.tr}`);
   }else if(e.kind==='wrong'){
     const f=e.fruit;audio.play('wrong');shake=1;fx.splash(f.x,1.6,f.z,JUICE[f.kind],12,.8);
@@ -291,7 +291,7 @@ function camera(dt:number){
   if(fixed){c.position.copyFrom(fixed[0]);c.setTarget(fixed[1]);stage.aim(fixed[1].x,fixed[1].z,26);return;}
   if(game&&(screen==='play'||screen==='result')){
     // Ekrandaki büyüklük: telefonda etiketler okunur, tahtada alanın çoğu görünür.
-    const ppu=Math.max(21,Math.min(50,Math.min(w,h)/20.5)),high=h/ppu*(1+.10*Math.min(1,(game.length-8)/30));
+    const ppu=Math.max(21,Math.min(48,Math.min(w,h)/23)),high=h/ppu*(1+.10*Math.min(1,(game.length-8)/30));
     zoom+=((game.dashing?1.06:1)-zoom)*Math.min(1,dt*3);
     const ahead=2.2*game.speed/8.4,k=1-Math.exp(-dt*3.4);
     camAt.x+=(game.x+Math.cos(game.heading)*ahead-camAt.x)*k;camAt.z+=(game.z+Math.sin(game.heading)*ahead-camAt.z)*k;
@@ -303,7 +303,7 @@ function camera(dt:number){
     c.position.set(tx-Math.sin(turn)*back,cy,tz+off-Math.cos(turn)*back);
     if(shake>0){shake=Math.max(0,shake-dt*2.2);if(!calm()){c.position.x+=Math.sin(clock*61)*shake*.28;c.position.y+=Math.sin(clock*47)*shake*.2;}}
     c.setTarget(new V(tx,0,tz+off));
-    stage.aim(tx,tz+off,Math.min(34,Math.max(high*.62,high*w/h*.56)+4));stage.focusBlur(null);
+    stage.aim(tx,tz+off,Math.min(34,Math.max(high*.62,high*w/h*.56)+4),.35);stage.focusBlur(null);
     return;
   }
   // Menü: kıvrılmış yılanın çevresinde alçaktan süzülür.
@@ -312,7 +312,7 @@ function camera(dt:number){
   const f=look.subtract(pos).normalize(),r=V.Cross(V.Up(),f).normalize();
   const shift=r.scale(side*2*t*d*w/h*.5).add(V.Up().scale(-up*t*d));
   c.position.copyFrom(pos.add(shift));c.position.y=Math.max(.9,c.position.y);c.setTarget(look.add(shift));
-  stage.aim(0,2,17);stage.focusBlur(calm()?null:V.Distance(c.position,new V(0,1,0)));
+  stage.aim(0,2,17,.55);stage.focusBlur(calm()?null:V.Distance(c.position,new V(0,1,0)));
 }
 
 // ---- Menüdeki yılan ----
@@ -360,7 +360,7 @@ function frame(dt:number,quiet=false){
     snake.update({trail:menuTrail,step:.14,x:menuTrail[0].x,z:menuTrail[0].z,heading:-Math.PI/2,length:27,radius:.62,speed:0,dt,time:clock,dash:false,dizzy:false,gape:0,look:c.add(new V(Math.sin(clock*.4)*3,Math.sin(clock*.6)*.8,0)),rise:1});
     jungle.update(clock,dt,menuTrail,27,.14,.62);
   }
-  fx.update(paused?0:dt,clock);camera(dt);
+  fx.menu(screen==='menu');fx.update(paused?0:dt,clock);camera(dt);
   if(!quiet)stage.scene.render();
 }
 function sorry(e:unknown){console.error(e);el('load').hidden=true;el('sorry').hidden=false;el('sorry-text').textContent='Tarayıcı 3B çizimi (WebGL) açamadı ya da dosyalar inmedi. Bağlantıyı denetleyin, tarayıcıyı güncelleyin ve “donanım hızlandırma” ayarının açık olduğuna bakın. ('+String((e as Error)?.message??e).slice(0,160)+')';}

@@ -29,7 +29,7 @@ export class Fx {
     this.ring=quad(s,'halka',true);this.ring.material=add('halka',hoop);
     this.drop=CreateIcoSphere('damla',{radius:1,subdivisions:2,flat:false},s);this.drop.isPickable=false;this.drop.doNotSyncBoundingInfo=true;this.drop.alwaysSelectAsActiveMesh=true;
     const wet=new PBRMaterial('damla',s);wet.metallic=0;wet.roughness=.08;wet.clearCoat.isEnabled=true;wet.clearCoat.intensity=.8;wet.albedoColor=new Color3(1.2,1.2,1.2);this.drop.material=wet;
-    for(const m of [this.glow,this.ring,this.drop]){const b={m:new Float32Array(this.max*16),c:new Float32Array(this.max*4),n:0};this.buf.set(m,b);m.thinInstanceSetBuffer('matrix',b.m,16,false);m.thinInstanceSetBuffer('instanceColor',b.c,4,false);m.thinInstanceCount=0;}
+    for(const m of [this.glow,this.ring,this.drop]){const b={m:new Float32Array(this.max*16),c:new Float32Array(this.max*4),n:0};this.buf.set(m,b);m.thinInstanceSetBuffer('matrix',b.m,16,false);m.thinInstanceSetBuffer('instanceColor',b.c,4,false);m.thinInstanceCount=1;m.setEnabled(false);}
     // Işık huzmeleri: güneş yönünde uzanan yumuşak şeritler
     const beam=dot('huzme',g=>{for(let x=0;x<128;x++)for(let y=0;y<128;y+=2){const a=Math.exp(-(((x-64)/24)**2))*Math.sin(y/128*Math.PI)**1.2;const v=Math.round(a*255);g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(x,y,1,2);}});
     this.shaftMat=add('huzme',beam);this.shafts=quad(s,'huzme');this.shafts.material=this.shaftMat;
@@ -49,6 +49,8 @@ export class Fx {
     }
   }
   private add(b:Bit){if(this.bits.length<this.max)this.bits.push(b);}
+  /** Işık huzmeleri tepeden bakışta görüntüyü soldurur; yalnız menüde görünür. */
+  menu(on:boolean){this.shafts.visibility=on?1:0;}
   private count(n:number){return Math.max(2,Math.round(n*LEVEL[this.stage.quality].fx));}
   /** Meyve suyu patlaması */
   splash(x:number,y:number,z:number,color:string,n=26,power=1){
@@ -82,7 +84,7 @@ export class Fx {
       else{b.vx*=1-dt*2;b.vz*=1-dt*2;put(this.glow,b,b.size*(1-t*.5),(1-t)**1.3);}
       return true;
     });
-    for(const [m,b] of this.buf){m.thinInstanceCount=b.n;m.setEnabled(b.n>0);if(b.n){m.thinInstanceBufferUpdated('matrix');m.thinInstanceBufferUpdated('instanceColor');}}
+    for(const [m,b] of this.buf){m.thinInstanceCount=Math.max(1,b.n);m.setEnabled(b.n>0);if(b.n){m.thinInstanceBufferUpdated('matrix');m.thinInstanceBufferUpdated('instanceColor');}}
     void time;
   }
 }

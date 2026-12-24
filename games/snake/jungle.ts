@@ -132,7 +132,7 @@ export class Jungle {
     this.models.rocks.forEach(([x,z,r],i)=>{for(let j=0;j<4;j++){const a=i*1.7+j*1.55,n=Object.keys(around)[(i+j)%4];around[n].push([x+Math.cos(a)*r*.98,z+Math.sin(a)*r*.98,-.02,a*3,n.startsWith('shroom')?.85:.42+.1*(j%3)]);}});
     for(const [n,p] of Object.entries(around))this.add(n,p);
     // Görünmeyen yaprak kümeleri: yalnız gölgeleri yere düşer.
-    const c=instances(this.models.mesh('foliage_a',this.stage.scene,'golgelik'),Array.from({length:15},(_,i)=>{const a=i*2.4,r=6+22*Math.sqrt(i/15);return [Math.cos(a)*r,Math.sin(a)*r,24+i%4,a,1.05+.25*(i%3)] as Place;}));
+    const c=instances(this.models.mesh('foliage_a',this.stage.scene,'golgelik'),Array.from({length:9},(_,i)=>{const a=i*2.4+.6,r=9+19*Math.sqrt(i/9);return [Math.cos(a)*r,Math.sin(a)*r,24+i%4,a,.8+.2*(i%3)] as Place;}));
     c.material=this.mats.leaf;c.layerMask=0x10000000;c.alwaysSelectAsActiveMesh=true;this.canopy.push(c);this.stage.cast(c);
     this.fire();
   }

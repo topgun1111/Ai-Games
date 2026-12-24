@@ -81,7 +81,7 @@ if not ONLY or 'mesh' in ONLY:
         mesh(k, m['v'], m['f'], m['c'], m['uv'], m['n'], m['sway'])
     place = {}
     for n, x, y, z, a, k in np.load(f'{SRC}/models/layout.npy', allow_pickle=True):
-        place.setdefault(n, []).append([round(float(q), 3) for q in (x, z, y, -a, k)])
+        place.setdefault(n, []).append([round(float(q), 3) for q in (x, y, z, -a, k)])
     import models
     J = json.dumps({'mesh': head, 'place': place, 'rocks': [[x, y, r, i, k, -a] for x, y, r, i, k, a in models.ROCKS]}, separators=(',', ':')).encode()
     J += b' ' * (-(len(J) + 4) % 4)
