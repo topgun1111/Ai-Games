@@ -955,7 +955,7 @@ flying car|car|drive|fly|modern|future|toy car
 const near=new Map<string,Set<string>>();
 for(const line of LINES.trim().split('\n')){const all=line.split('|');for(const w of all){const s=near.get(w)??new Set<string>();all.forEach(x=>s.add(x));near.set(w,s);}}
 // Söylenişi aynı olanlar dinleme sorusunda yan yana gelmez.
-const SOUND='to|two|too;for|four;eight|ate;son|sun;meet|meat;see|sea;hour|our;write|right;wear|where;flower|flour;pair|pear;week|weak;their|there;tail|tale;one|won;red|read;blue|blew;no|know;hair|hare;by|buy|bye;board|bored;which|witch'.split(';').map(x=>x.split('|'));
+const SOUND='to|two|too;for|four;eight|ate;son|sun;meet|meat;see|sea;hour|our;write|right;wear|where;flower|flour;pair|pear;week|weak;their|there;tail|tale;one|won;red|read;blue|blew;no|know;hair|hare;by|buy|bye;board|bored;which|witch;deer|dear;hay|hey;wait|weight;bee|be;grate|great;pass|past'.split(';').map(x=>x.split('|'));
 const key=(s:string)=>s.trim().toLowerCase().replace(/[’‘]/g,"'");
 const parts=(s:string)=>key(s).split(/[^\p{L}\p{N}']+/u).filter(Boolean);
 /** Aynı soruda birlikte bulunamaz mı? "hair" ile "long hair" gibi biri ötekinin içinde olanlar da sayılır. */

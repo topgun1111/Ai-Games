@@ -11,12 +11,12 @@ SR = 24000
 M = os.environ.get('VOICE_MODELS', '.') + '/'
 # Türkçe adlar ve sözlüğün yanlış okuduğu sözcükler (misaki alfabesi, Amerikan: A=eɪ I=aɪ O=oʊ W=aʊ)
 SAY = {'Efe': 'ˈɛfA', 'Elif': 'ɛlˈif', 'Zeynep': 'zˈAnɛp', 'Bilir': 'bɪlˈɪɹ', 'Türkiye': 'tˈɜɹkijˌA', 'Atatürk': 'ˈɑtətˌɜɹk', 'ayran': 'ˌIɹˈɑn',
-       'Samsun': 'sˌɑmsˈun', 'Antalya': 'ɑntˈɑljə', 'İzmir': 'ɪzmˈɪɹ', 'IT': 'ˌItˈi', 'Yuna': 'jˈunə', 'al-Fitr': 'ˌɑlfˈɪtəɹ', 'deney': 'dɛnˈA', 'katlamak': 'kˌɑtlɑmˈɑk'}
+       'Samsun': 'sˌɑmsˈun', 'Antalya': 'ɑntˈɑljə', 'İzmir': 'ɪzmˈɪɹ', 'IT': 'ˌItˈi', 'Yuna': 'jˈunə', 'al-Fitr': 'ˌɑlfˈɪtəɹ', 'deney': 'dɛnˈA', 'katlamak': 'kˌɑtlɑmˈɑk', 'plaits': 'plˈæts'}
 DAYS = {'15 July': 'the fifteenth of July', '19 May': 'the nineteenth of May', '23 April': 'the twenty-third of April', '29 October': 'the twenty-ninth of October', '30 August': 'the thirtieth of August'}
 NAMES = {'efe', 'elif', 'zeynep', 'can', 'cans', 'yuna', 'bilir', 'türkiye', 'atatürk', 'samsun', 'antalya', 'izmir', 'ayran', 'alfitr', 'clara', 'hopkins'}
 SOUND_ALIKE = [set(s.split()) for s in ['flour flower', 'gym jim gem', 'plane plain', 'two to too', 'week weak', 'sea see', 'meat meet', 'eight ate', 'four for', 'one won',
     'hair hare', 'son sun', 'aunt ant', 'pear pair', 'whale wale', 'tail tale', 'hi high', 'by buy bye', 'read red', 'no know', 'write right', 'bow bo', 'paw poor pour', 'seal ceil',
-    'board bored', 'mum mom', 'grey gray', 'colour color', 'kerb curb', 'tyre tire', 'pyjamas pajamas', 'yoghurt yogurt', 'theatre theater', 'cheque check', 'court caught', 'roll role', 'cent scent', 'wood would', 'hour our', 'wear where', 'cereal serial', 'quay key', 'oar or', 'bean been', 'draw drawer', 'ok okay', 'eye i aye', 'blond blonde', 'bear bare', 'chalk chock', 'haul hall', 'coloured colored', 'hurray hooray', 'favourite favorite', 'neighbourhood neighborhood', 'centre center', 'organise organize', 'organises organizes', 'organisation organization', 'metre meter', 'moustache mustache', 'cafe café', 'pe p', 'tv t', 'site sight', 'steel steal', 'jeans genes', 'wales whales', 'savanna savannah', 'colouring coloring', 'alright allright', 'cafe café']]
+    'board bored', 'mum mom', 'grey gray', 'colour color', 'kerb curb', 'tyre tire', 'pyjamas pajamas', 'yoghurt yogurt', 'theatre theater', 'cheque check', 'court caught', 'roll role', 'cent scent', 'wood would', 'hour our', 'wear where', 'cereal serial', 'quay key', 'oar or', 'bean been', 'draw drawer', 'ok okay', 'eye i aye', 'blond blonde', 'bear bare', 'chalk chock', 'haul hall', 'coloured colored', 'hurray hooray', 'favourite favorite', 'neighbourhood neighborhood', 'centre center', 'organise organize', 'organises organizes', 'organisation organization', 'metre meter', 'moustache mustache', 'cafe café', 'pe p', 'tv t', 'site sight', 'steel steal', 'jeans genes', 'wales whales', 'savanna savannah', 'colouring coloring', 'alright allright', 'cafe café', 'bee be', 'hay hey', 'their theyre there', 'theirs theres', 'grate great', 'witch which', 'deer dear', 'mei may']]
 _g2p = en.G2P(trf=False, british=False, fallback=espeak.EspeakFallback(british=False))
 VOICES = {'main': 'am_michael', 'second': 'af_heart', 'spare': 'am_fenrir'}
 
@@ -48,6 +48,7 @@ def phonemes(text):
     t = text.replace('’', "'")
     for k, v in DAYS.items(): t = t.replace(k, v)
     t = re.sub(r"\bCan(?='s\b| has\b)", '[Can](/ʤˈɑn/)', t)
+    t = re.sub(r"\b(I|We|always) read\b", r'\1 [read](/ɹˈid/)', t)  # bankadaki "read" hep geniş zaman; sözlük geçmiş zaman okuyordu
     for k, v in SAY.items(): t = re.sub(rf"(?<![\w\[/]){re.escape(k)}(?![\w\]])", f'[{k}](/{v}/)', t)
     return _g2p(t if t[-1] in '.!?' else t + '.')[0].strip()
 
