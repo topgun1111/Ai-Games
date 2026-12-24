@@ -59,7 +59,7 @@ async function boot(){
   show('menu');
   let last=performance.now();
   stage.engine.runRenderLoop(()=>{const now=performance.now(),dt=Math.min(.1,(now-last)/1000);last=now;if(!frozen){measure(now);frame(dt);}});
-  if(query.get('test')==='1')Object.assign(window,{__snake:{get game(){return game;},stage,snake,things,jungle,fx,step:(dt:number,n=1,draw=true)=>{for(let i=0;i<n;i++)frame(dt,!draw||i<n-1);},freeze:(on:boolean)=>{frozen=on;},camera:(p:number[],q:number[])=>{fixed=p?[new V(...p as [number,number,number]),new V(...q as [number,number,number])]:null;},input}});
+  if(query.get('test')==='1')Object.assign(window,{__snake:{get game(){return game;},stage,snake,things,jungle,fx,intro:(v:number)=>{intro=v;},step:(dt:number,n=1,draw=true)=>{for(let i=0;i<n;i++)frame(dt,!draw||i<n-1);},freeze:(on:boolean)=>{frozen=on;},camera:(p:number[],q:number[])=>{fixed=p?[new V(...p as [number,number,number]),new V(...q as [number,number,number])]:null;},input}});
 }
 let frozen=false,fixed:[V,V]|null=null;
 
@@ -298,7 +298,7 @@ function camera(dt:number){
     const ahead=2.2*game.speed/8.4,k=1-Math.exp(-dt*3.4);
     camAt.x+=(game.x+Math.cos(game.heading)*ahead-camAt.x)*k;camAt.z+=(game.z+Math.sin(game.heading)*ahead-camAt.z)*k;
     const half=high/2,mx=Math.max(0,ARENA+4-half*w/h),mz=Math.max(0,ARENA+4-half/Math.sin(TILT)),tx=Math.max(-mx,Math.min(mx,camAt.x)),tz=Math.max(-mz,Math.min(mz,camAt.z));
-    intro=Math.min(1,intro+dt/2.0);const e=1-(1-intro)**3,tilt=.30+(TILT-.30)*e,dist=half/Math.tan(c.fov/2)*zoom*(1+.35*(1-e)),turn=(1-e)*1.1;
+    intro=Math.min(1,intro+dt/2.0);const e=1-(1-intro)**3,tilt=.30+(TILT-.30)*e,dist=half/Math.tan(c.fov/2)*zoom*(1+.35*(1-e)),turn=(1-e)*.38;
     const cy=Math.sin(tilt)*dist,back=Math.cos(tilt)*dist;
     // Üstteki yazı alanı boş kalsın diye yılan ekranın biraz altında durur.
     const off=high*(h>w?.05:.03);

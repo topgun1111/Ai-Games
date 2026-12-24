@@ -53,7 +53,7 @@ export class Stage {
     const s=this.scene=new Scene(this.engine,{useGeometryUniqueIdsMap:true,useMaterialMeshMap:true});
     s.skipPointerMovePicking=true;s.skipPointerDownPicking=true;s.skipPointerUpPicking=true;s.autoClear=true;s.clearColor=new Color4(0,0,0,1);s.ambientColor=Color3.Black();
     s.detachControl();
-    this.camera=new FreeCamera('kamera',new V(0,20,-14),s);this.camera.minZ=.4;this.camera.maxZ=150;this.camera.fov=.62;this.camera.inputs.clear();
+    this.camera=new FreeCamera('kamera',new V(0,20,-14),s);this.camera.minZ=.4;this.camera.maxZ=280;this.camera.fov=.62;this.camera.inputs.clear();
     this.sun=new DirectionalLight('gunes',new V(-.4,-1,.4),s);this.sun.autoUpdateExtends=false;this.sun.autoCalcShadowZBounds=false;
     const ip=s.imageProcessingConfiguration;ip.toneMappingEnabled=true;ip.toneMappingType=2;ip.contrast=1.2;
     // Gökyüzü: Blender'da çekilmiş ormanın çevre görüntüsü.
@@ -136,6 +136,7 @@ export class Stage {
   uncast(m:AbstractMesh){const i=this.casters.indexOf(m);if(i>=0)this.casters.splice(i,1);}
   /** Gölge haritasını bakılan yere taşır. Kenarlar titremesin diye doku adımına yuvarlanır. */
   aim(x:number,z:number,span:number,haze=1){
+    this.dome.position.set(this.camera.position.x,0,this.camera.position.z);
     this.scene.fogDensity=LOOK[this.theme].thick*haze;
     const l=this.sun,size=LEVEL[this.quality].shadow||1024;
     if(Math.abs(span-this.span)>this.span*.08){this.span=span;l.orthoLeft=l.orthoBottom=-span;l.orthoRight=l.orthoTop=span;l.shadowMinZ=1;l.shadowMaxZ=110;}
