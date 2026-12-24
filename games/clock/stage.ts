@@ -57,10 +57,14 @@ export class Stage{
   }
   /** file: img klasöründeki ad; as: dokunun adı. Kadran gibi küçültülen görseller önce ikinin katına ölçeklenir (kenarlar pürüzsüz kalsın). */
   async load(file:string,as=file,pow2=0){
-    const url=this.files[file];if(!url)return false;const im=new Image();im.decoding='async';im.src=url;await (im.decode?im.decode().catch(()=>new Promise((ok,no)=>{if(im.complete&&im.naturalWidth)ok(0);else{im.onload=ok;im.onerror=no;}})):new Promise((ok,no)=>{im.onload=ok;im.onerror=no;}));
-    if(this.lost)return false;
+    const url=this.files[file];if(!url)return false;
+    // Önce fetch ile alınır: başka kökten gelen resim dokuya yüklenemez, blob yüklenir. Olmazsa doğrudan denenir.
+    let src=url,blob='';try{const r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);src=blob=URL.createObjectURL(await r.blob());}catch{src=url;}
+    const im=new Image();await new Promise<void>((ok,no)=>{im.onload=()=>ok();im.onerror=()=>no(Error(file));im.src=src;});try{await im.decode?.();}catch{/* onload yeterli */}
+    const free=()=>{if(blob)URL.revokeObjectURL(blob);};
+    if(this.lost){free();return false;}
     if(pow2){const c=document.createElement('canvas');c.width=c.height=pow2;const x=c.getContext('2d')!;x.imageSmoothingQuality='high';x.drawImage(im,0,0,pow2,pow2);this.upload(as,c,pow2,pow2);this.tex[as].w=im.naturalWidth;this.tex[as].h=im.naturalHeight;}
-    else this.upload(as,im,im.naturalWidth,im.naturalHeight);return true;
+    else this.upload(as,im,im.naturalWidth,im.naturalHeight);free();return true;
   }
   /** Önce küçük sürümler (hızlı açılış), sonra arkada tam boy. */
   async loadAll(progress:(k:number)=>void){

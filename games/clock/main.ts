@@ -51,7 +51,7 @@ function aim(now:number){
   const s=stage!,a=meta.w/meta.h,v=s.view,D=s.dpr;
   if(portrait){
     if(screen==='title'||screen==='result'){const S=v.h*.5*a,vh=v.h/S*a;return{x:.5+Math.sin(now*.11)*.2,y:1-vh*.12,s:S};}
-    const r=s.room(focus??'square'),S=focus==='all'?v.w:Math.min(v.w/(r.w*1.2),v.h*(screen==='replay'?.5:.74)*a/r.h),vh=v.h/S*a,y=r.y-(screen==='replay'?0:24*D/S*a);return{x:focus==='all'?.5:Math.min(1-v.w/S/2,Math.max(v.w/S/2,r.x)),y:Math.min(1-vh/2,y),s:S};
+    const r=s.room(focus??'square'),S=focus==='all'?v.w:Math.min(v.w/(r.w*1.2),v.h*(screen==='replay'?.5:.7)*a/r.h),vh=v.h/S*a,y=r.y-(screen==='replay'?0:6*D/S*a);return{x:focus==='all'?.5:Math.min(1-v.w/S/2,Math.max(v.w/S/2,r.x)),y:Math.min(1-vh/2,y),s:S};
   }
   let S=v.w,vh=v.h/S*a,x=.5,y=vh>1?1-vh/2:.99-vh/2;const z=focus&&focus!=='all'&&(revealA>.5||screen==='replay')?(screen==='replay'?1.18:1.07):1;
   if(z>1){const r=s.room(focus!);S*=z;const k=1-1/z;x+=(r.x-.5)*k*.95;y+=(r.y-y)*k*.8;vh=v.h/S*a;y=Math.min(1-vh/2,y);const h=v.w/S/2;x=Math.min(1-h,Math.max(h,x));}
@@ -182,7 +182,7 @@ addEventListener('resize',layout);addEventListener('orientationchange',()=>setTi
 async function boot(){
   $('mode').setAttribute('aria-pressed',String(store.listen));$('sound').dataset.level=String(store.sound);audio.level=store.sound;levels();$<HTMLImageElement>('logo').src=files.title;$('bell').setAttribute('src',files.bell_up);
   if(!stage){$('loadnote').textContent='This browser cannot draw the town (WebGL is off). Please try Chrome or Edge.';return;}
-  stage.meta=meta as unknown as Meta;try{await stage.loadAll(k=>{$('bar').style.width=4+k*96+'%';});}catch{$('loadnote').textContent='The pictures did not load. Check the connection and reload the page.';return;}
+  stage.meta=meta as unknown as Meta;if(((navigator as unknown as {deviceMemory?:number}).deviceMemory??8)<=2)stage.quality='low';try{await stage.loadAll(k=>{$('bar').style.width=4+k*96+'%';});}catch{$('loadnote').textContent='The pictures did not load. Check the connection and reload the page.';return;}
   void document.fonts?.load('700 40px Corben').then(()=>stage.redrawText()).catch(()=>{});
   t=query.has('t')?+query.get('t')!:402;show('title');$('loading').style.opacity='0';setTimeout(()=>$('loading').hidden=true,500);requestAnimationFrame(frame);
   if(!test)void stage.sharpen(['wake']);
