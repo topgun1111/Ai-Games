@@ -1,9 +1,9 @@
 # AI Games
 
-A curriculum-aligned English language learning game platform for young learners in Türkiye, initially focused on primary school grades 2–4.
+English learning games for young learners all over the world. The front page is for everyone; the pages for grades and units of the curriculum in Türkiye are behind the "Türkiye" button.
 
 ## Mission
-Build engaging, original browser games using teacher-approved curriculum vocabulary, grammar and learning outcomes instead of generic topic word lists. Reuse game mechanics across different grades and units.
+Build engaging, original browser games using teacher-approved curriculum vocabulary, grammar and learning outcomes instead of generic topic word lists. On the public page the same words are grouped only by level. Reuse game mechanics across different grades and units.
 
 ## Design priorities
 - Original, polished characters, animation, sound and environments.

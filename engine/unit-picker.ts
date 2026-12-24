@@ -1,13 +1,15 @@
-import {listUnits,loadBank,type BankOptions,type BankUnit,type UnitInfo} from './bank';
+import {listUnits,loadBank,shuffled,type BankOptions,type BankUnit,type UnitInfo} from './bank';
+import {isWorld} from './world';
 
 /**
  * Grade and unit selection shared by all games: two native lists, so touch, keyboard and smartboards all work.
  * Units without enough approved content are visible but cannot be chosen. A link can preselect: ?grade=2&unit=1.
+ * With ?world=1 (public front page) there is one list, Level, without grades, units or themes.
  */
 export interface UnitPicker {
   /** False when the bank cannot be read or no unit is ready; the game then keeps its own words. */
   readonly ready:boolean;
-  /** "Grade 2 · School Life" */
+  /** "Grade 2 · School Life", or "Level 2" for the public front page */
   readonly title:string;
   /** The chosen grade and unit; unit is undefined for "All units". */
   readonly choice:{grade:number;unit?:number};
@@ -28,6 +30,10 @@ export function firstChoice(units:readonly UnitInfo[],search='',need?:{words?:nu
   const inGrade=ready.filter(u=>u.grade===Number(q.get('grade')));
   return inGrade.find(u=>u.unit===Number(q.get('unit')))??inGrade[0]??ready[0];
 }
+/** Units mixed for one level. A whole grade would be a very big download; reloading the page brings other words. */
+export const LEVEL_UNITS=3;
+/** Levels 1, 2, 3… are the grades that have words ready, from easy to hard. */
+export const levelsOf=(units:readonly UnitInfo[],need?:{words?:number;sentences?:number})=>[...new Set(units.filter(u=>isReady(u,need)).map(u=>u.grade))].sort((a,b)=>a-b);
 export async function createUnitPicker(host:HTMLElement,o:UnitPickerOptions={}):Promise<UnitPicker>{
   let units:UnitInfo[]=[];
   try{units=await listUnits(o);}catch{/* No PHP or no connection: the game keeps its own words. */}
@@ -36,6 +42,20 @@ export async function createUnitPicker(host:HTMLElement,o:UnitPickerOptions={}):
   if(!start)return {ready:false,title:'',choice:{grade:0},load:async()=>[]};
   const field=(text:string)=>{const label=document.createElement('label'),select=document.createElement('select');label.append(text+' ',select);host.append(label);return select;};
   host.replaceChildren();
+  if(isWorld(o.search??location.search)){
+    const level=field('Level');
+    levelsOf(units,o.need).forEach((g,i)=>level.add(new Option(String(i+1),String(g))));
+    level.onchange=()=>o.onchange?.();
+    return {
+      ready:true,
+      get title(){return `Level ${level.selectedIndex+1}`;},
+      get choice(){return {grade:Number(level.value)};},
+      load:async()=>{
+        const g=Number(level.value),some=shuffled(units.filter(u=>u.grade===g&&isReady(u,o.need))).slice(0,LEVEL_UNITS).map(u=>u.unit);
+        return (await loadBank({grade:g,base:o.base,fetch:o.fetch,drafts:o.drafts})).filter(u=>some.includes(u.unit));
+      },
+    };
+  }
   const grade=field('Grade'),unit=field('Unit');
   const ready=(g:number)=>units.filter(u=>u.grade===g&&isReady(u,o.need));
   for(const g of new Set(units.map(u=>u.grade))){const x=new Option(String(g),String(g));x.disabled=!ready(g).length;grade.add(x);}

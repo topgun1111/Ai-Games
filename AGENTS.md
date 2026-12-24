@@ -3,7 +3,7 @@
 These instructions apply to ChatGPT, Claude, and any human or automated contributor. Treat this repository, especially COORDINATION.md, as the durable shared state. Neither AI is assumed to see the other's chat or local workspace.
 
 ## Project objective
-Create an attractive, original, curriculum-aligned ESL browser game site for primary school learners in Türkiye (initially grades 2–4). The teacher/project owner chooses and approves vocabulary, grammar, units, outcomes and teaching methodology. Separate approved curriculum data from reusable game mechanics so a game can serve several units. Never invent official curriculum content or mark unverified content approved.
+Create an attractive, original ESL browser game site for learners all over the world (owner decision, 2026-12-24). The public front page is in English and is not organised by grade, unit or theme. The curriculum-aligned grade and unit pages for primary school learners in Türkiye stay behind a separate button; the owner uses them, with videos to come, in class. New games should support both (`engine/world.ts`). The teacher/project owner chooses and approves vocabulary, grammar, units, outcomes and teaching methodology. Separate approved curriculum data from reusable game mechanics so a game can serve several units. Never invent official curriculum content or mark unverified content approved.
 
 ## Standing division of responsibilities (owner directive, 2026-12-20)
 

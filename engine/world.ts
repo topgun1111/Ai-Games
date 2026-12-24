@@ -1,0 +1,23 @@
+/**
+ * The site has two doors. The public front page opens games with ?world=1: for players anywhere, so no Turkish and no
+ * grade or unit; they choose a level. The grade and unit pages open the same games for classes in Türkiye.
+ * A game that supports this has "world" in its game.json and this line in its CSS:
+ *   html[data-world] [lang=tr],html:not([data-world]) .world{display:none!important}
+ */
+export const isWorld=(search:string)=>new URLSearchParams(search).get('world')==='1';
+export const world=typeof location!=='undefined'&&isWorld(location.search);
+if(world)document.documentElement.dataset.world='1';
+/** Settings are kept apart, so a choice made in one door never appears in the other. */
+export const storeKey=(name:string)=>world?name+'-world':name;
+/** The page the player came from: all games, the unit, or the list of grades. */
+export function homeUrl(search:string,root='../../index.php'):string{
+  if(isWorld(search))return root;
+  const q=new URLSearchParams(search),g=q.get('grade')??'',u=q.get('unit')??'',n=/^\d{1,2}$/;
+  return root+(n.test(g)?`?sinif=${g}`+(n.test(u)?`&unite=${u}`:''):'?siniflar=1');
+}
+/** What a visitor sees when no words are ready. The teacher's message and buttons stay on the class pages. */
+export function closedNote(box:HTMLElement){
+  box.lang='en';box.querySelector('h2')!.textContent='Coming soon';
+  box.querySelector('p')!.textContent='The words for this game are not ready yet. Please try another game.';
+  for(const x of box.querySelectorAll<HTMLElement>('a,button'))x.style.display='none';
+}

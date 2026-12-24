@@ -127,3 +127,6 @@ dialog .paper{display:grid;gap:.8rem;justify-items:start}dialog ol{padding-left:
 #sorry{display:grid;place-items:center;background:#16301a;z-index:30}#sorry .paper,#closed{max-width:32rem}#sorry .paper{display:grid;gap:.8rem}
 @media(min-width:1700px) and (min-height:900px){html{font-size:clamp(20px,2.1vh,34px)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}.float{animation-duration:1s!important}}
+/* İki kapı: engine/world.ts */
+html[data-world] [lang=tr],html:not([data-world]) .world{display:none!important}
+html[data-world] .chips.four{grid-template-columns:repeat(3,1fr)}

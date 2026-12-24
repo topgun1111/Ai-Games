@@ -14,15 +14,15 @@ if (copied.includes('index.php')) {
   // Rust Advanced istemcileri sürümün index.html dosyasını açar. Oyun listesinin görünmesi için
   // index.html, index.php'ye yönlendirir.
   await writeFile(join('dist', 'index.html'),
-    '<!doctype html><html lang="tr"><head><meta charset="utf-8">' +
-    '<meta http-equiv="refresh" content="0;url=index.php"><title>İngilizce Oyunları</title></head>' +
-    '<body><a href="index.php">İngilizce Oyunları</a></body></html>\n');
+    '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
+    '<meta http-equiv="refresh" content="0;url=index.php"><title>English Games</title></head>' +
+    '<body><a href="index.php">English Games</a></body></html>\n');
 }
 console.log('PHP dosyaları dist/ içine kopyalandı: ' + (copied.join(', ') || '(yok)'));
 
 // Her oyunun ana sayfa bilgisi (game.json) ve önizleme resmi; yalnız derlenen oyunlar için.
 for (const name of await readdir('games')) {
-  for (const file of ['game.json', 'preview.webp', 'preview.png', 'preview.jpg']) {
+  for (const file of ['game.json', 'preview.webp', 'preview.png', 'preview.jpg', 'preview-world.webp']) {
     await copyFile(join('games', name, file), join('dist', 'games', name, file)).catch(e => { if (e.code !== 'ENOENT') throw e; });
   }
 }

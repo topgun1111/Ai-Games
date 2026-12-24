@@ -30,7 +30,7 @@ test('front page goes from grades to units to games with previews', async () => 
   await game('evil', { title: '<script>alert(1)</script>Kötü "ad"', units: [{ grade: 2, unit: 2 }, { grade: '2', unit: -1 }, 7] });
   await game('demo-game', { title: 'Deneme', status: 'demo' }, 'index.php');
   await game('broken', 'json değil');
-  await game('picks', { title: 'Seçmeli', picker: true, units: [{ grade: 4, unit: 5 }] });
+  await game('picks', { title: 'Seçmeli', description: 'Türkçe', picker: true, world: { description: 'For <i>all</i>' }, units: [{ grade: 4, unit: 5 }] });
   await game('far', { title: 'Uzak', units: [{ grade: 7, unit: 3 }] });
   await game('no-index', { title: 'Görünmez' }, null);
   await game('bad name', { title: 'Görünmez' });
@@ -47,8 +47,15 @@ test('front page goes from grades to units to games with previews', async () => 
   try {
     for (let i = 0; ; i++) { try { await fetch(`http://127.0.0.1:${port}/`); break; } catch (e) { if (i > 50) throw e; await new Promise(r => setTimeout(r, 100)); } }
 
-    // Ana sayfa: yalnız sınıflar (ve üniteye bağlanmamış denemeler).
-    const home = (await get()).body;
+    // Ana sayfa: yalnız herkese açık oyunlar, İngilizce; sınıflar bir düğmenin arkasında.
+    const front = (await get()).body;
+    assert.ok(front.includes('<html lang="en">') && front.includes('href="games/picks/?world=1"') && front.includes('For all'));
+    assert.ok(front.includes('href="?siniflar=1"') && !front.includes('?sinif=') && !front.includes('Oyna<') && !front.includes('>Türkçe<'));
+    assert.ok(!front.includes('games/two/') && !front.includes('games/demo-game/') && !front.includes('bank/"'));
+
+    // Türkiye: yalnız sınıflar (ve üniteye bağlanmamış denemeler).
+    const home = (await get('?siniflar=1')).body;
+    assert.ok(home.includes('<html lang="tr">') && home.includes('href="index.php"'));
     for (const g of [1, 2, 3, 4, 5, 7]) assert.ok(home.includes(`href="?sinif=${g}"`), `grade ${g}`);
     assert.match(home, /2\. Sınıf<\/strong><span>7 ünite, 2 oyun/);
     assert.match(home, /3\. Sınıf<\/strong><span>6 ünite, yakında/);

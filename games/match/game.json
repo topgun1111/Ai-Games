@@ -1,6 +1,7 @@
 {
   "title": "Word Match",
   "description": "İstiridyeleri aç, İngilizce kelimenin eşini bul ve inciyi kap: Türkçesi, resmi ya da sesi. Tek kişi, iki takım ya da ahtapot Octo'ya karşı.",
+  "world": {"description": "Open the clams, match each English word with its picture or its sound, and take the pearl. Play alone, in two teams, or against Octo the octopus."},
   "picker": true,
   "units": [
     {"grade": 1, "unit": 1},

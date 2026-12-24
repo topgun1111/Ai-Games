@@ -31,11 +31,12 @@ export function chooseWords(pool:readonly BankWord[],pairs:number,mode:Mode,used
   }
   return picked;
 }
-export function deal(words:readonly BankWord[],mode:Mode,random:()=>number=Math.random):Card[]{
+/** english: Türkçe yüz hiç gelmez (dünya sayfası); resmi olmayan kelime sesiyle gelir. */
+export function deal(words:readonly BankWord[],mode:Mode,random:()=>number=Math.random,english=false):Card[]{
   const gold=words.length>=4?Math.floor(random()*words.length):-1;
   const cards=words.flatMap((word,pair)=>{
-    const kinds:Face[]=['tr','sound'];if(pictureOf(word))kinds.push('pic');
-    const other:Face=mode==='mix'?kinds[Math.floor(random()*kinds.length)]:mode==='pic'&&!pictureOf(word)?'tr':mode;
+    const kinds:Face[]=english?['sound']:['tr','sound'];if(pictureOf(word))kinds.push('pic');
+    const other:Face=mode==='mix'?kinds[Math.floor(random()*kinds.length)]:mode==='tr'&&english||mode==='pic'&&!pictureOf(word)?(english?'sound':'tr'):mode;
     return (['en',other] as Face[]).map(face=>({pair,face,word,gold:pair===gold}));
   });
   return shuffled(cards,random).map((c,i)=>({...c,id:i,slot:i,open:false,owner:null}));

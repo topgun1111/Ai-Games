@@ -1,5 +1,6 @@
 import {JOBS,LEVELS,check,day,mod,options,part,phrase,points,reach,sentence,shown,step,DAY,type Job,type Level,type Mark,type Task} from './time';
 import {PLACES,firstPlace,loadCourse,loadNames,type Course,type Place} from './course';
+import {world} from '../../engine/world';
 import {Stage,type Meta,type Shown} from './stage';
 import {skyAt} from './light';
 import {ClockAudio} from './audio';
@@ -217,7 +218,7 @@ function finish(){
   const title=team2?(p[0]===p[1]?"It's a draw!":`${NAMES[p[0]>p[1]?0:1]} wins!`):gold===tasks.length?'A perfect day!':'What a day!';$('rtitle').textContent=title;$('rtitle').className=team2&&p[0]!==p[1]?['red','blue'][p[0]>p[1]?0:1]:'';if(team2)setTimeout(()=>{if(screen==='result')void audio.say(title);},900);
   if(team2)$('rprizes').replaceChildren(...p.map((n,i)=>{const d=document.createElement('div');d.className='team '+['red','blue'][i];const b=document.createElement('b'),c=document.createElement('i');b.textContent=['Red','Blue'][i];c.textContent=String(n);d.append(b,c);return d;}));
   else $('rprizes').replaceChildren(...score.map(gear));
-  $('rlist').replaceChildren(...solved.map(k=>{const l=document.createElement('li'),b=document.createElement('button'),m=new Image(),s=document.createElement('span'),tr=document.createElement('small');m.src=faces[k.job.who];m.alt=k.job.who;tr.lang='tr';tr.textContent=k.job.tr;s.append(mark(k.job,k.at),tr);b.append(m,s);b.onclick=()=>{b.classList.add('on');void audio.say(sentence(k)).then(()=>b.classList.remove('on'));};l.append(b);return l;}));
+  $('rlist').replaceChildren(...solved.map(k=>{const l=document.createElement('li'),b=document.createElement('button'),m=new Image(),s=document.createElement('span'),tr=document.createElement('small');m.src=faces[k.job.who];m.alt=k.job.who;tr.lang='tr';tr.textContent=world?'':k.job.tr;s.append(mark(k.job,k.at),tr);b.append(m,s);b.onclick=()=>{b.classList.add('on');void audio.say(sentence(k)).then(()=>b.classList.remove('on'));};l.append(b);return l;}));
 }
 /** Serbest saat: çevrilen her saat yazılır ve söylenir. */
 function tell(){const n=phrase(t),e=document.createElement('em');e.textContent=n;$('line').replaceChildren("It's ",e,'.');const j=JOBS.find(j=>inTitle(j)>.3);note(j?`${j.who}: “${j.say}.”`:part(t).replace(/^./,c=>c.toUpperCase())+'. Turn the hands!');void audio.say(`It's ${n}.`);}
@@ -233,7 +234,7 @@ function menu(){
 function unitList(){$('unit').replaceChildren(...places.map(p=>new Option(`Grade ${p.grade} · ${p.name}`,`${p.grade}-${p.unit}`)));$<HTMLSelectElement>('unit').value=`${place.grade}-${place.unit}`;}
 $('unit').onchange=()=>{place=places.find(p=>`${p.grade}-${p.unit}`===$<HTMLSelectElement>('unit').value)??places[0];store.unit=`${place.grade}-${place.unit}`;store.level=place.level;keep();menu();void ready();};
 /** Bankayı önceden okur ve onaylı iş azsa öğretmene söyler. */
-async function ready(){const p=place,c=await loadCourse(p);if(p!==place)return;course=c;courseKey=`${p.grade}-${p.unit}`;$('hint').hidden=c.approved||!c.reached;$('hint').textContent='Bankada bu oyun için 8 onaylı günlük iş yok; hazır listeyle açılır.';}
+async function ready(){if(world)return;const p=place,c=await loadCourse(p);if(p!==place)return;course=c;courseKey=`${p.grade}-${p.unit}`;$('hint').hidden=c.approved||!c.reached;$('hint').textContent='Bankada bu oyun için 8 onaylı günlük iş yok; hazır listeyle açılır.';}
 function quality(q:'high'|'low'){if(!stage||stage.quality===q)return;stage.quality=q;layout();if(q==='low')void stage.loadAll(()=>{}).catch(()=>{});else void stage.sharpen();}
 $('quality').onclick=()=>{store.quality=store.quality==='auto'?'high':store.quality==='high'?'low':'auto';if(store.quality==='auto')store.found='high';slow=frames=0;keep();audio.unlock();audio.play('tap');quality(store.quality==='auto'?'high':store.quality);menu();};
 $('play').onclick=begin;$('free').onclick=free;$('home').onclick=home;$('exit').onclick=home;$('again').onclick=()=>void begin();$('watch').onclick=()=>{run++;void replay(run);};$('ding').onclick=()=>void ding();$('who').onclick=()=>{audio.unlock();void speak();};
@@ -242,7 +243,7 @@ $('sound').onclick=()=>{store.sound=(store.sound===2?1:store.sound===1?0:2);keep
 addEventListener('resize',layout);addEventListener('orientationchange',()=>setTimeout(layout,250));document.addEventListener('contextmenu',e=>e.preventDefault());
 /* ---- açılış ---- */
 async function boot(){
-  const f=firstPlace(places,location.search,store.unit);place=f.place;if(f.linked)store.level=place.level;$('sound').dataset.level=String(store.sound);audio.level=store.sound;menu();unitList();void ready();void loadNames().then(n=>{places=n;place=n.find(p=>p.grade===place.grade&&p.unit===place.unit)??n[0];unitList();});$<HTMLImageElement>('logo').src=files.title;$('bell').setAttribute('src',files.bell_up);
+  const f=firstPlace(places,location.search,store.unit);place=f.place;if(f.linked)store.level=place.level;$('sound').dataset.level=String(store.sound);audio.level=store.sound;menu();if(world){place=places[places.length-1];course={jobs:JOBS,approved:true};courseKey=`${place.grade}-${place.unit}`;$('unitbox').style.display='none';}else{unitList();void ready();void loadNames().then(n=>{places=n;place=n.find(p=>p.grade===place.grade&&p.unit===place.unit)??n[0];unitList();});}$<HTMLImageElement>('logo').src=files.title;$('bell').setAttribute('src',files.bell_up);
   if(!stage){$('loadnote').textContent='This browser cannot draw the town (WebGL is off). Please try Chrome or Edge.';return;}
   stage.meta=meta as unknown as Meta;if(store.quality==='low'||store.quality==='auto'&&(store.found==='low'||((navigator as unknown as {deviceMemory?:number}).deviceMemory??8)<=2))stage.quality='low';try{await stage.loadAll(k=>{$('bar').style.width=4+k*96+'%';});}catch{$('loadnote').textContent='The pictures did not load. Check the connection and reload the page.';return;}
   void document.fonts?.load('700 40px Corben').then(()=>stage.redrawText()).catch(()=>{});

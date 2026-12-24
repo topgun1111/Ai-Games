@@ -157,3 +157,5 @@ dialog{max-width:min(38rem,97vw);background:none;padding:0;margin:auto}dialog::b
 .team{margin-bottom:6px;gap:0.188rem;padding:0.312rem}.team>i.sub{width:78px;margin-top:-10px}.sonar{width:52px}#tray{min-height:2.88rem;margin-bottom:4px}#board{margin-top:4px}
 #chest,#result{flex-direction:row!important}#box{width:32vw}#hero{width:20vw}.heroes{flex-direction:column}.star{width:60px}#chest .wood,#result .wood{width:60vw;gap:0.375rem;border-width:22px;border-image-width:22px}#slots span,#tiles button{min-height:2.62rem;font-size:1.1rem}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}#light{display:none}}
+/* İki kapı: engine/world.ts */
+html[data-world] [lang=tr],html:not([data-world]) .world{display:none!important}
