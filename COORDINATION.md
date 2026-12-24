@@ -417,3 +417,5 @@ AG-036 • Review • 2026-12-24 UTC. [PR #34](https://github.com/topgun1111/Ai-
 AG-036 • Done • 2026-12-24 UTC. Owner approved in chat; PR #34 merged as 65e96903db4a9fb4898524b0b1a959323afcf682, run 51622946388 passed, release game-deploy-65e96903db4a9fb4898524b0b1a959323afcf682 published.
 - Not checked: live site, real phone, smartboard.
 - Next: owner tries the new front page; videos on the unit pages (owner still to say YouTube links or files).
+
+Owner decision • 2026-12-24 UTC. The videos for the unit pages are cancelled; do not build a video area. The grade and unit pages stay as they are behind the "Türkiye" button. "With videos to come" in AGENTS.md is out of date; remove it in the next pull request (a change to that file alone would publish a release).
