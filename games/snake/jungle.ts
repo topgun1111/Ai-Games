@@ -75,7 +75,7 @@ varying vec4 vSoil;
 const SECTORS=10;
 export class Jungle {
   readonly mats:Record<'stone'|'bark'|'leaf'|'grass'|'plain'|'ground'|'glow',PBRMaterial>;
-  private sways:Sway[]=[];private grassMeshes:Mesh[]=[];private props:{mesh:Mesh;keep:number}[]=[];
+  private sways:Sway[]=[];private grassMeshes:Mesh[]=[];private props:{mesh:Mesh;keep:number;front:boolean}[]=[];
   private groundMesh:Mesh;private field?:{data:Uint8Array;w:Float32Array;size:number;tex:RawTexture};
   private canopy:Mesh[]=[];private flames:{mesh:Mesh;x:number;z:number;s:number}[]=[];
   private mask:Uint8Array|null=null;
@@ -106,11 +106,11 @@ export class Jungle {
     this.mats.ground.albedoTexture=a;this.mats.ground.bumpTexture=n;for(const w of this.sways)w.ground=a;this.mats.grass.markDirty();
   }
   private kind(name:string){return name.startsWith('plant')||name.startsWith('foliage')?'leaf':name.startsWith('tree')?'bark':/^(wall|gate|bowl|rock)/.test(name)?'stone':'plain' as const;}
-  private add(name:string,places:Place[],keep=1,cast=true){
+  private add(name:string,places:Place[],keep=1,cast=true,front=false){
     if(!places.length)return;
     const m=instances(this.models.mesh(name,this.stage.scene),places);m.material=this.mats[this.kind(name)];
     if(cast)this.stage.cast(m);
-    this.props.push({mesh:m,keep});return m;
+    this.props.push({mesh:m,keep,front});return m;
   }
   private place(){
     // Kopyalar dilimlere bölünür; görünmeyen dilim çizilmez.
@@ -122,7 +122,7 @@ export class Jungle {
         const far=name.startsWith('foliage')?(i%3===0?0:i%3):0,k=a*10+far;
         (parts.get(k)??parts.set(k,[]).get(k)!).push(p);
       });
-      for(const [k,p] of parts)this.add(name,p,k%10===0?0:k%10===1?.5:.9,!name.startsWith('foliage'));
+      for(const [k,p] of parts)this.add(name,p,k%10===0?0:k%10===1?.5:.9,!name.startsWith('foliage'),/^(tree|foliage|plant_(monstera|banana|palm)|gate)/.test(name)&&k>=SECTORS*5);
     }
     const rocks=new Map<number,Place[]>();
     for(const [x,z,,i,k,a] of this.models.rocks)(rocks.get(i)??rocks.set(i,[]).get(i)!).push([x,z,k*.28,a,k]);
@@ -151,10 +151,14 @@ export class Jungle {
     const d=g.getImageData(0,0,256,256).data;this.mask=new Uint8Array(65536);for(let k=0;k<65536;k++)this.mask[k]=d[k*4];
   }
   private open(x:number,z:number){const i=Math.floor((x/64+.5)*256),j=Math.floor((z/64+.5)*256);return this.mask?this.mask[Math.max(0,Math.min(255,j))*256+Math.max(0,Math.min(255,i))]:255;}
+  private playing=false;
+  /** Oyunda kamera güneyden bakar; öndeki ağaçlar ve büyük yapraklar oyunu kapatmasın diye gizlenir. */
+  view(play:boolean){if(this.playing!==play){this.playing=play;this.show();}}
+  private show(){const q=LEVEL[this.stage.quality];for(const p of this.props)p.mesh.setEnabled((p.keep<=q.props+.0001||p.keep===1)&&!(this.playing&&p.front));}
   /** Kaliteye göre ot, çalı ve iz haritasını kurar. */
   setQuality(){
     const q=LEVEL[this.stage.quality];
-    for(const p of this.props)p.mesh.setEnabled(p.keep<=q.props+.0001||p.keep===1);
+    this.show();
     for(const m of this.grassMeshes){m.dispose();}this.grassMeshes=[];
     let seed=9;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
     const cells=new Map<string,Place[]>(),flowers=new Map<string,Place[]>();

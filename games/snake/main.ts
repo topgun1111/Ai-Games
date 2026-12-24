@@ -51,7 +51,7 @@ async function boot(){
   await fonts;
   models=m;const t=Object.fromEntries(names.map((n,i)=>[n,rest[i]])) as Record<string,Texture>;t.ground=ground;t.ground_n=ground_n;
   jungle=new Jungle(stage,models,t as never);await jungle.loadMask(artUrl('mask.webp'));
-  snake=new SnakeView(stage,models,t as never,quality==='low'?'low':'high');await snake.setSkin(pick('skin') as Skin,loader);
+  snake=new SnakeView(stage,models,t as never,quality==='ultra'?'high':quality);await snake.setSkin(pick('skin') as Skin,loader);
   things=new Things(stage,models,t as never,jungle.mats.plain);things.hide();fx=new Fx(stage);
   stage.setTheme(theme);applyQuality(quality,true);
   layMenu();
@@ -76,9 +76,9 @@ function applyQuality(q:Quality,first=false){
 let frames=0,slow=0,since=0,settled=0;
 function measure(now:number){
   if(document.hidden||paused){since=now;frames=0;return;}
-  const d=now-since;since=now;if(d>250||!auto)return;
-  frames++;slow+=d;
-  if(frames<75)return;
+  const d=now-since;since=now;if(d>1500||!auto)return;
+  frames++;slow+=Math.min(d,400);
+  if(frames<75&&!(slow>3500&&frames>6))return;
   const mean=slow/frames;frames=0;slow=0;settled++;
   if(settled>1&&mean>25.5&&quality!=='low'){settled=0;applyQuality(LEVELS[LEVELS.indexOf(quality)-1]);save();}
 }
@@ -295,7 +295,7 @@ function camera(dt:number){
     zoom+=((game.dashing?1.06:1)-zoom)*Math.min(1,dt*3);
     const ahead=2.2*game.speed/8.4,k=1-Math.exp(-dt*3.4);
     camAt.x+=(game.x+Math.cos(game.heading)*ahead-camAt.x)*k;camAt.z+=(game.z+Math.sin(game.heading)*ahead-camAt.z)*k;
-    const half=high/2,lim=ARENA+2-half*.55,q=Math.hypot(camAt.x,camAt.z);const tx=q>lim&&lim>4?camAt.x*lim/q:camAt.x,tz=q>lim&&lim>4?camAt.z*lim/q:camAt.z;
+    const half=high/2,mx=Math.max(0,ARENA+4-half*w/h),mz=Math.max(0,ARENA+4-half/Math.sin(TILT)),tx=Math.max(-mx,Math.min(mx,camAt.x)),tz=Math.max(-mz,Math.min(mz,camAt.z));
     intro=Math.min(1,intro+dt/2.0);const e=1-(1-intro)**3,tilt=.30+(TILT-.30)*e,dist=half/Math.tan(c.fov/2)*zoom*(1+.35*(1-e)),turn=(1-e)*1.1;
     const cy=Math.sin(tilt)*dist,back=Math.cos(tilt)*dist;
     // Üstteki yazı alanı boş kalsın diye yılan ekranın biraz altında durur.
@@ -307,8 +307,8 @@ function camera(dt:number){
     return;
   }
   // Menü: kıvrılmış yılanın çevresinde alçaktan süzülür.
-  const wide=w>h,a=-Math.PI/2-.35+Math.sin(clock*.10)*.32,d=wide?9.6:12.5,y=2.6+.35*Math.sin(clock*.17);
-  const side=wide?-.27:0,up=wide?.1:.30,t=Math.tan(c.fov/2),look=new V(0,1.25,0),pos=new V(Math.cos(a)*d,y,Math.sin(a)*d);
+  const wide=w>h,a=-Math.PI/2-.35+Math.sin(clock*.10)*.32,d=wide?9.6:17,y=2.6+.35*Math.sin(clock*.17);
+  const side=wide?-.27:0,up=wide?.1:.27,t=Math.tan(c.fov/2),look=new V(0,1.25,0),pos=new V(Math.cos(a)*d,y,Math.sin(a)*d);
   const f=look.subtract(pos).normalize(),r=V.Cross(V.Up(),f).normalize();
   const shift=r.scale(side*2*t*d*w/h*.5).add(V.Up().scale(-up*t*d));
   c.position.copyFrom(pos.add(shift));c.position.y=Math.max(.9,c.position.y);c.setTarget(look.add(shift));
@@ -345,6 +345,7 @@ function frame(dt:number,quiet=false){
     snake.update({trail:game.trail,step:game.step,x:game.x,z:game.z,heading:game.heading,length:game.length,radius:game.radius,speed:game.speed,dt:d,time:clock,dash:game.dashing,dizzy:game.freeze>0,
       gape:gulp?1.25*(1-Math.max(0,gulp.gone-.65)/.35):near&&near.d<5.6&&front>.6&&game.freeze<=0?Math.min(1.1,(5.6-near.d)/2.6):0,look:near&&near.d<11?new V(near.f.x,1.4,near.f.z):null});
     things.update(game,snake,clock,d);
+    if(!LEVEL[quality].shadow)blobs(game);
     if(!paused){
       const t=game.answer;
       if(game.guide&&t&&game.running){const p=.5+.5*Math.sin(clock*4.5);fx.mark(t.x,.12,t.z,3.0+.35*p,new Color3(.25+.2*p,.75+.3*p,1.5),'ring');}
@@ -360,8 +361,16 @@ function frame(dt:number,quiet=false){
     snake.update({trail:menuTrail,step:.14,x:menuTrail[0].x,z:menuTrail[0].z,heading:-Math.PI/2,length:27,radius:.62,speed:0,dt,time:clock,dash:false,dizzy:false,gape:0,look:c.add(new V(Math.sin(clock*.4)*3,Math.sin(clock*.6)*.8,0)),rise:1});
     jungle.update(clock,dt,menuTrail,27,.14,.62);
   }
-  fx.menu(screen==='menu');fx.update(paused?0:dt,clock);camera(dt);
+  fx.menu(screen==='menu');jungle.view(!!game&&screen!=='menu');fx.update(paused?0:dt,clock);camera(dt);
   if(!quiet)stage.scene.render();
+}
+/** Low kalitede gerçek gölge yoktur; altlara yumuşak koyu lekeler konur. */
+function blobs(g:Game){
+  const c=Color3.Black(),L=LEVEL[quality].shadow?0:1;if(!L)return;
+  for(const f of g.fruits){const k=f.state==='grow'?f.grow:1-f.gone;if(k>.1)fx.mark(f.x+.25,.05,f.z+.2,2.5*k,c,'shade');}
+  for(let i=4;i<g.length/g.step&&i<g.trail.length;i+=6){const t=1-i*g.step/g.length;fx.mark(g.trail[i].x+.12,.04,g.trail[i].z+.1,g.radius*(1.1+.7*Math.min(1,t*2)),c,'shade');}
+  for(const b of g.berries)fx.mark(b.x+.06,.03,b.z+.05,b.size*1.35*b.grow,c,'shade');
+  for(const w of g.worms)for(const j of [0,12,24])fx.mark(w.trail[j].x,.03,w.trail[j].z,w.size*1.6*w.grow,c,'shade');
 }
 function sorry(e:unknown){console.error(e);el('load').hidden=true;el('sorry').hidden=false;el('sorry-text').textContent='Tarayıcı 3B çizimi (WebGL) açamadı ya da dosyalar inmedi. Bağlantıyı denetleyin, tarayıcıyı güncelleyin ve “donanım hızlandırma” ayarının açık olduğuna bakın. ('+String((e as Error)?.message??e).slice(0,160)+')';}
 void boot().catch(sorry);

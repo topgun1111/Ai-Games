@@ -98,12 +98,12 @@ def stem(r, h, bend, col):
     return tube(np.stack([bend * t ** 2, 0 * t, h * t], 1), mix(r * 1.3, r, t) * (1 + .5 * (t > .95)), 8, col)
 
 
-def leafblade(L, W, lift, droop, col, turn, n=10):
+def leafblade(L, W, lift, droop, col, turn, n=10, k=4):
     def f(u, v):
         w = np.sin(np.pi * u ** .8) ** .9 * W
         s = v * 2 - 1
         return .06 + u * L, s * w, lift * u - droop * u * u + .22 * np.abs(s) * w
-    m = grid(n, 4, f)
+    m = grid(n, k, f)
     s = np.abs(m.uv[:, 1] * 2 - 1)
     m.c = np.asarray(col) * (.8 + .5 * np.exp(-(s / .15) ** 2) + .1 * np.sin(m.uv[:, 0] * 40 - s * 6))[:, None]
     return facing(m, lambda v: np.array([0, 0, 1])).rot('z', turn)
@@ -112,15 +112,13 @@ def leafblade(L, W, lift, droop, col, turn, n=10):
 STICK_EL = math.radians(47)
 
 
-def sticker(kind):
+def sticker(kind, hw=1.02, hh=.52, e=2.6):
     """Meyvenin yüzeyine yapışık oval etiket; güneye (oyuncuya) bakar."""
     ax = np.array([0, -math.cos(STICK_EL), math.sin(STICK_EL)])
     rt, up = np.array([1., 0, 0]), np.array([0, math.sin(STICK_EL), math.cos(STICK_EL)])
-    hw, hh = 1.02, .52
 
     def f(u, v):
         a, r = u * TAU, v
-        e = 2.6
         k = (np.abs(np.cos(a)) ** e + np.abs(np.sin(a)) ** e) ** (-1 / e)
         p, q = r * k * np.cos(a) * hw, r * k * np.sin(a) * hh
         t = np.hypot(p, q)
@@ -133,7 +131,7 @@ def sticker(kind):
         return w[..., 0], w[..., 1], w[..., 2]
     m = grid(44, 8, f)
     a, r = m.uv[:, 0] * TAU, m.uv[:, 1]
-    k = (np.abs(np.cos(a)) ** 2.6 + np.abs(np.sin(a)) ** 2.6) ** (-1 / 2.6)
+    k = (np.abs(np.cos(a)) ** e + np.abs(np.sin(a)) ** e) ** (-1 / e)
     m.uv = np.stack([.5 + .5 * r * k * np.cos(a), .5 + .5 * r * k * np.sin(a)], 1)
     return facing(m, lambda v: ax)
 
@@ -167,7 +165,8 @@ for k in FRUIT:
         parts += [leafblade(.9, .27, .4, .6, G * 1.1, .4), leafblade(.75, .24, .35, .5, G, 3.0), ico(1).scale(.08, .08, .05)]
         parts[-1].c[:] = rgb('#6d8a2c')
     M['stem_' + k] = join([p if k == 'orange' and i == 0 else p.move(0, 0, top) for i, p in enumerate(parts)])
-    M['sticker_' + k] = sticker(k)
+    M['sticker_' + k] = sticker(k)              # yazı
+    M['badge_' + k] = sticker(k, .80, .78, 2.3)   # resim
 
 
 # ---------------- Böğürtlenler, tırtıl, mıknatıs ----------------
@@ -497,8 +496,8 @@ def daisy(col, seed):
     st = tube(np.stack([.06 * t, 0 * t, .5 * t], 1), .014, 4, rgb('#5f8f35'), False)
     ms = [st]
     for i in range(9):
-        ms.append(leafblade(.17, .045, .06, 0, col, i * TAU / 9, 3).move(.06, 0, .5))
-    y = ico(1).scale(.06, .06, .035).move(.06, 0, .52); y.c[:] = rgb('#ffbe1a')
+        ms.append(leafblade(.17, .045, .06, 0, col, i * TAU / 9, 2, 2).move(.06, 0, .5))
+    y = ico(0).scale(.065, .065, .035).move(.06, 0, .52); y.c[:] = rgb('#ffbe1a')
     m = join(ms + [y]); m.sway = np.clip(m.v[:, 2] / .5, 0, 1) ** 2 * .9
     return m
 
@@ -511,13 +510,13 @@ def mushrooms(cap, spots_, seed):
     for i in range(5):
         a, d, s = r.uniform(0, TAU), .42 * (i > 0) * r.uniform(.6, 1.2), (1 if i == 0 else r.uniform(.35, .7))
         w = rgb('#f2e6cf')
-        st = lathe([(.10, 0), (.075, .2), (.07, .42), (.09, .5)], 10, [w * .5, w * .8, w, w])
-        cp = lathe([(.05, .47), (.26, .43), (.33, .46), (.30, .58), (.18, .70), (0, .75)], 18, [w * .9, w * .8, cap * .7, cap, cap * 1.1, cap * 1.2])
+        st = lathe([(.10, 0), (.075, .2), (.07, .42), (.09, .5)], 8, [w * .5, w * .8, w, w])
+        cp = lathe([(.05, .47), (.26, .43), (.33, .46), (.30, .58), (.18, .70), (0, .75)], 14, [w * .9, w * .8, cap * .7, cap, cap * 1.1, cap * 1.2])
         q = [st, cp]
         if spots_:
             for j in range(11):
                 aa, t = j * 2.4, .15 + .75 * j / 11
-                p = ico(1).scale(.035 * r.uniform(.7, 1.3), None, .018).move(.30 * t * math.cos(aa), .30 * t * math.sin(aa), .745 - .23 * t ** 2.2)
+                p = ico(0).scale(.038 * r.uniform(.7, 1.3), None, .018).move(.30 * t * math.cos(aa), .30 * t * math.sin(aa), .745 - .23 * t ** 2.2)
                 p.c[:] = rgb('#fff6e6'); q.append(p)
         ms.append(join(q).scale(s).rot('x', r.normal(0, .12)).move(d * math.cos(a), d * math.sin(a), 0))
     return facing(join(ms), lambda v: v * [1, 1, 1] - [0, 0, .3])
@@ -628,7 +627,7 @@ def shade(m, z0=0., z1=1.1, lo=.45):
     return m
 
 
-def boulder(seed, sub=4):
+def boulder(seed, sub=3):
     m = ico(sub)
     r = np.random.default_rng(seed)
     p = m.v * [1.15, .9, .72]

@@ -311,7 +311,6 @@ if __name__ == '__main__':
         if name == 'coral':
             c = np.broadcast_to(rgb('#15110f'), P.shape) * 1.
             c = layer(c, rgb('#f3e3bd'), smooth(.42, .62, z + (n1 - .5) * .2) * (1 - smooth(1.05, 1.2, z + (n1 - .5) * .2)))
-            c = layer(c, rgb('#d3202a'), smooth(2.35, 2.5, z + (n1 - .5) * .25))
         dk, lt = (rgb(q) for q in MARK[name])
         if name != 'coral':
             # Tepede ok biçimli işaret, gözden boyna bant

@@ -115,5 +115,11 @@ if not ONLY or 'env' in ONLY:
         h = rd(f'env/{k}.hdr')
         if h is None:
             continue
-        # Menüde görünen arka plan: 8 bit, tonları sıkıştırılmış (oyunda geri açılır: x*x*4)
-        webp('sky_' + k, (np.sqrt(np.clip(h / 4, 0, 1)) * 255 + .5).astype(np.uint8), 92)
+        # Uzak ağaçlar sisin içinde kalsın: ufukta sis rengine karışır, hafif bulanıktır (değerler scene.ts LOOK ile aynı).
+        fog, sky = {'gunduz': ((.55, .72, .62), 4), 'aksam': ((.82, .42, .26), 4), 'gece': ((.03, .09, .17), 7)}[k]
+        el = 90 - (np.arange(h.shape[0]) + .5) / h.shape[0] * 180
+        w = (.5 * (1 - smooth(8, 45, el)))[:, None, None]
+        # oyunda (renk^2.2 * sky) olarak açılır; karıştırma o uzayda yapılır
+        h = cv2.GaussianBlur(h, (0, 0), 5)
+        h = np.clip(h / 4, 0, 1) ** 1.1 * sky * (1 - w) + np.array(fog[::-1]) * w
+        webp('sky_' + k, (np.clip(h / sky, 0, 1) ** (1 / 2.2) * 255 + .5).astype(np.uint8), 94)

@@ -11,13 +11,13 @@ import {Vector3 as V} from '@babylonjs/core/Maths/math.vector';
 import type {Stage,Theme} from './scene';
 import {LEVEL} from './scene';
 
-interface Bit {x:number;y:number;z:number;vx:number;vy:number;vz:number;life:number;max:number;size:number;c:Color3;g:number;kind:'glow'|'drop'|'ring'|'mote'}
+interface Bit {x:number;y:number;z:number;vx:number;vy:number;vz:number;life:number;max:number;size:number;c:Color3;g:number;kind:'glow'|'drop'|'ring'|'mote'|'shade'}
 const quad=(scene:Stage['scene'],name:string,flat=false)=>{const m=new Mesh(name,scene),d=new VertexData();d.positions=flat?[-1,0,-1,1,0,-1,1,0,1,-1,0,1]:[-1,-1,0,1,-1,0,1,1,0,-1,1,0];d.uvs=[0,0,1,0,1,1,0,1];d.indices=[0,1,2,0,2,3];d.normals=flat?[0,1,0,0,1,0,0,1,0,0,1,0]:[0,0,-1,0,0,-1,0,0,-1,0,0,-1];d.applyToMesh(m);m.isPickable=false;m.doNotSyncBoundingInfo=true;m.alwaysSelectAsActiveMesh=true;m.setBoundingInfo(new BoundingInfo(new V(-40,-5,-40),new V(40,20,40)));return m;};
 
 /** Işıltı, meyve suyu damlası, halka, ateş böceği ve ışık huzmeleri. */
 export class Fx {
   private bits:Bit[]=[];private motes:Bit[]=[];private max=420;
-  private glow:Mesh;private drop:Mesh;private ring:Mesh;private shafts:Mesh;private shaftMat:PBRMaterial;
+  private glow:Mesh;private drop:Mesh;private shade:Mesh;private ring:Mesh;private shafts:Mesh;private shaftMat:PBRMaterial;
   private buf=new Map<Mesh,{m:Float32Array;c:Float32Array;n:number}>();
   constructor(private stage:Stage){
     const s=stage.scene;
@@ -29,7 +29,11 @@ export class Fx {
     this.ring=quad(s,'halka',true);this.ring.material=add('halka',hoop);
     this.drop=CreateIcoSphere('damla',{radius:1,subdivisions:2,flat:false},s);this.drop.isPickable=false;this.drop.doNotSyncBoundingInfo=true;this.drop.alwaysSelectAsActiveMesh=true;
     const wet=new PBRMaterial('damla',s);wet.metallic=0;wet.roughness=.08;wet.clearCoat.isEnabled=true;wet.clearCoat.intensity=.8;wet.albedoColor=new Color3(1.2,1.2,1.2);this.drop.material=wet;
-    for(const m of [this.glow,this.ring,this.drop]){const b={m:new Float32Array(this.max*16),c:new Float32Array(this.max*4),n:0};this.buf.set(m,b);m.thinInstanceSetBuffer('matrix',b.m,16,false);m.thinInstanceSetBuffer('instanceColor',b.c,4,false);m.thinInstanceCount=1;m.setEnabled(false);}
+    // Low kalitede gölge yerine koyu leke
+    const st=new DynamicTexture('leke',{width:64,height:64},s,true,Texture.TRILINEAR_SAMPLINGMODE),sg=st.getContext() as unknown as CanvasRenderingContext2D,sr=sg.createRadialGradient(32,32,0,32,32,31);sg.clearRect(0,0,64,64);sr.addColorStop(0,'rgba(0,0,0,.72)');sr.addColorStop(.5,'rgba(0,0,0,.42)');sr.addColorStop(1,'rgba(0,0,0,0)');sg.fillStyle=sr;sg.fillRect(0,0,64,64);st.update(false);st.hasAlpha=true;
+    const sm=new PBRMaterial('leke',s);sm.unlit=true;sm.albedoColor=Color3.Black();sm.opacityTexture=st;sm.backFaceCulling=false;sm.disableDepthWrite=true;sm.zOffset=-1;
+    this.shade=quad(s,'leke',true);this.shade.material=sm;
+    for(const m of [this.glow,this.ring,this.drop,this.shade]){const b={m:new Float32Array(this.max*16),c:new Float32Array(this.max*4),n:0};this.buf.set(m,b);m.thinInstanceSetBuffer('matrix',b.m,16,false);m.thinInstanceSetBuffer('instanceColor',b.c,4,false);m.thinInstanceCount=1;m.setEnabled(false);}
     // Işık huzmeleri: güneş yönünde uzanan yumuşak şeritler
     const beam=dot('huzme',g=>{for(let x=0;x<128;x++)for(let y=0;y<128;y+=2){const a=Math.exp(-(((x-64)/24)**2))*Math.sin(y/128*Math.PI)**1.2;const v=Math.round(a*255);g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(x,y,1,2);}});
     this.shaftMat=add('huzme',beam);this.shafts=quad(s,'huzme');this.shafts.material=this.shaftMat;
@@ -63,7 +67,7 @@ export class Fx {
   }
   hoop(x:number,z:number,color:Color3,size:number,time=.6){this.add({x,y:.18,z,vx:0,vy:0,vz:0,life:0,max:time,size,c:color.toLinearSpace().scale(1.6),g:0,kind:'ring'});}
   /** Doğru meyvenin altında yanan halka ve başın üstündeki yıldızlar gibi sürekli işaretler tek karelik eklenir. */
-  mark(x:number,y:number,z:number,size:number,c:Color3,kind:'glow'|'ring'='glow'){this.add({x,y,z,vx:0,vy:0,vz:0,life:0,max:0,size,c,g:0,kind});}
+  mark(x:number,y:number,z:number,size:number,c:Color3,kind:'glow'|'ring'|'shade'='glow'){this.add({x,y,z,vx:0,vy:0,vz:0,life:0,max:0,size,c,g:0,kind});}
   update(dt:number,time:number){
     for(const b of this.buf.values())b.n=0;
     const cam=this.stage.camera.getWorldMatrix().m,rx=cam[0],ry=cam[1],rz=cam[2],ux=cam[4],uy=cam[5],uz=cam[6];
@@ -76,7 +80,7 @@ export class Fx {
     };
     for(const b of this.motes){b.life+=dt;const w=Math.sin(b.life*.7+b.size*90);const p={...b,x:b.x+Math.sin(b.life*.31+b.z)*1.6,y:b.y+w*.5,z:b.z+Math.cos(b.life*.27+b.x)*1.6};put(this.glow,p,b.size,.35+.65*Math.max(0,Math.sin(b.life*1.4+b.x*3)));}
     this.bits=this.bits.filter(b=>{
-      if(b.max===0){put(b.kind==='ring'?this.ring:this.glow,b,b.size,1);return false;}
+      if(b.max===0){put(b.kind==='shade'?this.shade:b.kind==='ring'?this.ring:this.glow,b,b.size,1);return false;}
       b.life+=dt;const t=b.life/b.max;if(t>=1)return false;
       b.vy-=b.g*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;
       if(b.kind==='drop'){if(b.y<b.size*.4){b.y=b.size*.4;b.vx*=.3;b.vz*=.3;b.vy=0;}put(this.drop,b,b.size*(1-t**3),1);}

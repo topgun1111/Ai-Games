@@ -10,8 +10,8 @@ import {Vector3 as V} from '@babylonjs/core/Maths/math.vector';
 import type {WordPictures} from '../../engine/pictures';
 import type {Models} from './assets';
 import type {Stage} from './scene';
-import {drawLabel,LABEL_H,LABEL_W} from './label';
-import {BERRIES,FRUIT_R,FRUITS,WORMS,type Game,type Mode} from './rules';
+import {BADGE,drawLabel,LABEL_H,LABEL_W} from './label';
+import {BERRIES,FRUIT_R,FRUITS,WORMS,showsPicture,type Game,type Mode} from './rules';
 import type {SnakeView} from './snake';
 
 const FRUIT=['orange','apple','plum','peach','melon','lemon'];
@@ -39,7 +39,9 @@ class Swarm {
   end(){const on=this.used>0;if(!on)this.put(0,-50,0,0,0);this.mesh.thinInstanceCount=this.used;this.mesh.thinInstanceBufferUpdated('matrix');if(this.color)this.mesh.thinInstanceBufferUpdated('instanceColor');this.mesh.setEnabled(on);}
 }
 
-interface FruitNode {node:TransformNode;sticker:Mesh;tex:DynamicTexture;shown:number;mat:PBRMaterial;ring:number}
+interface Face {mesh:Mesh;tex:DynamicTexture;mat:PBRMaterial}
+/** faces: yazılı etiket ve resimli yuvarlak etiket */
+interface FruitNode {node:TransformNode;faces:[Face,Face];shown:number}
 export class Things {
   private fruits:FruitNode[]=[];private berries:Swarm[]=[];private seg:Swarm;private heads:Swarm;private eyes:Swarm;
   private magnet:TransformNode;private moth:TransformNode;private wings:Mesh[]=[];
@@ -54,12 +56,15 @@ export class Things {
       const node=new TransformNode('meyve'+i,s),f=models.mesh('fruit_'+name,s),stem=models.mesh('stem_'+name,s),st=models.mesh('sticker_'+name,s);
       const uv=f.getVerticesData(VertexBuffer.UVKind)!;for(let j=0;j<uv.length;j+=2){uv[j]=(k%2+uv[j])/2;uv[j+1]=(Math.floor(k/2)+uv[j+1])/3;}f.setVerticesData(VertexBuffer.UVKind,uv,false,2);
       f.material=skin;stem.material=plain;
-      const tex=new DynamicTexture('etiket'+i,{width:LABEL_W,height:LABEL_H},s,true,Texture.TRILINEAR_SAMPLINGMODE);tex.anisotropicFilteringLevel=8;tex.wrapU=tex.wrapV=Texture.CLAMP_ADDRESSMODE;
-      const m=new PBRMaterial('etiket'+i,s);m.metallic=0;m.roughness=.5;m.albedoTexture=tex;m.albedoColor=new Color3(1.2,1.2,1.2);m.emissiveTexture=tex;m.emissiveColor=new Color3(.25,.25,.25);m.clearCoat.isEnabled=true;m.clearCoat.intensity=.2;m.clearCoat.roughness=.25;m.backFaceCulling=false;
-      const su=st.getVerticesData(VertexBuffer.UVKind)!;for(let k=1;k<su.length;k+=2)su[k]=1-su[k];st.setVerticesData(VertexBuffer.UVKind,su,false,2);
-      st.material=m;for(const x of [f,stem,st]){x.parent=node;x.alwaysSelectAsActiveMesh=false;}
+      f.parent=stem.parent=node;
+      const face=(m:Mesh,w:number,h:number):Face=>{
+        const tex=new DynamicTexture('etiket'+i,{width:w,height:h},s,true,Texture.TRILINEAR_SAMPLINGMODE);tex.anisotropicFilteringLevel=8;tex.wrapU=tex.wrapV=Texture.CLAMP_ADDRESSMODE;
+        const p=new PBRMaterial('etiket'+i,s);p.metallic=0;p.roughness=.5;p.albedoTexture=tex;p.albedoColor=new Color3(1.2,1.2,1.2);p.emissiveTexture=tex;p.clearCoat.isEnabled=true;p.clearCoat.intensity=.2;p.clearCoat.roughness=.25;p.backFaceCulling=false;
+        const su=m.getVerticesData(VertexBuffer.UVKind)!;for(let k=1;k<su.length;k+=2)su[k]=1-su[k];m.setVerticesData(VertexBuffer.UVKind,su,false,2);m.material=p;m.parent=node;m.setEnabled(false);return {mesh:m,tex,mat:p};
+      };
+      const faces:[Face,Face]=[face(st,LABEL_W,LABEL_H),face(models.mesh('badge_'+name,s),BADGE,BADGE)];
       stage.cast(f,stem);node.setEnabled(false);
-      this.fruits.push({node,sticker:st,tex,shown:-1,mat:m,ring:0});
+      this.fruits.push({node,faces,shown:-1});
     });
     const shiny=new PBRMaterial('tane',s);shiny.metallic=0;shiny.roughness=.24;shiny.albedoColor=new Color3(2.1,2.1,2.1);shiny.clearCoat.isEnabled=true;shiny.clearCoat.intensity=.5;shiny.clearCoat.roughness=.1;shiny.backFaceCulling=false;
     for(let i=0;i<4;i++){const m=models.mesh('berry_'+i,s);m.material=shiny;stage.cast(m);this.berries.push(new Swarm(m,BERRIES));}
@@ -75,11 +80,12 @@ export class Things {
     for(const side of [1,-1]){const x=models.mesh('wing',s);x.material=wing;x.parent=this.moth;x.scaling.x=side;stage.cast(x);this.wings.push(x);}
     this.moth.setEnabled(false);
   }
-  setNight(on:boolean,sunset:boolean){const e=on?.55:sunset?.45:.40;for(const f of this.fruits){f.mat.emissiveColor=new Color3(e,e,e);}}
+  setNight(on:boolean,sunset:boolean){const e=on?.55:sunset?.45:.40;for(const f of this.fruits)for(const x of f.faces)x.mat.emissiveColor=new Color3(e,e,e);}
   private paint(i:number,game:Game){
     const f=this.fruits[i],w=game.fruits[i];f.shown=w.id;
-    const id=w.id,c=document.createElement('canvas');c.width=LABEL_W;c.height=LABEL_H;
-    void drawLabel(c.getContext('2d')!,w.word,this.mode,JUICE[w.kind],this.pictures).catch(()=>{}).then(()=>{if(f.shown!==id)return;const g=f.tex.getContext() as unknown as CanvasRenderingContext2D;g.drawImage(c,0,0);f.tex.update(false);});
+    const id=w.id,round=!!this.pictures&&showsPicture(w.word,this.mode),face=f.faces[round?1:0],c=document.createElement('canvas');c.width=round?BADGE:LABEL_W;c.height=round?BADGE:LABEL_H;
+    f.faces[0].mesh.setEnabled(false);f.faces[1].mesh.setEnabled(false);
+    void drawLabel(c.getContext('2d')!,w.word,this.mode,JUICE[w.kind],this.pictures).catch(()=>{}).then(()=>{if(f.shown!==id)return;const g=face.tex.getContext() as unknown as CanvasRenderingContext2D;g.drawImage(c,0,0);face.tex.update(false);face.mesh.setEnabled(true);});
   }
   /** Oyun dışında (menü) her şeyi gizler. */
   hide(){for(const f of this.fruits){f.node.setEnabled(false);f.shown=-1;}for(const b of [...this.berries,this.seg,this.heads,this.eyes]){b.begin();b.end();}this.magnet.setEnabled(false);this.moth.setEnabled(false);this.mothOn=0;}

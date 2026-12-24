@@ -34,9 +34,9 @@ export const LEVEL:Record<Quality,{w:number;h:number;dpr:number;shadow:number;gr
 };
 interface Look {file:string;sun:Color3;power:number;/** güneşin yönü: yükseklik, yön (derece; 0 doğu, 90 kuzey) */ at:[number,number];env:number;sky:number;fog:Color3;thick:number;exposure:number;glow:number}
 export const LOOK:Record<Theme,Look>={
-  day:{file:'gunduz',sun:new Color3(1,.92,.76),power:6.2,at:[52,215],env:1.0,sky:4,fog:new Color3(.55,.72,.62),thick:.011,exposure:1.0,glow:.16},
-  sunset:{file:'aksam',sun:new Color3(1,.55,.25),power:5.2,at:[27,232],env:.95,sky:4,fog:new Color3(.82,.42,.26),thick:.012,exposure:1.02,glow:.45},
-  night:{file:'gece',sun:new Color3(.50,.68,1),power:2.0,at:[50,150],env:1.9,sky:7,fog:new Color3(.03,.09,.17),thick:.014,exposure:1.45,glow:.8},
+  day:{file:'gunduz',sun:new Color3(1,.92,.76),power:6.2,at:[52,215],env:1.0,sky:4,fog:new Color3(.55,.72,.62),thick:.0085,exposure:1.0,glow:.16},
+  sunset:{file:'aksam',sun:new Color3(1,.55,.25),power:5.2,at:[27,232],env:.95,sky:4,fog:new Color3(.82,.42,.26),thick:.009,exposure:1.02,glow:.45},
+  night:{file:'gece',sun:new Color3(.50,.68,1),power:2.0,at:[50,150],env:1.9,sky:7,fog:new Color3(.03,.09,.17),thick:.011,exposure:1.45,glow:.8},
 };
 
 export class Stage {
@@ -112,7 +112,7 @@ export class Stage {
     this.pipe?.dispose();this.pipe=null;this.ssao?.dispose();this.ssao=null;
     if(o.post){
       const p=this.pipe=new DefaultRenderingPipeline('son',true,s,[this.camera]);
-      p.samples=4;p.fxaaEnabled=q==='high';p.bloomEnabled=true;p.bloomThreshold=.86;p.bloomKernel=72;p.bloomScale=.5;p.bloomWeight=LOOK[this.theme].glow;
+      p.samples=4;p.fxaaEnabled=true;p.bloomEnabled=true;p.bloomThreshold=.86;p.bloomKernel=72;p.bloomScale=.5;p.bloomWeight=LOOK[this.theme].glow;
       p.imageProcessing.vignetteEnabled=true;p.imageProcessing.vignetteWeight=1.6;p.imageProcessing.vignetteColor=new Color4(0,.05,.03,0);p.imageProcessing.vignetteStretch=.4;
       p.depthOfFieldBlurLevel=DepthOfFieldEffectBlurLevel.Medium;
       if(o.ssao){const a=this.ssao=new SSAO2RenderingPipeline('ssao',s,{ssaoRatio:.5,blurRatio:1},[this.camera]);a.radius=1.6;a.totalStrength=1.1;a.samples=12;a.expensiveBlur=true;a.maxZ=70;a.minZAspect=.4;}

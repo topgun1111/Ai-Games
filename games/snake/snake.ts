@@ -24,8 +24,8 @@ export class SnakeView {
   private skin:PBRMaterial;private face:PBRMaterial;private textures=new Map<Skin,[Texture,Texture]>();
   private bulges:{s:number;size:number}[]=[];private travelled=0;private last=new V();private open=0;private blink=2;private flick=1.5;private look=new V(0,0,1);private roll=0;
   private seeds=0;
-  constructor(private stage:Stage,models:Models,t:{body_n:Texture;head_n:Texture;eye:Texture},detail:'low'|'high'){
-    const s=stage.scene;this.rings=detail==='low'?90:150;this.sides=detail==='low'?14:24;
+  constructor(private stage:Stage,models:Models,t:{body_n:Texture;head_n:Texture;eye:Texture},detail:'low'|'medium'|'high'){
+    const s=stage.scene;this.rings=detail==='low'?90:detail==='medium'?115:150;this.sides=detail==='low'?14:24;
     const skin=(name:string,n:Texture,level:number)=>{const m=new PBRMaterial(name,s);m.metallic=0;m.roughness=.44;m.bumpTexture=n;n.level=level;m.clearCoat.isEnabled=true;m.clearCoat.intensity=.45;m.clearCoat.roughness=.22;m.albedoColor=new Color3(1.06,1.06,1.06);return m;};
     this.skin=skin('gövde',t.body_n,1.15);this.face=skin('yüz',t.head_n,1.0);this.face.albedoColor=new Color3(2.1,2.1,2.1);
     const n=(this.rings+1)*(this.sides+1);
@@ -84,7 +84,7 @@ export class SnakeView {
       const tail=clamp((L-s)/(L*.40));
       let r=R*(s<1.3*R/.62?NECK+(THIN-NECK)*ease(s/(1.3*R/.62)):THIN+(1-THIN)*ease(clamp((s-1.3*R/.62)/2.6)))*Math.pow(tail,.72);
       r*=1+.018*Math.sin(time*2.2-s*.9);
-      for(const b of this.bulges){const q=(s-b.s)/(.95+b.size*.25);r*=1+b.size*.52*Math.exp(-q*q)*Math.min(1,tail*2);}
+      for(const b of this.bulges){const q=(s-b.s)/(.95+b.size*.25);r*=1+b.size*.46*Math.exp(-q*q)*Math.min(1,tail*2)*ease(clamp(b.s/2.6));}
       pr[i]=Math.max(.02,r);ps[i]=s;py[i]=y;
     }
     // Gövde kendi üstünden geçerken alttakinin üstüne tırmanır.
@@ -140,7 +140,7 @@ export class SnakeView {
     const shut=o.dizzy?.62:this.blink<0?1-Math.abs(this.blink+.08)/.08:o.dash?.30:.10;
     if(o.look){const inv=Quaternion.Inverse(h.rotationQuaternion!),d=o.look.subtract(h.position);d.rotateByQuaternionToRef(inv,d);d.normalize();this.look=V.Lerp(this.look,d,Math.min(1,dt*7));}
     for(const e of this.eyes){
-      const d=new V(e.side*.66,.40,.63);d.normalize();
+      const d=new V(e.side*.52,.38,.76);d.normalize();
       const w=o.dizzy?new V(Math.cos(time*9*e.side)*.45,Math.sin(time*9)*.45,0):new V(this.look.x*.55,this.look.y*.45,this.look.z*.30);
       const g=d.add(w).normalize(),x=V.Cross(V.Up(),g).normalize();
       e.node.rotationQuaternion=Quaternion.RotationQuaternionFromAxis(x,V.Cross(g,x),g);
