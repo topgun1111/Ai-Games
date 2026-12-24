@@ -35,7 +35,7 @@ export const LEVEL:Record<Quality,{w:number;h:number;dpr:number;shadow:number;gr
 interface Look {file:string;sun:Color3;power:number;/** güneşin yönü: yükseklik, yön (derece; 0 doğu, 90 kuzey) */ at:[number,number];env:number;sky:number;fog:Color3;thick:number;exposure:number;glow:number}
 export const LOOK:Record<Theme,Look>={
   day:{file:'gunduz',sun:new Color3(1,.92,.76),power:6.2,at:[52,215],env:1.0,sky:4,fog:new Color3(.55,.72,.62),thick:.0085,exposure:1.0,glow:.16},
-  sunset:{file:'aksam',sun:new Color3(1,.55,.25),power:5.2,at:[27,232],env:.95,sky:4,fog:new Color3(.82,.42,.26),thick:.009,exposure:1.02,glow:.45},
+  sunset:{file:'aksam',sun:new Color3(1,.55,.25),power:5.2,at:[27,232],env:.95,sky:4,fog:new Color3(.82,.42,.26),thick:.009,exposure:1.22,glow:.45},
   night:{file:'gece',sun:new Color3(.50,.68,1),power:2.0,at:[50,150],env:1.9,sky:7,fog:new Color3(.03,.09,.17),thick:.011,exposure:1.45,glow:.8},
 };
 

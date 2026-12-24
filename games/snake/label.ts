@@ -45,7 +45,7 @@ export async function drawLabel(g:CanvasRenderingContext2D,w:BankWord,mode:Mode,
   g.fillStyle='#fffaf0';oval(g,0);g.fill();
   g.fillStyle=color;oval(g,9);g.fill();g.fillStyle='#fff6de';oval(g,25);g.fill();
   g.lineWidth=3;g.strokeStyle=color;oval(g,33);g.stroke();
-  const text=stickerText(w,mode),{size,lines}=fit(g,text,LABEL_W-118,LABEL_H-92,158);
+  const text=stickerText(w,mode),{size,lines}=fit(g,text,LABEL_W-146,LABEL_H-92,158);
   g.font=`800 ${size}px ${FONT}`;g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='#2a1406';g.lineJoin='round';
   lines.forEach((l,i)=>{const y=LABEL_H/2+size*.33+(i-(lines.length-1)/2)*size*1.0;g.fillText(l,LABEL_W/2,y);});
 }
