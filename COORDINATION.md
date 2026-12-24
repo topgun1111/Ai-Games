@@ -395,3 +395,7 @@ AG-034 • Done • 2026-12-24 UTC. Owner approved; PR #32 merged as 731d7721377
 ## AG-035 • Clock Town (folder games/clock)
 Claude • Claimed 2026-12-24T09:21:03Z • claude/AG-035-clock-town • base 800cf5a
 Owner asked for this original game (telling the time and daily routines: o'clock, half past, quarter past / to, past / to) and wants to see a demo first; this covers the artwork too. Scope: games/clock/, scripts/art/clock/, scripts/voices/clock.py, tests/clock.test.ts, one input line in vite.config.ts. Not merged or published until the owner has seen the demo.
+
+AG-035 • Demo • 2026-12-24 UTC. Branch claude/AG-035-clock-town at fabd033; a private demo page was given to the owner. Read games/clock/NOTES.md first. 7 unit tests; full games played automatically at 390x844 and 1366x768 without errors.
+- Not checked: speed on a real phone or smartboard, voices by ear.
+- Next: owner's feedback on the demo and the game's name; then word bank link, preview picture, browser test, PR and publishing.
