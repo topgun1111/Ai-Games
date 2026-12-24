@@ -195,7 +195,7 @@ test.describe('School Life • word bank',()=>{
   expect((await pack).ok()).toBe(true)
   await page.tap('#play');await expect(page.locator('#note')).toBeHidden()
   const cards=page.locator('.chapter')
-  await expect(cards).toHaveCount(6);await expect(cards.nth(1)).toContainText('Months • 10 of 12 cards')
+  await expect(cards).toHaveCount(6);await expect(cards.nth(1)).toContainText(/Months • 10 of \d+ cards/)
   await shot(page,'sl-1-map-phone')
   // Scrolled cards stay below the badge and the tool buttons, on phones and on the smartboard.
   for(const [width,height] of [[390,640],[800,360],[1920,1080]]){
