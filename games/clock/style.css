@@ -51,7 +51,7 @@ svg{width:66%;height:66%;fill:currentColor;stroke:none}svg .wave,svg .off{fill:n
 #ding:active{transform:scale(.94)}#ding[disabled]{opacity:.45;pointer-events:none}#ding.call img{animation:ring 2.6s infinite}
 @keyframes ring{0%,82%,100%{transform:rotate(0)}85%{transform:rotate(-9deg)}89%{transform:rotate(8deg)}93%{transform:rotate(-5deg)}97%{transform:rotate(3deg)}}
 #caption{position:absolute;left:50%;transform:translateX(-50%);max-width:92vw;background:var(--cream);font-weight:700;font-size:clamp(19px,calc(var(--u)*2.5),34px);line-height:1.2;text-align:center;padding:10px 24px;border-radius:26px;box-shadow:0 0 0 3px var(--gold),0 0 0 6px var(--ink),0 12px 22px rgba(8,16,44,.4);width:max-content}
-#result{position:absolute;inset:0;display:grid;place-items:center;padding:14px;background:rgba(10,18,46,.45)}
+#result{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:14px;background:rgba(10,18,46,.45)}
 .sheet{background:var(--cream);border-radius:28px;padding:18px 18px 20px;width:min(620px,100%);max-height:calc(100vh - 34px);max-height:calc(100dvh - 34px);display:flex;flex-direction:column;gap:10px;align-items:center;box-shadow:0 0 0 4px var(--gold),0 0 0 8px var(--ink),0 20px 40px rgba(8,16,44,.5);animation:drop .5s cubic-bezier(.2,1.4,.4,1)}
 .sheet h2{font:700 clamp(27px,6vw,38px)/1.1 Corben,Georgia,serif;text-align:center}
 #rprizes{display:flex;justify-content:center;flex-wrap:wrap}#rprizes img{width:min(44px,10vw)}
@@ -60,6 +60,6 @@ svg{width:66%;height:66%;fill:currentColor;stroke:none}svg .wave,svg .off{fill:n
 @media(min-width:900px) and (min-height:521px){#menu{width:min(900px,94vw);gap:10px;padding:12px 20px 14px}.lead{display:none}#menu .row{align-items:center}}
 @media(min-width:700px){#rlist{grid-template-columns:1fr 1fr}}
 @media(orientation:landscape) and (max-height:520px){#title{flex-direction:row;align-items:center;gap:14px;padding-block:8px}#logo{width:44vw;align-self:flex-start}#menu{width:50vw;padding:9px 12px;gap:7px}#levels button{min-height:44px;padding:2px 11px}.big,.plain{min-height:46px;font-size:19px}.lead{display:none}.sheet{padding:12px;gap:7px}.sheet h2{font-size:22px}#rprizes img{width:30px}}
-@media(max-width:520px){.sheet .big,.sheet .plain{min-height:50px;padding-inline:13px;font-size:16px;white-space:nowrap}.sheet .row{gap:8px;flex-wrap:nowrap}#rlist button{min-height:44px;line-height:1.2}}
+@media(max-width:520px){.sheet .big,.sheet .plain{min-height:50px;padding-inline:11px;font-size:15px;white-space:nowrap}.sheet .row{gap:8px}#rlist button{min-height:44px;line-height:1.2}}
 @media(orientation:landscape){#top{gap:14px;padding:12px 14px}#top #prizes{margin-right:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
