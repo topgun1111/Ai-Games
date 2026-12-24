@@ -575,7 +575,7 @@ look|find|eye|eyes
 circle|round|ball|orange|sun|moon|planet|circle it|square|triangle|rectangle
 square|rectangle|box|circle|triangle
 star|night|space|good|best|favourite
-heart|love|like|kind
+heart|love|like|kind|grey|pink
 rainbow|weather|sky|rainy|raining|cloudy
 house|home|cottage|farmhouse|garden|roof|village|flat
 teddy bear|bear|toy|brown
@@ -660,7 +660,7 @@ kind|nice|help|give|friend|sad|flower|share
 clever|book|study|glasses|idea|maths|light bulb
 brave|strong|dragon|hero|adventurer|fight
 shy|hide|girl|long hair|quiet|whisper
-love|heart|like|hug|kind|cute|red
+love|heart|like|hug|kind|cute|red|grey|pink
 hug|love|happy|smile
 twins|brother|friend|boy|siblings|children|classmate|pupil
 siblings|brother|sister|children|family|friend|twins|kid|child

@@ -120,6 +120,6 @@ describe('match: layout and files',()=>{
     const fake=(async(u:string)=>{const m=/seed\/(grade-\d\.json)/.exec(u);return m?new Response(readFileSync('bank/seed/'+m[1],'utf8')):new Response('<?php',{status:200});}) as unknown as typeof fetch;
     await expect(listUnits({fetch:fake})).rejects.toThrow();
     const all=await listUnits({fetch:fake,drafts:true});
-    expect(all).toHaveLength(units.length);expect(all.find(u=>u.grade===2&&u.unit===2)!.words).toBe(54);
+    expect(all).toHaveLength(units.length);expect(all.find(u=>u.grade===2&&u.unit===2)!.words).toBe(units.find(u=>u.grade===2&&u.unit===2)!.words.length);
   });
 });

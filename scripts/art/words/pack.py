@@ -1,6 +1,6 @@
 """Hazır PNG'leri ünite sayfalarına toplar: bank/pictures/words/*.webp ve bank/pictures/words.json (kayıpsız).
   python scripts/art/words/pack.py PNG_KLASORU EMOJI_KLASORU
-Aynı resmi kullanan kelimeler tek kopyayı paylaşır; resim, ilk geçtiği ünitenin sayfasında durur."""
+Aynı resmi kullanan kelimeler tek kopyayı paylaşır. Aynı ünitelerde geçen resimler aynı sayfada toplanır; bir ünite açılınca az dosya iner."""
 import json, sys, os, glob, hashlib, io, math, collections
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../..'))
@@ -24,28 +24,41 @@ def pic(name):
     solid = a.point(lambda v: 255 if v > 200 else 0).filter(ImageFilter.MaxFilter(3)); a = ImageChops.lighter(ImageChops.multiply(a, m), ImageChops.multiply(a, solid)).point(lambda v: 0 if v < 6 else v)
     clear = Image.new('RGBA', p.size, (0, 0, 0, 0)); p.putalpha(a); p = Image.composite(p, clear, a.point(lambda v: 255 if v else 0))
     p = p.crop(a.point(lambda v: 255 if v > 24 else 0).getbbox()); p.thumbnail((S - 6, S - 6), Image.LANCZOS); k = (S - 6) / max(p.size); return p.resize((round(p.width * k), round(p.height * k)), Image.LANCZOS) if k > 1 else p
-home = collections.OrderedDict(); seen = set()
+use = collections.OrderedDict()  # resim -> geçtiği üniteler
 for g in range(1, 6):
     for u in json.load(open(f'{R}/bank/seed/grade-{g}.json'))['units']:
         for w in u['words']:
             n = MAP['ids'].get(w['id'], MAP['en'].get(w['en'].lower())) if 'emoji' not in w and w['type'] != 'number' else None
-            if n and n not in seen: seen.add(n); home.setdefault(f"g{g}u{u['unit']}", []).append(n)
+            if n: use.setdefault(n, {})[f"g{g}u{u['unit']}"] = 1
+seen = set(use)
+def group(size=12, limit=12):
+    """Sayfalar: [(üniteler, resimler)]. Önce aynı ünitelerde geçenler, sonra en az fazladan indirme getiren küçük sayfalar birleşir."""
+    same, out = collections.OrderedDict(), []
+    for n, us in use.items(): same.setdefault(tuple(us), []).append(n)
+    for us, ns in same.items(): out += [(list(us), ns[i:i + size]) for i in range(0, len(ns), size)]  # sayfa başına en çok 12 resim: eski telefonlarda bellek
+    both = lambda a, b: a + [x for x in b if x not in a]
+    while True:
+        best = None
+        for i, (ua, na) in enumerate(out):
+            for j in range(i + 1, len(out)):
+                ub, nb = out[j]; n = len(na) + len(nb)
+                if n <= size:
+                    c = len(both(ua, ub)) * n - len(ua) * len(na) - len(ub) * len(nb)
+                    if best is None or c < best[0]: best = (c, i, j)
+        if not best or best[0] > limit: return out
+        _, i, j = best; out[i] = (both(out[i][0], out[j][0]), out[i][1] + out[j][1]); out.pop(j)
 missing = [n for n in seen if not n.startswith('e:') and n not in old and not os.path.exists(f'{src}/{n}.png')]
 if missing: sys.exit('Eksik resim: ' + ', '.join(sorted(missing)))
 os.makedirs(OUT, exist_ok=True)
-# Eldeki resimler sayfadaki yerini korur, yeniler sona eklenir: değişmeyen sayfalar yeniden yazılmaz, depo ve telefon aynı dosyayı bir daha indirmez.
-rank = {n: i for i, n in enumerate(old)}
-for names in home.values(): names.sort(key=lambda n: rank.get(n, len(rank)))
-sheets, total = {}, 0
-for key, names in home.items():
-    for part in range(math.ceil(len(names) / 12)):  # sayfa başına en çok 12 resim: eski telefonlarda bellek
-        some = names[part * 12:part * 12 + 12]; rows = math.ceil(len(some) / COLS); k = key + (f'-{part + 1}' if len(names) > 12 else '')
-        if tuple(some) in kept and not any(os.path.exists(f'{src}/{n}.png') for n in some):
-            f = kept[tuple(some)]; total += os.path.getsize(f'{R}/bank/pictures/{f}'); sheets[k] = {'file': f, 'rows': rows, 'pictures': some}; continue
-        im = Image.new('RGBA', (COLS * S, rows * S))
-        for i, n in enumerate(some): p = pic(n); im.paste(p, (i % COLS * S + (S - p.width) // 2, i // COLS * S + (S - p.height) // 2))
-        b = io.BytesIO(); im.save(b, 'WEBP', lossless=True, quality=90, method=5); b = b.getvalue(); total += len(b)
-        f = f'{k}-{hashlib.sha256(b).hexdigest()[:10]}.webp'; open(f'{OUT}/{f}', 'wb').write(b); sheets[k] = {'file': 'words/' + f, 'rows': rows, 'pictures': some}
+sheets, total, count = {}, 0, collections.Counter()
+for us, some in group():
+    rows = math.ceil(len(some) / COLS); count[us[0]] += 1; k = f'{us[0]}-{count[us[0]]}'
+    if tuple(some) in kept and not any(os.path.exists(f'{src}/{n}.png') for n in some):  # değişmeyen sayfa yeniden yazılmaz
+        f = kept[tuple(some)]; total += os.path.getsize(f'{R}/bank/pictures/{f}'); sheets[k] = {'file': f, 'rows': rows, 'pictures': some}; continue
+    im = Image.new('RGBA', (COLS * S, rows * S))
+    for i, n in enumerate(some): p = pic(n); im.paste(p, (i % COLS * S + (S - p.width) // 2, i // COLS * S + (S - p.height) // 2))
+    b = io.BytesIO(); im.save(b, 'WEBP', lossless=True, quality=90, method=5); b = b.getvalue(); total += len(b)
+    f = f'{k}-{hashlib.sha256(b).hexdigest()[:10]}.webp'; open(f'{OUT}/{f}', 'wb').write(b); sheets[k] = {'file': 'words/' + f, 'rows': rows, 'pictures': some}
 for f in glob.glob(OUT + '/*.webp'):
     if 'words/' + os.path.basename(f) not in {s['file'] for s in sheets.values()}: os.remove(f)
 json.dump({'v': 1, 'size': S, 'cols': COLS, 'sheets': sheets, 'en': MAP['en'], 'ids': MAP['ids']}, open(R + '/bank/pictures/words.json', 'w'), ensure_ascii=False, separators=(',', ':'))
