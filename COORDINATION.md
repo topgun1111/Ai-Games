@@ -523,3 +523,5 @@ Claude • Claimed 2026-12-25T21:34:18Z • claude/AG-052-snake-view • base 2a
 Owner reported (2026-12-26) that the asked word is sometimes missing among the fruit, and wants the camera to show the whole field. Scope: games/snake/, tests/snake.test.ts, tests/browser/snake.spec.ts.
 
 AG-052 • Review • 2026-12-25T21:58:05Z • PR #44 at bdbaafd, CI run 51852172123 passed. Cause: fruit ids restart each round, so labels of the previous round stayed after "Play again". Not merged yet; next step is the owner's merge approval in chat, then the publish run on main. Not tried on a real phone or smartboard.
+
+AG-052 • Done • 2026-12-25T22:22:01Z • PR #44 merged as a555186 with the owner's approval; publish run 51854441224 passed, release game-deploy-a555186. Not tried on a real phone or smartboard.
