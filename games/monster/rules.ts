@@ -23,7 +23,7 @@ export interface Order{id:string;text:string;pattern:string;want:Want[];/** "has
 export interface Line{id:string;en:string;pattern?:string;fill:string[]}
 export interface Mark{/** 0 kırmızı ya da tek kişi, 1 mavi, -1 kimse */team:number;gold:boolean}
 /** Canavarın kendisi. parts: takılı parçalar (sırası takılış sırası). face: cümlede geçmediği için hazır gelen sade göz ve ağız. */
-export const TUFTS=['spike','curl','swirl'] as const;
+export const TUFTS=['spike','curl','mop'] as const;
 export interface Monster{shape:Shape;/** Saç takılırsa biçimi */tuft:typeof TUFTS[number];body:Paint;/** Renksiz parçaların ve hazır yüzün rengi */accent:Colour;parts:Part[];face:{eye:boolean;mouth:boolean}}
 /** Bir iş: sipariş, açık tepsiler ve tezgâha gelen canavar */
 export interface Task{order:Order;trays:Part[];start:Monster;/** Doğru canavarın bir örneği */done:Monster}
@@ -126,7 +126,7 @@ export function taskOf(o:Order,random:()=>number=Math.random):Task{
     // Yanında karışılmayan bir parça daha gelir: hangisinin çıkarılacağını cümle söyler.
     const decoy=pick((['nose','tail','hair'] as const).filter(k=>!kinds.includes(k)&&!(k==='hair'&&(w.kind==='horn'||n==='horn'))),r);arrive=mix([part(n),part(decoy)],r).flat();
   }
-  const has=(k:Kind)=>kinds.includes(k)||trays.some(t=>t.kind===k),start:Monster={shape:pick(SHAPES,r),tuft:pick(TUFTS,r),body:has('body')?'plain':paint,accent,parts:arrive,face:{eye:!has('eye'),mouth:!has('mouth')}};
+  const has=(k:Kind)=>kinds.includes(k)||trays.some(t=>t.kind===k),start:Monster={shape:pick(SHAPES,r),tuft:pick(w.kind==='eye'&&w.count>2?TUFTS.slice(0,2):TUFTS,r),body:has('body')?'plain':paint,accent,parts:arrive,face:{eye:!has('eye'),mouth:!has('mouth')}};
   const order=(k:Part)=>KINDS.indexOf(k.kind)*100+(k.colour==='plain'?0:COLOURS.indexOf(k.colour)*4)+(k.size?['big','long','small','short'].indexOf(k.size):0);
   let done=start;for(const x of start.parts)if(x.kind===o.none)done={...done,parts:done.parts.filter(p=>p.kind!==o.none)};
   for(const x of o.want)for(let i=0;i<x.count;i++)done=add(done,of(x))!.monster;

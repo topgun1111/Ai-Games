@@ -130,11 +130,10 @@ def hair(style):
             for i in range(row):
                 u = (i / (row - 1) - .5) * 2; a = u * 1.5; q = r.uniform(.92, 1.08); ball((math.sin(a) * (R_ + .06) * q, y, -.2 + math.cos(a) * R_ * q + .06 * k), rr * r.uniform(.9, 1.12), ms[(i + k) % 3], seg=24)
         for i in range(12): a = r.uniform(-1.4, 1.4); q = r.uniform(.55, .72); ball((math.sin(a) * q, -.1, -.14 + math.cos(a) * q * .92), r.uniform(.09, .13), ms[i % 3], seg=18)
-    else:   # dondurma gibi dönen tepe ve perçem
-        P = []; n = 90
-        for i in range(n + 1): t = i / n; a = t * 2 * pi * 3.1 + 2.2; R_ = .6 * (1 - t) ** .8 + .02; P.append((math.sin(a) * R_ + .16 * t ** 3, math.cos(a) * R_ * .62 + .1, -.02 + .86 * t ** .92, .2 * (1 - t) ** .55 + .035))
-        limb(P[::3], ms[0], 26, n=220)
-        for i in range(7): u = (i / 6 - .5) * 2; limb([(u * .4, -.12, .06 - .1 * u * u, .1), (u * .6, -.24, -.02 - .16 * u * u, .13), (u * .72, -.24, -.24 - .14 * u * u, .05)], ms[1 + i % 2], 20)
+    else:   # ortadan ayrılan, iki yana dökülen kalın tutamlar
+        for k, (y, sp, dr) in enumerate(((.14, 1.0, .5), (.0, .86, .38), (-.14, .7, .2), (-.24, .5, .02))):
+            for d in (-1, 1): limb([(d * .03, y * .7, .2 + .05 * k, .11), (d * sp * .42, y - .02, .34 + .02 * k, .19), (d * sp * .8, y - .04, .16 - .04 * k, .185), (d * sp * .98, y - .05, -.12 - dr * .5, .14), (d * sp * 1.04, y - .06, -.28 - dr, .045)], ms[(k + (d > 0)) % 3], 26)
+        limb([(0, -.05, .3, .1), (-.06, -.06, .52, .09), (.06, -.07, .7, .07), (.2, -.07, .72, .03)], ms[0], 20); limb([(.02, -.05, .3, .09), (.1, -.06, .46, .08), (.26, -.07, .52, .025)], ms[2], 20)
 # ---- yüz ----------------------------------------------------------------
 def eye():
     """Göz yuvası (boyanan halka) ve ak; bebek ayrı sprite'tır."""
@@ -170,7 +169,7 @@ def B(k): p = SHAPE[k](); return (-1.32, 1.32, -.12, float(p[-1][0]) + .12)
 PARTS = {**{'body_' + k: (lambda k=k: body(k), *B(k), True) for k in SHAPE},
     'arm': (arm, -.32, 1.86, -.62, .66, True), 'leg': (leg, -.42, .42, -.95, .42, True), 'tail_long': (lambda: tail(True), -.4, 2.88, -.36, .36, True), 'tail_short': (lambda: tail(False), -.42, .95, -.36, .36, True),
     'ear': (ear, -.56, .56, -.12, 1.2, True), 'horn': (horn, -.38, .38, -.45, 1.12, True), 'nose': (nose, -.42, .42, -.36, .36, True),
-    'hair_spike': (lambda: hair('spike'), -1.2, 1.2, -.5, .98, True), 'hair_curl': (lambda: hair('curl'), -1.0, 1.0, -.55, .9, True), 'hair_swirl': (lambda: hair('swirl'), -.95, .95, -.55, 1.15, True),
+    'hair_spike': (lambda: hair('spike'), -1.2, 1.2, -.5, .98, True), 'hair_curl': (lambda: hair('curl'), -1.0, 1.0, -.55, .9, True), 'hair_mop': (lambda: hair('mop'), -1.25, 1.25, -.95, .9, True),
     'eye': (eye, -.43, .43, -.43, .43, True), 'lid': (lid, -.43, .43, -.43, .43, True), 'iris': (iris, -.25, .25, -.25, .25, True),
     'tooth': (tooth, -.16, .16, -.33, .09, False), **{'c_' + k: (lambda k=k: cavity(k), -.62, .62, -.6, .4, False) for k in ('open', 'oh', 'grump')}, **{'m_' + k: (lambda k=k: lips(k), -.62, .62, -.6, .4, False) for k in ('open', 'oh', 'grump', 'smile', 'sad', 'tongue')}}
 def lights():

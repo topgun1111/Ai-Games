@@ -81,7 +81,7 @@ def machine(x):
     for k, c in ((2.55, '#CFEBE0'), (1.75, '#E6F3E4')): cyl((x, with_y - .045 - (3 - k) * .004, cz), k, .02, M(c, .75), (90, 0, 0), .002, seg=128)
     for i in range(20): a = i / 20 * 2 * pi + pi / 20; bulb(x + math.cos(a) * (R0 + .18), with_y - .1, cz + math.sin(a) * (R0 + .18)) if cz + math.sin(a) * (R0 + .18) > 1.9 else None
     # tepe: çan kapağı, zincir borusu
-    lathe([(0, 0), (.95, 0), (1.0, .08), (.95, .2), (.6, .34), (.42, .6), (.42, .9), (0, .9)], c_(CORAL), loc=(x, .15, 7.72), seg=64); torus((x, .15, 7.78), .98, .06, brass()); box((x, 1.0, 8.05), (.7, 1.8, .4), c_(TEAL), b=.06)
+    lathe([(0, 0), (.95, 0), (1.0, .08), (.95, .2), (.6, .34), (.42, .6), (.42, .9), (0, .9)], c_(CORAL), loc=(x, 2.05, 7.36), seg=64); torus((x, 2.05, 7.42), .98, .06, brass())
     # iki yan kule: bobinler ve pirinç toplar
     for s in (-1, 1):
         X = x + s * 3.28; box((X, 1.5, .5), (.95, .95, 1.0), c_(CORAL), b=.07); box((X, 1.5, 1.04), (1.08, 1.08, .12), c_(CREAM), b=.04); cyl((X, 1.5, 2.2), .24, 2.3, raw('#A66A38', 'z'), b=.02)
@@ -122,7 +122,7 @@ def board(x0, x1, z0, z1):
     [pt('board', a, y - .16, b) for a, b in ((x0 + .14, z1 - .14), (x1 - .14, z0 + .14))]
 def bench(x0=-4.6, x1=4.6):
     """Telefonda parmağın altındaki tezgâh: tepsiler ön yüzünde durur."""
-    y = -5.2; T = -.9; box(((x0 + x1) / 2, y + .5, T), (x1 - x0, 1.2, .2), raw('#D9A066'), b=.05); box(((x0 + x1) / 2, y, T - 4.1), (x1 - x0, .3, 8), wood('#8C5A3C', .5, .3, .14, 1, 'x'), b=.02); box(((x0 + x1) / 2, y - .08, T - .24), (x1 - x0, .3, .22), c_(CORAL), b=.05); [ball((x0 + i * .62, y - .25, T - .24), .05, brass(), seg=14) for i in range(16)]; pt('bench', 0, y - .16, T - .36)
+    y = -5.2; T = -.2; box(((x0 + x1) / 2, y + .5, T), (x1 - x0, 1.2, .2), raw('#D9A066'), b=.05); box(((x0 + x1) / 2, y, T - 4.1), (x1 - x0, .3, 8), wood('#B97A4C', .5, .3, .14, 1, 'x'), b=.02); box(((x0 + x1) / 2, y - .08, T - .24), (x1 - x0, .3, .22), c_(CORAL), b=.05); [ball((x0 + i * .62, y - .25, T - .24), .05, brass(), seg=14) for i in range(16)]; pt('bench', 0, y - .16, T - .36)
 
 def lab(v):
     q = VIEW[v]; x = q['mx']; wide = v == 'wide'; pt('feet', x, 0, TOP + .02); pt('unit', x + 1, 0, TOP + .02)
@@ -135,7 +135,7 @@ def lab(v):
         window_(-2.7, 9.9, .95); chalkboard(2.35, 10.0, 2.5, 1.9); shelf(-3.2, 8.0, 2.0); flask(-3.3, WALL - .45, 8.06, 'round', '#3FD0A0', .8); flask(-2.55, WALL - .45, 8.06, 'cone', '#F0609A', .8); bench(); lamp_(0, 1.0, 13.5, 1.6, '#F2B53A', 60); pt('host', -3.0, -2.5, .02)
 def party(v):
     """Şenlik salonu: aynı atölye, ortası boş; sahne basamakları, flamalar, balonlar."""
-    wide = v == 'party'; X = 9.5 if wide else 6; W = VIEW[v]['w'] / 2; room_(-X, X, 13, -7); cs = ['#F2B53A', '#E8604C', '#1F9A94', '#F06A9A', '#5AA9E6', '#FFF3DA']
+    wide = v == 'party'; X = 9.5 if wide else 6; W = VIEW[v]['w'] / 2; room_(-X, X, 13, -8 if wide else -19); cs = ['#F2B53A', '#E8604C', '#1F9A94', '#F06A9A', '#5AA9E6', '#FFF3DA']
     for k, (y, h, c) in enumerate(((2.55, 1.5, CORAL), (1.15, .78, TEAL))):   # iki basamaklı sahne
         L = 2 * W + 3; box((0, y + .25, h / 2), (L, 1.9, h), c_(c), b=.05); box((0, y + .2, h + .03), (L, 2.0, .1), raw('#E0B47C'), b=.03); n = int(L / .8)
         for i in range(n): px = -L / 2 + (i + .5) * L / n; ball((px, y - .73, h * .52), .1, glow('#FFD98A', 2, 'house'), seg=16); pt('lights', px, y - .76, h * .52)
@@ -152,10 +152,10 @@ def party(v):
     pt('feet', 0, -1.4, 0); pt('unit', 1, -1.4, 0); pt('step1', 0, .9, .83); pt('step2', 0, 2.3, 1.55)
 
 def light(v):
-    sky((.55, .52, .85), (.50, .40, .48), .62)
+    sky((.55, .52, .85), (.50, .40, .48), .62) if v != 's' else sky((.86, .84, 1), (.95, .82, .74), .8)
     for m, p in GLOW['house']: m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = p
-    sun((math.radians(44), math.radians(-16), math.radians(-22)), 2.5, .09, (1, .92, .80)); x = VIEW[v]['mx']
-    kit.area((x - 1, -9, 9), (x, 0, 3), 520, 6, (1, .95, .88)); kit.area((x + 7, -6, 6), (x + 2, 2, 3), 160, 5, (1, .8, .85))
+    sun((math.radians(44), math.radians(-16), math.radians(-22)), 2.4, .16, (1, .92, .80)); x = VIEW[v]['mx']
+    kit.area((x - 1, -9, 9), (x, 0, 3), 450, 6, (1, .95, .88)); (v == 'tall') and kit.area((0, -13, 2.5), (0, -5, -3), 260, 5, (1, .92, .85)); kit.area((x + 7, -6, 6), (x + 2, 2, 3), 160, 5, (1, .8, .85))
 def cam(v):
     q = VIEW[v]; e = math.radians(EL); t = Vector((q['cx'], 0, q['cz'])); c = kit.camera(tuple(t + Vector((0, -math.cos(e), math.sin(e))) * DIST), tuple(t), lens=36 * DIST / max(q['w'], q['h'])); c.data.sensor_fit = 'AUTO'; c.data.clip_end = 300; return c
 def setup(w, h, n):
@@ -217,5 +217,5 @@ def gearkey(c):
     """Ödül: altın ya da gümüş dişli madalya."""
     m = M(c, .2, .95); gear(.6, .2, 10, m, (0, 0, 0), spokes=0); cyl((0, 0, 0), .47, .24, m, (90, 0, 0), .04); prism([(math.cos(a) * (.33 if k % 2 == 0 else .15), math.sin(a) * (.33 if k % 2 == 0 else .15)) for k, a in enumerate(np.linspace(pi / 2, pi / 2 + 2 * pi, 10, endpoint=False))], .1, M('#FFF6D8' if c == '#F2B233' else '#FFFFFF', .25, .5), loc=(0, -.14, 0), b=.02)
 # ad -> (çizen, piksel genişlik, görülen genişlik, yükseklik, bakılan z, gölge, cam)
-SPR = {**{'host_' + p: (lambda p=p: host(p), 560, 3.0, 3.2, 1.45, True) for p in ('idle', 'talk', 'happy', 'oops')}, 'dome': (dome, 900, 5.2, 6.6, 2.95, False), 'lever': (lever_, 260, 1.2, 2.8, 1.0, False),
+SPR = {**{'host_' + p: (lambda p=p: host(p), 560, 3.0, 3.2, 1.45, False) for p in ('idle', 'talk', 'happy', 'oops')}, 'dome': (dome, 900, 5.2, 6.6, 2.95, False), 'lever': (lever_, 260, 1.2, 2.8, 1.0, False), 'rod': (lambda: cyl((0, 0, 0), .11, 3, brass(.18), b=0), 60, .3, .5, 0, False),
        'tray_sq': (lambda: tray(2.4, 2.4), 420, 2.5, 2.6, 0, False), 'tray_w': (lambda: tray(3.4, 2.1), 560, 3.5, 2.3, 0, False), 'logo': (logo, 1300, 8.6, 5.0, 0, False), 'gold': (lambda: gearkey('#F2B233'), 160, 1.4, 1.4, 0, False), 'silver': (lambda: gearkey('#C9D3DC'), 160, 1.4, 1.4, 0, False)}

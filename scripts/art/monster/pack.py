@@ -1,6 +1,6 @@
-"""Çekimleri oyunun resimlerine çevirir: python pack.py CEKIMLER ../../../games/monster/img [yalnız=parts]
+"""Çekimleri oyunun resimlerine çevirir: python pack.py CEKIMLER/p ../../../games/monster/img [parts]
 parts0/parts5: parçaların renksiz ve .5 grili hâli, aynı yerleşimle iki sayfa; parts.json: yerleri. Renk oyunda verilir (tint.ts)."""
-import glob, json, os, sys
+import glob, json, math, os, sys
 import numpy as np
 from PIL import Image
 from scipy.ndimage import distance_transform_edt
@@ -35,7 +35,38 @@ def parts():
         if k['n'].startswith('body_'):   # yarı genişlik eğrisi: tabandan yukarı, .1 birim aralıkla
             al = k['al'] > .5; rows = [al[min(h - 1, max(0, round(k['oy'] - z * ppu)))].sum() / 2 / ppu for z in np.arange(0, 3.0, .1)]; top = (k['oy'] - np.nonzero(al.any(1))[0][0]) / ppu; M[k['n']] += [round(float(top), 3), [round(float(r), 3) for r in rows]]
     # Bilinen: kayıplı webp gri resimde renk kaydırmaz; saydamlık yalnız ilk sayfadadır.
-    for name, im in (('parts0', Image.fromarray(A, 'RGBA')), ('parts5', Image.fromarray(B, 'RGB'))): im.save(f'{out}/{name}.webp', 'WEBP', quality=91, method=6, alpha_quality=95, exact=True)
+    for name, im in (('parts0', Image.fromarray(A, 'RGBA')), ('parts5', Image.fromarray(B, 'RGB'))): im.save(f'{out}/{name}.webp', 'WEBP', quality=91, method=6, alpha_quality=95, exact=True); im.resize((im.width // 2, im.height // 2), Image.LANCZOS).save(f'{out}/{name}-low.webp', 'WEBP', quality=88, method=6, alpha_quality=95, exact=True)
     json.dump({'ppu': round(ppu, 3), 'scale': SCALE, 'parts': M}, open(f'{out}/parts.json', 'w'), separators=(',', ':')); print('parts', W, H, [round(os.path.getsize(f'{out}/{n}.webp') / 1e3) for n in ('parts0', 'parts5')], 'KB')
+def webp(im, name, q, k=1.0, **o):
+    if k != 1: im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    im.save(f'{out}/{name}.webp', 'WEBP', quality=q, method=6, **o)
+def bleed(im):
+    """Saydam yerlerin rengi en yakın dolu pikselden: küçültünce kenarda koyu çizgi kalmaz."""
+    a = np.asarray(im).copy(); a[..., :3] = fill(a[..., :3].astype('f4'), a[..., 3] / 255).round().astype('u1'); a[a[..., 3] < 3, 3] = 0; return Image.fromarray(a)
+def room():
+    """Oda resimleri (şeritler birleştirilir), oda sprite'ları tek sayfada, logo ve yüz."""
+    from lab import SPR, EL
+    M = {'rooms': {}, 'props': {}}
+    for v in ('wide', 'tall', 'party', 'party_tall'):
+        J = json.load(open(f'{src}/../{v}.json')); W, H = J['w'], J['h']; whole = f'{src}/../{v}.png'
+        if os.path.exists(whole): im = Image.open(whole).convert('RGB')
+        else:
+            a, b = (np.asarray(Image.open(f'{src}/../{v}.{k}.png').convert('RGB'), 'f4') for k in (0, 1)); o = a.shape[0] + b.shape[0] - H; w = np.linspace(1, 0, o)[:, None, None]; im = Image.fromarray(np.vstack([a[:-o], a[-o:] * w + b[:o] * (1 - w), b[o:]]).round().astype('u1'))
+        webp(im, v, 86); webp(im, v + '-low', 78, .5); J['u'] = round(J.pop('unit')[0][0] - J['feet'][0][0], 2); M['rooms'][v] = J
+    K = []
+    for n, (_, px, w, h, cz, _) in SPR.items():
+        im = Image.open(f'{src}/../{n}.png').convert('RGBA'); b = im.getchannel('A').point(lambda v: 255 if v > 5 else 0).getbbox(); e = 0 if n in ('logo', 'gold', 'silver', 'tray_sq', 'tray_w') else EL; ppu = im.width / w
+        if n == 'logo': webp(bleed(im.crop(b)), 'logo', 90, exact=True); continue
+        if n == 'host_idle': c = im.width / 2; t = b[1] - .03 * ppu; r = .74 * ppu; webp(im.crop((round(c - r), round(t), round(c + r), round(t + 2 * r))).resize((240, 240), Image.LANCZOS), 'face', 90)
+        K.append(dict(n=n, im=bleed(im.crop(b)), ox=im.width / 2 - b[0], oy=im.height / 2 + cz * math.cos(math.radians(e)) * ppu - b[1], ppu=ppu))
+    K.sort(key=lambda k: -k['im'].height); W = 1960; x = y = row = 0
+    for k in K:
+        w, h = k['im'].size
+        if x + w > W: x = 0; y += row + 4; row = 0
+        k['x'], k['y'] = x, y; x += w + 4; row = max(row, h); M['props'][k['n']] = [k['x'], k['y'], w, h, round(k['ppu'], 2), round(k['ox'], 1), round(k['oy'], 1)]
+    S = Image.new('RGBA', (W, y + row)); [S.paste(k['im'], (k['x'], k['y'])) for k in K]; webp(S, 'props', 90, exact=True, alpha_quality=95); webp(S, 'props-low', 82, .5, exact=True)
+    json.dump(M, open(f'{out}/room.json', 'w'), separators=(',', ':'))
 if __name__ == '__main__':
     parts()
+    if len(sys.argv) < 4: room()
+    print(round(sum(os.path.getsize(f) for f in glob.glob(out + '/*')) / 1e6, 2), 'MB', len(glob.glob(out + '/*')), 'dosya')
