@@ -144,8 +144,11 @@ def cream():
     for i in range(12): x, z = rd.uniform(-.24, .24), rd.uniform(-.38, -.17); ball((x, -.5 * math.sqrt(1 - (x / .5) ** 2 - (z / .5) ** 2) * SY - .006, z), rd.uniform(.012, .02), M(rd.choice(('#C98A45', '#E3B36A', '#A7662E')), .8), seg=10) if abs(x) > .13 or z < -.33 else None
 def glasses():
     f = M('#22304E', .25, coat=.8)
-    for s in (-1, 1): torus((s * (EX + .005), -.52, EZ), .145, .018, f, (90, 0, s * 12)); line([(s * .325, -.485, EZ + .03), (s * .47, -.28, EZ + .035), (s * .54, -.02, EZ + .02)], .015, f)
+    for s in (-1, 1): torus((s * (EX + .005), -.52, EZ), .145, .018, f, (90, 0, s * 12))
     line([(-.045, -.545, EZ + .03), (0, -.557, EZ + .045), (.045, -.545, EZ + .03)], .016, f)
+
+def temples():
+    f = M('#22304E', .25, coat=.8); [line([(s * .325, -.485, EZ + .03), (s * .47, -.28, EZ + .035), (s * .54, -.02, EZ + .02)], .015, f) for s in (-1, 1)]
 
 # ---- şapka, atkı -------------------------------------------------------
 def brim(R0, R1, wave, m, z=0, th=.03, up=0):
@@ -221,7 +224,7 @@ PARTS = {
     **{k: ('head', f, 'skull', 1) for k, f in dict(short=h_short, quiff=h_quiff, curly=h_curly, curlyshe=h_curlyshe, long=h_long, bob=h_bob, ponytail=h_ponytail, plaits=h_plaits, beard=beard, moustache=moustache, brows=brows, kid=h_kid).items()},
     'longback': ('head', h_longback, None, 1),
     'hat_he': ('head', hat_he, 'dome', 1), 'hat_she': ('head', hat_she, 'dome', 1), 'dhat': ('head', dhat, 'dome', 0),
-    **{k: ('head', f, 'skull', 0) for k, f in dict(white=eyes_white, lashes=lashes, shut=shut, smile=m_smile, open=m_open, laugh=lambda: m_open(.155, .125), oh=m_o, cream=cream, glasses=glasses,
+    **{k: ('head', f, 'skull', 0) for k, f in dict(white=eyes_white, lashes=lashes, shut=shut, smile=m_smile, open=m_open, laugh=lambda: m_open(.155, .125), oh=m_o, cream=cream, glasses=glasses, temples=temples,
        brown=lambda: iris('#8F4E1E', '#3E1D0A', '#C98238'), blue=lambda: iris('#2F8FF2', '#123F86', '#8FD0FF'), green=lambda: iris('#2FA548', '#0E4A22', '#9BE36B')).items()},
     'tee_he': ('body', lambda: tee(.335), None, 1), 'tee_she': ('body', lambda: tee(.3), None, 1), 'jumper_he': ('body', lambda: jumper(.335), None, 1), 'jumper_she': ('body', lambda: jumper(.3), None, 1),
     'scarf': ('body', scarf, 'torso', 1), 'arm': ('body', arm, None, 1), 'sleeve_t': ('body', sleeve_t, None, 1), 'sleeve_j': ('body', sleeve_j, None, 1), 'trousers': ('body', trousers, None, 1), 'legs': ('body', legs, None, 1), 'skirt': ('body', skirt, None, 1),
