@@ -14,3 +14,7 @@ Kurallar, çizim kodunun başı, salon, eşya ve yolcu betikleri başlandı.
 
 ## Kalanlar
 Kural testleri, çekimler, oyun akışı, sesler, ekranlar, testler.
+
+## Son durum (2026-12-25 19:30)
+Kullanım sınırı yüzünden durduruldu. Yaklaşık %45. Kurallar, akış ve sesler yazıldı, hiç resim yok. Kalan: bütün çekimler (air.py, folk.py, hall.py, things.py), paketleme, ekran denemeleri, preview.webp, testler.
+Taslak çekimler aynı çalışma alanında /home/claude/tools/renders2 içinde olabilir; yoksa scripts/art/luggage ile yeniden çizilir. Ortak kurallar: docs/SIX_GAMES.md.
