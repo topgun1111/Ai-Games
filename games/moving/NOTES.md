@@ -1,6 +1,6 @@
 # Moving Day (taşınma günü) — çalışma notları
 
-Yeni bir sohbet önce bu dosyayı okusun. AG-042, 2026-12-25. Durum: **oynanabilir demo**, bir oda (oturma odası); öğretmen henüz görmedi. Yalnız dünya sayfası (`?world=1`); ekranda Türkçe yoktur.
+Yeni bir sohbet önce bu dosyayı okusun. AG-042, 2026-12-25. Durum: **oynanabilir demo, denendi**, bir oda (oturma odası); öğretmen henüz görmedi. Yalnız dünya sayfası (`?world=1`); ekranda Türkçe yoktur.
 
 ## Oyun
 - Kesit bir evin oturma odası. Ev sahibi bir cümle söyler ("Put the lamp between the sofa and the armchair, please."), eşya taşınma kutusundan çıkar, oyuncu onu odada söylenen yere koyar. Şık ve soru ekranı yoktur; doğru İngilizce günü ilerletir.

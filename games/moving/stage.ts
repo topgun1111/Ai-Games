@@ -49,7 +49,7 @@ export class Stage{
     if(o.ghost)this.drawPatch(g,o.ghost.item,o.ghost.spot,o.ghost.a);
     if(this.dusk>.01){g.save();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='multiply';const h=g.createLinearGradient(0,0,0,this.c.height);h.addColorStop(0,`rgba(255,178,140,${.5*this.dusk})`);h.addColorStop(1,`rgba(255,226,186,${.32*this.dusk})`);g.fillStyle=h;g.fillRect(0,0,this.c.width,this.c.height);g.restore();
       const l=o.lamp&&this.placed.find(s=>s.item==='lamp'),p=l&&this.patch('lamp',l.spot);if(p){g.save();g.globalCompositeOperation='lighter';const x=(p[8]+p[10])/2,y=p[9]+30,r=330,q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(255,214,130,${.5*this.dusk})`);q.addColorStop(1,'rgba(255,190,90,0)');g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2);g.restore();}}
-    for(const d of o.dots){const r=6.5/v.s;g.beginPath();g.arc(d.x,d.y,r,0,7);g.fillStyle='rgba(255,255,255,.88)';g.fill();g.lineWidth=2.2/v.s;g.strokeStyle='rgba(27,47,82,.75)';g.stroke();}
+    for(const d of o.dots){const r=Math.max(6.5,this.k*v.s*.09)/v.s;g.beginPath();g.arc(d.x,d.y,r,0,7);g.fillStyle='rgba(255,255,255,.88)';g.fill();g.lineWidth=2.2/v.s;g.strokeStyle='rgba(27,47,82,.75)';g.stroke();}
     for(const s of o.sprites)this.sprite(s);
     for(const b of this.bits){const q=b.age/b.life,a=b.kind==='smoke'?.5*Math.sin(Math.PI*Math.min(1,q)):Math.min(1,(1-q)*2.2);g.save();g.globalAlpha=Math.max(0,a);g.translate(b.x,b.y);g.rotate(b.rot);g.fillStyle=b.color;const r=b.r+b.grow*b.age;
       if(b.kind==='star'){g.beginPath();for(let i=0;i<10;i++){const e=i*Math.PI/5,q=i%2?r*.45:r;g.lineTo(Math.sin(e)*q,-Math.cos(e)*q);}g.closePath();g.fill();}

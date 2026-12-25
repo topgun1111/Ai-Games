@@ -34,7 +34,7 @@ function layout(){
   if(portrait){
     const line=Math.max(18,Math.min(30,W*.053)),face=Math.max(54,Math.min(84,W*.155)),cardH=Math.max(face+20,line*3.5+18),top=Math.max(62,H*.075);root.setProperty('--line',line+'px');root.setProperty('--face',face+'px');
     Object.assign(card.style,{left:'12px',right:'12px',width:'auto',top:top+'px',minHeight:cardH+'px'});cardEnd=top+cardH;if(screen==='end')Object.assign(card.style,{top:'auto',bottom:'16px',transform:'none'});else Object.assign(card.style,{bottom:'auto',transform:'none'});
-    const s=Math.max(W/1590,H/(yb-yt)),eave=screen==='title'?Math.min(H*.36,W*.62):screen==='end'?H*.355:cardEnd+Math.min(46,H*.045),oy=Math.min(-yt*s,Math.max(H-yb*s,eave-205*s));base={s,ox:W/2-1080*s,oy};
+    const s=Math.max(W/1590,H/(yb-yt)),eave=screen==='title'?Math.min(H*.36,W*.62):screen==='end'?H*.365:cardEnd+Math.min(46,H*.045),oy=Math.min(-yt*s,Math.max(H-yb*s,eave-205*s));base={s,ox:W/2-1080*s,oy};
     const lawn=1085*s+oy,room=H-lawn-(screen==='end'?cardH+16:0),foot=Math.min(H-26,lawn+room*(screen==='end'?.93:.8)),tall=Math.min(room*.56,W*.52);unit=tall/3.1;const f=toP(W*.25,foot,base),c=toP(W*.73,foot+4,base);host={...f,k:unit/(k*s)};crate={...c,k:unit*.98/(k*s)};Z=W<700?1.6:1.25;
   }else{
     const line=Math.max(15,Math.min(38,W*.0205,H*.05));root.setProperty('--line',line+'px');root.setProperty('--face',line*2.8+'px');const cardH=Math.max(48,line*3.3);
