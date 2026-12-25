@@ -24,6 +24,13 @@ describe('Word Snake kuralları',()=>{
       for(const f of g.fruits)expect(Math.hypot(f.x,f.z)+FRUIT_R).toBeLessThanOrEqual(ARENA);
     }
   });
+  it('küçük ekrandaki büyük meyveler de alana sığar, birbirine ve kayalara değmez',()=>{
+    for(let s=1;s<40;s++){
+      const r=rng(s),g=new Game(new Deck(WORDS,'tr',r),ROCKS,60,{size:1.5},r);
+      expect(g.fruitR).toBeCloseTo(FRUIT_R*1.5);
+      for(const a of g.fruits){expect(Math.hypot(a.x,a.z)+g.fruitR).toBeLessThanOrEqual(ARENA);for(const b of g.fruits)if(a!==b)expect(Math.hypot(a.x-b.x,a.z-b.z)).toBeGreaterThan(g.fruitR*2);for(const k of ROCKS)expect(Math.hypot(a.x-k.x,a.z-k.z)).toBeGreaterThan(g.fruitR+k.r-.01);}
+    }
+  });
   it('doğru meyve puan, kombo ve uzunluk kazandırır; yeni soru gelir',()=>{
     const g=make();g.score=0;const long=g.length;
     const a=eat(g,true);expect(a.events.find(e=>e.kind==='right')).toMatchObject({points:100,combo:1});expect(a.events.some(e=>e.kind==='ask')).toBe(true);
