@@ -1,8 +1,10 @@
 import {test,expect,type Page} from '@playwright/test'
 import {spawn,type ChildProcess} from 'node:child_process'
-import {mkdtempSync,rmSync} from 'node:fs'
+import {mkdtempSync,readFileSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
+import {routes} from '../../games/moving/dots'
+const room=JSON.parse(readFileSync('games/moving/img/room.json','utf8')) as {items:Record<string,Record<string,number[]>>}
 // Derlenmiş site gerçek PHP ile açılır; bütün günler gerçek sürükleme, dokunma ve klavye ile oynanır.
 const port=32000+Math.floor(Math.random()*8000),root=`http://127.0.0.1:${port}/`
 interface State{screen:string;busy:boolean;at:number;task?:{item:string;prep:string;text:string};right:string[];wrong:string[];tries:number;team:number;hint:boolean;score:{team:number;gold:boolean}[];focus:string|null;mode:string;placed:{item:string;spot:string}[];total:number}
@@ -52,9 +54,10 @@ test('Moving Day • phone: two teams, stealing a turn, nobody knows, listening 
 test('Moving Day • smartboard: keyboard only, level 3, low graphics',async({page})=>{
  test.setTimeout(240000);await page.setViewportSize({width:1920,height:1080});const errors=watch(page);await open(page,'&jobs=2');await page.click('#level-3');await page.click('#quality');await page.click('#quality');await expect(page.locator('#quality')).toHaveText('Graphics: low');await expect.poll(async()=>(await state(page) as unknown as {low:boolean}).low).toBe(true);await fits(page);await page.focus('#play');await page.keyboard.press('Enter')
  for(let i=0;i<2;i++){
-  let s=await ready(page,i);if(!i)expect(s.task!.prep).toBe('between');await page.evaluate(()=>(document.activeElement as HTMLElement)?.blur());await page.keyboard.press('ArrowDown')
-  // Ok tuşlarıyla bütün yerler gezilebilir: genişlik öncelikli arama ile doğru yere gidilir.
-  const seen=new Set<string>();for(let n=0;n<160;n++){s=await state(page);if(s.right.includes(s.focus!))break;seen.add(s.focus!);await page.keyboard.press(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'][Math.floor(Math.random()*4)])}
+  let s=await ready(page,i);if(!i)expect(s.task!.prep).toBe('between');await page.evaluate(()=>(document.activeElement as HTMLElement)?.blur())
+  // En kısa yol, oyunun kendi ok tuşu kuralıyla hesaplanır (dots.ts); bütün yerlere ulaşıldığını birim testi dener.
+  const item=room.items[s.task!.item],ways=routes([...s.right,...s.wrong].map(id=>({id,x:item[id][6],y:item[id][7]}))),way=s.right.flatMap(id=>ways.has(id)?[ways.get(id)!]:[]).sort((a,b)=>a.length-b.length)[0]
+  for(const k of way)await page.keyboard.press(k)
   expect(s.right).toContain((await state(page)).focus);if(!i)await shot(page,'moving-7-board');await page.keyboard.press('Enter')
  }
  await expect(page.locator('#end')).toBeVisible({timeout:40000});expect((await state(page)).score.every(m=>m.gold)).toBe(true);await fits(page);await shot(page,'moving-8-board-end');expect(errors).toEqual([])
