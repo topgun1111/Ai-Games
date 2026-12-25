@@ -49,10 +49,12 @@ def logo():
     with G(2.95, -.1, -1.5, 8, 1.6): teddy_()
 def key_(c):
     m = M(c, .22, .95); torus((0, 0, .62), .27, .085, m, (90, 0, 0)); cyl((0, 0, .02), .075, .75, m); [box((.16, 0, z), (.24, .1, .1), m, b=.02) for z in (-.28, -.08)]; ball((0, 0, .36), .11, m, seg=20)
-def family():
-    with G(-1.35, 0, 0): host('happy')
-    mum(x=0, y=.25, z=0, s=1.1, Rr=(.75, -.1, 1.45), reach=1.0, face='laugh'); efe(x=1.05, y=-.15, z=0, s=1.1, L=(-.7, -.1, 1.2), Rr=(.7, -.1, 1.2), reach=1, face='laugh'); elif_(x=1.95, y=.1, z=0, s=1.1, L=(-.7, -.1, 1.2), Rr=(.7, -.1, 1.2), reach=1, face='happy')
-SPR = {**{'host_' + p: (lambda p=p: host(p), 620, 3.6, 3.7, 1.75) for p in ('idle', 'talk', 'happy', 'oops')}, 'box': (carton, 560, 3.7, 2.6, .85), 'logo': (logo, 1500, 9.6, 5.0, .05), 'family': (family, 1200, 6.6, 3.9, 1.7), 'key_gold': (lambda: key_('#F2B233'), 200, 1.5, 1.7, .32), 'key_silver': (lambda: key_('#C9D3DC'), 200, 1.5, 1.7, .32),
+def left():   # gün sonunda soldakiler: ev sahibi ve kızı
+    with G(-.62, .1, 0): host('happy')
+    elif_(x=.88, y=-.3, z=0, s=1.1, L=(-.7, -.1, 1.2), Rr=(.7, -.1, 1.2), reach=1, face='happy')
+def right():  # sağdakiler: anne ve oğlu
+    mum(x=.45, y=.1, z=0, s=1.12, Rr=(.75, -.1, 1.45), reach=1.0, face='laugh'); efe(x=-.92, y=-.3, z=0, s=1.1, L=(-.7, -.1, 1.2), Rr=(.7, -.1, 1.2), reach=1, face='laugh')
+SPR = {**{'host_' + p: (lambda p=p: host(p), 620, 3.6, 3.7, 1.75) for p in ('idle', 'talk', 'happy', 'oops')}, 'box': (carton, 560, 3.7, 2.6, .85), 'logo': (logo, 1500, 9.6, 5.0, .05), 'fam_l': (left, 760, 4.4, 3.9, 1.75), 'fam_r': (right, 760, 4.4, 3.9, 1.75), 'key_gold': (lambda: key_('#F2B233'), 200, 1.5, 1.7, .32), 'key_silver': (lambda: key_('#C9D3DC'), 200, 1.5, 1.7, .32),
        **{'item_' + i: ((lambda i=i: ITEM_[i]()), 420, max(reach(i)[0] + .5, 1.7), reach(i)[1] + .62, reach(i)[1] / 2) for i in DATA['items']['all']}}
 def sprites(out, k, n, only):
     for name, (f, px, w, h, cz) in SPR.items():
