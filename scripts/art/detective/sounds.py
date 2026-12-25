@@ -2,7 +2,7 @@
 music: parmak ucunda yürüyen meraklı ezgi (la minör, pizzicato ve klarnet). party: sondaki dans (sol majör, akordeon ve bas)."""
 import os, json
 HERE = os.path.dirname(os.path.abspath(__file__)); exec(open(HERE + '/../clock/sounds.py', encoding='utf8').read().split('# --- efektler')[0])
-_s = open(HERE + '/../moving/sounds.py', encoding='utf8').read(); exec(_s[_s.index('from scipy.signal import lfilter'):_s.index('# --- efektler')])
+_s = open(HERE + '/../moving/sounds.py', encoding='utf8').read(); exec(_s[_s.index('from scipy.signal import lfilter'):_s.rindex('# --- efektler')])
 def sweep(fs, d, k=10, harm=.0): t = T(d); f = np.interp(t, np.linspace(0, d, len(fs)), fs); ph = 2 * np.pi * np.cumsum(f) / SR; y = (np.sin(ph) + harm * np.sin(2 * ph)) * np.exp(-t * k) * np.minimum(1, t / .012); y[-300:] *= np.linspace(1, 0, 300); return y
 def reed(f, d, v=1, bright=.5):
     """Klarnet benzeri yumuşak üfleme: tek sayılı üst sesler, hafif titreşim."""
