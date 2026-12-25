@@ -53,7 +53,7 @@ bank, bakery, cinema, park, school, hospital, supermarket, museum, post office, 
 3. Binaların modele çevrilmesi, sonra sesler ve ekranlar.
 
 ## Durum (2026-12-25)
-Oynanır durumda; dal `claude/AG-041-taxi`. Sahibinin kapalı deneme sayfası var. **Sahibi oynayıp onaylamadan main'e girmez.**
+Yayında (PR #40, 2026-12-25; sahibi onayladı).
 
 | Dosya | İş |
 |---|---|
