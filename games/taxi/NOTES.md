@@ -31,7 +31,7 @@ Binanın tabelası yazılıdır (okuma desteği). "Listening only" cümleyi, "No
 
 ## Havuzdan kullanılacaklar
 `p-taxi`, `p-turn`, `p-stop`, `p-route`, `p-where-place`, `p-between-place`, doğal `direction` cümleleri.
-Eksik: `p-turn` 44 cümledir; aynı yer için hem sol hem sağ çoğunda yok. Oyundaki 16 yer için ikisi de gerekir (yaklaşık 20 kayıt). `p-stop` için de yer başına next to ve in front of (yaklaşık 20 kayıt).
+16 yerin her birinde hem sol hem sağ (`p-turn`), hem next to hem in front of (`p-stop`) vardır; `scripts/world/packs/core.json` içindeki `always` satırları bunu garanti eder.
 Bankayı bu sırada AG-042 (Moving Day) değiştiriyor; kayıtlar o birleşince eklenecek.
 
 ## İlk sürümün yerleri (16)
@@ -73,5 +73,4 @@ Bahşiş: hatasız altın (3), bir hata gümüş (2), daha çoğu bronz (1). Ayn
 - Hastanede kırmızı haç kullanılmaz (korunan işaret); mavi H vardır.
 
 ### Kalanlar
-- Havuzdaki eksik cümleler (yukarıda); AG-042 birleşince eklenecek.
 - Gerçek telefonda ve tahtada hız ve ses denenmedi. Görünen sahne 300–400 bin üçgen; yavaş cihazda çözünürlük, sonra uzak evler kendiliğinden azalır.
