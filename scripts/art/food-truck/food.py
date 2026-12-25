@@ -255,8 +255,10 @@ def export(name, out):
     size = lambda q: sum(len(p.vertices) - 2 for p in q.data.polygons); big = [q for q in made if size(q) > 160]; total = sum(map(size, made)); most = 9000 if name.startswith('heap_') else 4200 if name.startswith('d_') else 3200; free = total - sum(map(size, big))
     if total > most:
         k = max(.05, (most - min(free, most * .5)) / max(1, total - free))
-        for q in big:
-            m = q.modifiers.new('d', 'DECIMATE'); m.ratio = min(1, max(k, 90 / size(q))); me = bpy.data.meshes.new_from_object(q.evaluated_get(bpy.context.evaluated_depsgraph_get()), preserve_all_data_layers=True); q.modifiers.clear(); q.data = me
+        for q in big: m = q.modifiers.new('d', 'DECIMATE'); m.ratio = min(1, max(k, 90 / size(q)))
+        bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); new = [(q, bpy.data.meshes.new_from_object(q.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)) for q in big]
+        for q, me in new:
+            if len(me.polygons): q.modifiers.clear(); q.data = me
     bpy.context.view_layer.update()
     for q in made:
         c = q.data.color_attributes.new('ao', 'FLOAT_COLOR', 'CORNER'); q.data.color_attributes.active_color = c
