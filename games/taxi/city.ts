@@ -29,8 +29,8 @@ export class City {
   constructor(private scene:Scene){}
   /** Bir kez: gökyüzü, uzak tepeler ve sokak zemini. */
   async sky(){
-    const s=this.scene,dome=CreateSphere('gok',{diameter:216,segments:12,sideOrientation:1},s),p=dome.getVerticesData(VertexBuffer.PositionKind)!,c:number[]=[];
-    for(let i=0;i<p.length;i+=3){const t=Math.min(1,Math.max(0,p[i+1]/75))**.7;c.push(SKY.r+(.20-SKY.r)*t,SKY.g+(.53-SKY.g)*t,SKY.b+(.93-SKY.b)*t,1);}
+    const s=this.scene,dome=CreateSphere('gok',{diameter:176,segments:12,sideOrientation:1},s),p=dome.getVerticesData(VertexBuffer.PositionKind)!,c:number[]=[];
+    for(let i=0;i<p.length;i+=3){const t=Math.min(1,Math.max(0,p[i+1]/61))**.7;c.push(SKY.r+(.20-SKY.r)*t,SKY.g+(.53-SKY.g)*t,SKY.b+(.93-SKY.b)*t,1);}
     dome.setVerticesData(VertexBuffer.ColorKind,c);const m=new StandardMaterial('gok',s);m.disableLighting=true;m.emissiveColor=Color3.White();m.fogEnabled=false;m.backFaceCulling=false;dome.material=m;dome.infiniteDistance=true;dome.isPickable=false;dome.applyFog=false;
     const G=(N+3)*S,mid=(N-1)*S/2,g=CreateGround('yer',{width:G,height:G},s),t=new Texture(file('ground.webp'),s,false,true,Texture.TRILINEAR_SAMPLINGMODE);
     // Resim 23×23'lük çeyrek; aynalanarak 46'lık karelere yayılır. Zeminin köşesi bir kavşak ortasına gelir.

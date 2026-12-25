@@ -1,6 +1,11 @@
 import type {Scene} from '@babylonjs/core/scene';
 import type {AbstractMesh} from '@babylonjs/core/Meshes/abstractMesh';
 import {TransformNode} from '@babylonjs/core/Meshes/transformNode';
+import {CreateGround} from '@babylonjs/core/Meshes/Builders/groundBuilder';
+import {DynamicTexture} from '@babylonjs/core/Materials/Textures/dynamicTexture';
+import '@babylonjs/core/Engines/Extensions/engine.dynamicTexture';
+import {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
+import {Color3} from '@babylonjs/core/Maths/math.color';
 import {model} from './model';
 import type {Pose} from './drive';
 
@@ -13,6 +18,9 @@ export class Cab {
     const s=this.scene,[body,driver,wheel]=await Promise.all(['taxi','driver','wheel'].map(n=>model(n,s)));
     for(const m of [body,driver]){const i=m.createInstance('i');i.parent=this.body;}
     for(const front of [false,true])for(const side of [-1,1]){const hub=new TransformNode('t',s);hub.parent=this.node;hub.position.set(side*.98,.43,front?1.28:-1.25);if(side<0)hub.rotation.y=Math.PI;const mesh=wheel.createInstance('i');mesh.parent=hub;this.wheels.push({hub,mesh,front});}
+    // Yere düşen yumuşak gölge.
+    const t=new DynamicTexture('g',{width:64,height:128},s,false),c=t.getContext() as CanvasRenderingContext2D;c.clearRect(0,0,64,128);c.filter='blur(7px)';c.fillStyle='#000';c.beginPath();c.roundRect(14,14,36,100,10);c.fill();t.update();t.hasAlpha=true;
+    const m=new StandardMaterial('g',s);m.disableLighting=true;m.opacityTexture=t;m.diffuseColor=m.specularColor=m.emissiveColor=Color3.Black();m.alpha=.55;const g=CreateGround('g',{width:3.5,height:5.7},s);g.material=m;g.position.y=.03;g.parent=this.node;g.isPickable=false;
     this.ready=true;
   }
   /** Kaçıncı yolcu: sıradaki kişi oturur. */

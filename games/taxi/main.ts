@@ -119,8 +119,8 @@ engine.runRenderLoop(()=>{
       for(const g of GOES){const el=$(g);if(el.hidden)continue;const h=turn(drive.heading,g),n=drive.next,o=g==='straight'?9:8.5,v=V.Project(new V(n.x*S+DIRS[h].x*o,.6,n.y*S+DIRS[h].y*o),Matrix.IdentityReadOnly,scene.getTransformMatrix(),cam.viewport.toGlobal(W,H));el.style.left=Math.min(innerWidth-b,Math.max(b,v.x/px))+'px';el.style.top=Math.max(b*2.2,v.y/px)+'px';}}
   }
   scene.render();
-  // Üst üste yavaş kareler: çözünürlüğü biraz düşür.
-  seen++;slow+=ms>30?1:-.5;slow=Math.max(0,slow);if(seen>90&&slow>45&&sharp>.6){sharp=Math.max(.6,sharp*.8);engine.setHardwareScalingLevel(1/sharp);slow=0;seen=0;}
+  // Üst üste yavaş kareler: çözünürlüğü biraz düşür; yetmezse sis yaklaşır, uzaktaki evler çizilmez.
+  seen++;slow+=ms>30?1:-.5;slow=Math.max(0,slow);if(seen>90&&slow>45&&sharp>.6){sharp=Math.max(.6,sharp*.8);engine.setHardwareScalingLevel(1/sharp);if(sharp<1){scene.fogStart=40;scene.fogEnd=88;cam.maxZ=92;}slow=0;seen=0;}
 });
 addEventListener('resize',()=>engine.resize());
 
@@ -131,6 +131,6 @@ void (async()=>{
     radios('levels',[['Level 1',lines.plain.left.en],['Level 2',lines.turn[0].en],['Level 3',lines.route[0].en]],()=>save.level-1,i=>save.level=(i+1) as 1|2|3);
     const p=plan(2,1,lines);show();await city.show(p.town,p.rides);
     const b=$<HTMLButtonElement>('play');b.textContent='Play';b.disabled=false;void preload(scene);void voice.prepare(['w-town','p-town']);
-    if(q.has('test'))Object.assign(window,{taxi:{get state(){return {r,at,busy,playing,waiting:drive.waiting,along:drive.along,move:rides[r]?.moves[at],line:line?.en,log,tips,rides:rides.length,misses,fps:engine.getFps()};},choose,halt,scene,engine}});
+    if(q.has('test'))Object.assign(window,{taxi:{get state(){return {r,at,busy,playing,waiting:drive.waiting,along:drive.along,move:rides[r]?.moves[at],line:line?.en,log,tips,rides:rides.length,misses,fps:engine.getFps()};},choose,halt,scene,engine,end(){rides.forEach((_,i)=>tips[i]??=3-i%3);r=rides.length;finish();}}});
   }catch(e){console.error(e);$('play').hidden=true;$('note').hidden=false;$('note').textContent='The town could not be loaded. Please check your connection and open the page again.';}
 })();

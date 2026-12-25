@@ -51,3 +51,27 @@ bank, bakery, cinema, park, school, hospital, supermarket, museum, post office, 
 1. Öğretmen görünüşü ve seviyeleri görür.
 2. Sürüş denemesi hazır: öğretmen kamerayı, dönüşü ve hızı dener.
 3. Binaların modele çevrilmesi, sonra sesler ve ekranlar.
+
+## Durum (2026-12-25)
+Oynanır durumda; dal `claude/AG-041-taxi`. Sahibinin kapalı deneme sayfası var. **Sahibi oynayıp onaylamadan main'e girmez.**
+
+| Dosya | İş |
+|---|---|
+| `town.ts` | kurallar: şehir, tarifler, binaların baktığı yön (`facing`) |
+| `drive.ts` | taksinin yolu, yanlış dönüşte geri gelme |
+| `city.ts`, `model.ts` | şehrin kurulması; ışığı resmine işlenmiş modeller (`models/*.bin` + `.webp`) |
+| `cab.ts` | taksi, şoför, yolcunun binip inmesi, sevinç ve "Oops" hareketi |
+| `audio.ts`, `sound/` | efekt, motor, müzik (`scripts/art/taxi/sounds.py` üretir; motor hıza göre hızlanır) |
+| `main.ts` | ekranlar, puan, kamera |
+
+Bahşiş: hatasız altın (3), bir hata gümüş (2), daha çoğu bronz (1). Aynı kararda ikinci hatadan sonra doğru düğme yanıp söner.
+
+### Modelleri yeniden üretmek
+`python bake.py KLASÖR ad,ad` (yerler `places.py`, evler/taksi/yolcular `street.py`), `python street.py yer KLASÖR/ground.webp`, `python street.py yuz ../../../games/taxi/faces`. Bir yer 1–3 dakika sürer; aynı anda iki iş açılırsa bellek yetmeyebilir.
+- Görünmeyen yüzler atılır (`shell`), bir pikselden küçük parçalar büyütülür (yoksa siyah nokta olur).
+- Kaldırım tek resmin aynalanmasıdır; bu yüzden zemine yönlü gölge ve yazı konmaz.
+- Hastanede kırmızı haç kullanılmaz (korunan işaret); mavi H vardır.
+
+### Kalanlar
+- Havuzdaki eksik cümleler (yukarıda); AG-042 birleşince eklenecek.
+- Gerçek telefonda ve tahtada hız ve ses denenmedi. Görünen sahne 300–400 bin üçgen; yavaş cihazda çözünürlük, sonra uzak evler kendiliğinden azalır.

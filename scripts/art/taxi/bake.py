@@ -112,5 +112,5 @@ if __name__ == '__main__':
         o = join(); shell(o); t1 = time.time(); unwrap(o); t2 = time.time()
         if nm in ('driver', 'wheel') or nm in list(PROPS)[list(PROPS).index('elif'):]: pass   # taksinin içindekiler havada durur, altlarında yer yok
         else: box((0, 3, -.02), (30, 30, .04), M('#CFC8B8', .95), b=.001)   # yer: alttan yansıyan ışık için
-        sky((.30, .48, .86), (.62, .76, .95), .85); sun((math.radians(42), math.radians(-14), math.radians(-24)), 3.6, .05, (1, .92, .78))
+        sky((.30, .48, .86), (.62, .76, .95), .85); sun((math.radians(14 if nm in ('taxi', 'wheel', 'driver') or nm in list(PROPS)[list(PROPS).index('elif'):] else 42), math.radians(-14), math.radians(-24)), 3.0 if nm in list(PROPS)[list(PROPS).index('taxi'):] else 3.6, .05, (1, .92, .78))   # taksi her yöne döner: ışık tepeden
         a = bake(o, nm); save(o, nm, a); print('TIME', nm, round(t1 - t), round(t2 - t1), round(time.time() - t2), flush=True)

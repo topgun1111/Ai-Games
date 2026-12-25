@@ -29,10 +29,11 @@ def taxi(x, y, rot=0, steer=0, crew=True, wheels=True):
         with G(0, .86, 1.28, 0, 1, rx=-24):
             for s in (-1, 1): cyl((s * .82, 0, .34), .045, .72, ch)
             for z in (.02, .7): cyl((0, 0, z), .045, 1.64, ch, (0, 90, 0))
-            box((0, 0, .36), (1.58, .02, .64), M('#CDEBFA', .03, glass=.22), b=.001)
+            if wheels: box((0, 0, .36), (1.58, .02, .64), M('#CDEBFA', .03, glass=.22), b=.001)
         with G(-.42, .62, 1.5, 0, 1, rx=62): torus((0, 0, 0), .2, .03, bk)
         # TAXI tabelası: ön camın üstünde
         box((0, 1.18, 2.22), (1.3, .34, .46), glow('#FFF1B8', .9, 'street'), b=.12); text('TAXI', (0, .995, 2.215), .4, M('#1D1D22', .5), d=.012)
+        with G(0, 1.18, 0, 180): text('TAXI', (0, -.185, 2.215), .4, M('#1D1D22', .5), d=.012)
         # damalı şerit
         for s in (-1, 1):
             for i in range(14):
@@ -52,7 +53,8 @@ def taxi(x, y, rot=0, steer=0, crew=True, wheels=True):
                 if wheels:
                   with G(s * .98, yy, .42, st):
                     cyl((0, 0, 0), .43, .3, bk, (0, 90, 0), .08); cyl((s * .13, 0, 0), .31, .08, M('#FFF6E4', .5), (0, 90, 0), .02); cyl((s * .16, 0, 0), .2, .1, ch, (0, 90, 0), .04)
-                torus((s * .96, yy, .44), .5, .05, D_, (0, 90, 0))
+                if wheels: torus((s * .96, yy, .44), .5, .05, D_, (0, 90, 0))
+                else: line([(s * .97, yy + math.cos(a) * .5, .44 + math.sin(a) * .5) for a in np.linspace(.1, pi - .1, 14)], .055, D_)
         # anten ve bayrak
         line([(.86, -1.6, 1.25), (.9, -1.7, 1.9), (.93, -1.82, 2.45)], .015, ch); prism([(0, 0), (.42, .1), (0, .24)], .015, M('#E8433A', .6), loc=(.93, -1.82, 2.2), b=.003)
         if not crew: return
