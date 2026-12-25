@@ -20,6 +20,9 @@ Yeni bir sohbet önce bu dosyayı okusun. Öğretmenin kendi 2D oyununun (golken
 - Yalnız bu cihazda (`localStorage`, `word-snake`): ayarlar ve ünite başına en iyi puan. İsim sorulmaz; eski oyundaki isimli skor listesi bilerek yoktur (AGENTS.md: öğrenci bilgisi tutulmaz).
 
 ## Görüntü
+- Kamera sabittir: `overview()` bütün meydanı üstteki yazı alanının altına sığdırır (yılanı izlemez). Küçük ekranda meyve, böğürtlen ve tırtıllar 1,5 kata kadar büyür (`Game.size`); alan aynı kalır.
+- Meyve ekranda küçükse üstündeki etiket gizlenir, aynısı ekran boyunda gösterilir (`tags()`).
+- Meyve numaraları her turda 1'den başlar; `Things` yeni `Game` görünce bütün etiketleri yeniden çizer. Bu yapılmayınca "Play again" sonrası eski kelimeler kalıyordu (2026-12-26). Resim inmezse etikete emoji ya da yazı konur ve yeniden denenir.
 - Babylon.js, WebGL 2 gerekir. Low, Medium, High, Ultra; Auto kare süresine bakıp basamak iner ve bulduğunu saklar. Low'da gerçek gölge yerine koyu leke vardır.
 - Zemin tek büyük resimdir: 60 bin yaprak, taş ve yosun modelinin Blender'da tepeden çekimi. Ot canlıdır, yılan geçince yatar (`field` haritası).
 - Oyunda güneydeki ağaç ve büyük yapraklar gizlenir (`Jungle.view`), yoksa telefonda önü kapatır.
