@@ -9,13 +9,17 @@ def pop(im, sat=1.10, con=1.05):
     a = im.getchannel('A'); r = ImageEnhance.Contrast(ImageEnhance.Color(im.convert('RGB')).enhance(sat)).enhance(con).filter(ImageFilter.UnsharpMask(1.1, 45, 2)); r.putalpha(a); return r
 def save(im, name, q=84, low=80):
     im.save(f'{out}/{name}.webp', quality=q, alpha_quality=90, method=6); half = im.resize((max(1, im.width // 2), max(1, im.height // 2)), Image.LANCZOS); half.save(f'{out}/{name}-low.webp', quality=low, alpha_quality=88, method=6)
+def feather(im, n):
+    # gölge resmin kenarında kesilmesin: sağ ve sol uç yumuşakça söner
+    if not n.startswith(('engine', 'wagon_', 'van_b', 'toy_', 'buffer')): return im
+    a = np.asarray(im).copy(); m = round({'e': .30, 'w': .62, 'v': .55, 't': .22, 'b': .1}[n[0]] * SP[n][4]); t = np.linspace(1, 0, m) ** 1.2; a[:, -m:, 3] = (a[:, -m:, 3] * t).astype('u1'); return Image.fromarray(a, 'RGBA')
 meta = {'sprites': {}, 'alone': {}, 'plate': {'w': X1 - X0, 'h': Y1 - Y0, 'x0': X0, 'y1': Y1, 'ppu': 72}}
 # --- atlas: raflara dizilir, kenarlar arasında 4 piksel boşluk; ölçüler 2'ye bölünür ki yarı boy da tam otursun
 items = []
 for n, (x0, x1, y0, y1, ppu) in SP.items():
     p = f'{src}/{n}.png'
     if not os.path.exists(p) or n in ALONE + ('logo',): continue
-    im = Image.open(p).convert('RGBA'); im = pop(im.resize((round(im.width * K), round(im.height * K)), Image.LANCZOS), 1.08, 1.03); u = im.width / (x1 - x0); im = im.crop((0, 0, im.width // 2 * 2, im.height // 2 * 2)); items.append((n, im, x0, y1, u))
+    im = feather(Image.open(p).convert('RGBA'), n); im = pop(im.resize((round(im.width * K), round(im.height * K)), Image.LANCZOS), 1.08, 1.03); u = im.width / (x1 - x0); im = im.crop((0, 0, im.width // 2 * 2, im.height // 2 * 2)); items.append((n, im, x0, y1, u))
 items.sort(key=lambda t: -t[1].height); x = y = h = 0; place = []
 for n, im, x0, y1, u in items:
     if x + im.width > W: x, y, h = 0, y + h + 4, 0

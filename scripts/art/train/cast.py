@@ -100,6 +100,11 @@ def logo():
         o = text(s, (x, y, z), sz, c, d=ex); o.data.font = f; o.data.offset = off; o.data.bevel_depth = .035; o.data.bevel_resolution = 3; o.data.space_character = 1.06; return o
     dk, cr = c_('#143F36'), c_('#FFF1CF'); 
     for y, off, ex in ((.22, .10, .16), (0, 0, .13)): t('Sentence', 0, 1.18, 2.05, dk if y else cr, y, off, ex); t('Train', .85, -.72, 2.35, dk if y else c_('#FFC93C'), y, off, ex)
+    # emaye istasyon levhası: yazı her manzaranın önünde okunsun
+    def plate(w, z0, z1, r, arch):
+        q = [(-w + r - math.cos(k) * r, z0 + r - math.sin(k) * r) for k in np.linspace(0, pi / 2, 7)] + [(w - r + math.sin(k) * r, z0 + r - math.cos(k) * r) for k in np.linspace(0, pi / 2, 7)]
+        return q + [(w - r + math.cos(k) * r, z1 - r + math.sin(k) * r) for k in np.linspace(0, pi / 2, 7)] + [(x, z1 + arch * math.cos(x / (w - r) * pi / 2)) for x in np.linspace(w - r, r - w, 17)[1:-1]] + [(-w + r - math.sin(k) * r, z1 - r + math.cos(k) * r) for k in np.linspace(0, pi / 2, 7)]
+    prism(plate(4.62, -1.66, 2.02, .5, .42), .2, brass(), loc=(.2, .62, 0), b=.05); prism(plate(4.48, -1.52, 1.88, .42, .42), .16, M('#1B6A57', .3, .9), loc=(.2, .52, 0), b=.03); prism(plate(4.30, -1.34, 1.70, .34, .42), .04, c_('#FFF1CF'), loc=(.2, .43, 0), b=.01); prism(plate(4.24, -1.28, 1.64, .3, .42), .05, M('#1B6A57', .3, .9), loc=(.2, .415, 0), b=.01)
     # yazının altında tekerlekli taban
     box((.2, .1, -1.78), (9.0, .7, .26), c_('#D8413A'), b=.06); box((.2, -.27, -1.78), (9.0, .05, .1), brass(), b=.01)
     for x in (-3.4, -2.2, 1.3, 2.5, 3.7):

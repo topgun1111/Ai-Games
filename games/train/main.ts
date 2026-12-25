@@ -42,20 +42,24 @@ const widthOf=(word:string,comma:boolean)=>wagonWidth(textWidth(word+(comma?',':
 /** Bu ekranda okunur büyüklükte kurulabilen cümle */
 function fits(t:Task){const w=t.ways[0].words.map((x,i)=>widthOf(x,t.ways[0].comma[i]));if(store.level===3)w.push(2.6);return best(w,w,W,H,topOf(true)).font>=(Math.min(W,H)<380?18.5:19.5);}
 /** Kartın altı: manzara burada başlar. */
-const topOf=(plain=false)=>portrait?(plain||$('card').hidden?Math.max(58,H*.07)+Math.max(76,W*.24):cardEnd):H<521?66:H*.135;
+const topOf=(plain=false)=>{const rough=portrait?Math.max(66,H*.078)+Math.max(76,W*.24):H<521?66:H*.135;return plain||$('card').hidden?rough:portrait?cardEnd:Math.max(rough,Math.min(cardEnd,H*.24));};
+/** Panodaki resimler karta sığacak kadar küçülür. */
+let picSize=60,picRoom=400;
+function sizePics(){const n=Math.max(1,$('pics').children.length);document.documentElement.style.setProperty('--pic',Math.min(picSize,picRoom/(n*1.12+.1))+'px');}
+const seatPx=()=>Math.max(24,Math.min(116,H*.053,W*.034));
 function layout(){
   if(!stage)return;W=innerWidth;H=innerHeight;portrait=W/H<1.02;let dpr=Math.min(devicePixelRatio||1,stage.low?1.25:2.5);dpr=Math.min(dpr,Math.sqrt((stage.low?1.1e6:3.7e6)/(W*H)));if(stage.c.width!==Math.round(W*dpr)||stage.c.height!==Math.round(H*dpr)||stage.dpr!==dpr)stage.size(W,H,dpr);
-  const root=document.documentElement.style,card=$('card').style,big=Math.min(W/1366,H/768),round=Math.round(Math.max(H<520?40:46,Math.min(76,46*big)));root.setProperty('--round',round+'px');
+  const root=document.documentElement.style,card=$('card').style,big=Math.min(W/1366,H/768),round=Math.round(Math.max(H<520?40:46,Math.min(150,48*big)));root.setProperty('--round',round+'px');
   const grown=portrait||H<521||W<900?1:Math.max(1,Math.min(1.75,big*1.13));for(const i of ['menu','end'])$(i).style.setProperty('zoom',String(grown));
   if(portrait){
-    const line=Math.max(17,Math.min(30,W*.05)),pic=Math.max(46,Math.min(92,W*.142));root.setProperty('--line',line+'px');root.setProperty('--face',Math.max(56,pic*1.08)+'px');root.setProperty('--pic',pic+'px');root.setProperty('--gosize',Math.max(22,W*.066)+'px');root.setProperty('--seat',Math.min(44,(W-150)/total-3)+'px');
-    Object.assign(card,{left:'16px',right:'16px',width:'auto',top:Math.max(64,H*.075)+'px',bottom:'auto',transform:'none'});
+    const line=Math.max(17,Math.min(30,W*.05)),pic=Math.max(46,Math.min(92,W*.142));root.setProperty('--line',line+'px');root.setProperty('--face',Math.max(56,pic*1.08)+'px');picSize=pic;picRoom=W-32-30-Math.max(56,pic*1.08)-line*.8;root.setProperty('--gosize',Math.max(22,W*.066)+'px');root.setProperty('--seat',Math.min(44,(W-150)/total-3)+'px');
+    Object.assign(card,{left:'16px',right:'16px',width:'auto',top:Math.max(70,H*.082)+'px',bottom:'auto',transform:'none'});
   }else{
-    const line=Math.max(15,Math.min(38,W*.0195,H*.036)),pic=Math.max(40,Math.min(110,H*.092));root.setProperty('--line',line+'px');root.setProperty('--face',Math.max(46,pic*1.05)+'px');root.setProperty('--pic',pic+'px');root.setProperty('--gosize',Math.max(20,Math.min(56,H*.045))+'px');root.setProperty('--seat',Math.max(24,Math.min(54,H*.05))+'px');
-    Object.assign(card,{left:round+(H<520?26:36)+'px',right:'auto',width:'max-content',maxWidth:`${Math.round(W-round*2-(total+2)*Math.max(24,Math.min(54,H*.05))-90)}px`,top:H<520?'9px':'14px',bottom:'auto',transform:'none'});
+    const seat=seatPx(),line=Math.max(15,Math.min(84,W*.0195,H*.037)),pic=Math.max(42,Math.min(224,H*.1,W*.075));root.setProperty('--line',line+'px');root.setProperty('--face',Math.max(46,pic*1.05)+'px');const wide=Math.round(W-round*2-(store.teams?round*6.4:total*(seat+3)+30)-round*.5-72);picSize=pic;picRoom=(wide-pic*1.05-40)*.66;root.setProperty('--gosize',Math.max(20,Math.min(112,H*.05))+'px');root.setProperty('--seat',seat+'px');
+    Object.assign(card,{left:Math.round(round*1.2+(H<520?20:26))+'px',right:'auto',width:'max-content',maxWidth:wide+'px',top:H<520?'9px':'14px',bottom:'auto',transform:'none'});
   }
   if(screen==='end')Object.assign(card,{left:'50%',right:'auto',top:'auto',bottom:'14px',width:'max-content',maxWidth:'calc(100vw - 34px)',transform:'translateX(-50%)'});
-  const r=$('card').getBoundingClientRect();cardEnd=r.height?r.bottom+8:Math.max(64,H*.075)+80;
+  sizePics();const r=$('card').getBoundingClientRect();cardEnd=r.height?r.bottom+8:Math.max(64,H*.075)+80;
   replan();
 }
 /** Durağın düzenini ekrana göre yeniden kurar. */
@@ -106,11 +110,11 @@ const INK='#1c2b28';
 /** Vagonun yazılı resmi; büyüklük değişince yeniden hazırlanır. */
 function pictureOf(c:Car){const ppu=Math.min(150,Math.ceil(Math.max(stage.cam.s,goal.s)*stage.dpr/6)*6),key=[c.word,c.comma,c.color,c.lit,ppu,stage.low].join('|');if(c.key!==key||!c.pic){c.pic=stage.wagon(c.color,c.w,c.word+(c.comma?',':''),ppu,FONT(CAR.font*ppu),INK,c.lit);c.key=key;}return{pic:c.pic,ppu};}
 function drawCar(c:Car,t:number){
-  const {pic,ppu}=pictureOf(c),y=c.y+Math.sin(c.hop*Math.PI)*.55,sy=1+Math.sin(c.hop*Math.PI)*.05,own=mode==='ride'&&c.on?-eng.x/.34:-(c.x)/.34*.9;
+  const {pic,ppu}=pictureOf(c),y=c.y+Math.sin(c.hop*Math.PI)*.55,sy=1+Math.sin(c.hop*Math.PI)*.05,own=mode==='ride'&&c.on?-eng.x/.3:-(c.x)/.3*.9;
   if(c.fly||c.drag||c.hop>0)shade(c.x+c.w/2,Math.min(c.y,c.drag?c.y-.6:c.y),c.w,.5);
   if(c.drag||c===picked()||c.lit&&false)halo(c,'rgba(255,255,255,.95)',.10);if(hint&&!busy&&c===hinted())halo(c,`rgba(255,205,40,${.65+.35*Math.sin(t*6)})`,.16+.05*Math.sin(t*6));
   stage.bitmap(pic,c.x,y,ppu,{rot:c.rot,sy,a:c.a});
-  for(const x of [CAR.wheel,c.w-CAR.wheel]){const r=c.rot,cx=c.w/2-.0;stage.put('wheel_s',c.x+.178+cx+(x-cx)*Math.cos(r),y+.30-.178*.36+.04+(cx-x)*Math.sin(r),{k:.34/.38,rot:own,a:c.a});}
+  for(const x of [CAR.wheel,c.w-CAR.wheel]){const r=c.rot,cx=c.w/2-.0;stage.put('wheel_s',c.x+.178+cx+(x-cx)*Math.cos(r),y+.232+(cx-x)*Math.sin(r),{k:.295/.38,rot:own,a:c.a});}
 }
 /** Seçilen vagonun çevresindeki parlak çizgi */
 function halo(c:Car,color:string,m:number){const g=stage.g,s=stage.cam.s*stage.dpr,x=(stage.sx(c.x+.2))*stage.dpr-m*s,y=stage.sy(c.y+1.62)*stage.dpr-m*s,w=c.w*s+2*m*s,h=1.36*s+2*m*s,r=.2*s;g.setTransform(1,0,0,1,0,0);g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();g.lineWidth=.17*s;g.strokeStyle=color;g.stroke();}
@@ -126,17 +130,22 @@ function drawEngine(t:number){
 }
 /** Vagondaki koltuk: önde beş, arkada beş yolcu */
 const seatAt=(i:number)=>i<5?{x:.52+i*.49,y:.74}:{x:.28+(i-5)*.49,y:1.10};
+let vanK=1;
 function drawVan(t:number){
-  const j=Math.sin(van.jolt*Math.PI*3)*van.jolt*.08,y=van.y+Math.abs(j)+(eng.v>.05&&mode==='ride'?Math.abs(Math.sin(eng.x*2.6+1))*.03:0),x=van.x+j;stage.put('van_b',x,y);
-  const aboard=riders.filter(r=>r.seat>=0).sort((a,b)=>b.seat-a.seat);for(const r of aboard){const s=seatAt(r.seat);stage.put('toy_'+r.toy,x+s.x+.05,y+s.y+Math.abs(Math.sin(t*(eng.pose==='happy'?9:2.4)+r.seat*1.3))*(eng.pose==='happy'?.12:.025)+Math.sin(r.hop*Math.PI)*.4,{k:.72});}
-  stage.put('van_f',x,y);for(const wx of [.62,VAN-.62])stage.put('wheel_s',x+wx+.178,y+.36-.22,{rot:mode==='ride'?-eng.x/.38:-van.x/.38});
-  const task=now(),end=task?.end??'.';if(screen==='title'||mode==='ride'&&!train.length)return;const g=stage.g,s=stage.cam.s*stage.dpr,bx=stage.sx(x+VAN/2+.21)*stage.dpr,by=stage.sy(y+.94-.75*.356)*stage.dpr;g.setTransform(1,0,0,1,bx,by);g.fillStyle=INK;if(end==='.'){g.beginPath();g.arc(0,.06*s,.115*s,0,7);g.fill();}else{g.font=FONT(.82*s);g.textAlign='center';g.textBaseline='alphabetic';g.fillText('?',0,.27*s);}
+  const K=vanK;
+  const j=Math.sin(van.jolt*Math.PI*3)*van.jolt*.08,y=van.y+Math.abs(j)+(eng.v>.05&&mode==='ride'?Math.abs(Math.sin(eng.x*2.6+1))*.03:0),x=van.x+j;stage.put('van_b',x,y,{k:K});
+  const aboard=riders.filter(r=>r.seat>=0).sort((a,b)=>b.seat-a.seat);for(const r of aboard){const s=seatAt(r.seat);stage.put('toy_'+r.toy,x+(s.x+.05)*K,y+s.y*K+Math.abs(Math.sin(t*(eng.pose==='happy'?9:2.4)+r.seat*1.3))*(eng.pose==='happy'?.12:.025)+Math.sin(r.hop*Math.PI)*.4,{k:.72*K});}
+  stage.put('van_f',x,y,{k:K});for(const wx of [.62,VAN-.62])stage.put('wheel_s',x+(wx+.178)*K,y+(.36-.22)*K,{k:K,rot:mode==='ride'?-eng.x/.38:-van.x/.38});
+  const task=now(),end=task?.end??'.';if(screen==='title'||mode==='ride'&&!train.length)return;const g=stage.g,s=stage.cam.s*stage.dpr*K,bx=stage.sx(x+(VAN/2+.21)*K)*stage.dpr,by=stage.sy(y+(.94-.75*.356)*K)*stage.dpr;g.setTransform(1,0,0,1,bx,by);g.fillStyle=INK;if(end==='.'){g.beginPath();g.arc(0,.06*s,.115*s,0,7);g.fill();}else{g.font=FONT(.82*s);g.textAlign='center';g.textBaseline='alphabetic';g.fillText('?',0,.27*s);}
 }
-/** Trenin iki sırası arasındaki zincir: cümle alt sırada sürer. */
-function drawChain(){
+/** Bağlantılar: aynı sırada kanca; sıra değişince alttaki vagonların arkasından inen zincir (cümle orada sürer). row<0: yalnız kancalar */
+function drawChain(row:number){
   if(mode!=='yard'||screen!=='play')return;const all=[...train.filter(c=>!c.fly&&!c.drag).map(c=>({x:c.x,y:c.y,w:c.w})),...van.fly?[]:[{x:van.x,y:van.y,w:VAN}]];
-  for(let i=1;i<all.length;i++){const a=all[i-1],b=all[i];if(Math.abs(a.y-b.y)<.4){if(Math.abs(b.x-a.x-a.w-GAP)<.5&&b.y===a.y)stage.put('hook',(a.x+a.w+b.x)/2+.13,a.y+.26);continue;}
-    const x0=a.x+a.w+.25,y0=a.y+.3,x1=b.x+.1,y1=b.y+.35,my=(y0+y1)/2-.02,n=Math.round((x0-x1)/.42),pt=(k:number)=>{const e=k<.08?k/.08:1,f=k>.92?(1-k)/.08:1;return{x:x0+(x1-x0)*smoothstep((k-.05)/.9)+(k<.08?Math.sin(e*Math.PI)*.2:0),y:k<.08?y0+(my-y0)*e:k>.92?y1+(my-y1)*f:my+Math.sin(k*Math.PI)*-.05};};for(let j=0;j<=n;j++){const p=pt(j/n);stage.put('hook',p.x,p.y,{k:.95,rot:j===0||j===n?1.2:0});}}
+  for(let i=1;i<all.length;i++){const a=all[i-1],b=all[i];if(Math.abs(a.y-b.y)<.4){if(row<0&&Math.abs(b.x-a.x-a.w-GAP)<.5&&b.y===a.y)stage.put('hook',(a.x+a.w+b.x)/2+.13,a.y+.26);continue;}
+    if(Math.abs(a.y+row*ROW)>.4)continue;const x0=a.x+a.w+.42,y0=a.y+.24,x1=b.x+.02,y1=b.y+.34,my=a.y-.52,R=.34,pts:[number,number][]=[[x0-.22,y0],[x0,y0-.1]];
+    for(let k=0;k<=4;k++){const q=k/4*Math.PI/2;pts.push([x0-R+Math.cos(q)*R,my+R-Math.sin(q)*R]);}for(let k=0;k<=4;k++){const q=k/4*Math.PI/2;pts.push([x1+R-Math.sin(q)*R,my-R+Math.cos(q)*R]);}pts.push([x1,y1+.12],[x1+.16,y1]);
+    const g=stage.g,s=stage.cam.s*stage.dpr;g.setTransform(1,0,0,1,0,0);g.lineJoin=g.lineCap='round';for(const [c,w,o] of [['rgba(20,36,30,.35)',.2,-.07],['#6d4a12',.17,0],['#f2b93a',.1,.012],['#fff0b8',.03,.035]] as const){g.strokeStyle=c;g.lineWidth=w*s;g.beginPath();pts.forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](stage.sx(x)*stage.dpr,stage.sy(y+o)*stage.dpr));g.stroke();}
+  }
 }
 const smoothstep=(k:number)=>{k=Math.max(0,Math.min(1,k));return k*k*(3-2*k);};
 /** Yan hatlar ve alt sıraların rayları (durağa bağlı, duran karede saklanır) */
@@ -158,7 +167,7 @@ function frame(ms:number){
   requestAnimationFrame(frame);let dt=Math.min(.05,(ms-before)/1000||.016);const real=dt,t=ms/1000;before=ms;if(document.hidden)return;dt*=rush;
   for(const f of [...tweens])f(dt);blink-=dt;if(blink<0)blink=rnd(2.2,4.6);
   if(mode==='ride')drive(dt);audio.roll(mode==='ride'?eng.v/7:0);
-  if(yard&&screen!=='end')settle(false,dt);for(const c of [...cars,...later])if(c.hop>0)c.hop=Math.max(0,c.hop-dt*2.8);for(const r of riders)if(r.hop>0)r.hop=Math.max(0,r.hop-dt*2.4);van.jolt=Math.max(0,van.jolt-dt*2.2);read(dt);
+  if(yard&&screen!=='end')settle(false,dt);for(const c of [...cars,...later])if(c.hop>0)c.hop=Math.max(0,c.hop-dt*2.8);for(const r of riders)if(r.hop>0)r.hop=Math.max(0,r.hop-dt*2.4);van.jolt=Math.max(0,van.jolt-dt*2.2);read(dt);{const k=mode==='yard'&&screen==='play'&&yard?.rows>1?.83:1;vanK+=(k-vanK)*(1-Math.exp(-dt*6/FAST));}
   const k=calm?1:1-Math.exp(-dt*lineS*2.6/FAST);look.off+=(goal.off-look.off)*k;look.s+=(goal.s-look.s)*k;look.by+=(goal.by-look.by)*k;if(Math.abs(goal.s-look.s)<.02&&Math.abs(goal.by-look.by)<.1&&Math.abs(goal.off-look.off)<.002)look={...goal};
   const cam=stage.cam;cam.x=eng.x+look.off;cam.s=look.s;cam.by=look.by;if(mode==='yard'&&screen==='play')cam.x=yard.engine+look.off;
   eng.smoke-=dt*(mode==='ride'?1+eng.v*.75:.42);if(eng.smoke<0){eng.smoke=.42;if(!calm||mode==='ride')smoke(mode==='ride'?1.15:.72);if(mode==='ride'&&eng.v<3)audio.play('chuff',.35,.9+Math.random()*.2);}
@@ -170,7 +179,7 @@ function frame(ms:number){
   drawWaiting(t);const all=[...later,...cars].filter(c=>!c.drag),deep=(c:Car)=>-c.y*1000+(c.fly?-.1:0);
   // Arkadaki sıra önce; aynı sırada sağdaki önce, çünkü soldaki vagon onun önündedir.
   const parts:{y:number;x:number;draw:()=>void}[]=all.map(c=>({y:c.fly?c.y-2.2:c.y,x:c.x,draw:()=>drawCar(c,t)}));if(target.free&&!busy&&screen==='play'&&train.length<now().ways[0].words.length)ghost(target.free,t);
-  parts.push({y:van.fly?van.y-2.2:van.y,x:van.x,draw:()=>drawVan(t)},{y:0,x:eng.x,draw:()=>drawEngine(t)});void deep;parts.sort((p,q)=>q.y-p.y||q.x-p.x);for(const p of parts)p.draw();drawChain();
+  parts.push({y:van.fly?van.y-2.2:van.y,x:van.x,draw:()=>drawVan(t)},{y:0,x:eng.x,draw:()=>drawEngine(t)});void deep;for(let r=0;r<(yard?.rows??1)-1;r++)parts.push({y:-r*ROW-.6,x:0,draw:()=>drawChain(r)});parts.sort((p,q)=>q.y-p.y||q.x-p.x);for(const p of parts)p.draw();drawChain(-1);
   for(let i=0;i<stage.route.length-1;i++){const n=SEAM[stage.route[i]],x=-i*STEP-STEP/2;if(n)stage.big(n+'_f',x,0);}
   for(const r of riders)if(r.seat<0&&r.hop<0)stage.put('toy_'+r.toy,r.x,r.y,{k:r.k});
   stage.drawBits(true);stage.drawBits(false);if(drag)drawCar(drag.car,t);stage.tint(a,b,q);
@@ -205,7 +214,7 @@ function drive(dt:number){
 let braking=0;
 /** Yoldaki görüntü: sığıyorsa bütün tren, dar ekranda büyük vagonlar geçip gider. */
 function rideView(){const L=train.reduce((n,c)=>n+c.w+GAP,HEAD)+VAN+REAR+1.4;goal.s=portrait?Math.min(W/7.4,H/13):Math.max(yard.unit*.8,Math.min(W/L,yard.unit*1.25,H/9));goal.by=H*(portrait?.66:H<521?.80:.77);}
-function titleView(){const u=portrait?W/10.6:Math.min(W/25,H/12.5),y=portrait?H*.60:H*(H<521?.9:.735);goal={off:portrait?3.3:9.2,s:u,by:y};mode='ride';}
+function titleView(){const u=portrait?W/10.6:Math.min(W/25,H/12.5),m=$('menu').getBoundingClientRect(),y=portrait?Math.min(H*.62,(m.height?m.top:H*.66)-.75*u):H<521?H*.9:Math.min(H*.735,(m.height?m.top:H)-.62*u);goal={off:portrait?3.3:9.2,s:u,by:y};mode='ride';}
 function endView(){const s=Math.min(W/(portrait?12.6:19),H/(portrait?17:11.6));goal={off:-(stage.route.length-1)*STEP-(portrait?0:0)-ride.stop,s,by:H*(portrait?.80:H<521?.93:.86)};}
 /* ---- giriş ---- */
 let serial=0;const make=(word:string,comma:boolean,color:string):Car=>({id:++serial,word,comma,w:widthOf(word,comma),color,x:0,y:0,home:{x:0,y:0},on:false,fly:0,rot:0,hop:0,lit:false,a:1,drag:false});
@@ -231,7 +240,7 @@ function picturesFor(t:Task):Promise<WordPictures>{
 }
 async function board(t:Task,open:boolean){
   const box=$('pics');box.replaceChildren();box.hidden=!open;if(!open)return;const list=pictures(t);box.setAttribute('aria-label',list.map(p=>words.get(p.word)??p.word).join(', '));
-  const cells=list.map(p=>{const d=document.createElement('span');d.className='pic '+(p.mark??'')+(p.main?' main':'');if(p.word==='left'||p.word==='right')d.innerHTML=ARROW(p.word);if(p.mark)d.insertAdjacentHTML('beforeend',`<b><svg viewBox="0 0 24 24"><path d="${p.mark==='yes'?'m5 12 5 5 9-10':'M6 6l12 12M18 6 6 18'}"/></svg></b>`);return d;});box.append(...cells);
+  const cells=list.map(p=>{const d=document.createElement('span');d.className='pic '+(p.mark??'')+(p.main?' main':'');if(p.word==='left'||p.word==='right')d.innerHTML=ARROW(p.word);if(p.mark)d.insertAdjacentHTML('beforeend',`<b><svg viewBox="0 0 24 24"><path d="${p.mark==='yes'?'m5 12 5 5 9-10':'M6 6l12 12M18 6 6 18'}"/></svg></b>`);return d;});box.append(...cells);sizePics();
   try{const pics=await picturesFor(t);if(now()!==t&&screen==='play')return;list.forEach((p,i)=>{const n=picOf.get(p.word);if(n){const mark=cells[i].querySelector('b');pics.show(cells[i],POOL_PICTURE+n);if(mark)cells[i].append(mark);}});}catch{/* resimsiz de oynanır */}
 }
 /** Cümle yalnız iki yanlıştan sonra ya da tren doğru olunca yazılır. */
@@ -270,7 +279,7 @@ async function ask(id:number){
 function tell(){
   if(busy)return;const t=now(),need=t.ways[0].words.length,full=train.length>=need;$('go').hidden=!full;
   if(full)note(train.length>need?'One wagon stays here!':'Ready? Tap Go!');
-  else if(hint)note('Look for the shining wagon.');else if(!train.length)note(store.listen?'Listen and build the sentence.':store.level===1?'Listen and build the sentence.':'Tap the wagons in order. Tap the driver to listen.');
+  else if(hint)note('Look for the shining wagon.');else if(!train.length)note(store.listen?'Listen and build the sentence.':store.level===1?'Listen and build the sentence.':at?'Tap the wagons in order.':'Tap the wagons in order. Tap the driver to listen.');
   else note(store.level===3&&train.length===need-1?'One wagon does not belong!':'');
 }
 const hinted=():Car|undefined=>{const n=nextWord(now(),train.map(c=>c.word));return n===undefined?undefined:cars.find(c=>!c.on&&c.word===n);};
@@ -326,8 +335,8 @@ async function missed(id:number,t:Task,order:string[]){
   // ...toslar ve sarsılır.
   audio.play('bump');eng.pose='oops';bad.forEach((c,i)=>dust(c.x+.2,c.y,4+(i<2?3:0)));
   await tween(760,k=>{const w=1-k;eng.x=e0-.75+.75*smoothstep(k*1.4);train.forEach((c,i)=>{if(i<good){c.x=at0[i]-.75+.75*smoothstep(k*1.4);return;}const n=i-good,p=Math.max(0,k-n*.06);c.x=at0[i]-.49+Math.abs(Math.sin(p*16))*w*.55;c.rot=calm?0:Math.sin(p*24+n)*w*.17;c.y+=0;c.hop=Math.max(0,Math.sin(p*12)*w*.35);});van.x=v0+Math.abs(Math.sin(k*13))*w*.5;},flat);if(id!==run)return;eng.x=e0;
-  audio.play('boing',.8);for(const c of train){c.fly=0;c.rot=0;c.hop=0;}van.fly=0;van.jolt=1;const lost=store.teams&&tries>=2;
-  note(good?(good===1?'The first wagon is right.':`The first ${good} wagons are right.`)+(lost?'':' Try again!'):smallFirst(t,order)||order[0]&&!/^[A-Z]/.test(order[0])?'Start with the capital letter!':'Listen again.','bad');
+  audio.play('boing',.8);for(const c of train){c.fly=0;c.rot=0;c.hop=0;}van.fly=0;van.jolt=1;const lost=store.teams&&tries>=2,odd=order.some(w=>!t.ways[0].words.includes(w));
+  note(odd?`One wagon does not belong. ${store.listen?'Listen':'Look'} again!`:good?(good===1?'The first wagon is right.':`The first ${good} wagons are right.`)+(lost?'':' Try again!'):smallFirst(t,order)||order[0]&&!/^[A-Z]/.test(order[0])?'Start with the capital letter!':'Listen again.','bad');
   train=train.slice(0,good);for(const c of bad)c.on=false;await Promise.all(bad.reverse().map((c,i)=>sleep(i*80).then(()=>{audio.play('unhook',.4,1+i*.05);return leap(c,c.home.x,c.home.y,460,1.1);}).then(()=>{dust(c.x+c.w/2,c.y,4);})));if(id!==run)return;
   eng.pose='idle';if(!store.teams||!lost)await say(good?'Not quite. Try again!':'Listen again.');if(id!==run)return;
   if(lost)return void giveUp(id,t);

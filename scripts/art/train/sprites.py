@@ -17,7 +17,7 @@ SPR = {
     'cloud_a': (lambda: cloud_(0), -2.1, 2.1, -1.0, 1.3, 90, False), 'cloud_b': (lambda: cloud_(1), -1.7, 1.7, -.75, .95, 90, False), 'puff': (puff, -.8, .8, -.7, .7, 120, False),
     'balloon_a': (lambda: balloon(0, 0, 0, ('#E0433F', '#FFF3DA', '#F6BE2C', '#FFF3DA'), 1), -1.6, 1.6, -1.6, 3.0, 90, False), 'balloon_b': (lambda: balloon(0, 0, 0, ('#2F8FB8', '#FFF3DA', '#EE7FA6'), 1), -1.6, 1.6, -1.6, 3.0, 90, False),
     'tunnel_b': (lambda: tunnel(False), -6.6, 6.6, -1.2, 5.4, 84, False), 'tunnel_f': (lambda: tunnel(True), -6.6, 7.4, -2.2, 7.9, 84, True), 'bridge_b': (lambda: bridge(False), -7.2, 7.2, -6.0, 4.6, 84, False), 'bridge_f': (lambda: bridge(True), -6.3, 6.6, -1.1, 3.6, 84, False),
-    'logo': (logo, -5.0, 5.3, -2.65, 2.75, 130, False)}
+    'logo': (logo, -5.1, 5.6, -2.65, 2.95, 130, False)}
 if __name__ == '__main__':
     out = sys.argv[1]; k = float(sys.argv[2]) if len(sys.argv) > 2 else 1; n = int(sys.argv[3]) if len(sys.argv) > 3 else 40; only = sys.argv[4].split(',') if len(sys.argv) > 4 else None; os.makedirs(out, exist_ok=True)
     for name, (f, x0, x1, y0, y1, ppu, sh) in SPR.items():

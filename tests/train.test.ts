@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {describe,expect,it} from 'vitest'
 import {LEVELS,PATTERNS,commas,courseOf,extraWord,goodStart,mixed,nextWord,pictures,plan,points,smallFirst,taskOf,tripLength,wayOf,wordsOf,type Level,type Line,type Task} from '../games/train/rules'
+import {HEAD,REAR,ROW,VAN,arrange,best,wagonWidth} from '../games/train/yard'
 import {voiceKey} from '../engine/sound'
 import {nearLines,type LinePool,type PoolLine} from '../engine/world-bank'
 const made=JSON.parse(readFileSync('bank/world/patterns.json','utf8')) as {patterns:{id:string;lines:Line[]}[]}
@@ -85,4 +86,23 @@ describe('Sentence Train: a journey',()=>{
  it('the board can show every sentence: each picture exists',()=>{const pic=new Map((bank.words as {id:string;pic?:string}[]).map(w=>[w.id,w.pic]));for(const t of all){const p=pictures(t);expect(p.length).toBeGreaterThan(0);for(const x of p)if(!['left','right'].includes(x.word))expect(pictured.has(pic.get(x.word)??''),t.text+' '+x.word).toBe(true)}})
  it('gives two points for gold and one for silver',()=>{const s=[{team:0,gold:true},{team:1,gold:false},{team:-1,gold:false},{team:0,gold:false}];expect([points(s,0),points(s,1)]).toEqual([3,1])})
  it('has three levels',()=>expect(LEVELS.map(l=>l.level)).toEqual([1,2,3]))
+})
+describe('Sentence Train: the railway yard on every screen',()=>{
+ // Yazı genişliği yaklaşık: harf başına .56 em (tarayıcıda gerçek yazı tipi ölçülür)
+ const wide=(w:string)=>wagonWidth(w.length*.56),screens:[string,number,number,number][]=[['phone',390,844,170],['small phone',360,640,165],['phone lying down',844,390,66],['laptop',1366,768,110],['tablet',1024,768,110],['smartboard',1920,1080,146],['4K',3840,2160,292]]
+ for(const [name,W,H,top] of screens)it(`${name}: train, waiting wagons and engine are inside the screen in every order`,()=>{
+  let shown=0;for(const t of all.filter((_,i)=>i%5===0)){
+   const ws=t.ways[0].words.map(wide);if(PATTERNS[3].includes(t.pattern))ws.push(wide('yellow'));if(best(ws,ws,W,H,top).font<18.5)continue;shown++
+   const y=arrange(ws,ws,W,H,top,0),random=seeded(ws.length+t.text.length),left=y.left-.01,right=y.right+.01,floor=y.by+.6*y.unit
+   expect(y.unit*.8,t.text).toBeGreaterThan(15);expect(y.by-3.8*y.unit,t.text).toBeGreaterThan(top-.35*y.unit);expect(y.engine-REAR).toBeGreaterThanOrEqual(left)
+   for(const [i,h] of y.homes.entries()){expect(h.x,t.text).toBeGreaterThan(left);expect(h.x+ws[i]).toBeLessThan(right);expect(y.by-h.y*y.unit+.4*y.unit).toBeLessThanOrEqual(H)}
+   for(let k=0;k<8;k++){
+    const order=mixed(ws.map((_,i)=>String(i)),{...t,ways:[{words:ws.map((_,i)=>String(i)),comma:[]}]},random).map(i=>ws[+i]),p=y.place(order)
+    const row=new Map<number,number>();p.cars.forEach((c,i)=>{expect(c.x,t.text).toBeGreaterThanOrEqual(c.y===0?y.engine+HEAD-.01:left);expect(c.x+order[i],t.text).toBeLessThan(right);expect(c.x).toBeGreaterThanOrEqual(row.get(c.y)??-1e9);row.set(c.y,c.x+order[i])})
+    expect(p.van.x+VAN,t.text).toBeLessThan(right);expect(p.van.x).toBeGreaterThanOrEqual(row.get(p.van.y)??-1e9);expect(-p.van.y).toBeLessThanOrEqual((y.rows-1)*ROW+.01)
+   }
+   expect(floor).toBeLessThan(H)
+  }
+  expect(shown).toBeGreaterThan(30)
+ })
 })
