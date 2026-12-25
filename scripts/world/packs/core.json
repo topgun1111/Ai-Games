@@ -21,9 +21,11 @@
    "fill": [["lamp plant armchair mirror bookcase desk carpet chair", "sofa bed wardrobe fridge", "window door"]], "take": 24},
 
   {"id": "turn", "use": "direction", "topic": "town", "level": 2, "type": "instruction", "en": "Turn {en:1} at {the:2}.",
-   "fill": [["$side", "@town -corner -street -playground -fountain corner fountain"]], "take": 44},
+   "fill": [["$side", "@town -corner -street -playground -fountain corner fountain"]], "take": 44,
+   "always": [["$side", "bank bakery cinema park school hospital supermarket museum post-office pharmacy zoo restaurant library hotel train-station castle"]]},
   {"id": "stop", "use": "direction", "topic": "town", "level": 2, "type": "instruction", "en": "Stop {en:1} {the:2}, please.",
-   "fill": [["next-to in-front-of near", "@town -street -corner -zebra-crossing -bridge -traffic-lights"]], "take": 40},
+   "fill": [["next-to in-front-of near", "@town -street -corner -zebra-crossing -bridge -traffic-lights"]], "take": 40,
+   "always": [["next-to in-front-of", "bank bakery cinema park school hospital supermarket museum post-office pharmacy zoo restaurant library hotel train-station castle"]]},
   {"id": "taxi", "use": "direction", "topic": "town", "level": 1, "type": "statement", "en": "I want to go to {the:1}, please.", "reply": "OK, let's go!",
    "fill": [["@town beach -street -corner -zebra-crossing -bridge -traffic-lights -statue -fountain"]]},
   {"id": "route", "use": "direction", "topic": "town", "level": 3, "type": "instruction", "en": "Go straight, turn {en:1} at {the:2} and stop {en:3} {the:4}.",
