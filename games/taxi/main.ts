@@ -90,5 +90,8 @@ engine.runRenderLoop(()=>{
   scene.render();
 });
 addEventListener('resize',()=>engine.resize());
-all=(await loadLines()).lines;lines=linesFrom(all);void sound.prepare(['w-town','p-town','w-routines']);
+for(const b of document.querySelectorAll<HTMLButtonElement>('#menu button'))b.disabled=true;
+void loadLines().then(p=>{all=p.lines;lines=linesFrom(all);for(const b of document.querySelectorAll<HTMLButtonElement>('#menu button'))b.disabled=false;void sound.prepare(['w-town','p-town']);
+
 if(q.has('test'))Object.assign(window,{taxi:{get state(){const p=taxi.position;return {x:p.x,z:p.z,r,at,busy,waiting:drive.waiting,along:drive.along,move:rides[r]?.moves[at],line:line?.en,log,rides:rides.length,misses};},choose,halt}});
+});
