@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {describe,expect,it} from 'vitest'
 import {ITEMS,LEVELS,SPOTS,courseOf,dayLength,fits,itemsOf,nextTask,places,points,praise,rightPlaces,spotOf,taskOf,where,type Level,type Line,type Prep,type Task} from '../games/moving/rules'
+import {routes} from '../games/moving/dots'
 const made=JSON.parse(readFileSync('bank/world/patterns.json','utf8')) as {patterns:{id:string;lines:Line[]}[]}
 const words=JSON.parse(readFileSync('bank/world/words.json','utf8')) as {words:{id:string}[];sentences:{en:string}[]}
 const voices=JSON.parse(readFileSync('bank/voices/index.json','utf8')) as {packs:Record<string,{clips:Record<string,Record<string,unknown>>}>}
@@ -41,4 +42,8 @@ describe('Moving Day: a day',()=>{
  it('mixes the prepositions of its level',()=>{for(let i=0;i<25;i++){expect(new Set(play(1,false,seeded(i)).map(k=>k.prep)).size).toBe(3);expect(new Set(play(2,false,seeded(i)).map(k=>k.prep)).size).toBeGreaterThanOrEqual(3);expect(play(3,false,seeded(i)).filter(k=>k.prep==='between').length).toBeGreaterThanOrEqual(3)}})
  it('says where it is only when that names the same furniture',()=>{const near={id:'',text:'',item:'book',prep:'near' as Prep,refs:['sofa']};expect(praise(near,spotOf('us'))).toBe("It's under the sofa.");expect(praise(near,spotOf('wl'))).toBe("That's right!")})
  it('gives two points for gold and one for silver',()=>{const s=[{team:0,gold:true},{team:1,gold:false},{team:-1,gold:false},{team:0,gold:false}];expect([points(s,0),points(s,1)]).toEqual([3,1])})
+})
+it('arrow keys reach every place in at most 6 presses, for every thing',()=>{
+ const room=JSON.parse(readFileSync('games/moving/img/room.json','utf8')) as {items:Record<string,Record<string,number[]>>}
+ for(const i of ITEMS){const all=places(i).map(s=>({id:s.id,x:room.items[i][s.id][6],y:room.items[i][s.id][7]})),r=routes(all);expect([...r.keys()].sort(),i).toEqual(all.map(a=>a.id).sort());expect(Math.max(...[...r.values()].map(k=>k.length)),i).toBeLessThanOrEqual(6)}
 })
