@@ -56,10 +56,13 @@ export class Stage{
   /** Yazılı vagon: iki ucu ve düz ortası atlastan, üstüne kelime. Hazır resim döner. */
   wagon(color:string,w:number,text:string,ppu:number,font:string,ink:string,lit=false):HTMLCanvasElement{
     const r=this.meta.sprites['wagon_'+color],q=this.q,u=r[6],X0=-r[4],cap=.85,tail=.7,c=document.createElement('canvas'),g=c.getContext('2d')!,W=X0+w+tail,H=r[3]/u;c.width=Math.ceil(W*ppu);c.height=Math.ceil(H*ppu);g.imageSmoothingQuality='high';
-    const cut=(a:number,b:number,to:number)=>g.drawImage(this.atlas!,(r[0]+a*u)*q,r[1]*q,(b-a)*u*q,r[3]*q,to*ppu,0,(b-a)*ppu+.6,c.height),L=7;// L: çekilen vagonun boyu
-    cut(X0+cap,X0+w-cap,X0+cap);cut(0,X0+cap,0);cut(X0+L-cap,X0+L+tail,X0+w-cap);
+    const cut=(t:CanvasRenderingContext2D,a:number,b:number,to:number)=>t.drawImage(this.atlas!,(r[0]+a*u)*q,r[1]*q,(b-a)*u*q,r[3]*q,to*ppu,0,(b-a)*ppu+.6,c.height),L=7;// L: çekilen vagonun boyu
+    cut(g,0,X0+w-cap+.02,0);
+    // Sağ uç yumuşak geçişle eklenir; sandığın içindeki gölge basamak yapmaz.
+    const mix=Math.min(.9,w-cap-.55),from=X0+L-cap-mix,e=document.createElement('canvas');e.width=c.width;e.height=c.height;const h=e.getContext('2d')!;h.imageSmoothingQuality='high';cut(h,from,X0+L+tail,X0+w-cap-mix);
+    const x0=(X0+w-cap-mix)*ppu,m=h.createLinearGradient(x0,0,x0+mix*ppu,0);m.addColorStop(0,'rgba(0,0,0,0)');m.addColorStop(1,'#000');h.globalCompositeOperation='destination-in';h.fillStyle=m;h.fillRect(0,0,e.width,e.height);g.drawImage(e,0,0);
     const cx=(X0+w/2+.207)*ppu,cy=(r[5]-.848)*ppu;if(lit){g.fillStyle='#FFD84A';const bw=(w-.36)*ppu,bh=.97*ppu,rr=.1*ppu,x=cx-bw/2,y=cy-bh/2;g.beginPath();g.moveTo(x+rr,y);g.arcTo(x+bw,y,x+bw,y+bh,rr);g.arcTo(x+bw,y+bh,x,y+bh,rr);g.arcTo(x,y+bh,x,y,rr);g.arcTo(x,y,x+bw,y,rr);g.closePath();g.fill();}
-    g.font=font;g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle=ink;g.fillText(text,cx,cy+.265*ppu);return c;
+    g.font=font;g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle=ink;g.fillText(text,cx,cy+.235*ppu);return c;
   }
   bitmap(i:HTMLCanvasElement,x:number,y:number,ppu:number,o:Put={},x0=.35,y1=2.3){
     const s=this.cam.s*this.dpr/ppu*(o.k??1),g=this.g,px=((x-this.cam.x)*this.cam.s+this.W/2)*this.dpr,py=(this.cam.by-y*this.cam.s)*this.dpr;if(px>this.c.width+90||px+i.width*s<-90)return;

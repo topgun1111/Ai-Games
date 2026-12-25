@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {describe,expect,it} from 'vitest'
 import {LEVELS,PATTERNS,commas,courseOf,extraWord,goodStart,mixed,nextWord,pictures,plan,points,smallFirst,taskOf,tripLength,wayOf,wordsOf,type Level,type Line,type Task} from '../games/train/rules'
+import {voiceKey} from '../engine/sound'
 import {nearLines,type LinePool,type PoolLine} from '../engine/world-bank'
 const made=JSON.parse(readFileSync('bank/world/patterns.json','utf8')) as {patterns:{id:string;lines:Line[]}[]}
 const bank=JSON.parse(readFileSync('bank/world/words.json','utf8')) as {words:{id:string;en:string}[];sentences:{en:string}[]}
@@ -29,8 +30,15 @@ describe('Sentence Train: wagons',()=>{
   for(const l of lines)for(const f of l.fill){const w=words.get(f);if(w?.includes(' '))expect(wordsOf(l,words).map(x=>x.toLowerCase()),l.en).toContain(w.toLowerCase())}
  })
  it('only the first word has a capital because of its place; names and I keep theirs',()=>{for(const t of all){const w=t.ways[0].words;expect(w[0][0]).toBe(w[0][0].toUpperCase());for(const x of w.slice(1))if(/^[A-Z]/.test(x))expect([...words.values(),'I'],x).toContain(x)}})
- it('sound: the sentences the train speaks are in the pool or the voice packs',()=>{
-  const have=new Set([...bank.sentences.map(s=>s.en),...Object.values(extra).flatMap(p=>p.main??[])]);for(const s of ['All aboard!','The train is ready to go!','Put the words in order.','Off we go!','Next stop!','We are here!','Not quite. Try again!','Listen again.','Red team, your turn!','Blue team, your turn!','Red team wins!','Blue team wins!',"It's a draw!"])expect(have.has(s),s).toBe(true)
+ it('everything the game says is recorded: wagons, extra wagons, sentences and the spoken texts of the game',()=>{
+  const voices=JSON.parse(readFileSync('bank/voices/index.json','utf8')) as {packs:Record<string,{clips:Record<string,Record<string,unknown>>}>}
+  const have=new Set(Object.values(voices.packs).flatMap(p=>Object.values(p.clips).flatMap(c=>Object.keys(c)))),missing=new Set<string>(),say=(s:string)=>{if(!have.has(voiceKey(s)))missing.add(s)}
+  for(const t of all){say(t.text);t.ways[0].words.forEach(say)}
+  for(const l of lines.filter(l=>PATTERNS[3].includes(l.pattern))){const x=extraWord(taskOf(l,words)!,nearLines({...l,words:[]} as unknown as PoolLine,pool,8,seeded(3)),words);if(x)say(x)}
+  // Oyunun kendi sözleri: main.ts icindeki say('...') metinleri ve ekiplerin cümleleri
+  const code=readFileSync('games/train/main.ts','utf8'),spoken=[...code.matchAll(/\bsay\(([^;]*?)\)[;.]/g)].flatMap(m=>[...m[1].matchAll(/'([A-Z][^']+)'/g)].map(x=>x[1]));expect(spoken.length).toBeGreaterThan(5)
+  for(const s of [...spoken,'Red team, your turn!','Blue team, your turn!','Red team wins!','Blue team wins!',"It's a draw!"])say(s)
+  expect([...missing]).toEqual([])
  })
 })
 describe('Sentence Train: right and wrong trains',()=>{

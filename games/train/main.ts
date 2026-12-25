@@ -42,7 +42,7 @@ const widthOf=(word:string,comma:boolean)=>wagonWidth(textWidth(word+(comma?',':
 /** Bu ekranda okunur büyüklükte kurulabilen cümle */
 function fits(t:Task){const w=t.ways[0].words.map((x,i)=>widthOf(x,t.ways[0].comma[i]));if(store.level===3)w.push(2.6);return best(w,w,W,H,topOf(true)).font>=(Math.min(W,H)<380?18.5:19.5);}
 /** Kartın altı: manzara burada başlar. */
-const topOf=(plain=false)=>portrait?(plain||$('card').hidden?Math.max(58,H*.07)+Math.max(76,W*.24):cardEnd):H<521?34:Math.max(60,H*.09);
+const topOf=(plain=false)=>portrait?(plain||$('card').hidden?Math.max(58,H*.07)+Math.max(76,W*.24):cardEnd):H<521?66:H*.135;
 function layout(){
   if(!stage)return;W=innerWidth;H=innerHeight;portrait=W/H<1.02;let dpr=Math.min(devicePixelRatio||1,stage.low?1.25:2.5);dpr=Math.min(dpr,Math.sqrt((stage.low?1.1e6:3.7e6)/(W*H)));if(stage.c.width!==Math.round(W*dpr)||stage.c.height!==Math.round(H*dpr)||stage.dpr!==dpr)stage.size(W,H,dpr);
   const root=document.documentElement.style,card=$('card').style,big=Math.min(W/1366,H/768),round=Math.round(Math.max(H<520?40:46,Math.min(76,46*big)));root.setProperty('--round',round+'px');
@@ -247,7 +247,7 @@ function buildCars(t:Task):Car[]{
 }
 const spot=(i:number)=>({x:-i*STEP+2.9,y:2.22});
 async function begin(){
-  const id=++run;audio.unlock();audio.stop();tweens.clear();stage.bits=[];drag=null;reading=null;hint=false;score=[];tries=0;team=0;at=0;rush=1;party=0;fire=0;total=tripLength(store.teams);if(query.has('jobs'))total=+query.get('jobs')!;busy=true;cur=-1;
+  const id=++run;audio.unlock();audio.stop();tweens.clear();stage.bits=[];drag=null;reading=null;hint=false;score=[];tries=0;team=0;at=0;rush=1;party=0;fire=0;total=tripLength(store.teams);if(query.has('jobs'))total=+query.get('jobs')!;busy=true;cur=-1;mode='yard';
   let route=total===10?ROUTE10:total===8?ROUTE:[...ROUTE.slice(0,total),'finale'];screen='play';show('play');layoutCard();
   tasks=plan(course,store.level,total,fits);total=Math.min(total,tasks.length);route=route.slice(0,total).concat('finale');stage.route=route;stage.keep([route[0]]);void stage.need(route[1]);
   for(const t of tasks.slice(0,2))void picturesFor(t);void audio.prepare([...new Set(tasks.map(t=>t.pack))].filter(p=>p));
