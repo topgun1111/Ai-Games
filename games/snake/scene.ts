@@ -115,7 +115,7 @@ export class Stage {
       p.samples=4;p.fxaaEnabled=true;p.bloomEnabled=true;p.bloomThreshold=.86;p.bloomKernel=72;p.bloomScale=.5;p.bloomWeight=LOOK[this.theme].glow;
       p.imageProcessing.vignetteEnabled=true;p.imageProcessing.vignetteWeight=1.6;p.imageProcessing.vignetteColor=new Color4(0,.05,.03,0);p.imageProcessing.vignetteStretch=.4;
       p.depthOfFieldBlurLevel=DepthOfFieldEffectBlurLevel.Medium;
-      if(o.ssao){const a=this.ssao=new SSAO2RenderingPipeline('ssao',s,{ssaoRatio:.5,blurRatio:1},[this.camera]);a.radius=1.6;a.totalStrength=1.1;a.samples=12;a.expensiveBlur=true;a.maxZ=70;a.minZAspect=.4;}
+      if(o.ssao){const a=this.ssao=new SSAO2RenderingPipeline('ssao',s,{ssaoRatio:.5,blurRatio:1},[this.camera]);a.radius=1.6;a.totalStrength=1.1;a.samples=12;a.expensiveBlur=true;a.maxZ=160;a.minZAspect=.4;}
     }
     this.resize();
   }
