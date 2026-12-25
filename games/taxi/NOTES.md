@@ -1,0 +1,48 @@
+# Taksi oyunu (geçici ad: Taxi Town) — tasarım
+
+Yeni bir sohbet önce bu dosyayı okusun. AG-041, 2026-12-25. Durum: **tasarım**; oyun kodu yok. Adı ve klasör adını öğretmen kesinleştirir. Yalnız dünya sayfası.
+
+## Fikir
+Çocuk taksi sürer. Yolcu İngilizce yol tarif eder: "Turn left at the bank." Doğru anlayan varır. Soru ekranı yoktur; cevap direksiyondur.
+
+## Temel kararlar
+- **Kamera taksinin arkasında.** Tepeden bakışta aşağı giden taksinin solu ekranın sağıdır; İngilizceyi bilen çocuk da yanılırdı. Arkadan bakışta sol her zaman soldur.
+- **Taksi kendi gider**, kavşağa yaklaşınca yavaşlar. Çocuk yalnız karar verir: sol, düz, sağ, dur. Dokunma (üç büyük ok), klavye okları, kaydırma. Direksiyon becerisi ölçülmez; akıllı tahtada ve küçük elde aynı kolaylıkta oynanır.
+- **Şehir cümleye göre kurulur.** Önce havuzdan cümle seçilir, sonra ilerideki kavşaklara o cümleyi tek anlamlı yapan binalar konur. Böylece her kayıtlı cümle oynanır, şehir her seferinde değişir.
+- Trafik sağdan akar (ses Amerikan). Kaza, çarpma, ceza yoktur.
+
+## Bir yolculuk
+1. Yolcu el sallar, biner: "I want to go to the zoo, please." Varılacak yerin resmi yalnız 1. seviyede görünür.
+2. Yolda tarif eder. Balona dokununca yeniden okur.
+3. Yanlış dönüşte kaza olmaz: yolcu "Oops!" der, taksi kavşağa döner, cümle yavaş okunur. İkinci yanlışta yolcu eliyle doğru yönü gösterir.
+4. Varınca iner, teşekkür eder. İlk denemede altın, sonra gümüş bahşiş.
+Tek kişi 6 yolcu, iki takım 8 yolcu (sırayla; yanlışta hak karşı takıma geçer).
+
+## Seviyeler
+| Seviye | Yolcu ne der | Ne ölçer |
+|---|---|---|
+| 1 | "Turn left." "Go straight." "Stop here, please." | yönü duymak |
+| 2 | "Turn right at the bakery." "Stop next to the park, please." | yeri tanıyıp doğru kavşağı beklemek |
+| 3 | "Go straight, turn left at the bank and stop next to the zoo." | uzun tarifi akılda tutmak |
+| 3+ | Tarif yok: "Where is the bank?" "It's between the school and the park." ve "Wait! Not the park, the zoo!" | yeri ipucundan bulmak, fikir değişince uymak |
+
+2. seviyede tuzak, cümledeki yerden önce gelen başka bir kavşaktır: "at the bakery" denince bankada dönmek yanlıştır.
+Binanın tabelası yazılıdır (okuma desteği). "Listening only" cümleyi, "No signs" tabelaları gizler.
+
+## Havuzdan kullanılacaklar
+`p-taxi`, `p-turn`, `p-stop`, `p-route`, `p-where-place`, `p-between-place`, doğal `direction` cümleleri.
+Eksik: `p-turn` 44 cümledir; aynı yer için hem sol hem sağ çoğunda yok. Oyundaki 16 yer için ikisi de gerekir (yaklaşık 20 kayıt). `p-stop` için de yer başına next to ve in front of (yaklaşık 20 kayıt).
+Bankayı bu sırada AG-042 (Moving Day) değiştiriyor; kayıtlar o birleşince eklenecek.
+
+## İlk sürümün yerleri (16)
+bank, bakery, cinema, park, school, hospital, supermarket, museum, post office, pharmacy, zoo, restaurant, library, hotel, train station, castle.
+
+## Görüntü
+- Clock Town ile aynı dünya: ahşap oyuncak kasaba. Görünüş denemesi: `scripts/art/taxi/concept.py` (`python concept.py CIKTI.png 960 14`, dikey için sonuna `tall`).
+- Oyun gerçek zamanlı 3D olacak (Babylon.js, Snake ve Cowboy gibi): kamera şehirde gezdiği için hazır resim yetmez. Binaların ışığı ve gölgesi Blender'da pişirilip dokuya yazılır; oyunda yalnız taksi ve hareketli arabalar canlı gölge atar.
+- Telefon dikeyde kamera daha geride ve yukarıda durur, yoksa köşedeki binalar kadraj dışında kalır.
+
+## Sırada
+1. Öğretmen görünüşü ve seviyeleri görür.
+2. Gri kutularla oynanan sürüş denemesi: dönüş, kamera, kavşak hızı.
+3. Binaların modele çevrilmesi, sonra sesler ve ekranlar.
