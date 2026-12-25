@@ -1,6 +1,6 @@
 # Lost Luggage — çalışma notları
 
-Yeni bir sohbet önce bu dosyayı, sonra docs/SIX_GAMES.md dosyasını okusun. AG-049, 2026-12-25. Durum: **DONDURULDU, yarım**. Öğretmen 2026-12-25 günü oyun tasarımını şimdilik durdurdu; istemeden sürdürülmez, main'e girmez. Ad ve klasör adı geçicidir.
+Yeni bir sohbet önce bu dosyayı, sonra docs/SIX_GAMES.md dosyasını okusun. AG-049, 2026-12-25. Durum: yapılıyor (kısa süre dondurulmuştu, öğretmen sürdürülmesini istedi). Ad ve klasör adı geçicidir.
 
 ## Oyun
 2D (Canvas, Blender çekimleri). Havaalanında bavul bandı döner; yolcu kaybettiğini tarif eder ("It's a small green suitcase with yellow stars."), çocuk doğru bavulu banttan alır.
