@@ -40,3 +40,7 @@ Bütün modeller özgün ve koddandır (`scripts/art/words/wk.py` ve `scripts/ar
 
 ## Kalanlar
 Gerçek telefon ve akıllı tahtada deneme; öğretmenin görüşü.
+
+## Son durum (2026-12-25 19:30)
+Kullanım sınırı yüzünden durduruldu. Yaklaşık %80. Oyun baştan sona oynanıyor; mekân resimlerinin son kalite çekimi (fin.sh, b2.sh) yarıda. Kalan: çekimleri paketlemek, preview.webp, bütün ekran boyları, testlerin son koşusu.
+Taslak çekimler aynı çalışma alanında /home/claude/tools/renders2 içinde olabilir; yoksa scripts/art/food-truck ile yeniden çizilir. Ortak kurallar: docs/SIX_GAMES.md.
