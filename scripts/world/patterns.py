@@ -76,9 +76,10 @@ def slot(g, spec):
     seen = {}; [seen.setdefault(x['id'], x) for x in out if x['id'] not in off]; return list(seen.values())
 
 def lines(g, p):
-    """Bir kalıbın bütün cümleleri; "take" varsa her kelime elden geldiğince eşit kullanılarak seçilir."""
-    every = []
-    for group in p['fill']: every += [c for c in itertools.product(*(slot(g, s) for s in group)) if len({x['id'] for x in c}) == len(c)]
+    """Bir kalıbın bütün cümleleri; "take" varsa her kelime elden geldiğince eşit kullanılarak seçilir.
+    "always" gruplarının cümleleri "take" sayısına bakılmadan hepsi girer."""
+    every, fixed = [], []
+    for where, group in [(every, x) for x in p['fill']] + [(fixed, x) for x in p.get('always', [])]: where += [c for c in itertools.product(*(slot(g, s) for s in group)) if len({x['id'] for x in c}) == len(c)]
     take = p.get('take', len(every))
     if take < len(every):
         r = random.Random(p['id']); r.shuffle(every); used, chosen = {}, []
@@ -86,6 +87,7 @@ def lines(g, p):
             best = min(range(len(every)), key=lambda i: sum(used.get((n, x['id']), 0) ** 2 for n, x in enumerate(every[i]))); c = every.pop(best); chosen.append(c)
             for n, x in enumerate(c): used[(n, x['id'])] = used.get((n, x['id']), 0) + 1
         every = chosen
+    every = every + fixed
     def one(form, n, c):
         x = c[n]
         if form == 'count': return x['en'] if n and c[n - 1]['id'] == 'one' else g.many(x['id'])  # one eye, three eyes, two teeth

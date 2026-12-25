@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Taxi Town</title>
+<meta name="claude:search" content="A playable English game about directions. You drive a yellow taxi through a wooden toy town. Listen to your passenger (Turn left at the bank. Stop next to the park, please.) and choose left, straight, right or stop. Three levels, one player or two teams.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#1f3557">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="Taxi Town"></canvas>
+<div id="wipe"></div>
+<div id="ui">
+  <section id="title">
+    <a id="out" class="round" aria-label="All games"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></a>
+    <h1 aria-label="Taxi Town"><span>Taxi</span> <span>Town</span></h1>
+    <div id="menu">
+      <div id="levels" role="radiogroup" aria-label="Level"></div>
+      <div class="row"><div id="players" class="pair" role="radiogroup" aria-label="Players"></div><button id="quiet" class="check" aria-pressed="false"><i></i>Listening only</button></div>
+      <button id="play" class="big" disabled>Loading…</button>
+      <p id="note" hidden></p>
+    </div>
+  </section>
+  <header id="top" hidden>
+    <button id="home" class="round" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z"/></svg></button>
+    <button id="card" aria-label="Listen again"><img id="face" alt=""><b id="line" aria-live="polite"></b><svg class="ear" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M17.4 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></button>
+    <button id="sound" class="round" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M17.4 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="m15 9.5 5 5m0-5-5 5"/></svg></button>
+  </header>
+  <ol id="tips" hidden aria-label="Tips"></ol>
+  <div id="arrows" hidden>
+    <button class="go" id="left" aria-label="Left" hidden><svg viewBox="0 0 24 24"><path d="M17 20v-7a4 4 0 0 0-4-4H5M9 4.5 4.5 9 9 13.5"/></svg></button>
+    <button class="go" id="straight" aria-label="Straight" hidden><svg viewBox="0 0 24 24"><path d="M12 21V4M6.5 9.5 12 4l5.5 5.5"/></svg></button>
+    <button class="go" id="right" aria-label="Right" hidden><svg viewBox="0 0 24 24"><path d="M7 20v-7a4 4 0 0 1 4-4h8M15 4.5 19.5 9 15 13.5"/></svg></button>
+    <button id="halt" hidden>STOP</button>
+  </div>
+  <p id="shout" hidden></p>
+  <section id="result" hidden><div class="sheet"><h2 id="rtitle"></h2><div id="rtips"></div><ul id="rlist"></ul><div class="row"><button id="again" class="big">Drive again</button><button id="exit" class="plain">Home</button></div></div></section>
+</div>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
