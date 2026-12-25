@@ -33,13 +33,13 @@ function layout(){
   const root=document.documentElement.style,card=$('card'),k=stage.k,yt=stage.top,yb=stage.bottom;portrait=W/H<1.02;
   if(portrait){
     const line=Math.max(18,Math.min(30,W*.053)),face=Math.max(54,Math.min(84,W*.155)),cardH=Math.max(face+20,line*3.5+18),top=Math.max(62,H*.075);root.setProperty('--line',line+'px');root.setProperty('--face',face+'px');
-    Object.assign(card.style,{left:'12px',right:'12px',width:'auto',top:top+'px',minHeight:cardH+'px'});cardEnd=top+cardH;
+    Object.assign(card.style,{left:'12px',right:'12px',width:'auto',top:top+'px',minHeight:cardH+'px'});cardEnd=top+cardH;if(screen==='end')Object.assign(card.style,{top:'auto',bottom:'16px',transform:'none'});else Object.assign(card.style,{bottom:'auto',transform:'none'});
     const s=Math.max(W/1590,H/(yb-yt)),eave=screen==='title'?Math.min(H*.36,W*.62):cardEnd+Math.min(46,H*.045),oy=Math.min(-yt*s,Math.max(H-yb*s,eave-205*s));base={s,ox:W/2-1080*s,oy};
-    const lawn=1085*s+oy,room=H-lawn,foot=Math.min(H-26,lawn+room*.8),tall=Math.min(room*.56,W*.52);unit=tall/3.1;const f=toP(W*.25,foot,base),c=toP(W*.73,foot+4,base);host={...f,k:unit/(k*s)};crate={...c,k:unit*.98/(k*s)};Z=W<700?1.6:1.25;
+    const lawn=1085*s+oy,room=H-lawn-(screen==='end'?cardH+16:0),foot=Math.min(H-26,lawn+room*(screen==='end'?.93:.8)),tall=Math.min(room*.56,W*.52);unit=tall/3.1;const f=toP(W*.25,foot,base),c=toP(W*.73,foot+4,base);host={...f,k:unit/(k*s)};crate={...c,k:unit*.98/(k*s)};Z=W<700?1.6:1.25;
   }else{
     const line=Math.max(15,Math.min(38,W*.0205,H*.05));root.setProperty('--line',line+'px');root.setProperty('--face',line*2.8+'px');const cardH=Math.max(48,line*3.3);
-    Object.assign(card.style,{left:H<520?'60px':'74px',right:'auto',width:Math.min(W*.5,line*24)+'px',top:H<520?'7px':'12px',minHeight:cardH+'px'});cardEnd=12+cardH;
-    const s=Math.max(W/meta.w,H/(yb-yt)),vh=H/s;let t=vh<=meta.h?Math.min(meta.h-vh,meta.h*.952-vh):(meta.h-vh)*.62;if(screen==='title'&&vh>1000)t+=vh*.17;t=Math.min(yb-vh,Math.max(yt,t));base={s,ox:(W-meta.w*s)/2,oy:-t*s};
+    Object.assign(card.style,{left:H<520?'60px':'74px',right:'auto',width:Math.min(W*.5,line*24)+'px',top:H<520?'7px':'12px',minHeight:cardH+'px'});cardEnd=12+cardH;if(screen==='end')Object.assign(card.style,{left:'50%',top:'auto',bottom:'14px',width:'auto',transform:'translateX(-50%)'});else Object.assign(card.style,{bottom:'auto',transform:'none'});
+    const s=Math.max(W/meta.w,H/(yb-yt)),vh=H/s;let t=vh<=meta.h?Math.min(meta.h-vh,meta.h*.952-vh):(meta.h-vh)*.62;if(screen==='title'&&vh>1000)t=Math.max(yt,1048-(H-$('menu').offsetHeight-Math.max(22,H*.04))/s);t=Math.min(yb-vh,Math.max(yt,t));base={s,ox:(W-meta.w*s)/2,oy:-t*s};
     unit=k*s;const foot=Math.min(1128,t+vh-16/s);host={x:150,y:foot,k:1.02};crate={x:meta.w-158,y:foot+4,k:.84};Z=H<520?1.35:1;
   }
   if(hold.mode==='home')Object.assign(hold,rest());moved=performance.now();
@@ -48,7 +48,7 @@ function layout(){
 function rest(){const b=toScreen(crate.x,crate.y,base),up=unit*(portrait?1.98:1.72)*(portrait?.98:.84);return{x:b.x,y:b.y-up-size(hold.item)*unit*.5*grow(),k:grow()};}
 const size=(i:string)=>{const m=stage?.meta.sprites['item_'+i];return m?m[3]*2:1;};
 /** Kutunun üstünde uzun eşya küçük, kısa eşya büyük durur; hepsi rahat görünür. */
-const grow=()=>Math.min(1.35,(portrait?1.75:1.65)/Math.max(.95,size(hold.item)));
+const grow=()=>Math.min(1.35,(portrait?1.8:1.9)/Math.max(.95,size(hold.item)));
 /* ---- görüntü: sürüklerken oda parmağın altında büyür ---- */
 function wanted():View{
   if(zoom<=1.001)return base;const f=hold.mode==='peek'&&focus&&now?(()=>{const a=stage!.anchor(now.item,focus)!;return toScreen(a.x,a.y,base);})():hold.mode==='drag'||hold.mode==='peek'?finger:over?last:finger;last=f;
@@ -82,9 +82,9 @@ function frame(ms:number){
   if(inHand&&!focus){const p=toP(hold.x,hold.y+(hold.mode==='home'?-lift*7:0));s.push({name:'item_'+hold.item,x:p.x,y:p.y,k:hold.k*unit/(stage.k*view.s),foot:false,a:hold.a,rot:hold.rot});}
   const pulse=.5+.5*Math.sin(t*5),glow:{x:number;y:number;r:number;a:number}[]=[],dots:{x:number;y:number}[]=[],free=now&&screen==='play'&&!busy&&(hold.mode==='drag'||hold.mode==='peek')?places(now.item,taken()):[];
   for(const f of free)if(f.id!==focus)dots.push(stage.anchor(now!.item,f.id)!);
-  if(hint&&now&&(!busy||over))for(const f of rightPlaces(now,taken())){const p=stage.patch(now.item,f.id)!;glow.push({x:p[6],y:p[7],r:Math.max(120,(p[10]-p[8])*1.15),a:.55+.45*pulse});}
+  if(hint&&now&&(!busy||over))for(const f of rightPlaces(now,taken())){const p=stage.patch(now.item,f.id)!;glow.push({x:p[6],y:p[7],r:Math.max(120,(p[10]-p[8])*1.15),a:.55+.45*pulse});}const lit=hint&&now&&!focus?rightPlaces(now,taken())[0]:undefined;
   if(focus&&now&&!busy){const p=stage.patch(now.item,focus)!;glow.push({x:p[6],y:p[7],r:Math.max(105,(p[10]-p[8])*.95),a:.32+.14*pulse});}
-  stage.draw(view,{still:still>1&&!stage.placed.some(p=>p.shake),sprites:s,ghost:focus&&now&&!busy?{item:now.item,spot:focus,a:.9+.1*pulse}:undefined,glow,dots,lamp:screen==='end'});
+  stage.draw(view,{still:still>1&&!stage.placed.some(p=>p.shake),sprites:s,ghost:focus&&now&&!busy?{item:now.item,spot:focus,a:.9+.1*pulse}:lit&&(!busy||over)?{item:now!.item,spot:lit.id,a:.25+.4*pulse}:undefined,glow,dots,lamp:screen==='end'});
   const tag=$('lift');if(!tag.hidden){const r=rest();tag.style.left=Math.min(W-tag.offsetWidth/2-8,r.x)+'px';tag.style.top=Math.max(cardEnd+6,r.y-size(hold.item)*unit*.5*hold.k-tag.offsetHeight-22)+'px';}
   // Oto kalite: ilk saniyelerden sonra sürekli yavaşsa küçük görsellere geçilir.
   if(!stage.low&&!test){frames++;if(frames>90){slow=Math.max(0,slow+(dt>.042?1:-1.2));if(slow>70&&store.quality==='auto'){store.found='low';keep();void quality(true);}}}
@@ -205,7 +205,7 @@ function home(){run++;tweens.clear();audio.stop();setFocus(null);hold.mode='none
 /* ---- menü ---- */
 const radios=(at:string,list:[string,string,boolean][],set:(i:number)=>void)=>$(at).replaceChildren(...list.map(([id,text,on],i)=>{const b=document.createElement('button');b.id=id;b.setAttribute('role','radio');b.setAttribute('aria-checked',String(on));b.textContent=text;b.onclick=()=>{set(i);keep();audio.unlock();audio.play('tap');menu();$(id).focus();};return b;}));
 function menu(){
-  radios('levels',LEVELS.map(l=>['level-'+l.level,l.name,l.level===store.level]),i=>{store.level=LEVELS[i].level;});$('about').textContent=LEVELS[store.level-1].note;
+  radios('levels',LEVELS.map(l=>['level-'+l.level,l.name,l.level===store.level]),i=>{store.level=LEVELS[i].level;});LEVELS.forEach((l,i)=>{const e=document.createElement('small');e.textContent=l.note;$('levels').children[i].append(e);});
   radios('players',[['one','1 player',!store.teams],['two','2 teams',store.teams]],i=>{store.teams=i===1;});$('quality').textContent=`Graphics: ${store.quality}`;$('mode').setAttribute('aria-pressed',String(store.listen));
 }
 async function quality(low:boolean){if(!stage||stage.low===low)return;await stage.load(low).catch(()=>{});layout();}

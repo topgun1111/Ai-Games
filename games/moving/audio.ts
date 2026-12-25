@@ -10,7 +10,7 @@ export class MovingAudio{
   level:0|1|2=2;/** Ev sahibi konuşurken doğru */onspeak:(on:boolean)=>void=()=>{};
   private voice=new SoundEngine({onspeak:(on:boolean)=>{this.talking=on;this.mix();this.onspeak(on);}});private ctx?:AudioContext;private fx!:GainNode;private beds:Record<string,GainNode>={};private clips=new Map<string,AudioBuffer>();private talking=false;private asked=0;
   unlock(){
-    this.voice.unlock();const c=this.voice.ctx as AudioContext|undefined;if(!c||c===this.ctx)return;this.ctx=c;// Motor sesi yeniden kurarsa efektler de yeni çıkışa geçer.
+    this.voice.unlock();const c=(this.voice as unknown as {ctx?:AudioContext}).ctx;if(!c||c===this.ctx)return;this.ctx=c;// Motor sesi yeniden kurarsa efektler de yeni çıkışa geçer.
     this.fx=c.createGain();this.fx.gain.value=.8;this.fx.connect(c.destination);this.beds={};
     for(const n of Object.keys(LOOP)){const g=c.createGain();g.gain.value=0;g.connect(c.destination);this.beds[n]=g;}
     void Promise.all(files.map(async([k,url])=>{try{
