@@ -58,7 +58,7 @@ SPR = {**{'host_' + p: (lambda p=p: host(p), 620, 3.6, 3.7, 1.75) for p in ('idl
        **{'item_' + i: ((lambda i=i: ITEM_[i]()), 420, max(reach(i)[0] + .5, 1.7), reach(i)[1] + .62, reach(i)[1] / 2) for i in DATA['items']['all']}}
 def sprites(out, k, n, only):
     for name, (f, px, w, h, cz) in SPR.items():
-        if only and name not in only: continue
+        if only and name not in only or os.path.exists(f'{out}/{name}.png'): continue
         s = scene(64, n); s.render.film_transparent = True; random.seed(2); W = round(px * k); s.render.resolution_x, s.render.resolution_y = W, round(W * h / w); f()
         if name != 'logo' and not name.startswith('key'): c = box((0, 0, -.052), (30, 30, .1), '#FFFFFF', b=0); c.is_shadow_catcher = True
         daylight(); e = math.radians(6 if name in ('logo',) or name.startswith('key') else 16); t = Vector((0, 0, cz)); cam = kit.camera(tuple(t + Vector((0, -math.cos(e), math.sin(e))) * 40), tuple(t), lens=36 * 40 / w); cam.data.sensor_fit = 'HORIZONTAL'; s.camera = cam; shot(s, f'{out}/{name}.png')
