@@ -469,9 +469,18 @@ Found while checking AG-039: the apps take the newest of the first 5 releases in
 AG-040 • Review • 2026-12-25 UTC. [PR #38](https://github.com/topgun1111/Ai-Games/pull/38) at 17c57a3, CI 51687290274 passed. Not merged: waiting for the owner's yes in chat.
 - Next, in this order: merge PR #38; check that `releases/latest` is the new release; publish Advanced 0.2.21 (branch rust-server-advanced, code and CI ready, see its NOTES.md).
 
-AG-040 • Done • 2026-12-25 UTC. Owner approved in chat; PR #38 merged as a23c830e5403f56d1e10cf59b8682171aa825670, run 51710815202 passed; the release is GitHub's latest and was installed from GitHub with the Android sync code (718 files). Advanced 0.2.21 is being published on rust-server-advanced.
+AG-040 • Done • 2026-12-25 UTC. Owner approved in chat; PR #38 merged as a23c830e5403f56d1e10cf59b8682171aa825670, run 51710815202 passed; the release is GitHub's latest and was installed from GitHub with the Android sync code (718 files). Advanced 0.2.21 is published (rust-advanced-v0.2.21, run 51712146342).
 
 ## AG-041 • Taxi game: design (working title Taxi Town)
 Claude • Claimed 2026-12-25T02:49:21Z • claude/AG-041-taxi • base a23c830
 Owner asked (2026-12-25) to start designing the taxi game: directions in town (turn left at the bank, stop next to the park). World page only. First a design and a picture of the look for the owner; the owner gives the final name and folder.
 Scope: games/taxi/ (design notes for now), scripts/art/taxi/, scripts/world/packs/ (more direction sentences later), tests of these.
+
+AG-041 • Checkpoint • 2026-12-25 UTC. The owner asked for the design; it grew into a playable game on claude/AG-041-taxi at a5f253d: baked 3D town with 16 places, six passengers, three levels, two teams, sounds, front page entry. 162 unit tests and 2 browser tests pass locally; a private test page went to the owner. No PR yet: waiting for the owner to play it. After AG-042 merges: record the missing p-turn / p-stop lines (games/taxi/NOTES.md). Not tried on a real phone or smartboard.
+
+## AG-042 • Moving Day (folder games/moving)
+Claude • Claimed 2026-12-25T02:56:31Z • claude/AG-042-moving • base 48c221e
+Owner asked (2026-12-25) for the Moving Day game: a dollhouse room in the style of Clock Town; the player puts things where the sentence says (in, on, under, next to, behind, in front of, near, between). World page only. First a playable demo with the sitting room for the owner.
+Scope: games/moving/, scripts/art/moving/, scripts/world/packs/moving.json, bank/world/, bank/voices/, tests of these.
+
+AG-042 • Checkpoint • 2026-12-25 UTC. Playable on claude/AG-042-moving at e0341a7, draft [PR #39](https://github.com/topgun1111/Ai-Games/pull/39), CI 51734171318. 168 pool sentences, 189 recordings. Not merged: the owner is trying a private test page first. Not tried on a real phone or smartboard; recordings not checked by ear.

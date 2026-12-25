@@ -1,0 +1,26 @@
+{
+ "game": "moving",
+ "topics": {"where": "Where is it?", "home": "Home"},
+ "sentences": [
+  {"en": "Welcome to my new house!", "type": "social", "topic": "home", "level": 1},
+  {"en": "It's moving day!", "type": "social", "topic": "home", "level": 1},
+  {"en": "Can you help me, please?", "type": "question", "topic": "home", "level": 1},
+  {"en": "What a lovely room!", "type": "social", "topic": "home", "level": 1},
+  {"en": "Thank you for your help!", "type": "social", "topic": "home", "level": 1},
+  {"en": "I love my new house!", "type": "social", "topic": "home", "level": 1}
+ ],
+ "patterns": [
+  {"id": "moving-put", "use": "place", "topic": "home", "level": 1, "type": "instruction", "en": "Put {the:1} {en:2} {the:3}, please.",
+   "fill": [["robot hat book camera clock teddy-bear plant lamp", "on", "table"], ["teddy-bear guitar hat book robot", "on", "sofa armchair"], ["clock camera book robot picture teddy-bear hat", "on", "shelf"], ["plant hat teddy-bear camera", "on", "cupboard"], ["picture clock", "on", "wall"],
+    ["robot teddy-bear hat book camera clock", "in", "cupboard"], ["robot teddy-bear hat book camera umbrella", "in", "basket"], ["robot teddy-bear hat book camera clock", "under", "table"], ["hat book camera", "under", "sofa armchair"]]},
+  {"id": "moving-behind", "use": "place", "topic": "home", "level": 2, "type": "instruction", "en": "Put {the:1} {en:2} {the:3}, please.", "fill": [["lamp plant guitar umbrella", "behind", "sofa armchair"]]},
+  {"id": "moving-next", "use": "place", "topic": "home", "level": 2, "type": "instruction", "en": "Put {the:1} {en:2} {the:3}, please.", "fill": [["robot teddy-bear clock lamp plant guitar umbrella camera", "next-to", "sofa armchair door window cupboard table"]], "take": 28},
+  {"id": "moving-front", "use": "place", "topic": "home", "level": 2, "type": "instruction", "en": "Put {the:1} {en:2} {the:3}, please.", "fill": [["robot teddy-bear hat book camera clock lamp plant guitar umbrella picture", "in-front-of", "sofa armchair door window cupboard"]], "take": 25},
+  {"id": "moving-near", "use": "place", "topic": "home", "level": 2, "type": "instruction", "en": "Put {the:1} {en:2} {the:3}, please.", "fill": [["robot teddy-bear hat book clock lamp plant guitar umbrella picture", "near", "sofa armchair door window cupboard table"]], "take": 18},
+  {"id": "moving-between", "use": "place", "topic": "home", "level": 3, "type": "instruction", "en": "Put {the:1} between {the:2} and {the:3}, please.",
+   "fill": [["robot teddy-bear hat book camera clock lamp plant guitar umbrella", "table", "sofa"], ["robot teddy-bear hat book camera clock lamp plant guitar umbrella", "sofa", "armchair"], ["robot teddy-bear hat book camera clock lamp plant guitar umbrella", "armchair", "basket"], ["robot teddy-bear clock lamp plant guitar umbrella picture", "window", "door"]], "take": 34},
+  {"id": "moving-is", "use": "where", "topic": "home", "level": 1, "type": "statement", "en": "It's {en:1} {the:2}.",
+   "fill": [["on", "table sofa armchair shelf cupboard wall"], ["in", "cupboard basket"], ["under", "table sofa armchair"], ["behind", "sofa armchair"], ["next-to", "window door cupboard"], ["in-front-of", "sofa armchair window door cupboard"]]},
+  {"id": "moving-is-between", "use": "where", "topic": "home", "level": 3, "type": "statement", "en": "It's between {the:1} and {the:2}.", "fill": [["table", "sofa"], ["sofa", "armchair"], ["armchair", "basket"], ["window", "door"]]}
+ ]
+}

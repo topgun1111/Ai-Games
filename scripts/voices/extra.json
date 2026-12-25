@@ -64,5 +64,14 @@
    "Where is Mr Bilir?",
    "Youth and Sports Day"
   ]
+ },
+ "teams": {
+  "main": [
+   "Red team, your turn!",
+   "Blue team, your turn!",
+   "Red team wins!",
+   "Blue team wins!",
+   "It's a draw!"
+  ]
  }
 }
