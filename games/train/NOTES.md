@@ -1,6 +1,6 @@
 # Sentence Train — çalışma notları
 
-Yeni bir sohbet önce bu dosyayı, sonra docs/SIX_GAMES.md dosyasını okusun. AG-046, 2026-12-25. Durum: **DONDURULDU, yarım**. Öğretmen 2026-12-25 günü oyun tasarımını şimdilik durdurdu; istemeden sürdürülmez, main'e girmez. Ad ve klasör adı geçicidir.
+Yeni bir sohbet önce bu dosyayı, sonra docs/SIX_GAMES.md dosyasını okusun. AG-046, 2026-12-25. Durum: yapılıyor (kısa süre dondurulmuştu, öğretmen sürdürülmesini istedi). Ad ve klasör adı geçicidir.
 
 ## Oyun
 2D (Canvas, Blender çekimleri). Kelime vagonları sırayla lokomotife bağlanır; cümle doğruysa tren cümleyle yola çıkar, yanlışsa ilk yanlış yerden sonrası çözülüp geri gelir.
