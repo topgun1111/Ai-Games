@@ -485,8 +485,26 @@ Scope: games/moving/, scripts/art/moving/, scripts/world/packs/moving.json, bank
 
 AG-042 • Checkpoint • 2026-12-25 UTC. Playable on claude/AG-042-moving at e0341a7, draft [PR #39](https://github.com/topgun1111/Ai-Games/pull/39), CI 51734171318. 168 pool sentences, 189 recordings. Not merged: the owner is trying a private test page first. Not tried on a real phone or smartboard; recordings not checked by ear.
 
-## AG-043 to AG-049 • Six new world games
+AG-042 • Done • 2026-12-25 UTC. Owner approved; PR #39 merged as 7b1127e, release game-deploy-7b1127e published (run 51770017025).
+
+AG-041 • Checkpoint • 2026-12-25 UTC. claude/AG-041-taxi at 83ce241 has main merged and 30 new pool sentences with recordings; draft PR open, waiting for the owner to try the test page.
+
+AG-041 • Checkpoint • 2026-12-25 UTC. Draft PR #40 at 3807eaf, CI 51774002438 passed. Also fixes the flaky Moving Day keyboard test (random walk replaced by the shortest path, games/moving/dots.ts). Only the owner's go-ahead is missing.
+
+## AG-043 • Steady browser tests
+Claude • Claimed 2026-12-25 • claude/AG-043-steady-tests • base 3475ed1
+Scope: tests/browser/snake.spec.ts, playwright config. Reason: AG-041 (PR #40, merged as 3475ed1 with the owner's approval) is on main but its release run 51775864367 failed twice on luck-dependent tests. Merging this publishes both.
+
+AG-043 • Done • 2026-12-25 UTC. PR #41 merged as 784f7a5, run 51782265428 passed.
+
+AG-041 • Done • 2026-12-25 UTC. Taxi Town published with release game-deploy-784f7a5 (872 files, packed; needs Advanced 0.2.20 or newer). Not tried on a real phone or smartboard.
+
+## AG-044 to AG-050 • Six new world games
 Claude • Claimed 2026-12-25T10:39:22Z • base 7b1127e • this entry stays on the task branches until the owner agrees to a merge
 Owner asked (2026-12-25) for all the proposed games at once. Taxi (AG-041) is left to its own branch; the "Where's the Cat?" idea is dropped because Moving Day teaches the same prepositions. Working names and folders; the owner may rename them. World page only, artwork included.
-- AG-043 words, sentences and voices for all six (claude/AG-043-words): scripts/world/, bank/world/, bank/voices/, scripts/voices/extra.json, scripts/art/words/l_games.py, vite.config.ts (finds games by itself).
+- AG-050 (first called AG-043 here; that number belongs to the steady tests) words, sentences and voices for all six (claude/AG-043-words): scripts/world/, bank/world/, bank/voices/, scripts/voices/extra.json, scripts/art/words/l_games.py, vite.config.ts (finds games by itself).
 - AG-044 Food Truck, 3D (games/food-truck). AG-045 Crane Master, 3D (games/crane). AG-046 Sentence Train (games/train). AG-047 Monster Lab (games/monster). AG-048 Little Detective (games/detective). AG-049 Lost Luggage (games/luggage). Branches claude/AG-0xx-<folder>; each only its games/ folder, scripts/art/<folder>/ and its own tests.
+
+AG-044 to AG-049 • Frozen by the owner • 2026-12-25 UTC. The owner asked to stop the game design for now. Unfinished work is saved on the six branches; read docs/SIX_GAMES.md and each games/<folder>/NOTES.md first. Nothing is merged.
+AG-044 to AG-049 • Continued • 2026-12-25 UTC. The owner said to go on.
+AG-050 • Ready, not merged. 7 words with pictures, 871 pattern sentences, 994 recordings; 168 unit tests pass (the voice size limit went from 60 to 80 MB). Single words "an" and "horses" need a human ear. Browser tests were not run.

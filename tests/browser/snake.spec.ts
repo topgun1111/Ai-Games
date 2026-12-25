@@ -24,15 +24,22 @@ const boot=async(page:Page,query:string)=>{
  await page.evaluate(()=>(window as unknown as {__snake:Hook}).__snake.freeze(true))
 }
 const running=(page:Page)=>page.waitForFunction(()=>(window as unknown as {__snake:Hook}).__snake.game?.running,undefined,{timeout:60000})
-/** Yılanı doğru ya da yanlış meyvenin önüne koyar ve ona sürer. */
-const eat=(page:Page,right:boolean)=>page.evaluate(right=>{
+/** Yılanı meyvelerden uzak bir noktada bekletir; kendi hâline bırakılırsa yoldaki meyveleri yer ve sonuç şansa kalır. */
+const wait=(page:Page,frames:number,settle=false)=>page.evaluate(([frames,settle])=>{
  const S=(window as unknown as {__snake:Hook}).__snake,g=S.game!
- for(let i=0;i<150&&(g.freeze>0||g.fruits.some(f=>f.state!=='on'));i++){S.input.heading=null;S.step(1/60,1,false);if(g.over)return null}
- const f=g.fruits.find(f=>f.state==='on'&&(f.word===g.target)===right)!,a=Math.atan2(-f.z,-f.x)
+ for(let i=0;i<Number(frames)&&!(settle&&g.freeze<=0&&g.fruits.every(f=>f.state==='on'));i++){
+  let far=-1;for(let q=0;q<200;q++){const r=Math.sqrt(q/200)*21,x=Math.cos(q*2.4)*r,z=Math.sin(q*2.4)*r,d=Math.min(...g.fruits.map(f=>Math.hypot(f.x-x,f.z-z)));if(d>far){far=d;g.x=x;g.z=z}}
+  g.speed=0;g.lay();S.input.heading=null;S.step(1/60,1,false);if(g.over)return
+ }
+},[frames,settle] as const)
+/** Yılanı doğru ya da yanlış meyvenin önüne koyar ve ona sürer; yaklaşma yönü öteki meyvelerden ve kayalardan en uzak olandır. */
+const eat=async(page:Page,right:boolean)=>{await wait(page,240,true);return page.evaluate(right=>{
+ const S=(window as unknown as {__snake:Hook}).__snake,g=S.game!,f=g.fruits.find(f=>f.state==='on'&&(f.word===g.target)===right)!;let a=0,best=-Infinity
+ for(let k=0;k<48;k++){const q=k*Math.PI/24;let d=9-Math.max(0,Math.hypot(f.x+Math.cos(q)*4.6,f.z+Math.sin(q)*4.6)-22)*9;for(let t=0;t<=4.6;t+=.4){const x=f.x+Math.cos(q)*t,z=f.z+Math.sin(q)*t;for(const o of g.fruits)if(o!==f)d=Math.min(d,Math.hypot(o.x-x,o.z-z));for(const o of g.rocks)d=Math.min(d,Math.hypot(o.x-x,o.z-z)-o.r)}if(d>best){best=d;a=q}}
  g.x=f.x+Math.cos(a)*4.6;g.z=f.z+Math.sin(a)*4.6;g.heading=a+Math.PI;g.lay()
- const n=right?g.correct:g.wrong;for(let i=0;i<80&&(right?g.correct:g.wrong)===n;i++){S.input.heading=g.heading;S.step(1/60,1,false)}
+ const n=right?g.correct:g.wrong;for(let i=0;i<120&&(right?g.correct:g.wrong)===n;i++){S.input.heading=g.heading;S.step(1/60,1,false)}
  return {en:f.word.en,tr:f.word.tr}
-},right)
+},right)}
 
 test('Word Snake • phone: approved unit, right and wrong fruit, pause, results, play again',async({page})=>{
  test.setTimeout(240000)
@@ -47,7 +54,7 @@ test('Word Snake • phone: approved unit, right and wrong fruit, pause, results
  await expect(page.locator('#target-text')).toHaveText(target)
  const one=await eat(page,true);expect(one!.en).toBe(target)
  await expect(page.locator('#toast')).toHaveText(`${one!.en} = ${one!.tr}`);await expect(page.locator('#target-text')).not.toHaveText(target)
- await eat(page,true);await page.evaluate(()=>(window as unknown as {__snake:Hook}).__snake.step(1/60,40,false));await expect(page.locator('#combo')).toHaveText('×2')
+ await eat(page,true);await wait(page,40);await expect(page.locator('#combo')).toHaveText('×2')
  await eat(page,false);await expect(page.locator('#toast')).toHaveClass(/no/)
  // Duraklatınca süre akmaz.
  await page.click('#leave');await expect(page.locator('#pause-box')).toBeVisible()

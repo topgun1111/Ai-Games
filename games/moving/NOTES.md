@@ -19,7 +19,7 @@ Yeni bir sohbet önce bu dosyayı okusun. AG-042, 2026-12-25. Durum: **oynanabil
 - Takım sözleri ("Red team, your turn!") `scripts/voices/extra.json` içindeki `teams` paketindedir; başka oyunlar da kullanabilir.
 
 ## Dosyalar
-- `rules.ts` kurallar; `stage.ts` çizim (Canvas 2D); `audio.ts` ses (konuşma: ortak motor; efekt ve ezgi: `sound/`); `main.ts` ekranlar ve akış.
+- `rules.ts` kurallar; `dots.ts` ok tuşuyla yer seçme; `stage.ts` çizim (Canvas 2D); `audio.ts` ses (konuşma: ortak motor; efekt ve ezgi: `sound/`); `main.ts` ekranlar ve akış.
 - `img/`, `sound/`, `preview.webp` üretilmiş dosyalardır; elle değiştirilmez. `?test=1` testlere `window.moving` açar, `&jobs=3` günü kısaltır.
 - Kalite: Auto, oyun yavaşlarsa küçük resimlere (`-low`) geçer ve cihazda hatırlar (`localStorage moving-day-world`: seviye, takım, dinleme, ses, kalite; öğrenci bilgisi yoktur).
 - Testler: `tests/moving.test.ts`, `tests/browser/moving.spec.ts`.
