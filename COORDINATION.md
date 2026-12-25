@@ -490,3 +490,6 @@ Claude • Claimed 2026-12-25T10:39:22Z • base 7b1127e • this entry stays on
 Owner asked (2026-12-25) for all the proposed games at once. Taxi (AG-041) is left to its own branch; the "Where's the Cat?" idea is dropped because Moving Day teaches the same prepositions. Working names and folders; the owner may rename them. World page only, artwork included.
 - AG-043 words, sentences and voices for all six (claude/AG-043-words): scripts/world/, bank/world/, bank/voices/, scripts/voices/extra.json, scripts/art/words/l_games.py, vite.config.ts (finds games by itself).
 - AG-044 Food Truck, 3D (games/food-truck). AG-045 Crane Master, 3D (games/crane). AG-046 Sentence Train (games/train). AG-047 Monster Lab (games/monster). AG-048 Little Detective (games/detective). AG-049 Lost Luggage (games/luggage). Branches claude/AG-0xx-<folder>; each only its games/ folder, scripts/art/<folder>/ and its own tests.
+
+AG-044 to AG-049 • Frozen by the owner • 2026-12-25 UTC. The owner asked to stop the game design for now. Unfinished work is saved on the six branches; read docs/SIX_GAMES.md and each games/<folder>/NOTES.md first. Nothing is merged.
+AG-043 • Ready, not merged. 7 words with pictures, 871 pattern sentences, 994 recordings; 168 unit tests pass (the voice size limit went from 60 to 80 MB). Single words "an" and "horses" need a human ear. Browser tests were not run.
