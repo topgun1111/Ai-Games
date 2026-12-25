@@ -5,7 +5,7 @@ import sys, os
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'clock'))
 from town import *
 import town, time
-LOOK = dict(wide=dict(asp=16 / 9, h=4.4, hor=.20, fov=26), tall=dict(asp=1170 / 2300, h=6.2, hor=.155, fov=46))
+LOOK = dict(wide=dict(asp=16 / 9, h=4.4, hor=.20, fov=26), tall=dict(asp=1170 / 2300, h=6.2, hor=.165, fov=46))
 class View:
     """hor: ufkun yüksekliği (resmin üstünden oran), h: kameranın yüksekliği, fov: dikey açı"""
     def __init__(s, asp, h, hor, fov): s.asp, s.h, s.t = asp, h, math.tan(math.radians(fov / 2)); s.e = math.atan((.5 - hor) * 2 * s.t); s.fov = fov
@@ -85,27 +85,29 @@ def world(kind):
     def hill(y, top, amp, c, seed):   # top: resimdeki yüksekliği (v)
         q = random.Random(seed); ph = [q.uniform(0, 6.3) for _ in range(3)]; z0 = v.far(.5, top, y)[2]; a = amp * y / 40; k = 40 / y; f = lambda x: z0 + a * (math.sin(x * .11 * k + ph[0]) + .5 * math.sin(x * .23 * k + ph[1]) + .2 * math.sin(x * .5 * k + ph[2])); X = y * 1.1
         prism([(-X, -6)] + [(X, -6)] + [(x, f(x)) for x in np.linspace(X, -X, 90)], 3, M(c, .95), loc=(0, y, 0), b=.1); return f
-    hill(230, v_(.06, .05, W), 1.5, '#A9CDD8', 3); hill(170, v_(.10, .08, W), 1.3, '#A3CFB4', 9); f3 = hill(118, v_(.155, .118, W), .9, '#A5D088', 21)
+    hill(230, v_(.06, .065, W), 1.5, '#A9CDD8', 3); hill(170, v_(.10, .095, W), 1.3, '#A3CFB4', 9); f3 = hill(118, v_(.155, .128, W), .9, '#A5D088', 21)
     # köy: tepelerin önünde evler, ağaçlar, yel değirmeni
     ht = [('#FBE6C2', '#D9674B'), ('#F8D9C4', '#3F8FA8'), ('#FFF3DA', '#E0A03A'), ('#DDEBF2', '#C4583F'), ('#FBE3B4', '#5E9E6A'), ('#F6CFC0', '#6A6FB8')]
-    spots = [(.07, 62, 1.9), (.175, 84, 2.0), (.30, 72, 1.9), (.43, 88, 2.1), (.545, 70, 1.8), (.70, 90, 2.0), (.95, 74, 1.9)] if W else [(.03, 58, 1.7), (.25, 72, 1.8), (.44, 66, 1.6), (.68, 76, 1.8), (.98, 60, 1.7)]; X = lambda u, y: v.far(u, .3, y)[0]
+    spots = [(.07, 62, 1.9), (.175, 84, 2.0), (.30, 72, 1.9), (.43, 88, 2.1), (.545, 70, 1.8), (.70, 90, 2.0), (.95, 74, 1.9)] if W else [(.03, 74, 2.1), (.25, 90, 2.2), (.46, 82, 2.0), (.70, 92, 2.2), (.99, 76, 2.1)]; X = lambda u, y: v.far(u, .3, y)[0]
     for i, (u, y, s) in enumerate(spots): cottage(X(u, y), y, 0, s, *ht[i % 6], rot=(-14, 8, -6, 12, -10, 16, -12)[i], seed=i)
-    u, y = (.245, 100) if W else (.86, 92); windmill(X(u, y), y, .5, 2.6 if W else 2.4)
+    u, y = (.245, 100) if W else (.86, 112); windmill(X(u, y), y, .5, 2.6 if W else 3.0)
     for i in range(26):
-        u = -.04 + i / 25 * 1.08 + r.uniform(-.015, .015); y = r.uniform(92, 110) if i % 2 else r.uniform(56, 80)
+        u = -.04 + i / 25 * 1.08 + r.uniform(-.015, .015); y = r.uniform(92, 110) * (1 if W else 1.2) if i % 2 else r.uniform(56, 80) * (1 if W else 1.35)
         if min(abs(u - a[0]) for a in spots) < (.045 if W else .09) and i % 2 == 0: continue
         toytree(X(u, y), y, 0, r.uniform(1.5, 2.2), r.choice(('#6FB35F', '#4F9F63', '#3E9270', '#E8A24A')), r.choice((0, 1, 2)))
     # köyden gelen patika
-    pts = ((.50, .318), (.47, .36), (.44, .42), (.47, .52), (.55, .66), (.52, .84), (.40, 1.08)) if W else ((.62, .215), (.55, .25), (.62, .33), (.45, .45), (.52, .62), (.38, .8), (.5, 1.06)); c = [Vector((*v.at(u, q), 0)) for u, q in pts]; n = 90; path = []
+    pts = ((.50, .318), (.47, .36), (.44, .42), (.47, .52), (.55, .66), (.52, .84), (.40, 1.08)) if W else ((.62, .245), (.55, .275), (.62, .36), (.45, .45), (.52, .62), (.38, .8), (.5, 1.06)); c = [Vector((*v.at(u, q), 0)) for u, q in pts]; n = 260; path = []
     for k in range(n):
         t = k / (n - 1) * (len(c) - 1); i = min(int(t), len(c) - 2); f = t - i; a, b, d, e = (c[max(0, min(len(c) - 1, i + o))] for o in (-1, 0, 1, 2)); path.append(.5 * (2 * b + (d - a) * f + (2 * a - 5 * b + 4 * d - e) * f * f + (3 * b - a - 3 * d + e) * f ** 3))
     A = np.zeros((n, 9, 3))
     for k, p in enumerate(path):
-        d = (path[min(n - 1, k + 1)] - path[max(0, k - 1)]).normalized(); q = Vector((-d.y, d.x, 0)); w = .95 + .12 * math.sin(k * .9) + .08 * math.sin(k * 2.3)
+        d = (path[min(n - 1, k + 1)] - path[max(0, k - 1)]).normalized(); q = Vector((-d.y, d.x, 0)); w = .85 + .10 * math.sin(k * .16) + .05 * math.sin(k * .37)
         for j in range(9): o = (j / 4 - 1) * w; A[k, j] = (p.x + q.x * o, p.y + q.y * o, .012 + .02 * (1 - (j / 4 - 1) ** 2))
-    kit.grid('path', A, noise_mix(mat('path', lin('#E6CF9C'), .95), lin('#DDC38C'), lin('#EFDDB2'), .9, 5, .3, .7, .4, 30))
+    kit.grid('path', A, noise_mix(mat('path', lin('#E2D3A0'), .95), lin('#D9CB92'), lin('#ECDFB4'), .9, 5, .3, .7, .4, 30))
+    near = lambda x, y, d: min((p.x - x) ** 2 + (p.y - y) ** 2 for p in path[::4]) < d * d
     # dans pisti
-    u, q, R_ = (.835, .432, 4.1) if W else (.5, .272, 4.6); fx, fy = v.at(u, q); floor_(fx, fy, R_)
+    u, q, R_, k = (.835, .432, 4.1, 1.0) if W else (.5, .305, 7.4, 1.9); fx, fy = v.at(u, q)
+    with G(fx, fy, 0, 0, k): floor_(0, 0, R_ / k)
     # büyük ağaçlar ve flama telleri
     if W:
         a = v.at(.035, .47); toytree(a[0], a[1], 0, 1.9, '#5CAB57', 0); b = v.at(.125, .36); toytree(b[0], b[1], 0, 1.6, '#E8A24A', 2)
@@ -114,20 +116,20 @@ def world(kind):
         x, y = v.at(.245, .43); buffet(x, y, 3.2, 6); x, y = v.at(.335, .455); gift(x, y, 0, .75, '#9A6BD0', '#F7C23C', 20); gift(x + .75, y - .3, 0, .55, '#E8584F', '#FFF3DA', -12); x, y = v.at(.158, .45); gift(x, y, 0, .62, '#3E8FD8', '#FFF3DA', 12); balloons(x - .6, y, 0, ('#E8584F', '#F7C23C', '#3E8FD8', '#54AE5E'), 1.0, 2.5)
         for u, q, s in ((-.0, .60, 1.2), (.56, .40, .8), (.995, .56, .9), (.67, .47, .7), (.015, 1.03, 1.0), (.995, 1.05, 1.0)): bush(*v.at(u, q), s, r)
     else:
-        p0, p1, p2 = (*v.at(-.03, .30), 5.0), (*v.at(.5, .225), 5.2), (*v.at(1.03, .30), 5.0); garland(p0, p1, .9, 13, .42); garland(p1, p2, .9, 13, .42, 3); pole(p1[0], p1[1], p1[2])
-        x, y = v.at(.10, .245); buffet(x, y, 3.0, 8); x, y = v.at(.93, .25); gift(x, y, 0, .9, '#9A6BD0', '#F7C23C', 20); gift(x - .9, y - .4, 0, .65, '#E8584F', '#FFF3DA', -12); balloons(x + .3, y + .6, 0, ('#E8584F', '#F7C23C', '#3E8FD8'), 1.2, 2.5)
+        p0, p1, p2 = (*v.at(-.03, .315), 6.0), (*v.at(.5, .245), 7.6), (*v.at(1.03, .315), 6.0); garland(p0, p1, 1.1, 13, .62); garland(p1, p2, 1.1, 13, .62, 3); pole(p1[0], p1[1], p1[2])
+        x, y = v.at(.93, .37); gift(x, y, 0, .9, '#9A6BD0', '#F7C23C', 20); gift(x - .9, y - .4, 0, .65, '#E8584F', '#FFF3DA', -12); balloons(x + .3, y + .6, 0, ('#E8584F', '#F7C23C', '#3E8FD8'), 1.2, 2.5)
         for u, q, s in ((-.0, .40, 1.1), (1.0, .43, 1.1), (-.02, .73, 1.0), (1.02, .70, 1.0), (.03, 1.02, 1.1), (.97, 1.03, 1.1)): bush(*v.at(u, q), s, r)
     # küçük çiçekler: kenarlarda çok, ortada az
     for i in range(210):
         u, q = r.uniform(-.02, 1.02), .27 + .76 * r.random() ** .8; e = abs(u - .5) * 2
         if r.random() > .18 + .82 * e ** 2: continue
         x, y = v.at(u, q)
-        if math.hypot(x - fx, y - fy) < R_ + .7: continue
+        if math.hypot(x - fx, y - fy) < R_ + .7 or near(x, y, 1.25): continue
         flowers(x, y, r, .9)
     m1 = M('#79B34A', .95)
     for i in range(420):
         x, y = v.at(r.uniform(-.02, 1.02), .28 + .75 * r.random() ** .7)
-        if math.hypot(x - fx, y - fy) < R_ + .4: continue
+        if math.hypot(x - fx, y - fy) < R_ + .4 or near(x, y, .95): continue
         for k in (-1, 0, 1): line([(x + k * .035, y, 0), (x + k * .06, y, .08), (x + k * .11, y, .15)], [.02, .016, .003], m1, 1)
     # güneş solda önde; gökyüzü açık mavi
     sky((.30, .60, .98), (.92, .95, .96), 1.0); sun(R(50, 0, -34), 3.1, .05, (1, .94, .82)); sun(R(-62, 0, 24), .5, .5, (1, .93, .82))

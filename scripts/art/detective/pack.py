@@ -60,6 +60,8 @@ for n, (w, h, cz, el) in PR.items():
         e = np.minimum(np.minimum(np.arange(ww), np.arange(ww)[::-1])[None, :] / (ww * .1), np.arange(hh)[::-1][:, None] / (hh * .04)); low = a[..., 3] < 200; a[..., 3] = np.where(low, a[..., 3] * np.clip(e, 0, 1), a[..., 3])
     a[a[..., 3] < 4] = 0; im = Image.fromarray(a.round().astype('uint8')); bb = im.getbbox(); q = ww / w; foot = hh / 2 + cz * math.cos(math.radians(el)) * q if el == 11 else hh / 2; T_[n] = im.crop(bb); C[n] = (ww / 2 - bb[0], foot - bb[1], q)
 save(T_.pop('logo'), 'logo', 92)
+for n in ('badge_gold', 'badge_silver'): save(T_.pop(n), n, 90)
+save(Image.open(f'{out}/badge_gold.webp').resize((56, 64), Image.LANCZOS), 'icon')
 for sheet, names, SW in (('tables', [n for n in T_ if n.startswith('table')], 1780), ('things', [n for n in T_ if not n.startswith('table')], 1800)):
     at, H = shelf({n: T_[n].size for n in names}, SW); im = Image.new('RGBA', (SW, H))
     for n in names: im.paste(T_[n], at[n]); J['things'][n] = [sheet, *at[n], *T_[n].size, *(round(v, 2) for v in C[n])]

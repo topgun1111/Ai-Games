@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {describe,expect,it} from 'vitest'
 import {COLOURS,EYES,HAIRS,HERS,HIS,LEVELS,PATTERNS,SAY,Solve,about,clueOf,courseOf,fits,has,left,makeCase,planOf,points,randomGuest,sound,unlike,type Case,type Guest,type Level,type Line} from '../games/detective/rules'
+import {neighbour,plan} from '../games/detective/layout'
 const made=JSON.parse(readFileSync('bank/world/patterns.json','utf8')) as {patterns:{id:string;topic:string;lines:Line[]}[]}
 const words=JSON.parse(readFileSync('bank/world/words.json','utf8')) as {sentences:{en:string}[]}
 const voices=JSON.parse(readFileSync('bank/voices/index.json','utf8')) as {packs:Record<string,{clips:Record<string,Record<string,unknown>>}>}
@@ -68,4 +69,12 @@ describe('Little Detective: playing a case',()=>{
  it('the wrong guest says no; the right one closes the case even if others still stand there',()=>{const s=new Solve(k);while(!s.last){for(const i of s.out)s.send(i);s.next()}const o=s.out[0];expect(s.accuse(o)).toBe(false);expect(s.closed).toBe(false);expect(s.accuse(k.who)).toBe(true);expect(s.closed).toBe(true)})
  it('points: gold 2, silver 1',()=>{const m=[{team:0,gold:true},{team:1,gold:false},{team:-1,gold:false}];expect([points(m,0),points(m,1)]).toEqual([2,1])})
  it('there is always a true sentence about every guest of the last party',()=>{const r=seeded(2);for(let i=0;i<500;i++){const g=randomGuest(i%2===0,r),a=about(course,g);expect(a.length).toBeGreaterThan(0);expect(a.every(c=>reads(g,c.text)===true)).toBe(true)}})
+})
+describe('Little Detective: where everybody stands',()=>{
+ const sizes:[number,number,number][]=[[390,844,168],[360,640,160],[412,915,170],[768,1024,210],[844,390,64],[740,360,62],[1024,768,110],[1366,768,110],[1920,1080,140],[3840,2160,270]],wide:[number,number]=[2400,1350],tall:[number,number]=[1170,2300]
+ it('every face is free to see and to touch, on every screen, with 6 to 9 guests',()=>{for(const [W,H,top] of sizes){const p=plan({W,H,top,wide,tall});for(const n of [6,7,8,9]){const l=p.slots(n);expect(l.length).toBe(n)
+  for(const [i,a] of l.entries()){const at=`${W}x${H} ${n} guests, number ${i}`;expect(a.x-.6*a.s,at).toBeGreaterThan(0);expect(a.x+.6*a.s,at).toBeLessThan(W);expect(a.y,at).toBeLessThan(H);expect(a.y-2.05*a.s,at).toBeGreaterThan(top-2);expect(a.s*1.1,at+' face').toBeGreaterThan(Math.min(W,H)*.135)
+   for(const b of l.slice(0,i))expect(Math.hypot(a.x-b.x,a.y-b.y),at).toBeGreaterThan(1.12*a.s)}
+  for(let i=0;i<n-1;i++){const d=p.dance(i,n-1);expect(d.x).toBeGreaterThan(0);expect(d.x).toBeLessThan(W);expect(d.y).toBeGreaterThan(0)}}}})
+ it('arrow keys reach every guest from every other one',()=>{for(const [W,H,top] of sizes)for(const n of [6,7,8,9]){const l=plan({W,H,top,wide,tall}).slots(n).map((s,id)=>({id,...s}));for(const a of l){const seen=new Set([a.id]);for(const id of seen)for(const [x,y] of [[-1,0],[1,0],[0,-1],[0,1]])seen.add(neighbour(l,id,x,y)!);expect(seen.size).toBe(n)}}})
 })

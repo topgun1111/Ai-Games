@@ -14,3 +14,7 @@ Kurallar ve testleri (18 test geçiyor), konukların renk ve model betikleri ba�
 
 ## Kalanlar
 Konuk ve mekân çekimleri, oyun kodu, sesler, ekranlar, tarayıcı testi.
+
+## Son durum (2026-12-25 19:30)
+Kullanım sınırı yüzünden durduruldu. Yaklaşık %45. Oyun kodu ve sesler yazıldı, resimler taslak. Kalan: konuk ve mekân son çekimleri, ekran denemeleri, preview.webp, testler.
+Taslak çekimler aynı çalışma alanında /home/claude/tools/renders2 içinde olabilir; yoksa scripts/art/detective ile yeniden çizilir. Ortak kurallar: docs/SIX_GAMES.md.

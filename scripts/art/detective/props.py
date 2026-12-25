@@ -60,14 +60,13 @@ def stand(w=1.25, h=.42):
     for k in range(26): a = k * 2 * pi / 26; ball((math.cos(a) * (w + .005), math.sin(a) * (w + .005), h + .045), .035, M('#F7C23C', .3, .6), seg=10)
 def table(i):
     """Yuvarlak masa ve üstünde yarısı yenmiş pasta, kırıntılar, çatal."""
-    cl = M('#FFFDF6', .85); R = 1.75; H = 1.15; n = 160; ring = M('#E8584F', .8)
-    def cloth(r0, r1, z0, z1, m, wave): A = np.array([[((r0 + (r1 - r0) * t + wave * t * math.sin(a * 14)) * math.cos(a), (r0 + (r1 - r0) * t + wave * t * math.sin(a * 14)) * math.sin(a), z0 + (z1 - z0) * t - .10 * t * abs(math.sin(a * 2 + .4))) for t in np.linspace(0, 1, 12)] for a in np.linspace(0, 2 * pi, n, endpoint=False)]); o = kit.grid('cl', A, m, close_u=True); o.modifiers.new('s', 'SOLIDIFY').thickness = .02
-    cyl((0, 0, H - .02), R, .05, cl, b=.02, seg=96); cloth(R, R + .06, H, H - .74, M(('#E8584F', '#3E8FD8', '#54AE5E', '#9A6BD0', '#F2962A', '#E8588F')[i], .85), .045); cloth(R + .005, R + .045, H + .005, H - .30, cl, .03)
-    cyl((0, 0, .5), .12, 1, raw('#A9683A', 'z')); [line([(0, 0, .3), (math.cos(a) * .5, math.sin(a) * .5, .12), (math.cos(a) * .85, math.sin(a) * .85, .04)], [.08, .08, .07], raw('#A9683A')) for a in (.5, 1.57, 2.64, 3.9, 5.5)]
+    cl = M('#FFFDF6', .85); R = 1.55; H = 1.15; n = 160; ring = M('#E8584F', .8)
+    def cloth(r0, r1, z0, z1, m, wave): A = np.array([[((r0 + (r1 - r0) * t + wave * t * math.sin(a * 14)) * math.cos(a), (r0 + (r1 - r0) * t + wave * t * math.sin(a * 14)) * math.sin(a), z0 + (z1 - z0) * t - .05 * t * abs(math.sin(a * 2 + .4))) for t in np.linspace(0, 1, 12)] for a in np.linspace(0, 2 * pi, n, endpoint=False)]); o = kit.grid('cl', A, m, close_u=True); o.modifiers.new('s', 'SOLIDIFY').thickness = .02
+    cyl((0, 0, H - .02), R, .05, cl, b=.02, seg=96); cloth(R, R + .10, H, .12, M(('#E8584F', '#3E8FD8', '#54AE5E', '#9A6BD0', '#F2962A', '#E8588F')[i], .85), .075); cloth(R + .02, R + .085, H + .005, H - .34, cl, .05)
     with G(-.05, .22, H): stand(); 
     with G(-.05, .22, H + .46): cake(i, False, 1.0, 0, 1.12); crumbs(34, .1, 1.05, TASTE[i][0], 5, 0, (.02, .05), True)
-    with G(0, 0, H + .005): crumbs(60, 1.0, 1.68, TASTE[i][0], 8, 0, (.018, .05), True)
-    with G(1.12, -.85, H + .02, -30): cyl((0, 0, 0), .34, .03, M('#FFFFFF', .2, coat=.6), b=.01); s = M('#D5DBE2', .2, .95); line([(-.05, -.32, .05), (0, 0, .045), (.02, .18, .05)], .022, s); [line([(.02 + k * .035, .16, .05), (.02 + k * .04, .26, .055), (.02 + k * .038, .36, .06)], .011, s, 3) for k in (-1, 0, 1)]
+    with G(0, 0, H + .005): crumbs(60, .95, 1.48, TASTE[i][0], 8, 0, (.018, .05), True)
+    with G(.98, -.88, H + .02, -30): cyl((0, 0, 0), .34, .03, M('#FFFFFF', .2, coat=.6), b=.01); s = M('#D5DBE2', .2, .95); line([(-.05, -.32, .05), (0, 0, .045), (.02, .18, .05)], .022, s); [line([(.02 + k * .035, .16, .05), (.02 + k * .04, .26, .055), (.02 + k * .038, .36, .06)], .011, s, 3) for k in (-1, 0, 1)]
 def bigcake():
     """Sondaki yeni pasta: üç kat, mumlar, meyveler."""
     stand(1.75, .3)
@@ -87,7 +86,7 @@ def shine():   # camın parıltısı
 def badge(c, c2):
     m = M(c, .25, .9); n = 14; prism([(math.cos(k * pi / n) * (1.0 if k % 2 == 0 else .86), math.sin(k * pi / n) * (1.0 if k % 2 == 0 else .86)) for k in range(2 * n)], .16, m, b=.05)
     for s in (-1, 1): o = prism([(-.24, 0), (.24, 0), (.26, -1.0), (0, -.8), (-.26, -1.0)], .06, M(ACC, .6), loc=(s * .36, .14, -.55), b=.015); o.rotation_euler = (0, math.radians(-s * 16), 0)
-    cyl((0, -.1, 0), .72, .1, M(c2, .35, .4, coat=.6), (90, 0, 0), .04, 64); torus((0, -.13, 0), .72, .05, m, (90, 0, 0))
+    cyl((0, -.1, 0), .72, .1, M(c2, .35, .4, coat=.6), (90, 0, 0), .04, seg=64); torus((0, -.13, 0), .72, .05, m, (90, 0, 0))
     with G(-.1, -.2, .1, 0, .33): torus((0, 0, 0), 1.0, .2, M(ACC, .3, coat=.6), (90, 0, 0)); cyl((0, .02, 0), .95, .06, M('#DDF4FF', .15, coat=.8), (90, 0, 0)); line([(.8, 0, -.8), (1.2, 0, -1.2), (1.75, 0, -1.75)], [.22, .24, .24], M(ACC, .3, coat=.6))
 def note():
     """İpucu kâğıdı: kıvrık köşeli, ayak izi değil, soru işaretli."""
@@ -99,7 +98,7 @@ def cat():
     m = noise_mix(mat('cat', lin('#F08A3C'), .9, sheen=.6), lin('#F08A3C'), lin('#E0762A'), 3, 4, .4, .6); w = M('#FFF3DA', .9)
     lathe([(0, 0), (.42, 0), (.5, .14), (.42, .5), (.26, .82), (0, .9)], m); ball((0, -.28, .3), .27, w, (.85, .6, 1.1)); ball((0, -.1, 1.12), .4, m, (1.1, .92, .92)); ball((0, -.42, 1.0), .14, w, (1.3, .7, .8))
     for s in (-1, 1): prism([(-.15, 0), (.15, 0), (s * .05, .3)], .1, m, loc=(s * .24, -.06, 1.38), b=.03); prism([(-.08, 0), (.08, 0), (s * .03, .17)], .1, M('#F5A6A0', .8), loc=(s * .24, -.085, 1.41), b=.02); line([(s * .07 , -.475, 1.14), (s * .14, -.48, 1.19), (s * .22, -.445, 1.14)], .018, '#2A1C18'); [line([(s * .12, -.5, .98 + k * .04), (s * .34, -.45, .99 + k * .06), (s * .52, -.36, 1.0 + k * .09)], .007, '#FFFDF6', 2) for k in (-1, 0, 1)]; ball((s * .17, -.42, .07), .12, w, (1, 1.3, .7), seg=20)
-    ball((0, -.545, 1.04), .035, '#E86A7A', seg=12); line([(-.07, -.53, .95), (0, -.545, .985), (.07, -.53, .95)], .011, '#8E3A2A', 4); line([(.35, .1, .1), (.75, .0, .07), (.92, -.2, .25), (.8, -.24, .55), (.9, -.2, .7)], [.11, .1, .09, .08, .05], m)
+    ball((0, -.545, 1.04), .035, '#E86A7A', seg=12); line([(-.1, -.52, .99), (-.05, -.54, .955), (0, -.545, .98), (.05, -.54, .955), (.1, -.52, .99)], .011, '#8E3A2A', 4); line([(.35, .1, .1), (.75, .0, .07), (.92, -.2, .25), (.8, -.24, .55), (.9, -.2, .7)], [.11, .1, .09, .08, .05], m)
     [ball((x, -.52, z), .028, M('#FFF9EE', .4), seg=10) for x, z in ((-.12, .97), (.1, .95), (.02, .9))]; torus((0, -.06, .82), .27, .045, M('#3E8FD8', .5)); ball((0, -.36, .78), .07, brass(), seg=16)
 def dog():
     m = M('#F6E8D2', .95); b = M('#9A5E34', .95); ball((0, .15, .48), .46, m, (.9, 1.15, .95)); ball((.18, .25, .66), .32, b, (1, 1.1, .8)); ball((0, -.25, 1.12), .42, m, (1.05, .95, .95)); ball((0, -.62, 1.0), .2, m, (1.15, .9, .8)); ball((0, -.8, 1.06), .075, M('#2A1C18', .3, coat=.6), (1.2, .8, .9), seg=16)
@@ -129,11 +128,12 @@ def logo():
     f = bpy.data.fonts.load(os.environ['GALINDO'])
     def t(s, x, z, sz, c, y, off, ex, rot=0):
         o = text(s, (x, y, z), sz, c, d=ex); o.data.font = f; o.data.offset = off; o.data.bevel_depth = .035; o.data.bevel_resolution = 3; o.data.space_character = 1.04; o.rotation_euler = R(90, rot, 0); return o
-    for y, off, c1, c2, ex in ((.26, .11, wood('#FFF6E4', .35, .6, .02), wood('#FFF6E4', .35, .6, .02), .10), (.12, .055, wood('#3B1A4A', .35, .6), wood('#3B1A4A', .35, .6), .12), (-.05, 0, wood('#FFC93A', .28, .8, .05), wood('#F0605A', .28, .8, .05), .13)): t('Little', -1.15, 1.08, 1.75, c1, y, off, ex, -3); t('Detective', .1, -.62, 1.75, c2, y, off, ex)
-    with G(2.35, -.25, 1.22, 0, .72, ry=8): lens(); cyl((0, .02, 0), .96, .03, M('#CFF0FF', .1, emit=.35, coat=1), (90, 0, 0)); shine()
+    for y, off, c1, c2, ex in ((.26, .11, wood('#FFF6E4', .35, .6, .02), wood('#FFF6E4', .35, .6, .02), .10), (.12, .055, wood('#3B1A4A', .35, .6), wood('#3B1A4A', .35, .6), .12), (-.05, 0, wood('#FFC93A', .28, .8, .05), wood('#F0605A', .28, .8, .05), .13)): t('Little', -.95, .98, 1.75, c1, y, off, ex, -3); t('Detective', .1, -.62, 1.75, c2, y, off, ex)
+    with G(2.12, -.25, 1.2, 0, .74, ry=8): lens(); cyl((0, .02, 0), .96, .03, M('#CFF0FF', .1, emit=.35, coat=1), (90, 0, 0)); shine()
 E_ = 11
-P_ = {**{f'table{i}': (lambda i=i: table(i), 200, 4.4, 3.4, 1.3, E_, 1) for i in range(6)}, 'bigcake': (bigcake, 220, 4.6, 4.3, 1.75, E_, 1),
-      'lens': (lens, 170, 5.0, 5.0, 0, 0, 0), 'ring': (lambda: lens(False), 300, 2.4, 2.4, 0, 0, 0), 'shine': (shine, 200, 2.4, 2.4, 0, 0, 0), 'badge_gold': (lambda: badge('#F2B233', '#FFE9A8'), 90, 2.4, 2.9, -.27, 0, 0), 'badge_silver': (lambda: badge('#C3CDD8', '#F2F6FA'), 90, 2.4, 2.9, -.27, 0, 0), 'note': (note, 120, 2.1, 2.3, 0, 0, 0),
+P_ = {**{f'table{i}': (lambda i=i: table(i), 200, 4.3, 4.1, 1.62, E_, 1) for i in range(6)}, 'bigcake': (bigcake, 220, 4.6, 4.3, 1.75, E_, 1),
+      'lens': (lens, 210, 4.6, 4.6, 0, 0, 0), 'ring': (lambda: lens(False), 300, 2.4, 2.4, 0, 0, 0), 'shine': (shine, 200, 2.4, 2.4, 0, 0, 0), 'badge_gold': (lambda: badge('#F2B233', '#FFE9A8'), 90, 2.4, 2.9, -.27, 0, 0), 'badge_silver': (lambda: badge('#C3CDD8', '#F2F6FA'), 90, 2.4, 2.9, -.27, 0, 0), 'note': (note, 120, 2.1, 2.3, 0, 0, 0),
+      'crumbs': (lambda: crumbs(26, .05, 1.1, '#D9A05A', 3, 0, (.035, .10)), 90, 2.6, 1.0, .05, E_, 1),
       'cat': (cat, 150, 2.4, 2.2, .8, E_, 1), 'dog': (dog, 150, 2.4, 2.2, .75, E_, 1), 'drum': (drum, 140, 3.2, 2.7, 1.0, E_, 1), 'airballoon': (airballoon, 90, 3.2, 4.9, 2.2, 2, 0), 'bunch': (bunch, 120, 2.3, 3.4, 1.4, E_, 1), 'lantern': (lantern, 130, 2.6, 3.2, 1.35, E_, 1), 'logo': (logo, 150, 9.6, 4.6, .2, 5, 0)}
 """ad: (çizen, piksel/birim, genişlik, yükseklik, ortanın yüksekliği, kamera açısı, gölge)"""
 if __name__ == '__main__':

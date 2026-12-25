@@ -9,10 +9,11 @@ export function plan(b:Box):Plan{
   const {W,H,top}=b,portrait=W/H<1.02,name=portrait?'tall':'wide',[w,h]=b[name],s=Math.max(W/w,H/h),view={name,s,ox:portrait?(W-w*s)/2:(W-w*s)*.92,oy:(H-h*s)*(portrait?.12:.5)} as Plan['view'],f=FLOOR[name],px=(u:number)=>u*w*s+view.ox,py=(v:number)=>v*h*s+view.oy;
   const fx=Math.min(px(f.u),W-Math.min(f.rx*w*s,W*.13)),fy=py(f.v),fr=Math.min(f.rx*w*s,portrait?W*.42:W*.14);
   if(portrait){
-    const front=H*(H<700?.80:.815),wide=W*.985/4.5,ds=Math.min(H*.047,W*.1),lane=Math.max(top+ds*1.5,Math.min(fy,top+ds*2.4));
+    const front=H*(H<700?.80:.815),ds=Math.min(H*.047,W*.1),lane=Math.max(top+ds*1.5,Math.min(fy,top+ds*2.4));
     return{portrait,view,
-      slots(n){const rows=Math.ceil(n/3),r=n===4?[2,2]:n===5?[2,3]:n===6?[3,3]:n===7?[2,3,2]:n===8?[3,2,3]:[3,3,3],k=r.length||rows,u=Math.min(wide,(front-(lane-ds*.35))/(1.56*(k-1)+TALL),H*.115),gap=(front-lane+ds*.35-TALL*u)/Math.max(1,k-1),dy=Math.min(gap,1.95*u),out:Spot[]=[];
-        r.forEach((m,j)=>{for(let i=0;i<m;i++){const p=Math.min(W*.318,1.62*u);out.push({x:W/2+(i-(m-1)/2)*p*(m===2?1.12:1)+(n===6?(j?1:-1)*0:0),y:front-(k-1-j)*dy,s:u*(1-.03*(k-1-j))});}});return out.slice(0,n);},
+      // Dar telefonda sırada en çok üç, tablette dört kişi; öndeki sıra arkadakinin yalnız bacaklarını örter.
+      slots(n){const r=W/H>.62&&n>6?[n>>1,n-(n>>1)]:n===4?[2,2]:n===5?[2,3]:n===6?[3,3]:n===7?[2,3,2]:n===8?[3,2,3]:[3,3,3],k=r.length,M=Math.max(...r),u=Math.min(W*.985/(1.36*(M-1)+1.78),(front-lane+ds*.35)/(1.56*(k-1)+TALL),H*.115),dy=Math.min((front-lane+ds*.35-TALL*u)/(k-1),1.95*u),p=Math.min(W*.985/(M+.1),1.62*u),out:Spot[]=[];
+        r.forEach((m,j)=>{for(let i=0;i<m;i++)out.push({x:W/2+(i-(m-1)/2)*p*(m===2?1.12:1),y:front-(k-1-j)*dy,s:u*(1-.03*(k-1-j))});});return out;},
       dance(i,n){const row=i%2,m=Math.ceil(n/2);return{x:W/2+((i>>1)-(m-1)/2+(row?.25:-.25))*Math.min(W*.92/m,ds*2.1),y:lane+(row?ds*.42:-ds*.12),s:ds*(row?1:.93)};},
       kid:{x:W*.145,y:H-Math.max(12,H*.018),s:Math.min(H*.063,W*.15)},table:{x:W*.845,y:H-Math.max(12,H*.02),s:Math.min(H*.037,W*.078)},
       left:{x:W*.07,y:lane+ds*1.3,s:ds*.72},right:{x:W*.93,y:lane+ds*1.3,s:ds*.72},sky:{x:W*.84,y:Math.max(top+ds*.9,py(.2)),s:ds*.42},crumbs:[.70,.60,.49].map((x,i)=>({x:W*x,y:H*(.905-i*.02),s:H*.03}))};
