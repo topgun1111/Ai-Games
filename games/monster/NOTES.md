@@ -1,6 +1,6 @@
 # Monster Lab — çalışma notları
 
-Yeni bir sohbet önce bu dosyayı, sonra docs/SIX_GAMES.md dosyasını okusun. AG-047, 2026-12-25. Durum: **DONDURULDU, yarım**. Öğretmen 2026-12-25 günü oyun tasarımını şimdilik durdurdu; istemeden sürdürülmez, main'e girmez. Ad ve klasör adı geçicidir.
+Yeni bir sohbet önce bu dosyayı, sonra docs/SIX_GAMES.md dosyasını okusun. AG-047, 2026-12-25. Durum: yapılıyor (kısa süre dondurulmuştu, öğretmen sürdürülmesini istedi). Ad ve klasör adı geçicidir.
 
 ## Oyun
 2D (Canvas, Blender çekimleri). Bilim insanı çocuk cümleyle canavarı tarif eder ("It's got three eyes and a long tail."); çocuk parçaları takar, kolu çeker, canavar canlanır.
