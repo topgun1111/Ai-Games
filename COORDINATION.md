@@ -498,3 +498,9 @@ Scope: tests/browser/snake.spec.ts, playwright config. Reason: AG-041 (PR #40, m
 AG-043 • Done • 2026-12-25 UTC. PR #41 merged as 784f7a5, run 51782265428 passed.
 
 AG-041 • Done • 2026-12-25 UTC. Taxi Town published with release game-deploy-784f7a5 (872 files, packed; needs Advanced 0.2.20 or newer). Not tried on a real phone or smartboard.
+
+## AG-044 • Repository guide
+
+ChatGPT • Claimed 2026-12-25T17:34:28Z • chatgpt/AG-044-readme • base 5a222114359886daaa2f83cecddb4aac1b91a30d
+
+Scope limited to README.md. Explain the catalogue, content, build, tests and deployment for teachers and contributors.
