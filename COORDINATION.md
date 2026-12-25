@@ -517,3 +517,7 @@ AG-045 to AG-049 and AG-051 • Paused by the owner • 2026-12-25 UTC. The owne
 AG-045 to AG-049 and AG-051 • Continued • 2026-12-25 UTC. The owner said to go on.
 AG-050 • Ready, not merged. 7 words with pictures, 871 pattern sentences, 994 recordings; the voice size limit went from 60 to 80 MB. Single words "an" and "horses" need a human ear. Browser tests were not run.
 AG-051 • Ready • 2026-12-25 UTC • branch claude/AG-044-food-truck, together with AG-050. Whole day with the mouse, phone 360x640 with two teams and listening only, and 1920x1080 keyboard only tested in a browser with software drawing. Not tried on a real phone or smartboard. The other five games stay on their branches; one by one from now on.
+
+## AG-052 • Word Snake: labels after "Play again" and the whole field in view
+Claude • Claimed 2026-12-25T21:34:18Z • claude/AG-052-snake-view • base 2a7b406
+Owner reported (2026-12-26) that the asked word is sometimes missing among the fruit, and wants the camera to show the whole field. Scope: games/snake/, tests/snake.test.ts, tests/browser/snake.spec.ts.
