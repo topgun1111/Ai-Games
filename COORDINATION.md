@@ -494,3 +494,7 @@ AG-041 • Checkpoint • 2026-12-25 UTC. Draft PR #40 at 3807eaf, CI 5177400243
 ## AG-043 • Steady browser tests
 Claude • Claimed 2026-12-25 • claude/AG-043-steady-tests • base 3475ed1
 Scope: tests/browser/snake.spec.ts, playwright config. Reason: AG-041 (PR #40, merged as 3475ed1 with the owner's approval) is on main but its release run 51775864367 failed twice on luck-dependent tests. Merging this publishes both.
+
+AG-043 • Done • 2026-12-25 UTC. PR #41 merged as 784f7a5, run 51782265428 passed.
+
+AG-041 • Done • 2026-12-25 UTC. Taxi Town published with release game-deploy-784f7a5 (872 files, packed; needs Advanced 0.2.20 or newer). Not tried on a real phone or smartboard.
