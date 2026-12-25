@@ -50,7 +50,7 @@ Effect.ShadersStore.ftManFragmentShader='precision highp float;varying vec2 v,p,
 Effect.ShadersStore.ftDotVertexShader='precision highp float;attribute vec3 position;attribute vec2 uv;attribute vec4 color;varying vec2 v;varying vec4 c;void main(){v=uv;c=color;gl_Position=vec4(position.xy,0.,1.);}';
 Effect.ShadersStore.ftDotFragmentShader='precision highp float;varying vec2 v;varying vec4 c;uniform sampler2D pic;void main(){vec4 x=texture2D(pic,v)*vec4(c.rgb,1.);float k=x.a*abs(c.a);gl_FragColor=vec4(x.rgb*k,c.a<0.?0.:k);}';
 /** Malzeme türleri: pürüz, metal, vernik (scripts/art/food-truck/food.py KIND ile aynı). */
-const KIND:Record<string,[number,number,number]>={soft:[.8,0,0],wet:[.3,0,.55],wax:[.45,0,.2],honey:[.14,0,.9],enamel:[.24,0,.7],brass:[.27,.95,0],silver:[.28,.95,0],glass:[.06,0,0],drink:[.2,0,.4]};
+const KIND:Record<string,[number,number,number]>={soft:[.8,0,0],wet:[.3,0,.55],wax:[.45,0,.2],honey:[.2,0,.55],enamel:[.24,0,.7],brass:[.27,.95,0],silver:[.28,.95,0],glass:[.06,0,0],drink:[.2,0,.4]};
 /** Yığında bir malzemenin kapladığı kalınlık */
 const THICK:Record<Topping,number>={tomato:.105,cheese:.066,lettuce:.1,onion:.108,egg:.12,cucumber:.115,mushroom:.115,strawberry:0,banana:0,cherry:0,honey:0,chocolate:0};
 const BASE:Record<Base,{parts:[string,number][];top:number;cap:string;capH:number}>={hamburger:{parts:[['bun_bottom',0],['patty',.185]],top:.355,cap:'bun_top',capH:.43},sandwich:{parts:[['bread',0]],top:.135,cap:'bread',capH:.13},pancake:{parts:[['pancakes',0]],top:.446,cap:'pick',capH:.4}};

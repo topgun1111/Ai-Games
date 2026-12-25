@@ -202,7 +202,7 @@ async function missed(id:number,g:Guest){
   if(tries>=2)hint=true;
   if(phase==='food'){for(const p of check(now!.order,food()).extra)if(stage.stack[p])stage.stack[p].shake=.8;if(hint&&stage.base!==now!.order.base){audio.play('off');started={items:[]};stage.resetDish();if(now!.order.no){started={base:now!.order.base,items:startOf(now!.order).items};stage.fill(started.base!,started.items);}}}else if(hint)stage.takeDrink();
   if(store.teams){team=1-team;track();note(`${NAMES[team]}, your turn!`);await say(`${NAMES[team]}, your turn!`,'truck');if(id!==run)return;}
-  sentence();note(hint?'Look at the light!':'Listen again.');busy=false;counter();await speak();
+  sentence();{const c=phase==='food'&&stage.base?check(now!.order,food()):undefined;note(!hint?'Listen again.':c&&!c.missing.length?'Take off the wrong food.':'Look at the light!');}busy=false;counter();await speak();
 }
 /* ---- gün sonu ve giriş: kamyon dışarıdan ---- */
 /** Masalar scripts/art/food-truck/truck.py TABLES ile aynı; sıra 0 en arkadadır. */
@@ -247,7 +247,7 @@ async function boot(){
 }
 if(test)(window as unknown as {foodtruck:unknown}).foodtruck={
   get state(){const f=stage.stack.map(p=>p.id);return{screen,busy,at:done.length-1,phase,order:now&&{...now.order},drink:now?.drink?.drink,base:stage.base,items:f,onBoard:stage.drink,check:now&&phase==='food'?check(now.order,food()):undefined,right:!!now&&right(),tries,team,hint,score:score.map(m=>({...m})),total,tubs:stage.tubs.filter(t=>t.to).map(t=>t.id),settled:stage.tubs.every(t=>t.to&&t.show>.9)&&stage.stack.every(p=>p.mode==='rest'),focus,dusk:stage.dusk,quality:stage.quality,device:audio.device,portrait:stage.portrait};},
-  tub(id:string){const t=stage.tub(id)!,c=stage.screen(t.x,.2,t.z);return{x:c.x,y:c.y};},piece(i:number){const p=stage.stack[i],c=stage.screen(p.x,.12+p.y+(stage.base==='pancake'?.12:.05),p.z-(stage.base==='pancake'?.05:.45));return{x:c.x,y:c.y};},board(){const c=stage.screen(0,.5,0);return{x:c.x,y:c.y};},bell(){const b=stage.bellAt(),c=stage.screen(b.x,.2,b.z);return{x:c.x,y:c.y};},guest(){const c=stage.screen(guest!.x,guest!.y+WHO[guest!.who].head*guest!.k*.8,guest!.z);return{x:c.x,y:c.y};},seat(i:number){const g=seated[i],c=stage.screen(g.x,g.y+WHO[g.who].head*g.k-.3,g.z);return{x:c.x,y:c.y};},set(o:{dusk?:number}){if(o.dusk!==undefined)stage.dusk=o.dusk;},stage
+  tub(id:string){const t=stage.tub(id)!,c=stage.screen(t.x,.2,t.z);return{x:c.x,y:c.y};},piece(i:number){const p=stage.stack[i],c=stage.screen(p.x,.12+p.y+(stage.base==='pancake'?.12:.05),p.z-(stage.base==='pancake'?.05:.45));return{x:c.x,y:c.y};},board(){const c=stage.screen(0,.5,0);return{x:c.x,y:c.y};},bell(){const b=stage.bellAt(),c=stage.screen(b.x,.2,b.z);return{x:c.x,y:c.y};},guest(){const c=stage.screen(guest!.x,guest!.y+WHO[guest!.who].head*guest!.k*.8,guest!.z);return{x:c.x,y:c.y};},seat(i:number){const g=seated[i],c=stage.screen(g.x,g.y+WHO[g.who].head*g.k-.3,g.z);return{x:c.x,y:c.y};},/** Günü hemen bitirir (ekran denemeleri) */end(){run++;audio.stop();stage.stopAll();while(done.length<total)done.push(nextCustomer(course,store.level,store.teams,done));while(score.length<total)score.push({team:store.teams?score.length%2:0,gold:score.length%4!==1,tip:score.length%5===2});void finish(run);},set(o:{dusk?:number}){if(o.dusk!==undefined)stage.dusk=o.dusk;},stage
 };
 export type Named=Drink;
 void boot();
