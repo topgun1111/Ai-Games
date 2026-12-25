@@ -48,7 +48,7 @@ describe('recordings',()=>{
       expect(end).toBe(bytes.length);
     }
     expect(readdirSync(dir).filter(f=>f.endsWith('.mp3')).sort()).toEqual(Object.values(index.packs).map(p=>p.file).sort());
-    expect(readdirSync(dir).reduce((n,f)=>n+statSync(dir+f).size,0)).toBeLessThan(60e6);
+    expect(readdirSync(dir).reduce((n,f)=>n+statSync(dir+f).size,0)).toBeLessThan(80e6);
   });
 });
 describe('sound engine',()=>{

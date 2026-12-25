@@ -506,3 +506,14 @@ ChatGPT • Claimed 2026-12-25T17:34:28Z • chatgpt/AG-044-readme • base 5a22
 Scope limited to README.md. Explain the catalogue, content, build, tests and deployment for teachers and contributors.
 
 AG-044 • Review • 2026-12-25 UTC • chatgpt/AG-044-readme at 14645a5bcb739fe16dc391a4b4fcb77213598558 • [PR #42](https://github.com/topgun1111/Ai-Games/pull/42). README.md only. Verified committed text, links, anchors, JSON example and eight manifests. All five seed files and five packaging tests passed locally. [CI](https://github.com/topgun1111/Ai-Games/actions/runs/51823038523) passed unit tests, PHP catalogue checks and build. Browser suite in progress at handoff. Next step is owner review and merge approval after green CI. No runtime or deployment changes.
+
+## AG-045 to AG-051 • Six new world games
+Claude • Claimed 2026-12-25T10:39:22Z • base 7b1127e
+Owner asked (2026-12-25) for all the proposed games at once. Taxi (AG-041) is left to its own branch; the "Where's the Cat?" idea is dropped because Moving Day teaches the same prepositions. Working names and folders; the owner may rename them. World page only, artwork included.
+- AG-050 (first called AG-043 here; that number belongs to the steady tests) words, sentences and voices for all six (claude/AG-043-words): scripts/world/, bank/world/, bank/voices/, scripts/voices/extra.json, scripts/art/words/l_games.py, vite.config.ts (finds games by itself).
+- AG-051 (first called AG-044; that number belongs to the repository guide) Food Truck, 3D (games/food-truck). AG-045 Crane Master, 3D (games/crane). AG-046 Sentence Train (games/train). AG-047 Monster Lab (games/monster). AG-048 Little Detective (games/detective). AG-049 Lost Luggage (games/luggage). Branches claude/AG-0xx-<folder>; each only its games/ folder, scripts/art/<folder>/ and its own tests.
+
+AG-045 to AG-049 and AG-051 • Paused by the owner • 2026-12-25 UTC. The owner asked to stop the game design for now. Unfinished work is saved on the six branches; read docs/SIX_GAMES.md and each games/<folder>/NOTES.md first. 
+AG-045 to AG-049 and AG-051 • Continued • 2026-12-25 UTC. The owner said to go on.
+AG-050 • Ready, not merged. 7 words with pictures, 871 pattern sentences, 994 recordings; the voice size limit went from 60 to 80 MB. Single words "an" and "horses" need a human ear. Browser tests were not run.
+AG-051 • Ready • 2026-12-25 UTC • branch claude/AG-044-food-truck, together with AG-050. Whole day with the mouse, phone 360x640 with two teams and listening only, and 1920x1080 keyboard only tested in a browser with software drawing. Not tried on a real phone or smartboard. The other five games stay on their branches; one by one from now on.

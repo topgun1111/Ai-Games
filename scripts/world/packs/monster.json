@@ -1,0 +1,21 @@
+{
+ "game": "monster",
+ "topics": {"body": "Body", "people": "People", "stories": "Stories"},
+ "sentences": [
+  {"en": "Let's make a monster!", "type": "social", "topic": "stories", "level": 1},
+  {"en": "It's alive!", "type": "social", "topic": "stories", "level": 1},
+  {"en": "Hello! I'm a monster!", "type": "social", "topic": "stories", "level": 1},
+  {"en": "What a lovely monster!", "type": "social", "topic": "stories", "level": 1},
+  {"en": "That isn't my monster!", "type": "social", "topic": "stories", "level": 1},
+  {"en": "Welcome to the Monster Lab!", "type": "social", "topic": "stories", "level": 1}
+ ],
+ "patterns": [
+  {"id": "monster-count", "use": "person", "topic": "body", "level": 1, "type": "statement", "en": "It's got {en:1} {count:2}.", "fill": [["one two three four five", "eye arm leg ear horn"], ["one two three four five", "tooth"], ["one", "nose mouth"]]},
+  {"id": "monster-colour", "use": "person", "topic": "body", "level": 1, "type": "statement", "en": "It's got {adj:1} {en:2}.", "fill": [["red blue yellow green orange purple pink", "body nose tail hair"]]},
+  {"id": "monster-mood", "use": "person", "topic": "people", "level": 1, "type": "statement", "en": "It's {adj:1} {en:2}.", "fill": [["happy sad angry funny sleepy", "monster"]]},
+  {"id": "monster-and", "use": "person", "topic": "body", "level": 2, "type": "statement", "en": "It's got {en:1} {count:2} and {adj:3} {en:4}.", "fill": [["two three four five", "eye arm leg horn ear", "big small", "nose mouth"], ["two three four five", "eye arm leg horn ear", "long short", "tail"], ["two three four five", "eye arm leg horn ear", "red blue yellow green orange purple pink", "hair"]], "take": 56},
+  {"id": "monster-many", "use": "person", "topic": "body", "level": 3, "type": "statement", "en": "It's got {en:1} {en:2} {en:3} {count:4}.", "fill": [["two three four", "big small", "red blue yellow green orange purple", "eye ear horn"]], "take": 36},
+  {"id": "monster-not", "use": "person", "topic": "body", "level": 3, "type": "statement", "en": "It's got {en:1} {count:2}, but it hasn't got {a:3}.", "fill": [["two three four five", "eye arm leg horn ear", "tail nose mouth"]], "take": 30},
+  {"id": "monster-none", "use": "person", "topic": "body", "level": 3, "type": "statement", "en": "It's got {en:1} {count:2}, but it hasn't got any {many:3}.", "fill": [["two three four five", "eye arm leg", "ear horn tooth hair"]], "take": 30}
+ ]
+}

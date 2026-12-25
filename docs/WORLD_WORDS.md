@@ -39,7 +39,7 @@ Paket dosyasına (`packs/<oyun>.json`; ortak olanlar `packs/core.json`) `pattern
  "fill": [["lamp clock book", "on", "table desk shelf"], ["key scarf @toy -balloon", "in", "box bag"]], "take": 52}
 ```
 - `fill`: her satır bir grup; satırda boşluk başına bir liste. Kelime kimlikleri, `@etiket`, `-çıkarılan`, `$side $he $she`, `$time 390-435/15`. Anlamsız cümle çıkmasın diye gruplar elle ayrılır ("on the wall" yalnız saat, resim, ayna).
-- Biçimler: `a` (a/an), `one` (an egg, some honey), `own` (a beard, long hair), `the`, `many` (cherries), `like` (cherries, pizza), `en` (olduğu gibi), `my` (wash my face), `ing-whose` (washing her face), `place` (to Japan, to the park). Büyük harfle başlarsa (`The`) cümle başıdır.
+- Biçimler: `a` (a/an), `one` (an egg, some honey), `own` (a beard, long hair), `the`, `many` (cherries), `like` (cherries, pizza), `en` (olduğu gibi), `my` (wash my face), `ing-whose` (washing her face), `place` (to Japan, to the park), `count` (önündeki sayıya uyar: one eye, three eyes), `adj` (arkasındaki isme uyan a/an ile sıfat: a long tail, an orange hat, green trousers). Büyük harfle başlarsa (`The`) cümle başıdır.
 - `always`: `fill` gibi gruplar; `take` sınırına bakılmadan hepsi kurulur. Örnek: Taxi Town'daki 16 yerin her birinde hem "Turn left" hem "Turn right" bulunur.
 - `reply` cevap (kadın sesi), `ask` bu cümlenin sorusu. Cümlenin seviyesi kalıbın ve kelimelerinin en yükseğidir.
 - Kurduktan sonra `bank/world/patterns.json` içindeki cümleleri **okuyun**; İngilizcesi doğru ama tuhaf olanları gruplardan ayıklayın.
