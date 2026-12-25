@@ -1,6 +1,6 @@
 # Food Truck — çalışma notları
 
-Yeni bir sohbet önce bu dosyayı, sonra docs/SIX_GAMES.md dosyasını okusun. AG-044, 2026-12-25. Durum: **DONDURULDU, yarım**. Öğretmen 2026-12-25 günü oyun tasarımını şimdilik durdurdu; istemeden sürdürülmez, main'e girmez. Ad ve klasör adı geçicidir.
+Yeni bir sohbet önce bu dosyayı, sonra docs/SIX_GAMES.md dosyasını okusun. AG-044, 2026-12-25. Durum: yapılıyor (kısa süre dondurulmuştu, öğretmen sürdürülmesini istedi). Ad ve klasör adı geçicidir.
 
 ## Oyun
 3D (Babylon.js). Oyuncu yemek kamyonunun içinden parka bakar; müşteri sipariş verir ("I'd like a hamburger with two tomatoes, please."), çocuk malzemeleri dizer, zili çalıp servis eder. Yemekler: hamburger, sandwich, pancake.
