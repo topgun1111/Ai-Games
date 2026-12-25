@@ -524,6 +524,4 @@ Owner reported (2026-12-26) that the asked word is sometimes missing among the f
 
 AG-052 • Review • 2026-12-25T21:58:05Z • PR #44 at bdbaafd, CI run 51852172123 passed. Cause: fruit ids restart each round, so labels of the previous round stayed after "Play again". Not merged yet; next step is the owner's merge approval in chat, then the publish run on main. Not tried on a real phone or smartboard.
 
-AG-051 • Done • 2026-12-25 UTC. Food Truck published with release game-deploy-2a7b406 (PR #43).
-
-AG-046 • Ready • 2026-12-25 UTC • branch claude/AG-046-train. Sentence Train: whole journey with the mouse at 1366x768, phone 390x844 with two teams, 1920x1080 keyboard only tested in a browser. Not tried on a real phone or smartboard. Next: AG-047 Monster Lab.
+AG-052 • Done • 2026-12-25T22:22:01Z • PR #44 merged as a555186 with the owner's approval; publish run 51854441224 passed, release game-deploy-a555186. Not tried on a real phone or smartboard.
