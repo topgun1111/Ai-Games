@@ -27,7 +27,7 @@ def suitcase(c, open_=False):
     if open_:   # yatık, kapağı arkaya açık
         t2 = t / 2
         box((0, -.1, z + t2 * .5), (w, h * .82, t2 + .12), m, b=.16); box((0, -.1, z + t2 + .03), (w - .22, h * .82 - .22, .06), M('#FFF3DA', .8), b=.01); clothes(.5, .42, z + t2 + .06)
-        with G(0, h * .41 - .1, z + t2 + .06, 0, 1, rx=-14): box((0, .1, h * .42), (w, t2, h * .84), m, b=.16); box((0, -.1, h * .42), (w - .24, .05, h * .84 - .24), M('#FFF3DA', .8), b=.02); [line([(s * .55, -.15, .3), (0, -.17, .85), (s * -.55, -.15, 1.35)], .035, d) for s in (-1, 1)]
+        with G(0, h * .41 - .1, z + t2 + .06, 0, 1, rx=-14): box((0, .1, h * .42), (w, t2, h * .84), m, b=.16); box((0, -.1, h * .42), (w - .24, .05, h * .84 - .24), M('#FFF3DA', .8), b=.02); [box((0, -.13, zz), (w - .3, .03, .1), d, b=.01) for zz in (.45, 1.15)]
         return []
     box((0, 0, z + h / 2), (w, t, h), m, b=.24)
     for s in (-1, 1): box((s * (w / 2 - .13), -t / 2 - .005, z + h / 2), (.07, .05, h - .55), d, b=.02)          # yan oluklar
@@ -54,7 +54,7 @@ def backpack(c, open_=False):
     for s in (-1, 1):
         box((s * (w / 2 + .04), -.02, z + .42), (.24, .5, .62), d, b=.1); line([(s * .42, t / 2 - .05, z + h - .12), (s * .86, t / 2 + .1, z + h - .18), (s * 1.06, t / 2 + .06, z + 1.25), (s * .95, t / 2, z + .62), (s * .66, t / 2 - .02, z + .22)], [.1, .115, .115, .1, .06], d)
     line([(-.17, .1, z + h - .05), (-.16, .1, z + h + .2), (.16, .1, z + h + .2), (.17, .1, z + h - .05)], .06, d)
-    if open_: ball((0, -.1, z + h - .1), .56, M('#2A2030', .9), (1.05, .62, .32), seg=30); clothes(.34, .12, z + h, 3); return []
+    if open_: ball((0, -.1, z + h - .1), .56, M('#2A2030', .9), (1.05, .62, .32), seg=30); clothes(.34, .12, z + h, 3)
     return [(.4, 0, -t / 2 - .035, z + 1.32, 0), (.27, -.3, -t / 2 - .285, z + .41, 0), (.27, .3, -t / 2 - .285, z + .41, 0)]
 def bag(c, open_=False):
     """Yolcu çantası: enine silindir, iki büyük kulp, geniş."""
@@ -65,8 +65,8 @@ def bag(c, open_=False):
     for sx in (-.55, .55):  # gövdeyi saran şeritler
         tube([Vector((sx, math.cos(a) * (r + .015) * .92, z + math.sin(a) * (r + .012))) for a in np.linspace(0, 2 * pi, 24, endpoint=False)], [.06] * 24, mm(d), 4, True)
     for sy, up in ((-1, .56), (1, .7)): line([(-.55, sy * .34, z + r * .8), (-.5, sy * .27, z + r + up * .72), (-.2, sy * .22, z + r + up), (.2, sy * .22, z + r + up), (.5, sy * .27, z + r + up * .72), (.55, sy * .34, z + r * .8)], .062, d)
-    if open_: ball((0, 0, z + r - .06), .72, M('#2A2030', .9), (1.15, .42, .24), seg=30); clothes(.6, .1, z + r + .02, 5); return []
-    line([(-.95, 0, z + r + .01), (0, 0, z + r + .03), (.95, 0, z + r + .01)], .03, M(INK, .6)); ball((-L / 2 - .02, 0, z), .1, M('#D6DEE6', .25, .8), (.4, 1, 1), seg=16)
+    if open_: ball((0, 0, z + r - .06), .72, M('#2A2030', .9), (1.15, .42, .24), seg=30); clothes(.6, .1, z + r + .02, 5)
+    else: line([(-.95, 0, z + r + .01), (0, 0, z + r + .03), (.95, 0, z + r + .01)], .03, M(INK, .6)); ball((-L / 2 - .02, 0, z), .1, M('#D6DEE6', .25, .8), (.4, 1, 1), seg=16)
     a = math.radians(14); y, zz = -math.cos(a) * r * .95 - .02, z + math.sin(a) * r * .5
     return [(.32, -.83, y, zz, -10), (.36, 0, y, zz, -10), (.32, .83, y, zz, -10)]
 def carton(c, open_=False):
@@ -101,7 +101,7 @@ def thing(name, colour, p): pose(name, p, lambda: MAKE[name](colour, p == 'o'))
 def marks(name, p, shape, colour):
     """Yalnız desen görünür; çanta onu keser (holdout)."""
     def make():
-        for i, (r, x, y, z, rx) in enumerate(MAKE[name]('blue')): mark(shape, colour, r, x, y, z, rx, 0, (-9, 11, -6)[i])
+        for i, (r, x, y, z, rx) in enumerate(MAKE[name]('blue', p == 'o')): mark(shape, colour, r, x, y, z, rx, 0, (-9, 11, -6)[i])
     pose(name, p, make)
     for o in bpy.data.objects:
         if o.type in ('MESH', 'CURVE') and not o.get('mark'): o.is_holdout = True

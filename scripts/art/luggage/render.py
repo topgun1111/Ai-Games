@@ -17,7 +17,7 @@ if __name__ == '__main__':
                     s = frame(BOXW, BOXH, k, n); thing(t, c, p); floor_shadow(); light(); cam(0, 0, BOXZ, BOXW); shot(s, f)
     if job == 'marks':
         for t in ('suitcase', 'backpack', 'bag'):
-            for p in 'abl':
+            for p in ('abl' if t == 'suitcase' else 'ablo'):
                 for sh in SHAPE:
                     for c in MARK:
                         f = f'{out}/{t}.{p}.{sh}.{c}.png'

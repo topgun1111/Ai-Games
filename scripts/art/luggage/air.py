@@ -6,8 +6,8 @@ from town import *
 import town
 from people import brass
 EL = 36; SE, CE = math.sin(math.radians(EL)), math.cos(math.radians(EL))
-COL = dict(red='#E3261F', blue='#1F62DE', yellow='#FFDD1F', green='#23A346', orange='#FF7A0A', purple='#6F2BC4', pink='#FF8CC6', black='#26272E')
-DARK = dict(red='#A8140F', blue='#123F9C', yellow='#E0A800', green='#146E2D', orange='#C44F00', purple='#451583', pink='#E0559C', black='#0F1014')
+COL = dict(red='#E3261F', blue='#1F62DE', yellow='#FFDD1F', green='#23A346', orange='#FF7A0A', purple='#8B22B0', pink='#FF8CC6', black='#26272E')
+DARK = dict(red='#A8140F', blue='#123F9C', yellow='#E0A800', green='#146E2D', orange='#C44F00', purple='#581070', pink='#E0559C', black='#0F1014')
 MARK = dict(yellow='#FFE23A', white='#FFFFFF', pink='#FF86C4')
 def light():
     sky((.16, .46, .96), (.80, .90, .98), 1.0); sun((math.radians(44), math.radians(-16), math.radians(-26)), 3.0, .09, (1, .94, .83)); kit.area((-3, -9, 9), (0, 3, 1), 380, 7, (1, .95, .88))

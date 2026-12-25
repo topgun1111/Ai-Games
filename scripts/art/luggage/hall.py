@@ -13,7 +13,7 @@ def sweep(g, prof, m, smooth=True):
     """prof: (dışa uzaklık, z) kesiti yol boyunca sürer."""
     P = path(g); o = kit.grid('belt', np.array([[(x + nx * d, y + ny * d, z) for d, z in prof] for x, y, nx, ny in P]), mm(m), smooth=smooth); o.data.set_sharp_from_angle(angle=.6); return o
 def belt(g):
-    b = noise_mix(mat('rubber', lin('#3A3F4B'), .62), lin('#343945'), lin('#434956'), 2.2, 4)
+    b = noise_mix(mat('rubber', lin('#8D97A8'), .7), lin('#868FA1'), lin('#98A2B2'), 2.2, 4)
     sweep(g, [(-BW, BZ), (BW, BZ)], b)
     st, bl, ye = M('#DCE4EA', .22, .75), M('#1F8FA0', .4, coat=.5), M('#FFC928', .38, coat=.5)
     for s in (-1, 1):
@@ -26,8 +26,8 @@ def belt(g):
         last = (x, y)
         if tot > 1.05: tot = 0; [ball((x + nx * s * (BW + .24), y + ny * s * (BW + .24), .43), .055, M('#FFFFFF', .3, coat=.6), seg=12) for s in (-1, 1)]
 def tiles(g):
-    r = random.Random(3); cs = [M(c, .16, coat=.35) for c in ('#F6EFDF', '#EFE6D2', '#FBF6EA')]; tl = M('#9ED6D3', .16, coat=.35); s = 1.7; box(((g['x0'] + g['x1']) / 2, (g['bottom'] + g['Y']) / 2 - 2, -.14), (40, 30, .2), M('#C9BFA8', .7), b=0)
-    nx = int(20 / s) + 1; ny = int((g['Y'] + 8) / s) + 1
+    r = random.Random(3); cs = [M(c, .16, coat=.35) for c in ('#EBD9B4', '#E5D0A6', '#F0E1C2')]; tl = M('#57B5B0', .16, coat=.35); s = 1.7; box(((g['x0'] + g['x1']) / 2, (g['bottom'] + g['Y']) / 2 - 2, -.14), (40, 30, .2), M('#C9BFA8', .7), b=0)
+    nx = int(20 / s) + 1; ny = int((g['Y'] - g['bottom']) / s) + 3
     for i in range(-nx, nx + 1):
         for j in range(ny):
             y = g['Y'] - (j + .5) * s; box((i * s, y, -.03), (s - .035, s - .035, .06), tl if (i + j) % 6 == 0 and (i - j) % 6 == 0 else r.choice(cs), b=.012)
@@ -43,8 +43,8 @@ def wall(g):
     if wide:
         win += [(s * 3.72, 2.85, 2.9, 3.6) for s in (-1, 1)] + [(s * 11.4, 2.85, 3.6, 3.6) for s in (-1, 1)]; win += [(c, (up0 + up1) / 2, 4.0, up1 - up0) for c in (-13.4, -8.95, -4.5, 4.5, 8.95, 13.4)]
     else: win += [(s * 7.0, 2.85, 2.6, 3.6) for s in (-1, 1)] + [(c, (up0 + up1) / 2 + .1, 2.6, up1 - up0) for c in (-6.6, -3.65, 3.65, 6.6)]
-    cream, teal, tr = wood('#FBEFD6', .6, .15, .04), wood('#34AEB2', .5, .3, .05), wood('#FFFFFF', .4, .4, .03)
-    wall_hole(x0, x1, 0, t, Y + .25, .5, cream, holes + win)
+    cream, teal, tr = M('#F4C07C', .7), wood('#34AEB2', .5, .3, .05), wood('#FFFFFF', .4, .4, .03)
+    wall_hole(x0, x1, 0, t, Y + .25, .5, cream, holes + win); [o.data.shade_flat() for o in bpy.data.objects if o.type == 'MESH' and o.active_material and o.active_material.name == cream.name]
     # alt kuşak ve süpürgelik
     cuts = sorted([(h[0] - h[2] / 2, h[0] + h[2] / 2) for h in holes + [w for w in win if w[1] < 4]]); a = x0
     for lo, hi in cuts + [(x1, x1)]:
@@ -105,6 +105,9 @@ def hall(g):
     tiles(g); carpet(g); wall(g); belt(g); lamps(g); Y = g['Y']
     if g['x1'] > 10: kiosk(-12.2, 9.4, 16); palm(-9.75, 11.2, .8, '#34AEB2'); palm(9.9, 11.0, .85); seats(12.3, 8.2, -18); palm(-11.4, 1.2, 1.15, '#FF7F6E'); palm(11.6, 1.0, 1.1, '#34AEB2'); palm(-14.5, 5.6, 1, '#34AEB2'); clock_(0, 12.6, Y)
     else: palm(-6.6, 16.6, 1.0, '#34AEB2'); palm(6.6, 16.6, 1.0); seats(7.2, 9.4, -90, n=3); seats(-7.2, 9.4, 90, '#34AEB2'); palm(-6.7, 3.0, 1.15); palm(6.8, 2.6, 1.15, '#34AEB2'); clock_(0, 12.7, Y)
+def hall_light():
+    """Salon açık renkli ve büyük: parçalardan daha kısık ışık, yanmış beyaz olmasın."""
+    sky((.30, .52, .90), (.86, .88, .90), .62); sun((math.radians(44), math.radians(-16), math.radians(-26)), 2.35, .12, (1, .92, .78)); kit.area((-3, -9, 9), (0, 3, 1), 200, 7, (1, .93, .85))
 def size(g): return g['x1'] - g['x0'], (g['Y'] - g['bottom']) * SE + g['top'] * CE
 def outside(k, n):
     """Pencerelerin ardı: alçak kameradan pist, kule, tepeler, gökyüzü (30 x 12 birim; ufuk ortada)."""
@@ -130,9 +133,7 @@ def run(job, out, k, n, only, todo):
         f = f'{out}/{job}.{i}.png' if N > 1 else f'{out}/{job}.png'
         if not todo(f): continue
         if s is None:
-            s = frame(w, h, k, n); s.render.film_transparent = True; hall(g); light()
-            for o in bpy.data.objects:   # pencereden giren güneş salonu yıkasın diye duvar gölgesi yumuşak kalır
-                pass
+            s = frame(w, h, k, n); s.render.film_transparent = True; hall(g); hall_light()
             cy = h / 2; cam((g['x0'] + g['x1']) / 2, g['bottom'], 0, w); c = s.camera; e = math.radians(EL); c.location = c.location + Vector((0, math.sin(e), math.cos(e))) * cy
         r = s.render
         if N > 1: r.use_border = r.use_crop_to_border = True; r.border_min_x, r.border_max_x = 0, 1; r.border_max_y, r.border_min_y = 1 - i / N, 1 - (i + 1) / N

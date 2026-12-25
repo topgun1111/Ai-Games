@@ -51,8 +51,8 @@ const pick=<T>(l:readonly T[],random:()=>number)=>l[Math.floor(random()*l.length
  * Her söz için en az bir yakın yanlış vardır (yalnız o özelliği farklı), böylece cümledeki her kelime işe yarar.
  */
 export function compose(t:Task,level:Level,random:()=>number=Math.random):Bag[]{
-  const w=t.want,n=COUNT[level],marked=level===3,mark=():Mark=>({shape:pick(SHAPES,random),colour:pick(MARKS,random)});
-  const right:Bag={thing:w.thing??pick(THINGS.filter(isBag),random),colour:w.colour,size:w.size??'big'};if(marked)right.mark=w.mark??mark();
+  const w=t.want,n=COUNT[level],marked=level===3,mark=(c:Colour):Mark=>({shape:pick(SHAPES,random),colour:pick(MARKS.filter(m=>m!==c),random)});
+  const right:Bag={thing:w.thing??pick(THINGS.filter(isBag),random),colour:w.colour,size:w.size??'big'};if(marked)right.mark=w.mark??mark(w.colour);
   const out=[right],add=(b:Bag)=>{if(marked&&!isBag(b.thing))delete b.mark;if(out.length<n&&!fits(w,b)&&!out.some(o=>same(o,b)))out.push(b);};
   const otherColours=()=>shuffle(COLOURS.filter(c=>c!==w.colour),random),otherThings=()=>shuffle(THINGS.filter(x=>x!==right.thing&&!(w.thing==='bag'&&isBag(x))),random),flip:Size=right.size==='big'?'small':'big';
   // Yalnız bir özelliği farklı olanlar
@@ -64,10 +64,26 @@ export function compose(t:Task,level:Level,random:()=>number=Math.random):Bag[]{
   if(!w.thing&&w.size)add({...right,size:flip,thing:pick(THINGS.filter(x=>x!==right.thing&&isBag(x)),random)});
   // Kalan yerler: renk renk, birbirinden farklı eşyalar
   for(let i=0;out.length<n&&i<400;i++){
-    const used=out.map(o=>o.colour),cs=shuffle(COLOURS,random).sort((a,b)=>used.filter(u=>u===a).length-used.filter(u=>u===b).length),b:Bag={thing:pick(THINGS,random),colour:cs[i%4],size:level===1?'big':pick(['big','small'] as const,random)};if(marked&&isBag(b.thing))b.mark=mark();add(b);
+    const used=out.map(o=>o.colour),cs=shuffle(COLOURS,random).sort((a,b)=>used.filter(u=>u===a).length-used.filter(u=>u===b).length),b:Bag={thing:pick(THINGS,random),colour:cs[i%4],size:level===1?'big':pick(['big','small'] as const,random)};if(marked&&isBag(b.thing))b.mark=mark(b.colour);add(b);
   }
   return out;
 }
+/** Cümledeki sözlerden bu çantaya uymayanlar, cümlede geçtiği biçimiyle (stars gibi); yanlıştan sonra vurgulanır. */
+export function wrongWords(w:Want,b:Bag):string[]{
+  const out:string[]=[];if(w.size&&w.size!==b.size)out.push(w.size);if(w.not===b.colour)out.push(w.not);if(w.colour!==b.colour)out.push(w.colour);if(w.thing&&!sameThing(w.thing,b.thing))out.push(w.thing);
+  if(w.mark){if(w.mark.colour!==b.mark?.colour)out.push(w.mark.colour);if(w.mark.shape!==b.mark?.shape)out.push(w.mark.shape+'s');}return out;
+}
+/** Doğru cevaptan sonra renkli yazılan sözler */
+export const keyWords=(w:Want):string[]=>[w.size,w.colour,w.thing,w.mark?.colour,w.mark&&w.mark.shape+'s'].filter((x):x is string=>!!x);
+/** Cümle parçaları: vurgulanacak sözler ayrı parçadır. Aynı söz iki kez geçerse (a yellow bag with yellow stars) desenin rengi sonuncusudur. */
+export function parts(text:string,words:readonly string[],lastOf:readonly string[]=[]):{t:string;on:boolean}[]{
+  const all=text.split(/([A-Za-z']+)/),hit=new Set<number>();for(const w of words){const at=all.flatMap((t,i)=>t===w?[i]:[]);const i=lastOf.includes(w)?at.at(-1):at[0];if(i!==undefined)hit.add(i);}
+  return all.map((t,i)=>({t,on:hit.has(i)})).filter(p=>p.t!=='');
+}
+/** Bandın üstündeki uzaklık: u=0 soldaki perde, len sağdaki perde; sonra gizli yoldan başa döner. */
+export const HIDDEN=3.6;
+export const loopOf=(len:number,n:number)=>Math.max(len+HIDDEN,n*3.3);
+export const wrap=(u:number,len:number,loop:number)=>{const lo=-(loop-len)/2;return lo+(((u-lo)%loop)+loop)%loop;};
 /** Tek kişi 8, iki takım 10 yolcuya yardım eder. */
 export const roundLength=(teams:boolean)=>teams?10:8;
 /** 3. seviyede her üçüncü cümle "It isn't red. It's small and blue." türündendir. */

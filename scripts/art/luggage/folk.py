@@ -27,14 +27,14 @@ def h_penguin():
     for s in (-1, 1): ball((s * .175, -.505, .09), .06, '#2A1C18', (.9, .5, 1.2)); ball((s * .175 + .018, -.53, .12), .018, '#FFFFFF')
     r = M('#E3261F', .9); lathe([(.0, .64), (.3, .6), (.47, .42), (.5, .24), (0, .24)], r); torus((0, 0, .25), .47, .08, M('#FFFFFF', .95)); ball((0, 0, .72), .15, M('#FFFFFF', .95))
 def h_robot():
-    g = M('#C6D3DE', .28, .55, coat=.4); box((0, .02, .02), (1.02, .86, .84), g, b=.14); box((0, -.40, .02), (.84, .06, .62), M('#1B2F52', .15, coat=1), b=.06)
-    for s in (-1, 1): cyl((s * .55, 0, .02), .15, .12, M('#FF7A0A', .35), (0, 90, 0), .03); ball((s * .2, -.44, .11), .1, M('#7DF0FF', .3, emit=2.2), (1, .4, 1))
+    g = M('#C6D3DE', .28, .55, coat=.4); box((0, -.03, .02), (1.02, 1.06, .84), g, b=.14); box((0, -.55, .02), (.84, .06, .62), M('#1B2F52', .15, coat=1), b=.06)
+    for s in (-1, 1): cyl((s * .55, 0, .02), .15, .12, M('#FF7A0A', .35), (0, 90, 0), .03); ball((s * .2, -.585, .12), .09, M('#8AF3FF', .4, emit=.7), (1, .3, 1.15))
     line([(0, 0, .42), (0, 0, .6), (0, 0, .74)], .03, '#8D97A3'); ball((0, 0, .8), .09, M('#E3261F', .3, emit=.4))
 def robot_mouth(face):
-    c = M('#7DF0FF', .3, emit=2.2)
-    if face == 'laugh': prism([(-.2, .04), (.2, .04), (.12, -.1), (-.12, -.1)], .03, c, loc=(0, -.445, -.13), b=.01)
-    elif face == 'open': ball((0, -.445, -.15), .07, c, (1.2, .3, 1))
-    else: line([(-.16, -.445, -.2), (0, -.45, -.13), (.16, -.445, -.2)], .022, c)
+    c = M('#8AF3FF', .4, emit=.7)
+    if face == 'laugh': prism([(-.2, .04), (.2, .04), (.12, -.1), (-.12, -.1)], .03, c, loc=(0, -.59, -.1), b=.01)
+    elif face == 'open': ball((0, -.585, -.12), .07, c, (1.2, .3, 1))
+    else: line([(-.16, -.59, -.17), (0, -.59, -.1), (.16, -.59, -.17)], .024, c)
 def h_alien():
     a = M(SKIN['alien'], .5)
     for s in (-1, 1): line([(s * .2, 0, .42), (s * .3, 0, .62), (s * .4, -.02, .8)], .035, a); ball((s * .42, -.02, .86), .1, M('#FF8CC6', .3, emit=.3))
@@ -113,17 +113,16 @@ def jet(c='#E3432F'):
 # ---- son sahne: iki katlı tombul uçak; pencereler deliktir, yolcular arkadan görünür
 PW = [(x, z) for z in (1.42, -.62) for x in (-3.55, -1.7, .15, 2.0, 3.85)]; PR = .74
 def plane():
-    import bmesh
     w, m, n = M('#FFFFFF', .28, coat=.7), M('#E3432F', .32, coat=.6), M('#1F62DE', .3, coat=.6)
-    prof = lambda x: (1 - max(0, (x - 3.4) / 3.6) ** 2.3) ** .5 if x > 3.4 else (1 - .62 * max(0, (-3.9 - x) / 3.6) ** 1.5)
+    prof = lambda x: max(0, 1 - min(1, max(0, (x - 3.4) / 3.6)) ** 2.3) ** .5 if x > 3.4 else (1 - .62 * max(0, (-3.9 - x) / 3.6) ** 1.5)
     xs = np.concatenate([np.linspace(-7.5, -3.9, 14), np.linspace(-3.6, 3.4, 26), 3.4 + 3.6 * np.sin(np.linspace(.08, pi / 2, 18))])
     A = np.array([[(x, math.cos(a) * 2.0 * max(prof(x), .012), .35 + (.5 * max(0, (-3.9 - x) / 3.6)) + math.sin(a) * 2.75 * max(prof(x), .012)) for a in np.linspace(0, 2 * pi, 97)] for x in xs]); body = kit.grid('body', A, w)
     body.data.materials.append(m)
     for p in body.data.polygons:
         if p.center.z < -1.62: p.material_index = 1
     for x, z in PW:
-        k = cyl((x, -2, z), PR, 9, w, (90, 0, 0), 0, 64); k.hide_render = True; b = body.modifiers.new('h', 'BOOLEAN'); b.object, b.operation, b.solver = k, 'DIFFERENCE', 'EXACT'
-        yy = -2.0 * math.sqrt(max(0, 1 - ((z - .35) / 2.75) ** 2)); torus((x, yy - .02, z), PR + .06, .1, n if z > 0 else M('#FFC928', .3, coat=.6), (90, 0, 0))
+        yy = -2.0 * math.sqrt(max(0, 1 - ((z - .35) / 2.75) ** 2)); k = cyl((x, yy + .22, z), PR + .02, .6, w, (90, 0, 0), 0, 64); k.is_holdout = True; k.visible_shadow = k.visible_glossy = k.visible_diffuse = False   # pencere: saydam delik
+        torus((x, yy - .02, z), PR + .06, .1, n if z > 0 else M('#FFC928', .3, coat=.6), (90, 0, 0))
     ball((5.3, 0, 1.35), 1.05, M('#5BC0EB', .08, coat=1), (1.05, 1.28, .82), (0, 28, 0))                       # pilot camı
     prism([(-7.7, .9), (-5.7, 1.6), (-6.9, 5.4), (-8.6, 5.4)], .34, m, b=.12); prism(SHAPE['star'](.62), .06, M('#FFC928', .3, coat=.6), loc=(-7.35, -.2, 3.9), b=.02)
     prism([(-1.4, 0), (1.5, 0), (-.6, -4.2), (-2.2, -4.2)], .3, m, 'z', (0, -1.6, -1.55), .12); prism([(-7.3, 0), (-5.9, 0), (-7.0, -2.4), (-8.0, -2.4)], .22, m, 'z', (0, -.3, 1.35), .09)
