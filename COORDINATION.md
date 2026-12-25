@@ -468,3 +468,10 @@ Found while checking AG-039: the apps take the newest of the first 5 releases in
 
 AG-040 • Review • 2026-12-25 UTC. [PR #38](https://github.com/topgun1111/Ai-Games/pull/38) at 17c57a3, CI 51687290274 passed. Not merged: waiting for the owner's yes in chat.
 - Next, in this order: merge PR #38; check that `releases/latest` is the new release; publish Advanced 0.2.21 (branch rust-server-advanced, code and CI ready, see its NOTES.md).
+
+AG-040 • Done • 2026-12-25 UTC. Owner approved in chat; PR #38 merged as a23c830e5403f56d1e10cf59b8682171aa825670, run 51710815202 passed; the release is GitHub's latest and was installed from GitHub with the Android sync code (718 files). Advanced 0.2.21 is being published on rust-server-advanced.
+
+## AG-041 • Taxi game: design (working title Taxi Town)
+Claude • Claimed 2026-12-25T02:49:21Z • claude/AG-041-taxi • base a23c830
+Owner asked (2026-12-25) to start designing the taxi game: directions in town (turn left at the bank, stop next to the park). World page only. First a design and a picture of the look for the owner; the owner gives the final name and folder.
+Scope: games/taxi/ (design notes for now), scripts/art/taxi/, scripts/world/packs/ (more direction sentences later), tests of these.
