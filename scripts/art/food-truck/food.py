@@ -35,6 +35,8 @@ def slab(kind, R, h, col, top=None, edge=.4, n=72, rings=16, loc=(0, 0, 0), unde
     for s in (.7, .35, 0): k = (r - e) * s; x, y = np.cos(th) * k, np.sin(th) * k; ring(k, under(x, y, np.full(n, s)) if under else 0, -1, s)
     A, B = np.stack(P, 1), np.stack(Q, 1); o = kit.grid('d', A, K(kind), B, close_u=True); o.location = loc; o.rotation_euler = R_(tilt); _out(o); return o
 R_ = lambda d: tuple(math.radians(v) for v in d)
+def seed(loc, r, c, s=(1, 1, 1)):
+    import bmesh; b = bmesh.new(); bmesh.ops.create_icosphere(b, subdivisions=1, radius=r); me = bpy.data.meshes.new('t'); b.to_mesh(me); b.free(); me.materials.append(c); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); o = bpy.data.objects.new('t', me); bpy.context.collection.objects.link(o); o.location, o.scale = loc, s
 def _out(o):
     import bmesh; b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.remove_doubles(b, verts=b.verts, dist=1e-5); bmesh.ops.recalc_face_normals(b, faces=b.faces); b.to_mesh(o.data); b.free(); o.data.polygons.foreach_set('use_smooth', [True] * len(o.data.polygons))
 def rev(kind, prof, col, n=56, wob=None, loc=(0, 0, 0), rot=(0, 0, 0), s=(1, 1, 1)):
@@ -104,7 +106,7 @@ def onion():
     ball((0, 0, .05), .062, K('wet', '#F6DCEB'), (1, 1, .8), seg=20)
 def egg():
     slab('wet', lump(.53, .085, 4), .06, lambda x, y, s, e: mixc(C('#FFFFFF'), C('#F2D9A6'), ss(.93, 1.0, s) * .8 if e == 0 else np.full_like(s, .85 if e > 0 else .3)), top=lambda x, y, s: .035 * (1 - s ** 2) + .006 * noise2(x, y, 8, 14) - .03 * ss(.8, 1, s), edge=.5, n=90, rings=18)
-    ball((.03, .02, .1), .205, K('honey', '#FFB010'), (1, 1, .62), seg=40)
+    ball((.03, .02, .1), .205, K('honey', '#FFB010'), (1, 1, .46), seg=40)
 def cucumber():
     slab('wet', lambda t: .43 + .008 * np.cos(18 * t), .11, lambda x, y, s, e: mixc(mixc(C('#E4F6B4'), C('#B5E07A'), ss(.35, .8, s)), C('#2F8A34'), ss(.9, .97, s) if e == 0 else np.ones_like(s)), edge=.35, n=108, rings=16)
     for k, (r, n) in enumerate(((.13, 5), (.235, 10))):
@@ -123,8 +125,8 @@ def strawberry(x=0, y=0, z=0, rot=0, tilt=78, s=1):
         prof = spline([(0, -.2), (.055, -.185), (.115, -.09), (.158, .03), (.145, .115), (.08, .15), (0, .15)], 5); rev('wet', prof, lambda x, y, z, t: mixc(C('#E3202A'), C('#F4543F'), ss(.09, .15, z)), 28)
         q = np.array(prof)
         for k, zz in enumerate((-.13, -.075, -.02, .035, .085)):
-            r = np.interp(zz, q[:26, 1], q[:26, 0]); n = max(5, int(r * 62))
-            for i in range(n): a = 2 * pi * (i + .5 * (k % 2)) / n; ball((math.cos(a) * r, math.sin(a) * r, zz), .0135, K('wax', '#FFDF7A'), (.8, .8, 1.4), seg=6)
+            r = np.interp(zz, q[:26, 1], q[:26, 0]); n = max(4, int(r * 46))
+            for i in range(n): a = 2 * pi * (i + .5 * (k % 2)) / n; seed((math.cos(a) * r, math.sin(a) * r, zz), .0145, K('wax', '#FFDF7A'), (.8, .8, 1.4))
         for i in range(6):
             a = 2 * pi * i / 6; d = np.array((math.cos(a), math.sin(a), 0)); line([tuple(d * .01 + (0, 0, .155)), tuple(d * .09 + (0, 0, .172)), tuple(d * .165 + (0, 0, .13))], [.03, .036, .004], K('wax', '#4FA83A'), 3)
         line([(0, 0, .15), (.01, 0, .21), (.03, 0, .24)], [.018, .014, .012], K('wax', '#6FBF4A'), 3)
@@ -235,7 +237,7 @@ def jar():
     rev('glass', spline([(0, .0), (.22, .0), (.27, .03), (.285, .1), (.285, .42), (.25, .5), (.22, .53), (.22, .56), (.245, .575), (.24, .6), (.215, .6)], 5), flat('#E4F5FF'), 48); rev('enamel', [(.292, .13), (.294, .13), (.294, .3), (.292, .3)], flat('#FFF8EA'), 48) if False else None
 def coin(c='#F6BE2C', kind='brass'):
     rev(kind, spline([(0, .018), (.095, .018), (.1, .032), (.118, .034), (.125, .02), (.125, -.02), (.118, -.034), (.1, -.032), (.095, -.018), (0, -.018)], 3), flat(c), 36)
-    for s in (-1, 1): prism([(math.cos(a) * r, math.sin(a) * r) for i in range(10) for a, r in ((pi / 2 + i * pi / 5, .066 if i % 2 == 0 else .03),)], .012, K(kind, c), 'z', loc=(0, 0, s * .02), b=.003)
+    for s in (-1, 1): prism([(math.cos(a) * r, math.sin(a) * r) for i in range(10) for a, r in ((pi / 2 + i * pi / 5, .076 if i % 2 == 0 else .034),)], .03, K(kind, c), 'z', loc=(0, 0, s * .02), b=.005)
 def coin_silver(): coin('#D5DDE6', 'silver')
 NAMES = dict(bun_bottom=bun_bottom, patty=patty, bun_top=bun_top, bread=bread, pancakes=pancakes, pick=pick, tomato=tomato, cheese=cheese, lettuce=lettuce, onion=onion, egg=egg, cucumber=cucumber, mushroom=mushroom, strawberry=lambda: strawberry(0, 0, .13, 0, 78), banana=lambda: banana(0, 0, 0), cherry=cherry, honey=honey, chocolate=chocolate,
              plate=plate, tray=tray, tub=tub_shell, bell=bell, jar=jar, coin=coin, coin_silver=coin_silver, **{'d_' + k: v for k, v in dict(lemonade=d_lemonade, milk=d_milk, water=d_water, juice=d_juice, tea=d_tea, milkshake=d_milkshake).items()}, **{'heap_' + k: globals()['heap_' + k] for k in 'tomato cheese lettuce onion egg cucumber mushroom strawberry banana cherry honey chocolate'.split()})

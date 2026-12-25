@@ -20,7 +20,7 @@ import {DynamicTexture} from '@babylonjs/core/Materials/Textures/dynamicTexture'
 import '@babylonjs/core/Engines/Extensions/engine.dynamicTexture';
 import {resolution} from '../../engine/quality';
 import {Loader,Models} from './assets';
-import {toppingsOf,type Base,type Topping} from './rules';
+import type {Base,Topping} from './rules';
 import VIEW from './view.json';
 import PEOPLE from './people.json';
 
@@ -98,7 +98,7 @@ export class Stage{
     const blob=(n:string,c:number[],ring:number)=>{const m=new ShaderMaterial(n,s,'ftBlob',{attributes:['position','uv'],uniforms:['worldViewProjection','col','ring'],needAlphaBlending:true});m.alphaMode=7;m.disableDepthWrite=true;m.backFaceCulling=false;m.setColor4('col',new Color4(c[0],c[1],c[2],c[3]));m.setFloat('ring',ring);return m;};
     this.shadeMat=blob('golge',[.02,.1,.11,.5],0);this.glowMat=blob('isik',[1,.78,.2,1],1);
     const [bytes,day]=await Promise.all([loader.bytes('models.bin'),loader.env('day'),this.plates(loader)]);this.envs.day=day;s.environmentTexture=day;this.models=new Models(bytes,s,k=>this.material(k));
-    if(!low){const g=this.shadow=new ShadowGenerator(1536,this.sun);g.usePercentageCloserFiltering=true;g.filteringQuality=ShadowGenerator.QUALITY_MEDIUM;g.bias=.0012;g.normalBias=.012;g.setDarkness(.25);}
+    if(!low)this.makeShadow();
     // Tezgâhın üstüne yalnız gölge düşüren görünmez yüzey
     const f=this.floor=new Mesh('yer',s),d=new VertexData();d.positions=[-6,0,-4,6,0,-4,6,0,1.4,-6,0,1.4];d.normals=[0,1,0,0,1,0,0,1,0,0,1,0];d.indices=[0,2,1,0,3,2];d.applyToMesh(f);const b=new BackgroundMaterial('yer',s);b.shadowOnly=true;b.shadowLevel=.55;b.primaryColor=new Color3(.05,.2,.2);b.alpha=1;f.material=b;f.receiveShadows=true;f.renderingGroupId=1;f.isPickable=false;f.alphaIndex=0;f.position.y=.004;f.setEnabled(!low);
     this.makePlate();this.makeDots();
@@ -144,14 +144,23 @@ export class Stage{
     const r=resolution(W,H,Math.min(devicePixelRatio||1,low?1.25:2.25),{maxWidth:a>1?max:min,maxHeight:a>1?min:max,fps:60,shadows:true,particles:0,detail:0});if(this.engine.getRenderWidth()!==r.width||this.engine.getRenderHeight()!==r.height)this.engine.setSize(r.width,r.height);
     const v=VIEW[this.view()],hw=v.w/2;let l:number,b:number,t:number;const fit=(w0:number,h0:number)=>{const w=Math.min(v.w,Math.max(w0,h0*a)),h=w/a;return[w,Math.min(v.t-v.b,h)] as const;};
     let w:number,h:number;
-    if(this.outside){[w,h]=this.portrait?fit(.36,.5):fit(.66,.37);b=this.portrait?Math.max(v.b,-.315-Math.max(0,h-.62)*.2):Math.max(v.b,-.225);t=Math.min(v.t,b+h);b=t-h;}
+    if(this.outside){[w,h]=this.portrait?fit(.405,.68):fit(.8,.47);b=this.portrait?-.47-Math.max(0,h-.76)*.3:-.345;b=Math.max(v.b,b);t=Math.min(v.t,b+h);b=t-h;}
     else{[w,h]=this.portrait?fit(.468,.74):fit(.965,.545);b=this.portrait?-.475-Math.max(0,h-.8)*.1:-.372-Math.max(0,h-.6)*.25;b=Math.max(v.b,b);t=Math.min(v.t,b+h);b=t-h;}
     l=-w/2;this.win={l,r:l+w,b,t};this.rect=[(l+hw)/v.w,(b-v.b)/(v.t-v.b),(l+w+hw)/v.w,(t-v.b)/(v.t-v.b)];
     const c=this.camera,pitch=v.pitch*Math.PI/180,n=c.minZ,f=c.maxZ,W2=this.win;c.position.set(0,v.z,v.y);c.rotation.set(pitch,0,0);const sx=2/(W2.r-W2.l),sy=2/(W2.t-W2.b),z=this.engine.isNDCHalfZRange;
-    c.freezeProjectionMatrix(Matrix.FromValues(sx,0,0,0, 0,sy,0,0, -(W2.r+W2.l)*sx/2,-(W2.t+W2.b)*sy/2,z?f/(f-n):(f+n)/(f-n),1, 0,0,z?-n*f/(f-n):-2*n*f/(f-n),0));c.computeWorldMatrix(true);
+    c.freezeProjectionMatrix(Matrix.FromValues(sx,0,0,0, 0,sy,0,0, -(W2.r+W2.l)*sx/2,-(W2.t+W2.b)*sy/2,z?f/(f-n):(f+n)/(f-n),1, 0,0,z?-n*f/(f-n):-2*n*f/(f-n),0));c.computeWorldMatrix();
     this.pc=Math.cos(pitch);this.ps=Math.sin(pitch);this.placeThings();
     if(this.plateMat){void this.set(this.view()).then(()=>this.showPlate()).catch(()=>{});this.showPlate();}
     if(was!==this.portrait)this.onturn();
+  }
+  setQuality(q:Quality){
+    if(q===this.quality&&!!this.shadow===(q==='high'))return;this.quality=q;const on=q==='high';
+    if(on&&!this.shadow)this.makeShadow();else if(!on&&this.shadow){this.shadow.dispose();this.shadow=undefined;}
+    for(const [k,m] of this.mats){const c=KIND[k][2];if(c){m.clearCoat.isEnabled=on;m.clearCoat.intensity=c;m.clearCoat.roughness=.12;}}this.resize();
+  }
+  private makeShadow(){
+    const g=this.shadow=new ShadowGenerator(1536,this.sun);g.usePercentageCloserFiltering=true;g.filteringQuality=ShadowGenerator.QUALITY_MEDIUM;g.bias=.0012;g.normalBias=.012;g.setDarkness(.25);
+    for(const m of this.scene.meshes)if(m.isEnabled()&&m.renderingGroupId===1&&m.receiveShadows&&m!==this.floor&&!m.name.endsWith('glass'))g.addShadowCaster(m,false);
   }
   onturn=()=>{};private pc=1;private ps=0;
   private showPlate(){const s=this.ready.get(this.view());if(!s||!this.plateMat)return;this.plateMat.setTexture('day',s.day);this.plateMat.setTexture('eve',s.eve);this.plateMat.setVector4('win',new Color4(...(this.rect as [number,number,number,number])) as never);}
@@ -197,6 +206,8 @@ export class Stage{
   resetDish(){for(const p of this.stack)this.drop(p.node);this.stack=[];this.drop(this.baseNode);this.drop(this.capNode);this.drop(this.drinkNode);this.baseNode=this.capNode=this.drinkNode=undefined;this.base=undefined;this.capped=false;this.drink='';this.dish.position.set(0,PLATE_Y,0);this.dish.scaling.setAll(1);this.dish.rotation.set(0,0,0);this.food.scaling.setAll(1);this.squash=this.sv=0;}
   private baseDrop=0;private baseV=0;private capY=0;private capV=0;private capping=false;private onland?:()=>void;
   putBase(b:Base,from?:Tub){this.base=b;this.baseNode=this.node('taban',BASE[b].parts,this.food);this.baseDrop=this.calm?0:1.5;this.baseV=0;if(from)from.press=1;}
+  /** Hazır yemek: her şey yerinde durur. */
+  fill(b:Base,items:readonly Topping[]){this.putBase(b);this.baseDrop=0;for(const i of items)this.add(i,{x:0,y:1,z:0});for(const p of this.stack){p.mode='rest';p.x=p.tx;p.y=p.ty;p.z=p.tz;p.rot=p.tr;p.tilt=0;}}
   takeBase(){this.drop(this.baseNode);this.baseNode=undefined;this.base=undefined;}
   /** Malzemelerin oturacağı yerler yeniden hesaplanır (biri alınınca üsttekiler iner). */
   settle(){
@@ -239,7 +250,9 @@ export class Stage{
   /** Bir ısırık: yemek küçülür. */
   async bite(left:number){const s=this.food.scaling.x;await this.tween(.16,k=>this.food.scaling.setAll(s+(left-s)*k));if(left<=.02)this.food.scaling.setAll(.001);}
   async dishAway(){const p=this.dish.position,a=p.clone();await this.tween(.4,k=>{p.y=a.y-k*1.6;this.dish.scaling.setAll(.8*(1-k*.5));});}
-  async newDish(){this.resetDish();const p=this.dish.position;await this.tween(.45,k=>{p.x=-4.2*(1-k)*(1-k);this.dish.rotation.y=-3*(1-k);});}
+  async newDish(){this.resetDish();await this.slideDish();}
+  /** Tabak tezgâhın solundan kayarak gelir. */
+  async slideDish(){const p=this.dish.position;await this.tween(.45,k=>{p.x=-4.2*(1-k)*(1-k);this.dish.rotation.y=-3*(1-k);});}
   /* ---- zil, kavanoz ---- */
   ring(){this.bellV=this.calm?2:7;}
   coin(gold:boolean){
@@ -312,5 +325,4 @@ export class Stage{
   /** Öbür ışık ve kalite dosyaları arka planda iner. */
   async evening(){try{const l=new Loader(this.scene,()=>{});this.envs.eve=await l.env('eve');}catch{/* gündüz yansıması yeter */}}
   useEnv(){const e=this.dusk>.75&&this.envs.eve?this.envs.eve:this.envs.day;if(e&&this.scene.environmentTexture!==e)this.scene.environmentTexture=e;}
-  things(b?:Base){return b?toppingsOf(b):[];}
 }

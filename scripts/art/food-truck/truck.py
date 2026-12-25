@@ -77,14 +77,14 @@ def town_view():
     fountain(-4.6, 9.6, .95)
     for x, y, s, k, c in ((-10.5, 11, 1.5, 0, '#3E9E5A'), (-13.6, 13.5, 1.8, 1, '#2E8A66'), (8.2, 13.0, 1.55, 0, '#57AE4E'), (12.2, 12.2, 1.8, 1, '#2E8A66'), (15.5, 14, 1.8, 2, '#E88B3A'), (-17.5, 13, 1.7, 2, '#E88B3A'), (.4, 17.5, 1.3, 2, '#3E9E5A'), (-7.6, 17, 1.4, 1, '#2E8A66'), (5.6, 17.8, 1.35, 1, '#4B9C6B')): toytree(x, y, GZ, s, c, k)
     bench(3.2, 11.4, 0); bench(-9.0, 9.0, 30); [bush(x, y, s, i) for i, (x, y, s) in enumerate(((6.2, 12.0, 1.1), (-1.2, 13.4, 1), (10.4, 10.6, 1.2), (-12.2, 10.0, 1.2), (.9, 13.0, .8)))]
-    for x, y in ((1.2, 9.5), (-8.0, 7.4), (7.4, 8.4)): 
+    for x, y in ((-1.75, 11.2), (-8.0, 7.4), (6.2, 8.6)): 
         with G(0, 0, GZ): lamppost(x, y)
     y = 24
     for i, (x, w, h, c, rc, k) in enumerate(((-19, 4.2, 5.2, '#F6D9B0', '#C4583F', 0), (-14, 4.4, 4.4, '#F3B8A8', '#3F6FC0', 1), (-9.3, 4.0, 5.8, '#FBE7B9', '#1F9A94', 0), (-4.7, 4.2, 4.6, '#BFE0EA', '#E8574B', 1), (0, 4.0, 5.6, '#F7C98B', '#7A4FC9', 0), (4.6, 4.2, 4.6, '#F9E3C3', '#1F9A94', 1), (9.3, 4.2, 5.8, '#F3B8C6', '#3F6FC0', 0), (14, 4.4, 4.6, '#D5E6B8', '#E8574B', 1), (19, 4.2, 5.4, '#FBE7B9', '#C4583F', 0))): shop(x, y + (i % 2) * .5, w, h, c, rc, i, k)
     def hill(y, z0, amp, c, seed): r = random.Random(seed); ph = [r.uniform(0, 6.3) for _ in range(3)]; f = lambda x: z0 + amp * (math.sin(x * .12 + ph[0]) + .5 * math.sin(x * .27 + ph[1])); prism([(-60, -4), (60, -4)] + [(x, f(x)) for x in np.linspace(60, -60, 90)], .3, wood(c, .6, .15, .1, .6), loc=(0, y, 0), b=.05); return f
     f = hill(40, 4.6, 1.5, '#58A67E', 3); hill(52, 8.0, 2.0, '#5E9FB0', 9)
     for i in range(18): x = -34 + i * 4 + r_(i); toytree(x, 39.4, f(x) - .4, 1.3 + .3 * r_(i + 7), ('#2E8A66', '#3E9E5A', '#E88B3A')[i % 3], (1, 0, 2)[i % 3])
-    flags((-8.0, 7.4, .7), (1.2, 9.5, .7), .8, 13); flags((1.2, 9.5, .7), (7.4, 8.4, .7), .55, 9, 2)
+    flags((-8.0, 7.4, .7), (-1.75, 11.2, .7), .7, 11); flags((-1.75, 11.2, .7), (6.2, 8.6, .7), .7, 12, 1)
 r_ = lambda i: random.Random(i * 31).uniform(-1, 1)
 def skydome(ev, z=0):
     """Boyalı gökyüzü, bulutlar ve sıcak hava balonu."""
@@ -106,7 +106,7 @@ def jar_(x, y, z, c, lid, h=.42, r=.19): lathe([(0, 0), (r, 0), (r * 1.04, .05),
 def inside(tall):
     """Tezgâh, servis penceresi ve yan raflar. tall: telefonda pencere daha yüksek."""
     top = 5.55 if tall else 3.75; HX = 3.35
-    m = noise_mix(mat('top', lin(MINT), .28, 0, .5), lin('#9FD8CA'), lin('#B7E5DA'), 1.2, 4, .35, .65); box((0, -3.2, -.3), (18, 8.5, .6), m, b=.05)
+    m = noise_mix(mat('top', lin(MINT), .28, 0, .5), lin('#A3DACC'), lin('#AFE1D5'), .8, 3, .35, .65); box((0, -3.2, -.3), (18, 8.5, .6), m, b=.05)
     # tezgâhın arka eşiği ve dıştaki servis rafı
     box((0, 1.42, -.02), (2 * HX + .1, 1.15, .3), c_(CR), b=.07); box((0, 1.04, .1), (2 * HX, .1, .16), c_(CORAL), b=.03); box((0, .88, .05), (18, .1, .1), M('#8FCBBD', .3), b=.03)
     wl = [wood(c, .5, .25, .06, 1, 'z') for c in ('#FFF1D3', '#FBE8C4')]; n = 9; w = .42
@@ -158,7 +158,7 @@ def lay3(f, z, x=0, y=0):
     with G(x, y, z): f()
 
 # ---- kamyonun dışı -----------------------------------------------------
-TABLES = dict(outl=((-4.75, -4.4), (4.75, -4.4), (-2.45, -7.4), (2.45, -7.4), (0, -5.3)), outp=((-2.35, -4.0), (2.35, -4.0), (-2.35, -7.6), (2.35, -7.6), (0, -5.75)))
+TABLES = dict(outl=((-4.6, -4.2), (4.6, -4.2), (-2.7, -7.2), (2.7, -7.2), (0, -5.2)), outp=((-1.7, -3.9), (1.7, -3.9), (-1.5, -8.4), (1.5, -8.4), (0, -6.2)))
 def truck():
     """Ağzı açık, yuvarlak hatlı yemek kamyonu. Tabanı GZ'de, önü -y."""
     L, D_, H = 7.6, 3.0, 4.3; z0 = GZ + .75; body = wood(CORAL, .3, .8, .05); cr = c_(CR); hx0, hx1, hz0, hz1 = -2.75, 1.75, z0 + 1.35, z0 + 3.35
@@ -174,7 +174,7 @@ def truck():
         box(((hx0 + hx1) / 2, -D_ / 2 - .3, hz0 - .02), (hx1 - hx0 + .2, .75, .1), raw('#D79A5B'), b=.03); box((-.5, .2, hz0 - .3), (4.4, 1.2, .1), M(MINT, .3), b=.02)
         for z in (hz0 + .75, hz0 + 1.45): box((-.5, 1.2, z), (4.2, .4, .07), raw('#C98B4E'), b=.02); [jar_(-2.3 + i * .42, 1.15, z + .03, c, l, .3, .13) if i % 3 else bottle(-2.3 + i * .42, 1.15, z + .03, c, l, .42, .1) for i, (c, l) in enumerate((('#D9382B', '#FFFFFF'), ('#7FB843', CORAL), ('#F0C35A', TEAL), ('#F5B921', '#FFFFFF'), ('#E98A2C', YEL), ('#C23B4E', TEAL), ('#4F9E57', YEL), ('#F7EBD0', CORAL), ('#4A90D9', YEL), ('#D9382B', '#FFFFFF')))]
         lamp((-1.6, -.4, hz1 - .1), 26, 'other', .3); lamp((.8, -.4, hz1 - .1), 26, 'other', .3); [ball((x, -.6, hz1 - .05), .13, glow('#FFE0A0', 7, 'other'), seg=16) for x in (-1.6, .8)]
-        man_ = dict(x=-.9, y=-.55, z=hz0 - 1.72, s=1.0, h=1.05, hair='short', hc='brown', shirt='#FFFFFF', pants='#3A3F58', apron=TEAL, face='laugh', L=(-.8, -.2, 1.25), Rr=(.5, -.4, .3), reach=1.0, tilt=4)
+        man_ = dict(x=-.9, y=-.55, z=hz0 - 1.38, s=1.0, h=1.05, hair='short', hc='brown', shirt='#FFFFFF', pants='#3A3F58', apron=TEAL, face='laugh', L=(-.8, -.2, 1.25), Rr=(.5, -.4, .3), reach=1.0, tilt=4)
         person(**man_, hat=lambda: chef_hat())
         awning(hx0 - .25, hx1 + .25, -D_ / 2 - .05, hz1 + .52, -D_ / 2 - 1.55, hz1 + .02, 13)
         # servis tarafında küçük şeyler
@@ -212,8 +212,8 @@ def outside(v, rows):
     bulbs((-a, -2.6, q), (-2.6, .05, GZ + 5.0), .45, 9, .095, 11, 2); bulbs((a, -2.6, q), (2.6, .05, GZ + 5.0), .45, 9, .095, 11, 2); 
     if v == 'outl': 
         for x in (-8.6, 8.6): 
-            with G(0, 0, GZ): lamppost(x, -8.2)
-        bulbs((-7.4, -2.6, q), (-8.6, -8.2, q), .5, 8, .095, 11, 1); bulbs((7.4, -2.6, q), (8.6, -8.2, q), .5, 8, .095, 11, 1)
+            with G(0, 0, GZ): lamppost(x, -7.2)
+        bulbs((-7.4, -2.6, q), (-8.6, -7.2, q), .5, 8, .095, 11, 1); bulbs((7.4, -2.6, q), (8.6, -7.2, q), .5, 8, .095, 11, 1)
     for i, (x, y, s) in enumerate(((-9.6, -1.4, 1.3), (9.8, -1.2, 1.3), (-6.4, .6, 1.2), (6.9, .8, 1.2), (-11.5, -5.5, 1.5), (11.6, -5.8, 1.5), (-5.4, -10.4, 1.1), (5.6, -10.6, 1.1), (-4.9, 1.6, 1), (5.4, 2.4, 1))): bush(x, y, s, i)
     for x, y, s, k, c in ((-8.8, 4.2, 1.9, 0, '#3E9E5A'), (9.2, 4.6, 1.95, 1, '#2E8A66'), (-12.2, 1.2, 1.9, 1, '#2E8A66'), (12.6, 1.4, 1.8, 2, '#E88B3A'), (-5.9, 6.4, 1.9, 2, '#E88B3A'), (6.0, 7.0, 1.8, 0, '#57AE4E'), (-14.6, -3.6, 1.7, 0, '#57AE4E'), (15.0, -3.4, 1.8, 0, '#3E9E5A')): toytree(x, y, GZ, s, c, k)
     r = random.Random(9)
@@ -242,6 +242,11 @@ def make(v, what, w, n, path):
     if out: outside(v, rows); meadow() if what != 'mask' else None
     else:
         with Tag(rows.setdefault(0, [])): inside(v == 'port')
+    if what.startswith('env'):   # yansıma küresi: tahtanın durduğu yerden
+        ev = what == 'env_eve'; park(ev); town_view_(v); skydome(ev); light(ev, out); o = bpy.context.scene.camera; o.location = (0, -.6, .7); o.rotation_euler = (pi / 2, 0, 0); o.data.type = 'PANO'
+        for h in (o, o.data):
+            if hasattr(h, 'panorama_type'): h.panorama_type = 'EQUIRECTANGULAR'
+        s.render.resolution_x, s.render.resolution_y = 512, 256; s.cycles.samples = 48; s.render.image_settings.file_format = 'HDR'; s.render.filepath = os.path.abspath(f"{os.path.dirname(path)}/{'eve' if ev else 'day'}_env.hdr"); bpy.ops.render.render(write_still=True); return
     if what == 'mask':
         s.cycles.samples = 24; s.cycles.use_denoising = False; s.cycles.max_bounces = 0
         for k, l in rows.items():
