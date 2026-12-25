@@ -30,16 +30,16 @@ let portrait=false,W=0,H=0,base:View={s:1,ox:0,oy:0},view:View={s:1,ox:0,oy:0},z
 const toP=(x:number,y:number,v=view)=>({x:(x-v.ox)/v.s,y:(y-v.oy)/v.s}),toScreen=(x:number,y:number,v=view)=>({x:x*v.s+v.ox,y:y*v.s+v.oy});
 function layout(){
   if(!stage)return;W=innerWidth;H=innerHeight;let dpr=Math.min(devicePixelRatio||1,stage.low?1.25:2.5);dpr=Math.min(dpr,Math.sqrt((stage.low?1.1e6:3.7e6)/(W*H)));if(stage.c.width!==Math.round(W*dpr)||stage.c.height!==Math.round(H*dpr)||stage.dpr!==dpr)stage.size(W,H,dpr);
-  const root=document.documentElement.style,card=$('card'),k=stage.k,yt=stage.top,yb=stage.bottom;portrait=W/H<1.02;
+  const root=document.documentElement.style,card=$('card'),k=stage.k,yt=stage.top,yb=stage.bottom;portrait=W/H<1.02;const big=Math.min(W/1366,H/768),round=Math.round(Math.max(H<520?40:46,Math.min(70,46*big)));root.setProperty('--round',round+'px');$('menu').style.setProperty('zoom',portrait||H<521||W<900?'1':String(Math.max(1,Math.min(1.75,big*1.13))));
   if(portrait){
     const line=Math.max(18,Math.min(30,W*.053)),face=Math.max(54,Math.min(84,W*.155)),cardH=Math.max(face+20,line*3.5+18),top=Math.max(62,H*.075);root.setProperty('--line',line+'px');root.setProperty('--face',face+'px');
     Object.assign(card.style,{left:'12px',right:'12px',width:'auto',top:top+'px',minHeight:cardH+'px'});cardEnd=top+cardH;if(screen==='end')Object.assign(card.style,{top:'auto',bottom:'16px',transform:'none'});else Object.assign(card.style,{bottom:'auto',transform:'none'});
-    const s=Math.max(W/1590,H/(yb-yt)),eave=screen==='title'?Math.min(H*.36,W*.62):cardEnd+Math.min(46,H*.045),oy=Math.min(-yt*s,Math.max(H-yb*s,eave-205*s));base={s,ox:W/2-1080*s,oy};
+    const s=Math.max(W/1590,H/(yb-yt)),eave=screen==='title'?Math.min(H*.36,W*.62):screen==='end'?H*.355:cardEnd+Math.min(46,H*.045),oy=Math.min(-yt*s,Math.max(H-yb*s,eave-205*s));base={s,ox:W/2-1080*s,oy};
     const lawn=1085*s+oy,room=H-lawn-(screen==='end'?cardH+16:0),foot=Math.min(H-26,lawn+room*(screen==='end'?.93:.8)),tall=Math.min(room*.56,W*.52);unit=tall/3.1;const f=toP(W*.25,foot,base),c=toP(W*.73,foot+4,base);host={...f,k:unit/(k*s)};crate={...c,k:unit*.98/(k*s)};Z=W<700?1.6:1.25;
   }else{
     const line=Math.max(15,Math.min(38,W*.0205,H*.05));root.setProperty('--line',line+'px');root.setProperty('--face',line*2.8+'px');const cardH=Math.max(48,line*3.3);
-    Object.assign(card.style,{left:H<520?'60px':'74px',right:'auto',width:Math.min(W*.5,line*24)+'px',top:H<520?'7px':'12px',minHeight:cardH+'px'});cardEnd=12+cardH;if(screen==='end')Object.assign(card.style,{left:'50%',top:'auto',bottom:'14px',width:'auto',transform:'translateX(-50%)'});else Object.assign(card.style,{bottom:'auto',transform:'none'});
-    const s=Math.max(W/meta.w,H/(yb-yt)),vh=H/s;let t=vh<=meta.h?Math.min(meta.h-vh,meta.h*.952-vh):(meta.h-vh)*.62;if(screen==='title'&&vh>1000)t=Math.max(yt,1048-(H-$('menu').offsetHeight-Math.max(22,H*.04))/s);t=Math.min(yb-vh,Math.max(yt,t));base={s,ox:(W-meta.w*s)/2,oy:-t*s};
+    Object.assign(card.style,{left:round+(H<520?20:30)+'px',right:'auto',width:Math.min(W*.5,line*24)+'px',top:H<520?'7px':'12px',minHeight:cardH+'px'});cardEnd=12+cardH;if(screen==='end')Object.assign(card.style,{left:'50%',top:'auto',bottom:'14px',width:'auto',transform:'translateX(-50%)'});else Object.assign(card.style,{bottom:'auto',transform:'none'});
+    const s=Math.max(W/meta.w,H/(yb-yt)),vh=H/s;let t=vh<=meta.h?Math.min(meta.h-vh,meta.h*.952-vh):(meta.h-vh)*.62;if(screen==='title'&&vh>1000)t=Math.max(yt,1048-(H-$('menu').getBoundingClientRect().height-Math.max(22,H*.04))/s);t=Math.min(yb-vh,Math.max(yt,t));base={s,ox:(W-meta.w*s)/2,oy:-t*s};
     unit=k*s;const foot=Math.min(1128,t+vh-16/s);host={x:150,y:foot,k:1.02};crate={x:meta.w-158,y:foot+4,k:.84};Z=H<520?1.35:1;
   }
   if(hold.mode==='home')Object.assign(hold,rest());moved=performance.now();
