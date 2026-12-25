@@ -4,7 +4,7 @@ import type {Paint} from './rules';
 /** [sayfada x,y,g,y, merkezin parçadaki yeri x,y, boyanır mı, (gövde: tepe yüksekliği, yarı genişlikler)] */
 export type Cell=[number,number,number,number,number,number,number,number?,number[]?];
 export interface PartsMeta{ppu:number;scale:number;parts:Record<string,Cell>}
-export interface Pic{c:HTMLCanvasElement;/** Bir birim kaç piksel */ppu:number;/** Merkez */ox:number;oy:number;/** Yarı boyu; uzaktaki ve tepsideki canavarlar için */half?:Pic}
+export interface Pic{c:HTMLCanvasElement;/** Bir birim kaç piksel */ppu:number;/** Merkez */ox:number;oy:number;/** Son kullanıldığı iş */used:number}
 /** Boyaların gerçek renkleri: çocuk hangisi olduğunu bir bakışta söyleyebilmeli (turuncu kırmızıya ve sarıya, mor maviye benzemesin). */
 export const HEX:Record<Paint,string>={red:'#E3231F',blue:'#1F6FE5',yellow:'#FFC400',green:'#2BA83F',orange:'#FF7A0A',purple:'#7F3FD0',pink:'#FF6FAE',plain:'#EBDDC4'};
 const toLin=(v:number)=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4),OUT=new Uint8ClampedArray(4097);
@@ -17,26 +17,29 @@ function put(d:Uint8ClampedArray,i:number,r:number,g:number,b:number){
   d[i]=OUT[r<=0?0:r>=1?4096:r*4096|0];d[i+1]=OUT[g<=0?0:g>=1?4096:g*4096|0];d[i+2]=OUT[b<=0?0:b>=1?4096:b*4096|0];
 }
 export class Paints{
-  private made=new Map<string,Pic>();private lut:Float32Array;private work:CanvasRenderingContext2D;
-  constructor(private a:CanvasImageSource,private b:CanvasImageSource,readonly meta:PartsMeta,/** Sayfa bu oranda küçültülmüş (düşük kalite) */private k=1){
+  private made=new Map<string,Pic>();private lut:Float32Array;private work:CanvasRenderingContext2D;private queue:[string,Paint|undefined,boolean][]=[];round=0;
+  constructor(private a:CanvasImageSource,private b:CanvasImageSource,readonly meta:PartsMeta,/** Sayfa bu oranda küçültülmüş (düşük kalite) */readonly k=1){
     this.lut=new Float32Array(256);for(let i=0;i<256;i++)this.lut[i]=toLin(i/255)*meta.scale;
     const c=document.createElement('canvas');this.work=c.getContext('2d',{willReadFrequently:true})!;
   }
   get size(){return this.made.size;}
-  get(name:string,paint:Paint='plain'):Pic{
-    const cell=this.meta.parts[name],key=cell[6]?name+'|'+paint:name,old=this.made.get(key);if(old)return old;
-    const k=this.k,[X,Y,W,H]=cell,x=X*k,y=Y*k,w=Math.max(1,Math.round(W*k)),h=Math.max(1,Math.round(H*k)),q=this.work,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d')!;
-    if(!cell[6])g.drawImage(this.a,x,y,W*k,H*k,0,0,w,h);
+  private key(name:string,paint:Paint|undefined,half:boolean){return(this.meta.parts[name][6]?name+'|'+(paint??'plain'):name)+(half?'/2':'');}
+  /** half: yarı boy; tepsideki, uzaktaki ve telefondaki parçalar için. */
+  get(name:string,paint:Paint='plain',half=false):Pic{
+    const key=this.key(name,paint,half),old=this.made.get(key);if(old){old.used=this.round;return old;}
+    const cell=this.meta.parts[name],k=this.k,z=half?.5:1,[X,Y,W,H]=cell,x=X*k,y=Y*k,w=Math.max(1,Math.round(W*k*z)),h=Math.max(1,Math.round(H*k*z)),q=this.work,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d')!;
+    if(!cell[6]){g.imageSmoothingQuality='high';g.drawImage(this.a,x,y,W*k,H*k,0,0,w,h);}
     else{
-      const read=(i:CanvasImageSource)=>{q.canvas.width=w;q.canvas.height=h;q.drawImage(i,x,y,W*k,H*k,0,0,w,h);return q.getImageData(0,0,w,h);};
+      const read=(i:CanvasImageSource)=>{q.canvas.width=w;q.canvas.height=h;q.imageSmoothingQuality='high';q.drawImage(i,x,y,W*k,H*k,0,0,w,h);return q.getImageData(0,0,w,h);};
       const A=read(this.a),B=read(this.b).data,d=A.data,l=this.lut,[r2,g2,b2]=linear(HEX[paint]).map(v=>v*2);
       for(let i=0;i<d.length;i+=4)if(d[i+3]){const r=l[d[i]],e=l[d[i+1]],b=l[d[i+2]];put(d,i,r+(l[B[i]]-r)*r2,e+(l[B[i+1]]-e)*g2,b+(l[B[i+2]]-b)*b2);}
       g.putImageData(A,0,0);
     }
-    const p:Pic={c,ppu:this.meta.ppu*k,ox:cell[4]*k,oy:cell[5]*k};
-    if(w>40){const s=document.createElement('canvas');s.width=Math.ceil(w/2);s.height=Math.ceil(h/2);const t=s.getContext('2d')!;t.imageSmoothingQuality='high';t.drawImage(c,0,0,w/2,h/2);p.half={c:s,ppu:p.ppu/2,ox:p.ox/2,oy:p.oy/2};}
-    this.made.set(key,p);return p;
+    const p:Pic={c,ppu:this.meta.ppu*k*z,ox:cell[4]*k*z,oy:cell[5]*k*z,used:this.round};this.made.set(key,p);return p;
   }
-  /** Artık gerekmeyen boyalar bırakılır (bellek). */
-  clear(){this.made.clear();}
+  /** Gerekecek boyalar sıraya girer; her karede biri hazırlanır ki oyun takılmasın. */
+  want(name:string,paint:Paint|undefined,half:boolean){if(!this.made.has(this.key(name,paint,half)))this.queue.push([name,paint,half]);}
+  prepare(){const q=this.queue.shift();if(q)this.get(...q);}
+  /** Yeni iş: iki iştir kullanılmayan boyalar bırakılır (bellek). */
+  next(){this.round++;this.queue=[];for(const [k,p] of this.made)if(p.used<this.round-1)this.made.delete(k);}
 }

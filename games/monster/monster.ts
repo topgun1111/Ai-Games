@@ -16,7 +16,7 @@ const MOUTH:Record<string,[string|null,string,number,number]>={open:['c_open','m
 export class Painter{
   constructor(readonly paints:Paints){}
   /** lod: çok küçük çizimde yarı boy resim */
-  private pic(name:string,paint:Paint|undefined,small:boolean):Pic{const p=this.paints.get(name,paint);return small&&p.half?p.half:p;}
+  private pic(name:string,paint:Paint|undefined,small:boolean):Pic{return this.paints.get(name,paint,small);}
   img(g:G,name:string,paint:Paint|undefined,small:boolean){const p=this.pic(name,paint,small);g.drawImage(p.c,-p.ox/p.ppu,-p.oy/p.ppu,p.c.width/p.ppu,p.c.height/p.ppu);}
   /** Boyuna parçayı (kök solda, uç sağda) dilim dilim büker: turn(i,n) her dilimin dönüşü (radyan). Uç noktasını verir. */
   bend(g:G,name:string,paint:Paint,small:boolean,n:number,turn:(i:number,n:number)=>number){
@@ -75,6 +75,8 @@ export class Puppet{
   get o(){return this.outline(this.m.shape);}
   set(m:Monster){this.m=m;this.sync();}
   private sync(){const at=places(this.m,this.o);this.m.parts.forEach((p,i)=>{const l=this.live.get(p);if(l)Object.assign(l,{goal:at[i]});else this.live.set(p,{...at[i],pop:0,shake:0,seed:hash(this.seed*7+this.live.size)*50,...{goal:at[i]}} as Live);});for(const p of [...this.live.keys()])if(!this.m.parts.includes(p))this.live.delete(p);}
+  /** Parça uçup gelene kadar (saniye) görünmez, sonra şişerek takılır. */
+  delay(p:Part,s:number){const l=this.live.get(p);if(l)l.pop=-s*3.4;}
   /** Yeni parçalar büyüyerek değil, hazır durur. */
   settle(){for(const l of this.live.values())l.pop=1;}
   kick(v:number,side=0){this.sqv+=v;this.tiltv+=side;}

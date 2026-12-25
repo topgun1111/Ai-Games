@@ -52,3 +52,25 @@ export const noseLine=(m:Monster,o:Outline)=>{const e=m.parts.filter(p=>p.kind==
 export const mouthLine=(m:Monster,o:Outline)=>{const nose=m.parts.some(p=>p.kind==='nose'),e=m.parts.filter(p=>p.kind==='eye').length;return (nose?noseLine(m,o)-(sizeOf(m,'nose')==='big'?.56:.4):eyeLine(m,o)-(e===1?.78:e===3||e===5?.68:.56))-(sizeOf(m,'mouth')==='big'?.04:0);};
 export const mouthFit=(m:Monster,o:Outline,p?:Part)=>Math.min(MOUTHSIZE(p?.size)*(m.parts.some(x=>x.kind==='tooth')&&!p?.size?1.22:1),(widthAt(o,mouthLine(m,o))-.12)/.56);
 export type {Shape};
+/* ---- tepsiler ---- */
+/** Tek başına çizilen parçanın yaklaşık genişliği ve yüksekliği (birim) */
+export function boundsOf(p:Pick<Part,'kind'|'size'>):[number,number]{
+  const k=p.kind,s=k==='eye'?EYESIZE(p.size):k==='ear'?EARSIZE(p.size):k==='horn'?HORNSIZE(p.size):k==='nose'?NOSESIZE(p.size):k==='mouth'?MOUTHSIZE(p.size):1;
+  const b:Record<Kind,[number,number]>={eye:[.82,.82],arm:[2.1,1.1],leg:[.86,1.36],ear:[1,1.24],horn:[.66,1.5],tooth:[.56,.86],nose:[.78,.7],mouth:[1.16,.86],tail:p.size==='short'?[1.35,.8]:[2.75,1.6],hair:[2.25,1.5],body:[2.5,2.35]};
+  return[b[k][0]*s,b[k][1]*s];
+}
+export interface Cell{x:number;y:number;w:number;h:number;/** Parçanın bir birimi kaç piksel */u:number}
+/** Tepsilerin dizilişi: parçaların en rahat göründüğü sütun sayısı seçilir. Aynı türden parçalar aynı ölçekle durur ki büyük ile küçük seçilsin.
+    most: bir birimin en çok kaç piksel olacağı (parça canavardakinden pek büyük durmaz) */
+export function cellsOf(parts:readonly Pick<Part,'kind'|'size'>[],r:{x:number;y:number;w:number;h:number},gap:number,most:number):Cell[]{
+  const n=parts.length;let best:Cell[]=[],top=-1;if(!n)return best;
+  for(let c=1;c<=n;c++){
+    const rows=Math.ceil(n/c);if(rows*c-n>1)continue;const w=(r.w-gap*(c-1))/c,h=Math.min((r.h-gap*(rows-1))/rows,w*1.45),W=Math.min(w,h*2.1),oy=(r.h-rows*h-gap*(rows-1))/2;
+    const fit=parts.map(p=>{const[a,b]=boundsOf(p);return Math.min((W*.8)/a,(h*.76)/b,most);}),u=parts.map(p=>Math.min(...parts.map((q,i)=>q.kind===p.kind?fit[i]:Infinity)));
+    const worth=Math.min(...u.map((k,i)=>{const[a,b]=boundsOf(parts[i]);return k*Math.sqrt(a*b);}))*1000+Math.min(...u)*200+W*h/1e4;
+    if(worth>top){top=worth;best=parts.map((_,i)=>{const row=Math.floor(i/c),last=row===rows-1?n-row*c:c,wide=last*W+gap*(last-1);return{x:r.x+(r.w-wide)/2+(i%c)*(W+gap),y:r.y+oy+row*(h+gap),w:W,h,u:u[i]};});}
+  }
+  return best;
+}
+/** Şenlikte sıralar, arkadan öne: her sırada kaç canavar */
+export function rowsOf(n:number,portrait:boolean):number[]{const full=portrait?(n>8?[3,2,3,2]:[3,2,3]):n>8?[4,3,3]:[3,2,3];const out=[...full];let extra=full.reduce((a,b)=>a+b,0)-n;for(let i=0;extra>0&&i<out.length;i++){const k=Math.min(out[i],extra);out[i]-=k;extra-=k;}return out;}
