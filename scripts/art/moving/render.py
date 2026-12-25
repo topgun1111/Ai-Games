@@ -73,10 +73,10 @@ if __name__ == '__main__':
             if o.type in ('MESH', 'CURVE', 'FONT'): o.is_holdout = True
             if o.type == 'LIGHT': o.hide_render = True
         s.render.film_transparent = True; s.cycles.max_bounces = 0; s.cycles.use_denoising = False; s.cycles.use_adaptive_sampling = False; s.cycles.samples = 12
-    jobs = [(i, k) for i in DATA['items']['all'] for k in SPOTS if i in items_for(SPOTS[k]) and (not only or i in only or k in only)]; regs = {}
+    jobs = [(i, k) for i in DATA['items']['all'] for k in SPOTS if i in items_for(SPOTS[k]) and (not only or i in only or k in only)]; rf = f'{out}/{job}.json'; regs = json.load(open(rf)) if os.path.exists(rf) else {}
     for c, (i, k) in enumerate(jobs):
         f = f'{out}/{job}/{i}.{k}.png'; b = region(s, k, i); regs[f'{i}.{k}'] = [round(v * q) for v, q in zip(b, (s.render.resolution_x, s.render.resolution_x, s.render.resolution_y, s.render.resolution_y))]
-        json.dump(regs, open(f'{out}/{job}.json', 'w'))
+        json.dump(regs, open(rf, 'w'))
         if os.path.exists(f): continue
         crop(s, b)
         with Temp(): place(i, k); shot(s, f)
