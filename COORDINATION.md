@@ -484,3 +484,7 @@ Owner asked (2026-12-25) for the Moving Day game: a dollhouse room in the style 
 Scope: games/moving/, scripts/art/moving/, scripts/world/packs/moving.json, bank/world/, bank/voices/, tests of these.
 
 AG-042 • Checkpoint • 2026-12-25 UTC. Playable on claude/AG-042-moving at e0341a7, draft [PR #39](https://github.com/topgun1111/Ai-Games/pull/39), CI 51734171318. 168 pool sentences, 189 recordings. Not merged: the owner is trying a private test page first. Not tried on a real phone or smartboard; recordings not checked by ear.
+
+AG-042 • Done • 2026-12-25 UTC. Owner approved; PR #39 merged as 7b1127e, release game-deploy-7b1127e published (run 51770017025).
+
+AG-041 • Checkpoint • 2026-12-25 UTC. claude/AG-041-taxi at 83ce241 has main merged and 30 new pool sentences with recordings; draft PR open, waiting for the owner to try the test page.
