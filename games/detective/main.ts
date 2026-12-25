@@ -31,10 +31,12 @@ const tweens=new Set<(dt:number)=>void>(),smooth=(k:number)=>k<.5?4*k*k*k:1-Math
 function tween(ms:number,f:(k:number)=>void,ease=smooth){return new Promise<void>(ok=>{let a=0;const T=calm?1:(test?ms*.15:ms),g=(dt:number)=>{a+=dt*1000;const k=Math.min(1,a/T);f(ease(k));if(k>=1){tweens.delete(g);ok();}};tweens.add(g);});}
 /* ---- yerleşim ---- */
 let W=0,H=0,P:Plan,moved=0;
+/** Telefonda parti, bitiş kutusunun altında kalan yere sığar */
+const partyU=()=>Math.min(W*.185,H*.079),partyY=()=>H*.93-partyU()*2.95;
 const endSpots=():Spot[]=>{// sondaki parti: pasta ortada, herkes çevresinde; öndekiler yanda durur ki pasta görünsün
-  if(P.portrait){const u=Math.min(W*.185,H*.092),a=H*.50;return([[.5,-1.75],[.2,-1.35],[.8,-1.35],[.13,.55],[.87,.55],[.3,2.1],[.7,2.1],[.5,2.75]] as const).map(([x,y])=>({x:W*x,y:a+y*u,s:u}));}
+  if(P.portrait){const u=partyU(),a=partyY();return([[.5,-1.75],[.2,-1.35],[.8,-1.35],[.13,.55],[.87,.55],[.3,2.1],[.7,2.1],[.5,2.75]] as const).map(([x,y])=>({x:W*x,y:a+y*u,s:u}));}
   const u=Math.min(H*.158,W*.078),f=H*.955;return([[.335,-1.72],[.665,-1.72],[.205,-1.5],[.795,-1.5],[.265,-.05],[.735,-.05],[.13,-.02],[.87,-.02]] as const).map(([x,y])=>({x:W*x,y:f+y*u,s:u}));};
-const cakeSpot=():Spot=>P.portrait?{x:W*.5,y:H*.50+Math.min(W*.185,H*.092)*.95,s:Math.min(W*.095,H*.05)}:{x:W*.5,y:H*.80,s:Math.min(H*.115,W*.07)};
+const cakeSpot=():Spot=>P.portrait?{x:W*.5,y:partyY()+partyU()*.95,s:Math.min(W*.095,H*.045)}:{x:W*.5,y:H*.80,s:Math.min(H*.115,W*.07)};
 function titleSpots():Spot[]{
   const logo=$('logo').getBoundingClientRect(),box=$('menu').getBoundingClientRect();
   if(P.portrait){const f=box.top-14,free=f-logo.bottom,u=Math.min(W*.2,free/2.5);return([[.14,-.5],[.38,-.62],[.64,-.6],[.87,-.5]] as const).map(([x,y])=>({x:W*x,y:f+y*u,s:u*.92}));}
@@ -43,7 +45,7 @@ function titleSpots():Spot[]{
 }
 function kidSpot():Spot{
   if(screen==='title'){const s=titleSpots(),u=s[0].s;if(P.portrait)return{x:W*.5,y:s[0].y+u*.5,s:u};if(H<521)return{x:$('menu').getBoundingClientRect().left*.15,y:H-8,s:u};return{x:W*.125,y:s[0].y+u*.05,s:u*1.12};}
-  if(screen==='end')return P.portrait?{x:W*.16,y:H*.5+Math.min(W*.185,H*.092)*2.95,s:Math.min(W*.185,H*.092)}:{x:W*.375,y:H*.975,s:Math.min(H*.15,W*.074)};
+  if(screen==='end')return P.portrait?{x:W*.16,y:partyY()+partyU()*2.95,s:partyU()}:{x:W*.375,y:H*.975,s:Math.min(H*.15,W*.074)};
   return P.kid;
 }
 /** Kişinin şu an durması gereken yer */
@@ -53,10 +55,10 @@ function spotOf(a:Actor):Spot{
 }
 function layout(){
   if(!stage)return;W=innerWidth;H=innerHeight;let dpr=Math.min(devicePixelRatio||1,stage.low?1.25:2.5);dpr=Math.min(dpr,Math.sqrt((stage.low?1.1e6:3.7e6)/(W*H)));if(stage.c.width!==Math.round(W*dpr)||stage.c.height!==Math.round(H*dpr)||stage.dpr!==dpr)stage.size(W,H,dpr);
-  const root=document.documentElement.style,card=$('card'),portrait=W/H<1.02,big=Math.min(W/1366,H/768),round=Math.round(Math.max(H<520?40:46,Math.min(74,46*big)));root.setProperty('--round',round+'px');const grown=portrait&&W<700||H<521||W<900?1:Math.max(1,Math.min(1.75,big*1.13));for(const i of ['menu','end'])$(i).style.setProperty('zoom',String(grown));
+  const root=document.documentElement.style,card=$('card'),portrait=W/H<1.02,big=Math.min(W/1366,H/768),round=Math.round(Math.max(H<520?40:46,Math.min(120,46*big)));root.setProperty('--round',round+'px');const grown=portrait&&W<700||H<521||W<900?1:Math.max(1,Math.min(3,big*1.13));for(const i of ['menu','end'])$(i).style.setProperty('zoom',String(grown));
   let top:number;
   if(portrait){const l=Math.max(19,Math.min(34,W*.058)),face=Math.max(50,Math.min(96,W*.14)),h=Math.max(face+20,l*3.35+16),y=Math.max(60,round+18);root.setProperty('--line',l+'px');root.setProperty('--face',face+'px');Object.assign(card.style,{left:'12px',right:'12px',width:'auto',top:y+'px',minHeight:h+'px'});top=y+h;}
-  else{const l=Math.max(17,Math.min(44,W*.0225,H*.05));root.setProperty('--line',l+'px');root.setProperty('--face',l*2.7+'px');const h=Math.max(46,l*3.15),x=round+(H<520?20:32);Object.assign(card.style,{left:x+'px',right:'auto',width:Math.min(W*.56,l*25)+'px',top:H<520?'7px':'12px',minHeight:h+'px'});top=12+h;}
+  else{const l=Math.max(17,Math.min(90,W*.0225,H*.05));root.setProperty('--line',l+'px');root.setProperty('--face',l*2.7+'px');const h=Math.max(46,l*3.15),x=round+(H<520?20:32);Object.assign(card.style,{left:x+'px',right:'auto',width:Math.min(W*.56,l*25)+'px',top:H<520?'7px':'12px',minHeight:h+'px'});top=12+h;}
   if(screen==='end')Object.assign(card.style,portrait?{top:'auto',bottom:'14px',left:'12px',right:'12px',width:'auto',transform:'none'}:{left:'50%',top:'auto',bottom:'14px',width:'auto',transform:'translateX(-50%)'});else Object.assign(card.style,{bottom:'auto',transform:'none'});
   P=plan({W,H,top,wide:(atlas as unknown as Atlas).wide,tall:(atlas as unknown as Atlas).tall});stage.view=P.view;
   const next=$('next').style;if(portrait)Object.assign(next,{left:'50%',right:'auto',bottom:Math.max(14,H*.022)+'px',transform:'translateX(-46%)'});else Object.assign(next,{left:'auto',right:Math.max(12,W*.018)+'px',bottom:Math.max(10,H*.028)+'px',transform:'none'});
@@ -97,7 +99,7 @@ let petted=0;
 function drive(dt:number,t:number){
   if(showing)return;const k=calm?1:1-Math.pow(.00002,dt);
   if(peek&&screen!=='title'){
-    const a=actors.find(x=>x.id===peek!.id);if(!a){peek=null;return;}const h=headOf(a),r=Math.min(W,H)*(P.portrait?.29:.255),x=Math.max(r+10,Math.min(W-r-10,peek.by==='finger'?pointer.x:h.x)),up=(peek.by==='finger'?Math.min(pointer.y,h.y+a.s):h.y)-r*1.12-a.s*.2;let y=up,X=x;if(up<r+8){y=Math.max(r+8,Math.min(H-r-8,up));X=(h.x<W/2?Math.min(W-r-10,h.x+r*1.25+a.s*.3):Math.max(r+10,h.x-r*1.25-a.s*.3));}
+    const a=actors.find(x=>x.id===peek!.id);if(!a){peek=null;return;}const h=headOf(a),r=Math.min(W,H)*(P.portrait?.29:.255),x=Math.max(r+10,Math.min(W-r-10,peek.by==='finger'?pointer.x:h.x)),up=(peek.by==='finger'?Math.min(pointer.y,h.y+a.s):h.y)-r*1.12-a.s*.2;const roof=$('card').hidden?0:$('card').getBoundingClientRect().bottom+6;let y=up,X=x;if(up<roof+r+8){y=Math.min(H-r-8,roof+r+8);X=(h.x<W/2?Math.min(W-r-10,h.x+r*1.25+a.s*.3):Math.max(r+10,h.x-r*1.25-a.s*.3));}
     if(lens.a<.02||!lens.look)Object.assign(lens,{x:h.x,y:h.y,r:a.s*.6,face:undefined,cream:0});lens.look=a;lens.handle=false;lens.x+=(X-lens.x)*k;lens.y+=(y-lens.y)*k;lens.r+=(r-lens.r)*k;lens.a+=(1-lens.a)*k;return;
   }
   if(aim&&screen==='play'&&!busy){

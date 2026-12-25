@@ -35,18 +35,18 @@ body[data-screen=title] #stage{pointer-events:none}
 .round{width:var(--round,46px);height:var(--round,46px);border-radius:50%;display:grid;place-items:center;background:var(--cream);box-shadow:0 0 0 3px var(--gold),0 0 0 5px var(--ink),0 6px 10px rgba(40,14,48,.35);flex:none}
 #sound .off{display:none}#sound[data-level="0"] .wave{display:none}#sound[data-level="0"] .off{display:inline}#sound[data-level="1"]{color:#7d6a45}
 #prizes{margin-inline:auto;list-style:none;display:flex;padding:4px 9px;gap:2px;border-radius:24px;background:rgba(62,26,76,.8);align-items:center}
-#prizes li{width:clamp(25px,calc(var(--u)*3.4),46px);aspect-ratio:1;position:relative}#prizes li::before{content:"";position:absolute;inset:27%;border-radius:50%;background:rgba(255,246,228,.28)}
+#prizes li{width:clamp(25px,calc(var(--u)*3.4),100px);aspect-ratio:1;position:relative}#prizes li::before{content:"";position:absolute;inset:27%;border-radius:50%;background:rgba(255,246,228,.28)}
 #prizes li.now::before{background:#ffd24a;inset:20%;animation:beat 1.2s infinite}#prizes li img{position:relative;width:100%;display:block;animation:land .6s cubic-bezier(.2,1.6,.4,1)}
 @keyframes beat{50%{transform:scale(1.35)}}@keyframes land{from{transform:scale(2.6) rotate(-160deg);opacity:0}}
 #teams{margin-inline:auto;display:flex;align-items:center;gap:9px;padding:4px 7px;border-radius:26px;background:rgba(62,26,76,.8);color:#fff}#count{font-weight:700;font-size:16px;opacity:.9}
-.team{display:flex;align-items:center;gap:8px;padding:3px 5px 3px 13px;border-radius:21px;color:#fff;font-weight:700;opacity:.62;transition:opacity .2s,box-shadow .2s;font-size:clamp(16px,calc(var(--u)*1.9),25px)}.team i{font:700 1.15em/1.55 Galindo,Georgia,serif;min-width:1.7em;padding:0 .35em;text-align:center;border-radius:1em;background:#fff}
+.team{display:flex;align-items:center;gap:8px;padding:3px 5px 3px 13px;border-radius:21px;color:#fff;font-weight:700;opacity:.62;transition:opacity .2s,box-shadow .2s;font-size:clamp(16px,calc(var(--u)*1.9),58px)}.team i{font:700 1.15em/1.55 Galindo,Georgia,serif;min-width:1.7em;padding:0 .35em;text-align:center;border-radius:1em;background:#fff}
 .team.red{background:#c9352d}.team.red i{color:#b32a23}.team.blue{background:#1d62ab}.team.blue i{color:#174f8c}.team.on{opacity:1;box-shadow:0 0 0 3px #ffd24a}.team.up i{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{40%{transform:scale(1.6)}}
 [data-team=red] #card{box-shadow:0 0 0 4px #e0483f,0 0 0 7px var(--ink),0 12px 22px rgba(40,14,48,.4)}[data-team=blue] #card{box-shadow:0 0 0 4px #2f86de,0 0 0 7px var(--ink),0 12px 22px rgba(40,14,48,.4)}
 #card{position:absolute;display:flex;align-items:center;gap:18px;background:var(--cream);border-radius:22px;padding:9px 16px 9px 10px;box-shadow:0 0 0 3px var(--gold),0 0 0 6px var(--ink),0 12px 22px rgba(40,14,48,.4);animation:drop .45s cubic-bezier(.2,1.4,.4,1)}
 @keyframes drop{from{transform:translateY(-16px) scale(.96);opacity:0}}
 #card>div{flex:1;min-width:0}#card{transition:opacity .18s}
 #who{position:relative;width:var(--face,66px);aspect-ratio:1;border-radius:50%;background:#bfe3f2;flex:none;box-shadow:inset 0 0 0 3px var(--ink)}#face{width:100%;height:100%;object-fit:contain;display:block}
-.ear{position:absolute;right:-7px;bottom:-5px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2.5px var(--cream)}
+.ear{position:absolute;right:-7px;bottom:-5px;width:clamp(30px,calc(var(--face,66px)*.4),90px);aspect-ratio:1;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2.5px var(--cream)}
 #who.on .ear{animation:beat .7s infinite}
 #line{font-weight:700;font-size:var(--line,21px);line-height:1.22;text-wrap:balance}#line em,#caption em,#rlist em{font-style:normal;color:var(--red);display:inline-block}
 #note{font-size:calc(var(--line,21px)*.76);margin-top:2px}#note.bad{color:#a3271f;font-weight:700}#note.good{color:#19704e;font-weight:700}
@@ -69,7 +69,7 @@ body[data-screen=title] #stage{pointer-events:none}
 #card{padding-right:14px}#card>div{padding-right:4px}
 #pips{list-style:none;padding:0;display:flex;flex-direction:column;gap:7px;flex:none}#pips li{width:calc(var(--line)*.62);aspect-ratio:1;border-radius:50%;background:#e9dcc0;box-shadow:inset 0 0 0 2px #cdbb95}#pips li.now{background:var(--red);box-shadow:0 0 0 3px #f7c9c3;animation:beat 1.4s infinite}#pips li.done{background:#4fa45a;box-shadow:inset 0 0 0 2px #33773d}
 #face{border-radius:50%}
-#next{position:absolute;display:flex;align-items:center;gap:.35em;white-space:nowrap;min-height:58px;padding:6px 22px 6px 14px;font-size:clamp(19px,calc(var(--u)*2.1),40px);border-radius:3em;box-shadow:0 5px 0 var(--deep),0 0 0 4px #fff6e4,0 12px 20px rgba(40,14,48,.4)}#next svg{width:1.65em;height:1.65em;flex:none}#next:disabled{filter:saturate(.35) brightness(1.08);opacity:.75}#next:active{translate:0 4px;transform-origin:center}
+#next{position:absolute;display:flex;align-items:center;gap:.35em;white-space:nowrap;min-height:max(58px,2.3em);padding:6px 22px 6px 14px;font-size:clamp(19px,calc(var(--u)*2.1),84px);border-radius:3em;box-shadow:0 5px 0 var(--deep),0 0 0 4px #fff6e4,0 12px 20px rgba(40,14,48,.4)}#next svg{width:1.65em;height:1.65em;flex:none}#next:disabled{filter:saturate(.35) brightness(1.08);opacity:.75}#next:active{translate:0 4px;transform-origin:center}
 #next .glass,#next.last .more{display:none}#next.last .glass{display:inline}#next.last{background:linear-gradient(#8d4aa6,#6d3486 55%,#5b2a6e);--deep:#3b1a4a}
 #stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-5deg);display:grid;justify-items:center;gap:0;animation:stamp .5s cubic-bezier(.2,1.5,.4,1)}#stamp img{width:clamp(120px,min(34vw,38vh),380px);filter:drop-shadow(0 10px 14px rgba(40,14,48,.45))}
 #stamp b{font:400 clamp(30px,min(9.5vw,10vh),92px)/1.1 Galindo,Georgia,serif;color:var(--red);background:var(--cream);padding:.12em .5em .2em;border-radius:.35em;box-shadow:0 0 0 .07em var(--cream),0 0 0 .14em var(--red),0 14px 26px rgba(40,14,48,.45);margin-top:-.45em;white-space:nowrap}

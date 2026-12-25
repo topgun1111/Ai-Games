@@ -20,7 +20,7 @@ export function plan(b:Box):Plan{
   }
   const cols=(n:number)=>Math.ceil(n/2),front=H-Math.max(10,H*.035),bs=Math.min(H*.075,W*.05);
   return{portrait,view,
-    slots(n){const m=cols(n),span=(m-.5)*1.42+1.75,u=Math.min((front-top-4)/(TALL+1.5),W*.60/span),p=Math.min(1.62*u,W*.60/(m+.35)),back=Math.min(1.66*u,front-top-TALL*u),mid=W*.425,out:Spot[]=[];
+    slots(n){const m=cols(n),span=(m-.5)*1.42+1.75,u=Math.min((front-top-4)/(TALL+1.5),W*(W/H<1.5?.66:.60)/span),p=Math.min(1.62*u,W*(W/H<1.5?.66:.60)/(m+.35)),back=Math.min(1.66*u,front-top-TALL*u),mid=W*.425,out:Spot[]=[];
       for(let j=0;j<2;j++){const c=j?n-Math.floor(n/2):Math.floor(n/2),sh=c===m&&n%2===0?(j?-.25:.25):0;for(let i=0;i<c;i++)out.push({x:mid+(i-(c-1)/2+sh)*p,y:front-(1-j)*back,s:u*(j?1:.95)});}return out;},
     dance(i,n){const row=i%2,m=Math.ceil(n/2),ds=Math.min(H*.078,fr*.42);return{x:fx+((i>>1)-(m-1)/2+(row?.25:-.25))*Math.min(fr*2/m,ds*1.5),y:fy+(row?ds*.42:-ds*.16),s:ds*(row?1:.93)};},
     kid:{x:Math.max(W*.068,H*.1),y:front+H*.012,s:Math.min(H*.165,W*.082)},table:{x:W*.868,y:H*.80,s:bs},
