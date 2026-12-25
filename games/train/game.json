@@ -1,0 +1,5 @@
+{
+  "title": "Sentence Train",
+  "description": "Kelime vagonlarını doğru sıraya koy, lokomotife bağla; cümle doğruysa tren yola çıkar. Sekiz durak, her durakta yeni bir oyuncak yolcu. Kelime sırası ve cümle kurma.",
+  "world": {"description": "Listen, put the word wagons in the right order behind the steam engine and ride with your sentence through village, forest, mountains and city. For one player or two teams."}
+}
