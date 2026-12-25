@@ -1,3 +1,4 @@
+import {ARROWS,nextDot} from './dots';
 import {LEVELS,SPOTS,courseOf,dayLength,fits,nameOf,nextTask,places,points,praise,rightPlaces,spotOf,where,type Course,type Level,type Mark,type Task} from './rules';
 import {homeUrl,storeKey} from '../../engine/world';
 import {askLines,loadLines} from '../../engine/world-bank';
@@ -124,9 +125,8 @@ $('stage').addEventListener('pointerup',release);$('stage').addEventListener('po
 /** Eşya cezasız olarak kutunun üstüne döner. */
 async function goHome(){setFocus(null);if(!hold.item)return;hold.mode='fly';hold.a=1;const a={...hold},b=rest();await tween(260,k=>{if(hold.mode!=='fly')return;hold.x=a.x+(b.x-a.x)*k;hold.y=a.y+(b.y-a.y)*k;hold.k=a.k+(b.k-a.k)*k;hold.rot=a.rot*(1-k);});if(hold.mode==='fly')hold.mode='home';}
 addEventListener('keydown',e=>{
-  const on=(e.target as HTMLElement).tagName;if((on==='BUTTON'||on==='A')&&(e.key==='Enter'||e.key===' '))return;if(!canHold()||hold.mode==='drag'||!stage)return;const d=({ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]} as Record<string,number[]>)[e.key];
-  if(d){e.preventDefault();audio.unlock();const all=places(now!.item,taken()).map(s=>({id:s.id,...stage.anchor(now!.item,s.id)!})),c=focus?all.find(a=>a.id===focus)!:null;let to=c?undefined:all.reduce((a,b)=>Math.hypot(b.x-1080,b.y-800)<Math.hypot(a.x-1080,a.y-800)?b:a);
-    if(c){const f=all.filter(a=>a.id!==c.id).map(a=>({a,on:(a.x-c.x)*d[0]+(a.y-c.y)*d[1],off:Math.abs((a.x-c.x)*d[1])+Math.abs((a.y-c.y)*d[0])})).filter(a=>a.on>8&&a.off<a.on*2.5).sort((p,q)=>p.on+p.off*1.8-q.on-q.off*1.8);to=f[0]?.a;}
+  const on=(e.target as HTMLElement).tagName;if((on==='BUTTON'||on==='A')&&(e.key==='Enter'||e.key===' '))return;if(!canHold()||hold.mode==='drag'||!stage)return;const d=ARROWS[e.key];
+  if(d){e.preventDefault();audio.unlock();const to=nextDot(places(now!.item,taken()).map(s=>({id:s.id,...stage.anchor(now!.item,s.id)!})),focus,d);
     if(to){hold.mode='peek';$('lift').hidden=true;setFocus(to.id);$('where').textContent=spotOf(to.id).is;note('Press Enter to put it there.');}}
   else if(e.key==='Enter'&&focus){e.preventDefault();void drop(focus);}else if(e.key===' '){e.preventDefault();void speak();}else if(e.key==='Escape'&&focus)void goHome();
 });

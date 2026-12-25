@@ -1,6 +1,6 @@
 # Six new world games (AG-044 to AG-049): shared working brief
 
-Status 2026-12-25: FROZEN by the owner. Do not continue unless the owner asks. Each game lives on its own branch (claude/AG-044-food-truck, -045-crane, -046-train, -047-monster, -048-detective, -049-luggage) and has a games/<folder>/NOTES.md with its state. `heavy.sh` below was a local helper: `exec flock /tmp/render.lock nice -n 5 "$@"`.
+Status 2026-12-25: frozen by the owner at 14:38, continued at 18:23 (Türkiye time). Each game lives on its own branch (claude/AG-044-food-truck, -045-crane, -046-train, -047-monster, -048-detective, -049-luggage) and has a games/<folder>/NOTES.md with its state. `heavy.sh` below was a local helper: `exec flock /tmp/render.lock nice -n 5 "$@"`.
 
 The owner is an English teacher in Türkiye who tests on an Android phone and uses the games on a classroom smartboard. The site is for children learning English anywhere in the world. Your job is ONE complete, finished, polished game in your own folder. The bar is the existing games: look at games/moving/preview.webp, games/clock/preview.webp, games/cowboy/preview.webp and games/moving/NOTES.md, games/cowboy/NOTES.md before you design. Your game must not look poorer than those: warm toy-like Blender renders, real light and shadow, lively characters, juicy motion and sound. No flat clip-art, no emoji as art, no generic quiz screen with a picture stuck on.
 
