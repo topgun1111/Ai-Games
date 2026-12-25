@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Taxi Town</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="Taxi Town"></canvas>
+<div id="ui">
+  <button id="say" aria-label="Listen again"><b id="line"></b></button>
+  <p id="count"></p>
+  <button class="go" id="left" aria-label="Left" hidden><svg viewBox="0 0 24 24"><path d="M17 20v-7a4 4 0 0 0-4-4H5M9 4.5 4.5 9 9 13.5"/></svg></button>
+  <button class="go" id="straight" aria-label="Straight" hidden><svg viewBox="0 0 24 24"><path d="M12 21V4M6.5 9.5 12 4l5.5 5.5"/></svg></button>
+  <button class="go" id="right" aria-label="Right" hidden><svg viewBox="0 0 24 24"><path d="M7 20v-7a4 4 0 0 1 4-4h8M15 4.5 19.5 9 15 13.5"/></svg></button>
+  <button id="halt" hidden>STOP</button>
+  <section id="menu"><h1>Taxi Town</h1><div><button data-level="1">Level 1</button><button data-level="2">Level 2</button><button data-level="3">Level 3</button></div></section>
+</div>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

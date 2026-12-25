@@ -1,6 +1,6 @@
 # Taksi oyunu (geçici ad: Taxi Town) — tasarım
 
-Yeni bir sohbet önce bu dosyayı okusun. AG-041, 2026-12-25. Durum: **tasarım**; oyun kodu yok. Adı ve klasör adını öğretmen kesinleştirir. Yalnız dünya sayfası.
+Yeni bir sohbet önce bu dosyayı okusun. AG-041, 2026-12-25. Durum: **tasarım ve gri kutulu sürüş denemesi**; ana sayfada yok. Adı ve klasör adını öğretmen kesinleştirir. Yalnız dünya sayfası.
 
 ## Fikir
 Çocuk taksi sürer. Yolcu İngilizce yol tarif eder: "Turn left at the bank." Doğru anlayan varır. Soru ekranı yoktur; cevap direksiyondur.
@@ -43,7 +43,11 @@ bank, bakery, cinema, park, school, hospital, supermarket, museum, post office, 
 - Telefon dikeyde yanlar dardır: çizimde BANK tabelasının yarısı kadraj dışında kaldı. Her binanın kavşağa en yakın köşesinde, yola dik duran ikinci bir tabelası (resim ve yazı) olacak; sürüş denemesinde ölçülecek.
 - Yön okları ekranın altında değil, kavşağın üç çıkışının üstünde durur: taksiyi örtmez, hangi yola gidileceği görünür.
 
+## Kod
+- `town.ts`: şehir, tarifler, yolculuk planı (testi `tests/taxi.test.ts`). `drive.ts`: taksinin yolu ve hızı. `main.ts`: gri kutulu sürüş denemesi; görüntü gerçek modellerle değişecek.
+- Yanlış dönüşte ve yer kaçırılınca taksi geri geri döner. `?test=1` testlere `window.taxi` açar.
+
 ## Sırada
 1. Öğretmen görünüşü ve seviyeleri görür.
-2. Gri kutularla oynanan sürüş denemesi: dönüş, kamera, kavşak hızı.
+2. Sürüş denemesi hazır: öğretmen kamerayı, dönüşü ve hızı dener.
 3. Binaların modele çevrilmesi, sonra sesler ve ekranlar.
