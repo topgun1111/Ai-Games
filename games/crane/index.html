@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crane Master</title>
+<meta name="description" content="A harbour game for learning English words for colours, sizes and things. Listen to the captain, lift the right toy with the crane and put it on the right truck, train or ship.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#1f8fb3">
+<link rel="icon" href="./art/gold.webp">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="A toy harbour with a yellow crane. Arrow keys choose a thing, Enter lowers the hook, L repeats the sentence."></canvas>
+<div id="ui">
+  <section id="loading"><b>Crane Master</b><div class="bar"><i id="bar"></i></div><p id="loadnote">Opening the harbour…</p></section>
+
+  <section id="title" hidden>
+    <img id="logo" alt="Crane Master">
+    <div id="menu">
+      <div id="levels" role="radiogroup" aria-label="Level"></div>
+      <div class="row">
+        <div id="players" class="pair" role="radiogroup" aria-label="Players"></div>
+        <button id="play" class="big">Play</button>
+      </div>
+      <div class="row small">
+        <button id="mode" class="check" aria-pressed="false"><i></i>Listening only</button>
+        <button id="quality" class="check"></button>
+        <a id="site" class="check" href="../../index.php">All games</a>
+      </div>
+    </div>
+  </section>
+
+  <header id="top" hidden>
+    <button id="home" class="round" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z"/></svg></button>
+    <ol id="prizes" aria-label="Medals"></ol>
+    <div id="teams" hidden><div class="team red"><b>Red</b><i></i></div><span id="count"></span><div class="team blue"><b>Blue</b><i></i></div></div>
+    <button id="sound" class="round" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M17.4 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="m15 9.5 5 5m0-5-5 5"/></svg></button>
+  </header>
+
+  <section id="card" hidden aria-live="polite">
+    <button id="who" aria-label="Listen again"><i id="face"></i><span class="ear"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M17.4 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></span></button>
+    <div><p id="line"></p><p id="note"></p></div>
+  </section>
+
+  <button id="act" hidden><span><svg viewBox="0 0 24 24"><path d="M12 3v11"/><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/><path d="M4.5 20.5h15"/></svg></span><b id="actname">Pick up</b></button>
+
+  <section id="end" hidden>
+    <h2 id="etitle"></h2><div id="medals"></div>
+    <div class="row"><button id="again" class="big">Play again</button><button id="exit" class="plain">Home</button></div>
+  </section>
+</div>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
