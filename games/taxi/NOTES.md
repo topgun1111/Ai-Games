@@ -7,7 +7,7 @@ Yeni bir sohbet önce bu dosyayı okusun. AG-041, 2026-12-25. Durum: **tasarım*
 
 ## Temel kararlar
 - **Kamera taksinin arkasında.** Tepeden bakışta aşağı giden taksinin solu ekranın sağıdır; İngilizceyi bilen çocuk da yanılırdı. Arkadan bakışta sol her zaman soldur.
-- **Taksi kendi gider**, kavşağa yaklaşınca yavaşlar. Çocuk yalnız karar verir: sol, düz, sağ, dur. Dokunma (üç büyük ok), klavye okları, kaydırma. Direksiyon becerisi ölçülmez; akıllı tahtada ve küçük elde aynı kolaylıkta oynanır.
+- **Taksi kendi gider**, kavşağa yaklaşınca yavaşlar. Çocuk yalnız karar verir: sol, düz, sağ, dur. Dokunma (kavşaktaki üç büyük ok), klavye okları, kaydırma. Direksiyon becerisi ölçülmez; akıllı tahtada ve küçük elde aynı kolaylıkta oynanır.
 - **Şehir cümleye göre kurulur.** Önce havuzdan cümle seçilir, sonra ilerideki kavşaklara o cümleyi tek anlamlı yapan binalar konur. Böylece her kayıtlı cümle oynanır, şehir her seferinde değişir.
 - Trafik sağdan akar (ses Amerikan). Kaza, çarpma, ceza yoktur.
 
@@ -40,7 +40,8 @@ bank, bakery, cinema, park, school, hospital, supermarket, museum, post office, 
 ## Görüntü
 - Clock Town ile aynı dünya: ahşap oyuncak kasaba. Görünüş denemesi: `scripts/art/taxi/concept.py` (`python concept.py CIKTI.png 960 14`, dikey için sonuna `tall`).
 - Oyun gerçek zamanlı 3D olacak (Babylon.js, Snake ve Cowboy gibi): kamera şehirde gezdiği için hazır resim yetmez. Binaların ışığı ve gölgesi Blender'da pişirilip dokuya yazılır; oyunda yalnız taksi ve hareketli arabalar canlı gölge atar.
-- Telefon dikeyde kamera daha geride ve yukarıda durur, yoksa köşedeki binalar kadraj dışında kalır.
+- Telefon dikeyde yanlar dardır: çizimde BANK tabelasının yarısı kadraj dışında kaldı. Her binanın kavşağa en yakın köşesinde, yola dik duran ikinci bir tabelası (resim ve yazı) olacak; sürüş denemesinde ölçülecek.
+- Yön okları ekranın altında değil, kavşağın üç çıkışının üstünde durur: taksiyi örtmez, hangi yola gidileceği görünür.
 
 ## Sırada
 1. Öğretmen görünüşü ve seviyeleri görür.

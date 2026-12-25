@@ -192,6 +192,6 @@ if __name__ == '__main__':
     for g in GLOW.values(): [setattr(m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'], 'default_value', p) for m, p in g]
     for l in LAMPS.values(): [setattr(o, 'hide_render', True) for o, _ in l]
     c = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); bpy.context.collection.objects.link(c); s.camera = c; c.data.clip_end = 400
-    if tall: c.location = (.9, -14.5, 10.2); kit.look(c, (.0, 7.5, .2)); c.data.sensor_fit = 'VERTICAL'; c.data.angle = math.radians(76)
+    if tall: c.location = (.9, -10.5, 8.6); kit.look(c, (.0, 9.5, 3.4)); c.data.sensor_fit = 'VERTICAL'; c.data.angle = math.radians(76)
     else: c.location = (1.1, -10.6, 6.0); kit.look(c, (.0, 6, 1.75)); c.data.angle = math.radians(68)
     s.render.filepath = os.path.abspath(out); bpy.ops.render.render(write_still=True)
