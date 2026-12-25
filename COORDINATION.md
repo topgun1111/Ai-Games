@@ -475,3 +475,8 @@ AG-040 • Done • 2026-12-25 UTC. Owner approved in chat; PR #38 merged as a23
 Claude • Claimed 2026-12-25T02:49:21Z • claude/AG-041-taxi • base a23c830
 Owner asked (2026-12-25) to start designing the taxi game: directions in town (turn left at the bank, stop next to the park). World page only. First a design and a picture of the look for the owner; the owner gives the final name and folder.
 Scope: games/taxi/ (design notes for now), scripts/art/taxi/, scripts/world/packs/ (more direction sentences later), tests of these.
+
+## AG-042 • Moving Day (folder games/moving)
+Claude • Claimed 2026-12-25T02:56:31Z • claude/AG-042-moving • base 48c221e
+Owner asked (2026-12-25) for the Moving Day game: a dollhouse room in the style of Clock Town; the player puts things where the sentence says (in, on, under, next to, behind, in front of, near, between). World page only. First a playable demo with the sitting room for the owner.
+Scope: games/moving/, scripts/art/moving/, scripts/world/packs/moving.json, bank/world/, bank/voices/, tests of these.
