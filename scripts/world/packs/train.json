@@ -1,0 +1,12 @@
+{
+ "game": "train",
+ "topics": {"travel": "Holidays"},
+ "sentences": [
+  {"en": "All aboard!", "type": "social", "topic": "travel", "level": 1},
+  {"en": "The train is ready to go!", "type": "statement", "topic": "travel", "level": 1},
+  {"en": "Put the words in order.", "type": "instruction", "topic": "travel", "level": 1},
+  {"en": "Off we go!", "type": "social", "topic": "travel", "level": 1},
+  {"en": "Next stop!", "type": "social", "topic": "travel", "level": 1},
+  {"en": "We are here!", "type": "social", "topic": "travel", "level": 1}
+ ]
+}

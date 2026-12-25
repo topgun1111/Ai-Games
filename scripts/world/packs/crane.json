@@ -1,0 +1,25 @@
+{
+ "game": "crane",
+ "topics": {"hobbies": "Free time", "travel": "Holidays", "town": "Town", "colours": "Colours and shapes", "describing": "Describing things"},
+ "words": [
+  {"en": "ball", "type": "noun", "topic": "hobbies", "level": 1},
+  {"en": "car", "type": "noun", "topic": "travel", "level": 1},
+  {"en": "truck", "type": "noun", "topic": "travel", "level": 1},
+  {"en": "crane", "type": "noun", "topic": "town", "level": 3}
+ ],
+ "sentences": [
+  {"en": "Let's load the ship!", "type": "social", "topic": "travel", "level": 1},
+  {"en": "Careful!", "type": "social", "topic": "describing", "level": 1},
+  {"en": "Lift it up!", "type": "instruction", "topic": "describing", "level": 1},
+  {"en": "That's not the right one.", "type": "statement", "topic": "describing", "level": 1},
+  {"en": "The ship is ready to go!", "type": "statement", "topic": "travel", "level": 1},
+  {"en": "Good job, crane driver!", "type": "social", "topic": "travel", "level": 1}
+ ],
+ "patterns": [
+  {"id": "crane-pick", "use": "find", "topic": "colours", "level": 1, "type": "instruction", "en": "Pick up the {en:1} {en:2}.", "fill": [["red blue yellow green orange purple", "ball box car truck robot star"]]},
+  {"id": "crane-size", "use": "find", "topic": "describing", "level": 2, "type": "instruction", "en": "Pick up the {en:1} {en:2} {en:3}.", "fill": [["big small", "red blue yellow green orange purple", "ball box car truck robot star"]], "take": 48},
+  {"id": "crane-look", "use": "find", "topic": "describing", "level": 3, "type": "instruction", "en": "Pick up the {en:1} {en:2} {en:3}.", "fill": [["striped spotted", "red blue yellow green orange purple", "ball box star"]], "take": 24},
+  {"id": "crane-put", "use": "place", "topic": "travel", "level": 1, "type": "instruction", "en": "Put it on the {en:1} {en:2}.", "fill": [["red blue yellow", "truck train ship"]]},
+  {"id": "crane-load", "use": "place", "topic": "travel", "level": 3, "type": "instruction", "en": "Put the {en:1} {en:2} {en:3} on the {en:4}.", "fill": [["big small striped spotted", "red blue yellow green orange purple", "ball box star", "truck train ship"]], "take": 44}
+ ]
+}

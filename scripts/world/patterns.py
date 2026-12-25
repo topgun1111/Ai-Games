@@ -86,8 +86,15 @@ def lines(g, p):
             best = min(range(len(every)), key=lambda i: sum(used.get((n, x['id']), 0) ** 2 for n, x in enumerate(every[i]))); c = every.pop(best); chosen.append(c)
             for n, x in enumerate(c): used[(n, x['id'])] = used.get((n, x['id']), 0) + 1
         every = chosen
+    def one(form, n, c):
+        x = c[n]
+        if form == 'count': return x['en'] if n and c[n - 1]['id'] == 'one' else g.many(x['id'])  # one eye, three eyes, two teeth
+        if form == 'adj':  # sıfatın önündeki a/an, arkasındaki isme bakar: a long tail, an orange hat, green trousers
+            noun = next((y for y in c[n + 1:] if y['type'] == 'noun'), None) or g.fail(f'{p["id"]}: {{adj}} boşluğundan sonra isim yok')
+            return ('' if noun['id'] in g.mass | g.plural | g.name else 'an ' if x['en'][0].lower() in VOW else 'a ') + x['en']
+        return g.say(form, x, c[0]['id'])
     def fill(text, c):
-        return re.sub(r'\{([A-Za-z-]+):(\d)\}', lambda m: g.say(m[1], c[int(m[2]) - 1], c[0]['id']), text)
+        return re.sub(r'\{([A-Za-z-]+):(\d)\}', lambda m: one(m[1], int(m[2]) - 1, c), text)
     out = {}
     for c in every:
         en, reply = fill(p['en'], c), fill(p.get('reply', ''), c); reply = reply[:1].upper() + reply[1:]; i = sid(en, reply)
