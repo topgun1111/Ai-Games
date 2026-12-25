@@ -61,7 +61,7 @@ def sprites(out, k, n, only):
         if name != 'logo' and not name.startswith('key'): c = box((0, 0, -.052), (30, 30, .1), '#FFFFFF', b=0); c.is_shadow_catcher = True
         daylight(); e = math.radians(6 if name in ('logo',) or name.startswith('key') else 16); t = Vector((0, 0, cz)); cam = kit.camera(tuple(t + Vector((0, -math.cos(e), math.sin(e))) * 40), tuple(t), lens=36 * 40 / w); cam.data.sensor_fit = 'HORIZONTAL'; s.camera = cam; shot(s, f'{out}/{name}.png')
 if __name__ == '__main__':
-    out, job = sys.argv[1:3]; a = sys.argv[3:]; os.makedirs(out, exist_ok=True); w = float(a[0]) if a else 2880; n = int(a[1]) if len(a) > 1 else 48; only = a[2].split(',') if len(a) > 2 else None; t0 = time.time()
+    out, job = sys.argv[1:3]; a = sys.argv[3:]; os.makedirs(out, exist_ok=True); w = float(a[0]) if a else 2160; n = int(a[1]) if len(a) > 1 else 32; only = a[2].split(',') if len(a) > 2 else None; t0 = time.time()
     if job == 'sprites': sprites(out, w, n, only); sys.exit()
     w = int(w); s = setup(w, round(w * 9 / 16) if job != 'yard' else round(w * YH / WIDE), n); outside(); shell(); furniture(); daylight(); camera_at(0, 0, up=UP if job == 'yard' else 0)
     if job in ('plate', 'yard'): shot(s, f'{out}/{job}.png'); print('bitti', round(time.time() - t0)); sys.exit()
@@ -77,7 +77,6 @@ if __name__ == '__main__':
         json.dump(regs, open(f'{out}/{job}.json', 'w'))
         if os.path.exists(f): continue
         crop(s, b)
-        if job == 'items': shot(s, f'{out}/base/{i}.{k}.png')
         with Temp(): place(i, k); shot(s, f)
         if c % 20 == 0: print(c, len(jobs), round(time.time() - t0), flush=True)
     print('bitti', len(jobs), round(time.time() - t0))

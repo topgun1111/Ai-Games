@@ -26,9 +26,9 @@ def shell():
     wall = M('#86C6C8', .85); st = M('#9BD5D3', .85); holes = [(1.9, 2.85, 2.0, 1.95)]
     wall_hole(-X, X, 0, H_, DEEP + .12, .24, wall, holes)
     nn = 34; w = 2 * X / nn
-    for i in range(0, nn, 2):
+    for i in range(nn):
         x = -X + (i + .5) * w; cuts = [(1.3, H_)] if not (.9 - w / 2 < x < 2.9 + w / 2) else [(1.3, 1.87), (3.83, H_)]
-        for a, b in cuts: box((x, DEEP - .004, (a + b) / 2), (w, .012, b - a), st, b=.001)
+        for a, b in cuts: box((x, DEEP - .004, (a + b) / 2), (w, .012, b - a), wall if i % 2 else st, b=.001)
     cr = c_(CREAM); box((0, DEEP - .03, .62), (2 * X, .06, 1.24), wood('#F4E6CB', .55, .2, .05), b=.001); box((0, DEEP - .08, 1.27), (2 * X, .16, .12), cr, b=.03); box((0, DEEP - .06, .15), (2 * X, .12, .3), cr, b=.03)
     for i in range(20): box((-X + (i + .5) * 2 * X / 20, DEEP - .065, .73), (.5, .05, .72), wood('#FBF0DA', .55, .2, .05), b=.02)
     # yan duvarlar: öne doğru eğik kesilmiş, kesit krem
@@ -103,8 +103,11 @@ def outside():
         x = -22 + (.4 if j % 2 else 0)
         while x < 22: w = r.uniform(.7, 1.1); box((x + w / 2, -1.12 - j * .56, -.45), (w - .06, .5, .1), r.choice(cs), b=.045); x += w
     for s in (-1, 1): flowerbox(s * 5.1, -.55, -.32, 3.4, ('#F06A7A', '#FFD35A', '#FFFFFF') if s < 0 else ('#7A6BE0', '#FFD35A', '#FF8A5C'), 6 + s)
-    for x, y, s, k, c in ((-10.4, 5.2, 1.45, 0, '#3E9E5A'), (10.5, 6.0, 1.5, 1, '#2E8A66'), (-9.4, 10.5, 1.5, 1, '#2E8A66'), (9.5, 11.0, 1.3, 2, '#E88B3A'), (-12.9, 8.6, 1.6, 2, '#E88B3A'), (12.9, 9, 1.7, 0, '#57AE4E'), (-10.6, -13, 1.2, 2, '#57AE4E'), (10.4, -14.5, 1.3, 0, '#3E9E5A')): toytree(x, y, -.47, s, c, k)
+    for x, y, s, k, c in ((-10.4, 5.2, 1.45, 0, '#3E9E5A'), (10.5, 6.0, 1.5, 1, '#2E8A66'), (-9.4, 10.5, 1.5, 1, '#2E8A66'), (9.5, 11.0, 1.3, 2, '#E88B3A'), (-12.9, 8.6, 1.6, 2, '#E88B3A'), (12.9, 9, 1.7, 0, '#57AE4E'), (-7.3, -20.5, 1.25, 2, '#57AE4E'), (7.4, -21.5, 1.3, 0, '#3E9E5A')): toytree(x, y, -.47, s, c, k)
     # çalılar, çiçekler ve arka bahçe çiti
+    for x, y in ((-7.0, -16.2), (-5.9, -17.0), (6.6, -17.2), (7.3, -16.0), (-6.9, -3.6), (7.1, -3.5)):
+        for k in range(5): a = k * 1.256; ball((x + math.cos(a) * .42, y + math.sin(a) * .32, -.12 + (k % 2) * .16), .46, M(('#4FA357', '#3F9150')[k % 2], .9), (1, 1, .85), seg=18)
+        for k in range(7): a = r.uniform(0, 6.28); ball((x + math.cos(a) * .62, y - .2 + math.sin(a) * .4, .16 + r.uniform(-.12, .16)), .1, M(r.choice(('#FFFFFF', '#F06A7A', '#FFD35A')), .6), seg=12)
     for i in range(70):
         x, y = r.uniform(-14, 14), r.uniform(-16, 26)
         if abs(x) < 8.2 and -3.2 < y < 10.2 or -3 < y < -.3: continue

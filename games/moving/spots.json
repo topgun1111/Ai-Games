@@ -18,7 +18,7 @@
   {"id": "fa", "at": [3.05, 0.75, 0], "for": "all", "facts": ["in-front-of armchair", "near armchair"], "is": "in front of the armchair"},
   {"id": "fw", "at": [1.9, 4.95, 0], "for": "all", "facts": ["in-front-of window", "near window"], "is": "in front of the window"},
   {"id": "fd", "at": [4.95, 4.75, 0], "for": "all", "facts": ["in-front-of door", "near door"], "is": "in front of the door"},
-  {"id": "fc", "at": [-5.75, 4.1, 0], "for": "all", "facts": ["in-front-of cupboard", "near cupboard"], "is": "in front of the cupboard"},
+  {"id": "fc", "at": [-5.75, 4.1, 0], "for": "all", "facts": ["in-front-of cupboard", "near cupboard", "near table"], "is": "in front of the cupboard"},
   {"id": "bs", "at": [-1.9, 4.9, 0], "for": "tall", "facts": ["behind sofa", "near sofa"], "is": "behind the sofa"},
   {"id": "ba", "at": [2.75, 4.2, 0], "for": "tall", "facts": ["behind armchair", "near armchair"], "is": "behind the armchair"},
   {"id": "ut", "at": [-5.65, 1.35, 0], "for": "small", "facts": ["under table", "near table"], "is": "under the table"},
