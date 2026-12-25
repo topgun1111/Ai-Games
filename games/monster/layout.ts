@@ -17,7 +17,7 @@ const ARMSIDE=(i:number)=>i%2?-1:1;
 export const EARSIZE=(s?:Size)=>s==='big'?1.32:s==='small'?.56:.92;
 export const HORNSIZE=(s?:Size)=>s==='big'?1.2:s==='small'?.52:.82;
 export const EYESIZE=(s?:Size)=>s==='big'?1.28:s==='small'?.56:1;
-export const NOSESIZE=(s?:Size)=>s==='big'?1.6:s==='small'?.52:.9;
+export const NOSESIZE=(s?:Size)=>s==='big'?1.42:s==='small'?.52:.9;
 export const MOUTHSIZE=(s?:Size)=>s==='big'?1.45:s==='small'?.46:.82;
 /** Bacakların gövdeyi kaldırdığı yükseklik */
 export const lift=(m:Pick<Monster,'parts'>)=>{const n=m.parts.filter(p=>p.kind==='leg').length;return n?.66*LEGS[n].s:0;};
@@ -47,10 +47,10 @@ export function places(m:Monster,o:Outline):Place[]{
   return m.parts.map(p=>out.get(p)??{x:0,z:0,a:0,s:1,flip:false,layer:0});
 }
 const sizeOf=(m:Monster,k:Kind)=>m.parts.find(p=>p.kind===k)?.size;
-export const eyeLine=(m:Monster,o:Outline)=>o.top*(m.parts.some(p=>p.kind==='mouth'&&p.size==='big')||m.parts.some(p=>p.kind==='nose'&&p.size==='big')?.72:.69);
-export const noseLine=(m:Monster,o:Outline)=>{const e=m.parts.filter(p=>p.kind==='eye').length;return eyeLine(m,o)-(sizeOf(m,'nose')==='big'?.44:.36)-(e===1?.12:e===5||e===3?.1:0);};
-export const mouthLine=(m:Monster,o:Outline)=>{const nose=m.parts.some(p=>p.kind==='nose'),e=m.parts.filter(p=>p.kind==='eye').length;return (nose?noseLine(m,o)-(sizeOf(m,'nose')==='big'?.56:.4):eyeLine(m,o)-(e===1?.78:e===3||e===5?.68:.56))-(sizeOf(m,'mouth')==='big'?.04:0);};
-export const mouthFit=(m:Monster,o:Outline,p?:Part)=>Math.min(MOUTHSIZE(p?.size)*(m.parts.some(x=>x.kind==='tooth')&&!p?.size?1.22:1),(widthAt(o,mouthLine(m,o))-.12)/.56);
+export const eyeLine=(m:Monster,o:Outline)=>o.top*(sizeOf(m,'nose')==='big'?.78:sizeOf(m,'mouth')==='big'?.73:.69);
+export const noseLine=(m:Monster,o:Outline)=>{const e=m.parts.filter(p=>p.kind==='eye').length;return eyeLine(m,o)-(sizeOf(m,'nose')==='big'?.4:.36)-(e===1?.12:e===5||e===3?.1:0);};
+export const mouthLine=(m:Monster,o:Outline)=>{const nose=m.parts.some(p=>p.kind==='nose'),e=m.parts.filter(p=>p.kind==='eye').length;return Math.max(o.top*.2,(nose?noseLine(m,o)-(sizeOf(m,'nose')==='big'?.5:.4):eyeLine(m,o)-(e===1?.78:e===3||e===5?.68:.56))-(sizeOf(m,'mouth')==='big'?.04:0));};
+export const mouthFit=(m:Monster,o:Outline,p?:Part)=>Math.min(MOUTHSIZE(p?.size)*(!p?.size&&sizeOf(m,'nose')==='big'?1.2:1)*(m.parts.some(x=>x.kind==='tooth')&&!p?.size?1.22:1),(widthAt(o,mouthLine(m,o))-.12)/.56);
 export type {Shape};
 /* ---- tepsiler ---- */
 /** Tek başına çizilen parçanın yaklaşık genişliği ve yüksekliği (birim) */
@@ -65,12 +65,20 @@ export interface Cell{x:number;y:number;w:number;h:number;/** Parçanın bir bir
 export function cellsOf(parts:readonly Pick<Part,'kind'|'size'>[],r:{x:number;y:number;w:number;h:number},gap:number,most:number):Cell[]{
   const n=parts.length;let best:Cell[]=[],top=-1;if(!n)return best;
   for(let c=1;c<=n;c++){
-    const rows=Math.ceil(n/c);if(rows*c-n>1)continue;const w=(r.w-gap*(c-1))/c,h=Math.min((r.h-gap*(rows-1))/rows,w*1.45),W=Math.min(w,h*2.1),oy=(r.h-rows*h-gap*(rows-1))/2;
+    const rows=Math.ceil(n/c);if(rows*c-n>1)continue;const w=(r.w-gap*(c-1))/c,h=Math.min((r.h-gap*(rows-1))/rows,w*1.6),W=Math.min(w,h*2.1),oy=(r.h-rows*h-gap*(rows-1))/2;
     const fit=parts.map(p=>{const[a,b]=boundsOf(p);return Math.min((W*.8)/a,(h*.76)/b,most);}),u=parts.map(p=>Math.min(...parts.map((q,i)=>q.kind===p.kind?fit[i]:Infinity)));
-    const worth=Math.min(...u.map((k,i)=>{const[a,b]=boundsOf(parts[i]);return k*Math.sqrt(a*b);}))*1000+Math.min(...u)*200+W*h/1e4;
+    const worth=Math.min(...u.map((k,i)=>{const[a,b]=boundsOf(parts[i]);return k*Math.sqrt(a*b);}))*1000+Math.min(...u)*200+W*h*.35;
     if(worth>top){top=worth;best=parts.map((_,i)=>{const row=Math.floor(i/c),last=row===rows-1?n-row*c:c,wide=last*W+gap*(last-1);return{x:r.x+(r.w-wide)/2+(i%c)*(W+gap),y:r.y+oy+row*(h+gap),w:W,h,u:u[i]};});}
   }
   return best;
 }
-/** Şenlikte sıralar, arkadan öne: her sırada kaç canavar */
-export function rowsOf(n:number,portrait:boolean):number[]{const full=portrait?(n>8?[3,2,3,2]:[3,2,3]):n>8?[4,3,3]:[3,2,3];const out=[...full];let extra=full.reduce((a,b)=>a+b,0)-n;for(let i=0;extra>0&&i<out.length;i++){const k=Math.min(out[i],extra);out[i]-=k;extra-=k;}return out;}
+/** Şenlikte herkesin yeri (oda resminin pikselinde), arkadan öne: basamaklar, sonra zemin. Mucidin yeri boş kalır. */
+export interface Stand{x:number;y:number;k:number}
+export function standsOf(n:number,portrait:boolean):{all:Stand[];host:Stand}{
+  const many=n>8,rows:[number,number,number[]][]=portrait?many?[[519,.66,[90,230,370]],[577,.68,[160,300]],[660,.72,[90,230,370]],[750,.76,[222,370]]]:[[519,.74,[88,230,372]],[640,.8,[88,230,372]],[748,.86,[218,370]]]
+    :many?[[436,.84,[130,340,560,770]],[560,.94,[262,462,668]],[655,1.02,[360,570,785]]]:[[436,.94,[190,450,710]],[560,1.04,[318,580,800]],[655,1.12,[452,705]]];
+  const l=rows.flatMap(([y,k,xs])=>xs.map(x=>({x,y,k})));
+  // Az canavar varsa önce orta sıra dolar.
+  const keep=[...rows].map((_,i)=>i).sort((a,b)=>Math.abs(a-1)-Math.abs(b-1)).flatMap(i=>l.filter(q=>q.y===rows[i][0])).slice(0,n);
+  return{all:l.filter(q=>keep.includes(q)),host:portrait?{x:66,y:752,k:many?.8:.92}:{x:128,y:640,k:1.2}};
+}

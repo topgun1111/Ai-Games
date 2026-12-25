@@ -51,7 +51,7 @@ test('Monster Lab • wide: eight monsters with the mouse, gold and silver, hint
  for(let i=1;i<8;i++){await ready(page,i);await build(page,tap);if(i===1){await page.waitForTimeout(300);await shot(page,'monster-3-built')}await tap(await point(page,'lever'))}
  await expect(page.locator('#end')).toBeVisible({timeout:60000});await expect.poll(async()=>(await state(page)).busy,{timeout:20000}).toBe(false);await expect(page.locator('#etitle')).toHaveText('Monster party!');s=await state(page);expect(s.score.map(m=>m.gold)).toEqual([false,...Array(7).fill(true)]);expect(s.party).toBe(8);expect(s.missing).toEqual([]);await fits(page)
  // Şenlikte her canavara dokununca kendi cümlesi okunur.
- for(let i=0;i<8;i++){await tap(await page.evaluate(i=>(window as unknown as Hook).monster.guest(i),i));await expect(page.locator('#line')).toHaveText(/^It's got /)}
+ for(let i=0;i<8;i++){await tap(await page.evaluate(i=>(window as unknown as Hook).monster.guest(i),i));await expect(page.locator('#told')).toHaveText(/^It's got /)}
  await fits(page);await shot(page,'monster-4-end');await page.click('#again');await ready(page,0);await page.click('#home');await expect(page.locator('#title')).toBeVisible();expect(errors).toEqual([])
 })
 

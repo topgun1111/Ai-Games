@@ -122,7 +122,7 @@ def board(x0, x1, z0, z1):
     [pt('board', a, y - .16, b) for a, b in ((x0 + .14, z1 - .14), (x1 - .14, z0 + .14))]
 def bench(x0=-4.6, x1=4.6):
     """Telefonda parmağın altındaki tezgâh: tepsiler ön yüzünde durur."""
-    y = -5.2; T = -.2; box(((x0 + x1) / 2, y + .5, T), (x1 - x0, 1.2, .2), raw('#D9A066'), b=.05); box(((x0 + x1) / 2, y, T - 4.1), (x1 - x0, .3, 8), wood('#B97A4C', .5, .3, .14, 1, 'x'), b=.02); box(((x0 + x1) / 2, y - .08, T - .24), (x1 - x0, .3, .22), c_(CORAL), b=.05); [ball((x0 + i * .62, y - .25, T - .24), .05, brass(), seg=14) for i in range(16)]; pt('bench', 0, y - .16, T - .36)
+    y = -5.2; T = 1.05; box(((x0 + x1) / 2, y + .5, T), (x1 - x0, 1.2, .2), raw('#D9A066'), b=.05); box(((x0 + x1) / 2, y, T - 4.1), (x1 - x0, .3, 8), wood('#B97A4C', .5, .3, .14, 1, 'x'), b=.02); box(((x0 + x1) / 2, y - .08, T - .24), (x1 - x0, .3, .22), c_(CORAL), b=.05); [ball((x0 + i * .62, y - .25, T - .24), .05, brass(), seg=14) for i in range(16)]; pt('bench', 0, y - .16, T - .36)
 
 def lab(v):
     q = VIEW[v]; x = q['mx']; wide = v == 'wide'; pt('feet', x, 0, TOP + .02); pt('unit', x + 1, 0, TOP + .02)
@@ -132,7 +132,7 @@ def lab(v):
         chalkboard(-6.2, 8.1, 2.9, 2.2); plant(-7.15, 2.35, 1.0); window_(5.2, 8.6, 1.15); board(*q['board']); lamp_(-4.6, 1.0, 11.3, 2.2, CORAL, 60); lamp_(2.9, 1.0, 11.3, 2.2, '#F2B53A', 60)
         cyl((-5.9, -1.4, .012), 1.65, .02, M(TEAL, .97), b=.004); cyl((-5.9, -1.4, .02), 1.4, .02, M('#FFE9BE', .97), b=.004); cyl((-5.9, -1.4, .028), 1.0, .02, M('#F2B53A', .97), b=.004); pt('host', -5.75, -1.7, .03)
     else:
-        window_(-2.7, 9.9, .95); chalkboard(2.35, 10.0, 2.5, 1.9); shelf(-3.2, 8.0, 2.0); flask(-3.3, WALL - .45, 8.06, 'round', '#3FD0A0', .8); flask(-2.55, WALL - .45, 8.06, 'cone', '#F0609A', .8); bench(); lamp_(0, 1.0, 13.5, 1.6, '#F2B53A', 60); pt('host', -3.0, -2.5, .02)
+        window_(-2.7, 9.9, .95); chalkboard(2.35, 10.0, 2.5, 1.9); shelf(-3.2, 8.0, 2.0); flask(-3.3, WALL - .45, 8.06, 'round', '#3FD0A0', .8); flask(-2.55, WALL - .45, 8.06, 'cone', '#F0609A', .8); bench(); lamp_(0, 1.0, 13.5, 1.6, '#F2B53A', 60); pt('host', -2.85, -2.2, .02)
 def party(v):
     """Şenlik salonu: aynı atölye, ortası boş; sahne basamakları, flamalar, balonlar."""
     wide = v == 'party'; X = 9.5 if wide else 6; W = VIEW[v]['w'] / 2; room_(-X, X, 13, -8 if wide else -19); cs = ['#F2B53A', '#E8604C', '#1F9A94', '#F06A9A', '#5AA9E6', '#FFF3DA']
@@ -206,16 +206,18 @@ def tray(w, h):
 def logo():
     f = bpy.data.fonts.load(os.environ['TITAN']); K = ('#FFC93C', '#F2788A', '#7FD35E', '#5CB8F2', '#FF9A3C', '#B68BF0', '#FFC93C')
     def t(s, x, z, sz, y, off, ex, cs):
-        cx = x - {'Monster': 3.52, 'Lab': 1.72}[s]
+        L = []
         for i, ch in enumerate(s):
-            o = text(ch, (0, 0, 0), sz, cs[i % len(cs)], d=ex); o.data.font = f; o.data.offset = off; o.data.bevel_depth = .05; o.data.bevel_resolution = 4; bpy.context.view_layer.update(); w = o.dimensions.x; gap = .1; o.location = (cx + w / 2, y, z + .1 * math.sin(i * 1.7 + 1)); o.rotation_euler = (pi / 2, math.radians((-5, 4, -3, 5, -4, 3, -5)[i]), 0); cx += w - 2 * off + gap
+            o = text(ch, (0, 0, 0), sz, cs[i % len(cs)], d=ex); o.data.font = f; o.data.offset = 0; o.data.bevel_depth = .05; o.data.bevel_resolution = 4; bpy.context.view_layer.update(); L.append((o, o.dimensions.x)); o.data.offset = off
+        cx = x - (sum(w for _, w in L) + .1 * (len(L) - 1)) / 2   # satır ortalanır
+        for i, (o, w) in enumerate(L): o.location = (cx + w / 2, y, z + .1 * math.sin(i * 1.7 + 1)); o.rotation_euler = (pi / 2, math.radians((-5, 4, -3, 5, -4, 3, -5)[i]), 0); cx += w + .1
     dark = c_('#2A1B47'); 
-    for y, off, ex, cs in ((.22, .1, .16, [dark]), (0, 0, .13, [wood(c, .22, .9, .03) for c in K])): t('Monster', 0, .95, 2.05, y, off, ex, cs); t('Lab', .25, -.95, 2.05, y, off, ex, cs if y else [cs[3], cs[0], cs[1]])
-    with G(-2.75, -.1, -1.75, 0, 1.0): flask(0, 0, 0, 'round', '#3FD0A0', 1.35, .6, False)
-    with G(3.05, -.1, -1.75, 0, 1.0): flask(0, 0, 0, 'cone', '#F0609A', 1.3, .75, False)
+    for y, off, ex, cs in ((.22, .1, .16, [dark]), (0, 0, .13, [wood(c, .22, .9, .03) for c in K])): t('Monster', 0, .95, 2.05, y, off, ex, cs); t('Lab', .1, -.95, 2.05, y, off, ex, cs if y else [cs[3], cs[0], cs[1]])
+    with G(-3.0, -.1, -1.75, 0, 1.0): flask(0, 0, 0, 'round', '#3FD0A0', 1.35, .6, False)
+    with G(3.2, -.1, -1.75, 0, 1.0): flask(0, 0, 0, 'cone', '#F0609A', 1.3, .75, False)
 def gearkey(c):
     """Ödül: altın ya da gümüş dişli madalya."""
     m = M(c, .2, .95); gear(.6, .2, 10, m, (0, 0, 0), spokes=0); cyl((0, 0, 0), .47, .24, m, (90, 0, 0), .04); prism([(math.cos(a) * (.33 if k % 2 == 0 else .15), math.sin(a) * (.33 if k % 2 == 0 else .15)) for k, a in enumerate(np.linspace(pi / 2, pi / 2 + 2 * pi, 10, endpoint=False))], .1, M('#FFF6D8' if c == '#F2B233' else '#FFFFFF', .25, .5), loc=(0, -.14, 0), b=.02)
 # ad -> (çizen, piksel genişlik, görülen genişlik, yükseklik, bakılan z, gölge, cam)
 SPR = {**{'host_' + p: (lambda p=p: host(p), 560, 3.0, 3.2, 1.45, False) for p in ('idle', 'talk', 'happy', 'oops')}, 'dome': (dome, 900, 5.2, 6.6, 2.95, False), 'lever': (lever_, 260, 1.2, 2.8, 1.0, False), 'rod': (lambda: cyl((0, 0, 0), .11, 3, brass(.18), b=0), 60, .3, .5, 0, False),
-       'tray_sq': (lambda: tray(2.4, 2.4), 420, 2.5, 2.6, 0, False), 'tray_w': (lambda: tray(3.4, 2.1), 560, 3.5, 2.3, 0, False), 'logo': (logo, 1300, 8.6, 5.0, 0, False), 'gold': (lambda: gearkey('#F2B233'), 160, 1.4, 1.4, 0, False), 'silver': (lambda: gearkey('#C9D3DC'), 160, 1.4, 1.4, 0, False)}
+       'tray_sq': (lambda: tray(2.4, 2.4), 420, 2.5, 2.6, 0, False), 'tray_w': (lambda: tray(3.4, 2.1), 560, 3.5, 2.3, 0, False), 'logo': (logo, 1400, 10.2, 5.2, 0, False), 'gold': (lambda: gearkey('#F2B233'), 160, 1.4, 1.4, 0, False), 'silver': (lambda: gearkey('#C9D3DC'), 160, 1.4, 1.4, 0, False)}

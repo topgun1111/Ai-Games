@@ -2,6 +2,7 @@
    pikseli (img/room.json). Canavarın kendisi monster.ts'tedir. */
 import {Painter,type Puppet} from './monster';
 import {Paints,type PartsMeta} from './tint';
+import {boundsOf} from './layout';
 import type {Part} from './rules';
 type G=CanvasRenderingContext2D;
 type XY=number[];
@@ -88,7 +89,7 @@ export class Stage{
       g.globalAlpha=.32;g.drawImage(this.dark(),-q.w*.56,-q.h*.44,q.w*1.12,q.h*1.12);g.globalAlpha=1;
       if(q.glow>.01){const a=q.glow*(.72+.28*Math.sin(t*5));g.globalAlpha=a;g.drawImage(this.gold,-q.w*.86,-q.h*.86,q.w*1.72,q.h*1.72);g.globalAlpha=1;}
       g.drawImage(this.frame(w,h),-q.w/2,-q.h/2,q.w,q.h);if(q.glow>.01){g.globalAlpha=q.glow*(.45+.25*Math.sin(t*5));g.drawImage(this.gold,-q.w*.42,-q.h*.42,q.w*.84,q.h*.84);g.globalAlpha=1;}
-      const k=q.u*(1+Math.sin(Math.min(1,pop)*Math.PI)*.16);g.scale(k,k);g.save();g.globalAlpha=.42;const z=q.part.kind==='tail'||q.part.kind==='arm'?.7:.55;g.drawImage(this.dark(),-z*1.2,.12,z*2.4,z*1.3);g.restore();this.lone(g,q.part,t,q.u*D,q.x,s);g.restore();
+      const k=q.u*(1+Math.sin(Math.min(1,pop)*Math.PI)*.16);g.scale(k,k);const[bw,bh]=boundsOf(q.part);g.save();if(q.part.kind==='tooth'){g.globalAlpha=.8;g.drawImage(this.dark(),-.95,-.95,1.9,1.9);}else{g.globalAlpha=.34;g.drawImage(this.dark(),-bw*.55,bh*.2,bw*1.1,bh*.62);}g.restore();this.lone(g,q.part,t,q.u*D,q.x,s);g.restore();
     }
     for(const m of s.marks)this.glow(g,this.rose,m.x,m.y,m.r*(1.55+.12*Math.sin(t*6)),.85);g.globalAlpha=1;
     for(const l of s.loose){g.save();g.globalAlpha=l.a;g.translate(l.x,l.y);g.rotate(l.rot);g.scale(l.u,l.u);this.lone(g,l.part,t,l.u*D,0,{...s,tuft:l.tuft});g.restore();}

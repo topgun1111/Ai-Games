@@ -1,7 +1,7 @@
 import {existsSync,readFileSync} from 'node:fs'
 import {describe,expect,it} from 'vitest'
 import {COLOURS,KINDS,LEVELS,LIMIT,MOOD_PATTERN,MOODS,PATTERNS,SHAPES,SIZES,add,courseOf,isMany,isTrue,judge,keyOf,nextOrder,orderOf,points,remove,roundLength,same,sayAbout,suits,taskOf,type Kind,type Level,type Line,type Monster,type Order,type Part} from '../games/monster/rules'
-import {boundsOf,cellsOf,lift,places,rowsOf,widthAt,type Outline} from '../games/monster/layout'
+import {boundsOf,cellsOf,lift,places,standsOf,widthAt,type Outline} from '../games/monster/layout'
 const made=JSON.parse(readFileSync('bank/world/patterns.json','utf8')) as {patterns:{id:string;lines:Line[]}[]}
 const words=JSON.parse(readFileSync('bank/world/words.json','utf8')) as {sentences:{en:string}[]}
 const voices=JSON.parse(readFileSync('bank/voices/index.json','utf8')) as {packs:Record<string,{clips:Record<string,Record<string,unknown>>}>}
@@ -73,6 +73,6 @@ describe.skipIf(!existsSync(FILE))('Monster Lab: places on the body',()=>{
  it('legs lift the body, big is clearly bigger than small',()=>{for(let n=1;n<=5;n++)expect(lift(with_('ball','leg',n))).toBeGreaterThan(.4);expect(lift(with_('ball','arm',2))).toBe(0);for(const shape of SHAPES)for(const kind of ['eye','ear','horn'] as const)for(let n=1;n<=5;n++){const s=(z:Part['size'])=>places(with_(shape,kind,n,z),outline(shape))[0].s;expect(s('big')/s('small'),shape+kind+n).toBeGreaterThan(1.5)}})
  it('trays: every part fits its tray, big and small stand at the same scale',()=>{for(const o of orders)for(const r of [{x:0,y:0,w:366,h:220},{x:0,y:0,w:336,h:150},{x:0,y:0,w:330,h:420},{x:0,y:0,w:180,h:230},{x:0,y:0,w:900,h:380}]){
   const t=taskOf(o,seeded(8)),c=cellsOf(t.trays,r,8,90);expect(c.length).toBe(t.trays.length);c.forEach((q,i)=>{const[w,h]=boundsOf(t.trays[i]);expect(w*q.u).toBeLessThanOrEqual(q.w);expect(h*q.u).toBeLessThanOrEqual(q.h);expect(q.x).toBeGreaterThanOrEqual(r.x-.01);expect(q.x+q.w).toBeLessThanOrEqual(r.x+r.w+.01);expect(q.y+q.h).toBeLessThanOrEqual(r.y+r.h+.01);expect(Math.min(q.w,q.h),o.text+r.w).toBeGreaterThan(58);t.trays.forEach((p,j)=>{if(p.kind===t.trays[i].kind)expect(c[j].u).toBe(q.u)})})}})
- it('the party has a place for everybody',()=>{for(const p of [true,false])for(let n=1;n<=10;n++)expect(rowsOf(n,p).reduce((a,b)=>a+b,0)).toBe(n)})
+ it('the party has a place for everybody, and nobody stands on the scientist',()=>{for(const p of [true,false])for(let n=1;n<=10;n++){const {all,host}=standsOf(n,p);expect(all.length).toBe(n);expect(new Set(all.map(q=>q.x+' '+q.y)).size).toBe(n);const u=60;for(const q of all){expect(Math.hypot((q.x-host.x)/1.6,q.y-host.y),`${n} ${p} ${q.x} ${q.y}`).toBeGreaterThan(p?62:80);expect(q.x-1.2*u*q.k).toBeGreaterThan(-1);expect(q.x+1.2*u*q.k).toBeLessThan(p?461:901)}}})
  it('colours are all different',()=>{expect(new Set(COLOURS).size).toBe(7)})
 })

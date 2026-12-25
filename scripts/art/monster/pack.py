@@ -41,8 +41,8 @@ def webp(im, name, q, k=1.0, **o):
     if k != 1: im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
     im.save(f'{out}/{name}.webp', 'WEBP', quality=q, method=6, **o)
 def bleed(im):
-    """Saydam yerlerin rengi en yakın dolu pikselden: küçültünce kenarda koyu çizgi kalmaz."""
-    a = np.asarray(im).copy(); a[..., :3] = fill(a[..., :3].astype('f4'), a[..., 3] / 255).round().astype('u1'); a[a[..., 3] < 3, 3] = 0; return Image.fromarray(a)
+    """Tam saydam yerlerin rengi en yakın pikselden: küçültünce kenarda koyu çizgi kalmaz. Yarı saydam cam kendi rengini korur."""
+    a = np.asarray(im).copy(); e = a[..., 3] < 5; i = distance_transform_edt(e, return_distances=False, return_indices=True); a[..., :3] = a[i[0], i[1], :3]; a[a[..., 3] < 3, 3] = 0; return Image.fromarray(a)
 def room():
     """Oda resimleri (şeritler birleştirilir), oda sprite'ları tek sayfada, logo ve yüz."""
     from lab import SPR, EL
@@ -57,7 +57,7 @@ def room():
     for n, (_, px, w, h, cz, _) in SPR.items():
         im = Image.open(f'{src}/../{n}.png').convert('RGBA'); b = im.getchannel('A').point(lambda v: 255 if v > 5 else 0).getbbox(); e = 0 if n in ('logo', 'gold', 'silver', 'tray_sq', 'tray_w') else EL; ppu = im.width / w
         if n == 'logo': webp(bleed(im.crop(b)), 'logo', 90, exact=True); continue
-        if n == 'host_idle': c = im.width / 2; t = b[1] - .03 * ppu; r = .74 * ppu; webp(im.crop((round(c - r), round(t), round(c + r), round(t + 2 * r))).resize((240, 240), Image.LANCZOS), 'face', 90)
+        if n == 'host_idle': c = im.width / 2; t = b[1] - .03 * ppu; r = .92 * ppu; webp(im.crop((round(c - r), round(t - .02 * ppu), round(c + r), round(t - .02 * ppu + 2 * r))).resize((240, 240), Image.LANCZOS), 'face', 90)
         K.append(dict(n=n, im=bleed(im.crop(b)), ox=im.width / 2 - b[0], oy=im.height / 2 + cz * math.cos(math.radians(e)) * ppu - b[1], ppu=ppu))
     K.sort(key=lambda k: -k['im'].height); W = 1960; x = y = row = 0
     for k in K:

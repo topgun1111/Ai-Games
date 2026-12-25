@@ -109,7 +109,7 @@ export function taskOf(o:Order,random:()=>number=Math.random):Task{
   const free=mix(COLOURS.filter(c=>!named.includes(c)),r),accent=free[0],paint=free[1],others=(not:readonly Kind[],n:number)=>mix(OTHER.filter(k=>!kinds.includes(k)&&!not.includes(k)),r).slice(0,n);
   const plain=(k:Kind):Part=>({kind:k,colour:accent}),of=(x:Want):Part=>({kind:x.kind,colour:x.colour??accent,...x.size?{size:x.size}:{}});
   let trays:Part[]=[],arrive:Part[]=[];
-  if(o.pattern==='p-monster-count')trays=[of(w),...others([],w.kind==='tooth'||w.kind==='nose'?1:2).map(plain),...w.kind==='tooth'?[plain('nose')]:w.kind==='nose'?[plain('horn')]:[]];
+  if(o.pattern==='p-monster-count')trays=[of(w),...others(w.kind==='nose'?['horn']:[],w.kind==='tooth'||w.kind==='nose'?1:2).map(plain),...w.kind==='tooth'?[plain('nose')]:w.kind==='nose'?[plain('horn')]:[]];
   else if(o.pattern==='p-monster-colour'){
     const wrong=mix(COLOURS.filter(c=>c!==w.colour),r).slice(0,2),kind=pick((['nose','tail','hair'] as const).filter(k=>k!==w.kind),r);
     const long=w.kind==='tail'||kind==='tail'?{size:'long' as Size}:{},a=(k:Kind,c:Colour):Part=>({kind:k,colour:c,...k==='tail'?long:{}});
