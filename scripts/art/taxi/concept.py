@@ -14,7 +14,7 @@ def rrect(w, h, r, n=6):
     return [(sx * (w / 2 - r) + math.cos(a) * r, sy * (h / 2 - r) + math.sin(a) * r) for sx, sy, a0 in ((1, 1, 0), (-1, 1, pi / 2), (-1, -1, pi), (1, -1, 1.5 * pi)) for a in np.linspace(a0, a0 + pi / 2, n)]
 
 # ---- taksi: üstü açık oyuncak taksi; yolcu görünsün ----------------------
-def taxi(x, y, rot=0, steer=0):
+def taxi(x, y, rot=0, steer=0, crew=True, wheels=True):
     Y = M('#FFC21A', .22, coat=1); D_ = M('#F2A900', .3, coat=.8); ch = M('#E9EEF2', .12, .95); bk = M('#23252B', .6); red = M('#A93A34', .55, coat=.2)
     with G(x, y, 0, rot):
         # gövde: yandan görünüş, arkası bize bakar (+y ileri)
@@ -49,11 +49,13 @@ def taxi(x, y, rot=0, steer=0):
         # tekerlekler
         for yy, st in ((-1.25, 0), (1.28, steer)):
             for s in (-1, 1):
-                with G(s * .98, yy, .42, st):
+                if wheels:
+                  with G(s * .98, yy, .42, st):
                     cyl((0, 0, 0), .43, .3, bk, (0, 90, 0), .08); cyl((s * .13, 0, 0), .31, .08, M('#FFF6E4', .5), (0, 90, 0), .02); cyl((s * .16, 0, 0), .2, .1, ch, (0, 90, 0), .04)
                 torus((s * .96, yy, .44), .5, .05, D_, (0, 90, 0))
         # anten ve bayrak
         line([(.86, -1.6, 1.25), (.9, -1.7, 1.9), (.93, -1.82, 2.45)], .015, ch); prism([(0, 0), (.42, .1), (0, .24)], .015, M('#E8433A', .6), loc=(.93, -1.82, 2.2), b=.003)
+        if not crew: return
         cabby = dict(rot=180, sit=True, s=.62)
         friend(x=.42, y=-.5, z=.98, L=(-.75, -.2, 1.15), Rr=(.4, -.5, .4), reach=.95, face='laugh', turn=118, **cabby)
         grandpa(x=-.42, y=.2, z=.92, L=(-.2, -.62, .55), Rr=(.2, -.62, .55), reach=.95, hat=lambda: (cyl((0, 0, .3), .5, .22, M('#2B4C8C', .6), b=.08), cyl((0, -.3, .24), .42, .05, M('#1D2F5C', .3), b=.02)), **cabby)

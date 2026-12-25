@@ -112,3 +112,13 @@ export function linesFrom(all:readonly PoolLine[]):Lines{
   return {turn:of('p-turn').filter(l=>known(l.fill[1])),stop:of('p-stop').filter(l=>known(l.fill[1])),route:of('p-route').filter(l=>known(l.fill[1])&&known(l.fill[3])),
     plain:{left:say('Turn left.'),right:say('Turn right.'),straight:say('Go straight.'),stop:say('Stop here, please.')}};
 }
+/** Her yerin baktığı yol: taksiyle yaklaşanın yüzünü göreceği yön (0 kuzey…). */
+export function facing(t:Town,rides:readonly Ride[]):number[]{
+  const votes=t.lots.map(l=>{const [a,b]=sides(l.corner);return new Map([[(a+2)%4,.2],[(b+2)%4,.1]]);}),vote=(i:number,h:number,w:number)=>{const m=votes[i];if(m.has(h))m.set(h,m.get(h)!+w);};
+  for(const r of rides){let h=r.heading;for(const m of r.moves){
+    if(m.kind==='go'){const i=t.lots.findIndex(l=>l.node.x===m.node.x&&l.node.y===m.node.y),far=sides(t.lots[i].corner).includes(h);
+      if(m.named){if(far)vote(i,(h+2)%4,2);else{vote(i,(h+1)%4,2);vote(i,(h+3)%4,2);}}h=turn(h,m.go);
+    }else{const i=t.lots.findIndex(l=>l.place===m.stop.place);vote(i,(h+1)%4,3);vote(i,(h+3)%4,3);}
+  }}
+  return votes.map(m=>[...m].sort((a,b)=>b[1]-a[1])[0][0]);
+}

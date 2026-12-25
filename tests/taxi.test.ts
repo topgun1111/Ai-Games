@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {describe,expect,it} from 'vitest';
 import {loadLines} from '../engine/world-bank';
-import {build,inside,linesFrom,lotAt,plan,same,step,stopsOn,turn,type Ride,type Town} from '../games/taxi/town';
+import {build,facing,inside,linesFrom,lotAt,plan,same,step,sides,stopsOn,turn,type Ride,type Town} from '../games/taxi/town';
 const files=(async(url:string|URL|Request)=>{const p=String(url).split('?')[0];return p.endsWith('api.php')?new Response('',{status:404}):new Response(readFileSync(p));}) as typeof fetch;
 const lines=linesFrom((await loadLines({base:'bank/',fetch:files})).lines);
 const seeded=(n:number)=>()=>{n=(n*1664525+1013904223)>>>0;return n/2**32;};
@@ -30,4 +30,9 @@ describe('taksi: şehir ve tarifler',()=>{
       }
     }
   });
+});
+
+it('her yer kendi köşesindeki iki yoldan birine bakar',()=>{
+  const r=seeded(3),p=plan(2,6,lines,r),f=facing(p.town,p.rides);
+  p.town.lots.forEach((l,i)=>expect(sides(l.corner).map(h=>(h+2)%4)).toContain(f[i]));
 });
