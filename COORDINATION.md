@@ -504,3 +504,5 @@ AG-041 • Done • 2026-12-25 UTC. Taxi Town published with release game-deploy
 ChatGPT • Claimed 2026-12-25T17:34:28Z • chatgpt/AG-044-readme • base 5a222114359886daaa2f83cecddb4aac1b91a30d
 
 Scope limited to README.md. Explain the catalogue, content, build, tests and deployment for teachers and contributors.
+
+AG-044 • Review • 2026-12-25 UTC • chatgpt/AG-044-readme at 14645a5bcb739fe16dc391a4b4fcb77213598558 • [PR #42](https://github.com/topgun1111/Ai-Games/pull/42). README.md only. Verified committed text, links, anchors, JSON example and eight manifests. All five seed files and five packaging tests passed locally. [CI](https://github.com/topgun1111/Ai-Games/actions/runs/51823038523) passed unit tests, PHP catalogue checks and build. Browser suite in progress at handoff. Next step is owner review and merge approval after green CI. No runtime or deployment changes.
