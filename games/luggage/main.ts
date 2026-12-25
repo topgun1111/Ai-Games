@@ -34,8 +34,8 @@ const place=()=>stage!.p,bz=meta.hall.beltz;
 function layout(){
   if(!stage)return;W=innerWidth;H=innerHeight;const tall=W/H<1.02;if(tall!==stage.tall){stage.tall=tall;for(const w of [man,leaving])if(w){[w.x,w.y]=place().who;w.a=1;}dress();if(!stage.ready)void stage.load(stage.low,tall).then(layout).catch(()=>{});}
   let dpr=Math.min(devicePixelRatio||1,stage.low?1.25:2.5);dpr=Math.min(dpr,Math.sqrt((stage.low?1.1e6:3.7e6)/(W*H)));if(stage.c.width!==Math.round(W*dpr)||stage.c.height!==Math.round(H*dpr)||stage.dpr!==dpr)stage.size(W,H,dpr);
-  const root=document.documentElement.style,card=$('card'),p=place(),big=Math.min(W/1366,H/768),round=Math.round(Math.max(H<520?40:46,Math.min(76,46*big)));root.setProperty('--round',round+'px');
-  const grown=tall||H<521||W<900?1:Math.max(1,Math.min(1.8,big*1.13));for(const i of ['menu','end'])$(i).style.setProperty('zoom',String(grown));
+  const root=document.documentElement.style,card=$('card'),p=place(),big=Math.min(W/1366,H/768),round=Math.round(Math.max(H<520?40:46,Math.min(120,46*big)));root.setProperty('--round',round+'px');
+  const grown=tall||H<521||W<900?1:Math.max(1,Math.min(3,big*1.13));for(const i of ['menu','end'])$(i).style.setProperty('zoom',String(grown));
   const span=(p.top*stage.CE+(p.Y-p.bottom)*stage.SE),foot=p.bottom*stage.SE;let s:number,low:number;
   if(tall){
     const ln=Math.max(18,Math.min(34,W*.053)),face=Math.max(52,Math.min(92,W*.15)),cardH=Math.max(face+18,ln*3.4+16),top=round+20;root.setProperty('--line',ln+'px');root.setProperty('--face',face+'px');
@@ -43,7 +43,7 @@ function layout(){
     s=Math.max(W/(p.x1-p.x0),H/span,Math.min(W/10.8,H/19.2));low=-.75;
     if(screen==='title')low=-($('menu').getBoundingClientRect().height+26)/s-.5;
   }else{
-    const ln=Math.max(16,Math.min(44,W*.0205,H*.046));root.setProperty('--line',ln+'px');root.setProperty('--face',ln*2.7+'px');s=Math.max(W/(p.x1-p.x0),H/span);
+    const ln=Math.max(16,Math.min(84,W*.0205,H*.046));root.setProperty('--line',ln+'px');root.setProperty('--face',ln*2.7+'px');s=Math.max(W/(p.x1-p.x0),H/span);
     const bar=$(store.teams?'teams':'prizes').getBoundingClientRect(),from=Math.max(bar.right||0,round*2+120)+22,to=W-round-36,cw=Math.min(to-from,ln*27),x=Math.max(from,Math.min(to-cw,W/2+p.who[0]*s-cw*.45)),cardH=Math.max(46,ln*3.1),top=H<520?8:13;
     Object.assign(card.style,{left:x+'px',right:'auto',width:cw+'px',top:top+'px',minHeight:cardH+'px'});cardEnd=top+cardH;low=H<520?-.45:-.7;
     if(screen==='title')low=W>=900&&H>520||H<=520?-(H<=520?0:$('menu').getBoundingClientRect().height+18)/s-.25:-($('menu').getBoundingClientRect().height+26)/s-.5;
