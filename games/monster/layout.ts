@@ -1,0 +1,54 @@
+/* Parçaların gövdedeki yerleri: her parçanın her sayısı için ayrı çizilmiş düzen. Yalnız hesap; tests/monster.test.ts dener.
+   Birim: gövde yaklaşık 2,3 geniş. x sağa, z yukarı, z=0 gövdenin tabanı. Açılar derece, saat yönü artı. */
+import {type Kind,type Monster,type Part,type Shape,type Size} from './rules';
+export interface Outline{/** Tepe */top:number;/** z=0,.1,.2... için yarı genişlik */half:readonly number[]}
+/** a: açı (kol ve kuyrukta 0 dışarı doğru yatay, artı yukarı; kulak ve boynuzda 0 dik, artı sağa). s: boy. flip: aynalı. back: gövdenin arkasında */
+export interface Place{x:number;z:number;a:number;s:number;flip:boolean;layer:number}
+export const widthAt=(o:Outline,z:number)=>{const i=Math.max(0,Math.min(o.half.length-1.001,z*10)),k=Math.floor(i);return o.half[k]+(o.half[Math.min(k+1,o.half.length-1)]-o.half[k])*(i-k);};
+/** Yüzün ortasından bu açıda gövdenin kenarı */
+export function edge(o:Outline,deg:number){const a=deg*Math.PI/180,c=o.top*.56;let r=.2;while(r<3){const x=Math.sin(a)*r,z=c+Math.cos(a)*r;if(z>=o.top||z<=0||Math.abs(x)>widthAt(o,z))break;r+=.02;}return{x:Math.sin(a)*r,z:c+Math.cos(a)*r};}
+const EYES:Record<number,{at:[number,number][];s:number}>={1:{at:[[0,0]],s:1.3},2:{at:[[-.4,0],[.4,0]],s:.96},3:{at:[[-.44,-.13],[.44,-.13],[0,.33]],s:.9},4:{at:[[-.27,.3],[.27,.3],[-.6,-.12],[.6,-.12]],s:.76},5:{at:[[-.62,-.02],[0,-.18],[.62,-.02],[-.31,.38],[.31,.38]],s:.74}};
+const EARS:Record<number,number[]>={1:[0],2:[-50,50],3:[-60,0,60],4:[-78,-34,34,78],5:[-86,-45,0,45,86]},WIDE:Record<number,number[]>={1:[72],2:[-72,72],3:[-94,-60,72],4:[-98,-62,62,98],5:[-100,-66,60,86,112]};
+const HORNS:Record<number,number[]>={1:[0],2:[-28,28],3:[-36,0,36],4:[-48,-17,17,48],5:[-58,-29,0,29,58]};
+const LEGS:Record<number,{at:number[];s:number}>={1:{at:[0],s:1.2},2:{at:[-.5,.5],s:1},3:{at:[-.72,0,.72],s:.94},4:{at:[-.86,-.3,.3,.86],s:.82},5:{at:[-.94,-.48,0,.48,.94],s:.74}};
+const SIDE:Record<number,{z:number;a:number}[]>={0:[],1:[{z:.44,a:16}],2:[{z:.54,a:34},{z:.33,a:-14}],3:[{z:.6,a:52},{z:.44,a:12},{z:.29,a:-26}]};
+/** Kaçıncı kol hangi yanda: 1 sağ, 2 sol, 3 sağ... */
+const ARMSIDE=(i:number)=>i%2?-1:1;
+export const EARSIZE=(s?:Size)=>s==='big'?1.32:s==='small'?.56:.92;
+export const HORNSIZE=(s?:Size)=>s==='big'?1.2:s==='small'?.52:.82;
+export const EYESIZE=(s?:Size)=>s==='big'?1.28:s==='small'?.56:1;
+export const NOSESIZE=(s?:Size)=>s==='big'?1.6:s==='small'?.52:.9;
+export const MOUTHSIZE=(s?:Size)=>s==='big'?1.45:s==='small'?.46:.82;
+/** Bacakların gövdeyi kaldırdığı yükseklik */
+export const lift=(m:Pick<Monster,'parts'>)=>{const n=m.parts.filter(p=>p.kind==='leg').length;return n?.66*LEGS[n].s:0;};
+export interface Face{eye:{x:number;z:number;s:number};nose:{z:number};mouth:{z:number;s:number}}
+/** Parçaların yerleri; parts sırasıyla. Göz, burun ve ağız üst üste gelmez; büyük parça yüzün içine sığar. */
+export function places(m:Monster,o:Outline):Place[]{
+  const by=(k:Kind)=>m.parts.filter(p=>p.kind===k),out=new Map<Part,Place>(),n=(k:Kind)=>by(k).length,H=o.top;
+  const put=(p:Part,x:number,z:number,a:number,s:number,layer:number,flip=false)=>out.set(p,{x,z,a,s,flip,layer});
+  // gözler
+  const E=EYES[n('eye')];if(E){const ez=eyeLine(m,o);by('eye').forEach((p,i)=>{const s=E.s*EYESIZE(p.size),grow=Math.max(.72,Math.min(1.3,EYESIZE(p.size)));const[x,z]=E.at[i];put(p,x*grow,ez+z*grow,0,s,60+i);});
+    // Gözler gövdeden taşmasın
+    const l=by('eye').map(p=>out.get(p)!),k=Math.min(1,...l.map(q=>(widthAt(o,Math.min(H-.25,q.z))+.1)/(Math.abs(q.x)+.36*q.s)));if(k<1)for(const q of l){q.x*=k;q.s*=k;q.z=ez+(q.z-ez)*k;}}
+  by('nose').forEach(p=>put(p,0,noseLine(m,o),0,NOSESIZE(p.size),70));
+  by('mouth').forEach(p=>put(p,0,mouthLine(m,o),0,mouthFit(m,o,p),50));
+  by('tooth').forEach((p,i)=>put(p,i-(n('tooth')-1)/2,0,0,1,51));// Dişin yeri ağızla birlikte çizilirken bulunur.
+  const horns=n('horn'),A=horns?WIDE:EARS;
+  by('ear').forEach((p,i)=>{const a=A[n('ear')][i],e=edge(o,a),s=EARSIZE(p.size)*(n('ear')>3?.86:1),r=a*Math.PI/180;put(p,e.x-Math.sin(r)*.16*s,e.z-Math.cos(r)*.16*s,a,s,10+(Math.abs(a)<20?0:1),a<0);});
+  const wide=n('hair')?1.3:1;
+  // Saç varken boynuzlar saçın içinden dışarı uzanır.
+  by('horn').forEach((p,i)=>{const a=HORNS[horns][i]*wide,e=edge(o,a),s=HORNSIZE(p.size)*(horns>3?.88:1),r=a*Math.PI/180,out_=n('hair')?.42*Math.max(0,1-Math.abs(a)/75)*(p.size==='small'?1.35:1)-.1*s:-.1*s;put(p,e.x+Math.sin(r)*out_,e.z+Math.cos(r)*out_,a*.86,s,12,a<0);});
+  by('hair').forEach(p=>put(p,0,H-.16,0,Math.min(1,(widthAt(o,H-.45)+.24)/1.02),80));
+  const arms=by('arm'),right=arms.filter((_,i)=>ARMSIDE(i)>0),left=arms.filter((_,i)=>ARMSIDE(i)<0);
+  for(const [l,d] of [[right,1],[left,-1]] as const)l.forEach((p,i)=>{const q=SIDE[l.length][i],z=q.z*H;put(p,d*(widthAt(o,z)-.17),z,q.a,l.length>2?.82:l.length>1?.9:1,20-i,d<0);});
+  // Kuyruk, kolu az olan yandan çıkar.
+  by('tail').forEach(p=>{const d=right.length>left.length?-1:1,z=.3;put(p,d*(widthAt(o,z)-.32),z,p.size==='short'?14:-4,1,5,d<0);});
+  const L=LEGS[n('leg')];if(L){const w=widthAt(o,.12);by('leg').forEach((p,i)=>put(p,L.at[i]*w,.1,0,L.s,30+(i%2),L.at[i]<0));}
+  return m.parts.map(p=>out.get(p)??{x:0,z:0,a:0,s:1,flip:false,layer:0});
+}
+const sizeOf=(m:Monster,k:Kind)=>m.parts.find(p=>p.kind===k)?.size;
+export const eyeLine=(m:Monster,o:Outline)=>o.top*(m.parts.some(p=>p.kind==='mouth'&&p.size==='big')||m.parts.some(p=>p.kind==='nose'&&p.size==='big')?.72:.69);
+export const noseLine=(m:Monster,o:Outline)=>{const e=m.parts.filter(p=>p.kind==='eye').length;return eyeLine(m,o)-(sizeOf(m,'nose')==='big'?.44:.36)-(e===1?.12:e===5||e===3?.1:0);};
+export const mouthLine=(m:Monster,o:Outline)=>{const nose=m.parts.some(p=>p.kind==='nose'),e=m.parts.filter(p=>p.kind==='eye').length;return (nose?noseLine(m,o)-(sizeOf(m,'nose')==='big'?.56:.4):eyeLine(m,o)-(e===1?.78:e===3||e===5?.68:.56))-(sizeOf(m,'mouth')==='big'?.04:0);};
+export const mouthFit=(m:Monster,o:Outline,p?:Part)=>Math.min(MOUTHSIZE(p?.size)*(m.parts.some(x=>x.kind==='tooth')&&!p?.size?1.22:1),(widthAt(o,mouthLine(m,o))-.12)/.56);
+export type {Shape};
