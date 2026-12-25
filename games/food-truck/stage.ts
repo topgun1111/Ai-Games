@@ -129,7 +129,7 @@ export class Stage{
   /** Artık görünmeyen büyük resimler bellekten atılır. */
   forget(keep:readonly number[]){for(const [k,t] of this.pics)if(!k.endsWith('_s')&&!(t instanceof Promise)&&!keep.some(w=>k==='p_'+WHO[w].id)){t.dispose();this.pics.delete(k);}}
   private drawPeople(){
-    const set=this.ready.get(this.view());const l=[...this.people].filter(p=>p.a>.01).sort((a,b)=>b.z-a.z);let i=0;const d=this.dusk*this.dusk*(3-2*this.dusk),warm=this.outside?[1-.22*d,1-.36*d,1-.42*d]:[1-.06*d,1-.2*d,1-.32*d];
+    const set=this.ready.get(this.view());const l=[...this.people].filter(p=>p.a>.01).sort((a,b)=>b.z-a.z);let i=0;const d=this.dusk*this.dusk*(3-2*this.dusk),warm=this.outside?[1-.05*d,1-.17*d,1-.25*d]:[1-.06*d,1-.2*d,1-.32*d];
     if(set)for(const p of l){
       if(i>=this.quads.length)break;const small=this.outside||p.z>4,t=this.pic(p.who,small)??(small?undefined:this.pic(p.who,true));if(!t)continue;const {mesh,mat}=this.quads[i++],c=this.tan(p.x,p.y,p.z),w=this.win,sx=2/(w.r-w.l),sy=2/(w.t-w.b),k=p.k/c.d,q=p.squash;
       mesh.setEnabled(true);mat.setVector4('box',new Vector4((c.x-w.l)*sx-1,(c.y-PIC.foot*k-w.b)*sy-1,PIC.w/2*k*(1+q*.5)*sx,PIC.h*k*(1-q)*sy));mat.setVector4('win',new Vector4(...(this.rect as [number,number,number,number])));const n=POSES.indexOf(p.pose)/POSES.length,e=.0008;

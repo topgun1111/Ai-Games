@@ -10,7 +10,9 @@ for v in ('land', 'port', 'outl', 'outp'):
     for l in ('day', 'eve'):
         f = f'{src}/{v}_{l}.png'
         if not os.path.exists(f): f = f'{src}/{v}_day.png'
-        im = Image.open(f).convert('RGB'); save(im, f'{v}_{l}', 88); save(small(im), f'{v}_{l}_s', 82)
+        im = Image.open(f).convert('RGB')
+        if l == 'eve' and v[:3] == 'out': im = im.point([round(255 * (i / 255) ** .72) for i in range(256)] * 3)  # akşam, eski projeksiyonda da seçilsin
+        save(im, f'{v}_{l}', 88); save(small(im), f'{v}_{l}_s', 82)
     m = [f'{src}/{v}_mask_{k}.png' for k in range(3)]; a = [np.asarray(Image.open(f).convert('RGBA').getchannel('A')) for f in m if os.path.exists(f)]
     if not a: a = [np.zeros((8, 8), 'uint8')]
     a += [np.zeros_like(a[0])] * (3 - len(a)); im = Image.fromarray(np.dstack(a)); im.save(f'{out}/{v}_mask.webp', 'WEBP', lossless=True, method=4)

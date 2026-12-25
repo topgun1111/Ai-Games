@@ -46,9 +46,9 @@ let leaving:Guest[]=[],seated:Guest[]=[];
 let cardEnd=0;
 function layout(){
   if(!stage)return;stage.go(screen!=='play',screen==='title');const W=stage.W,H=stage.H,root=document.documentElement.style,card=$('card').style,p=stage.portrait,big=Math.min(W/1366,H/768),round=Math.round(Math.max(H<520?42:46,Math.min(96,46*big)));root.setProperty('--round',round+'px');
-  const grown=p||H<521||W<900?1:Math.max(1,Math.min(2.4,big*1.1));for(const i of ['menu','end'])$(i).style.setProperty('zoom',String(grown));root.setProperty('--grown',String(grown));
+  const grown=p||H<521||W<900?1:Math.max(1,Math.min(3.2,big*1.1));for(const i of ['menu','end'])$(i).style.setProperty('zoom',String(grown));root.setProperty('--grown',String(grown));
   if(p){const l=Math.max(18,Math.min(38,W*.052));root.setProperty('--line',l+'px');const top=round+18,h=Math.max(l*3.05+18,72);Object.assign(card,{left:'10px',right:'10px',width:'auto',top:top+'px',minHeight:h+'px'});cardEnd=top+h;}
-  else{const l=Math.max(16,Math.min(56,W*.0205,H*.047));root.setProperty('--line',l+'px');const left=round+(H<520?22:32),w=Math.min(l*20.5,stage.screen(HOME.x-.62,1.5,HOME.z).x-left-8);Object.assign(card,{left:left+'px',right:'auto',width:w+'px',top:(H<520?8:14)+'px',minHeight:l*3.2+'px'});cardEnd=14+l*3.2;}
+  else{const l=Math.max(16,Math.min(92,W*.0205,H*.047));root.setProperty('--line',l+'px');const left=round+(H<520?22:32),w=Math.min(l*20.5,stage.screen(HOME.x-.62,1.5,HOME.z).x-left-8);Object.assign(card,{left:left+'px',right:'auto',width:w+'px',top:(H<520?8:14)+'px',minHeight:l*3.2+'px'});cardEnd=14+l*3.2;}
   line.forEach((g,i)=>{const q=queueSpot(i);if(!g.goal){g.x=q.x;g.z=q.z;}});if(guest&&!guest.goal)guest.x=HOME.x;if(screen==='end')seat();else if(screen==='title')dress();markers();
 }
 /** Ekrandaki düğme ve yazıları sahnedeki yerlerine koyar. */

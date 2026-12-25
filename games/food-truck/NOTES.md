@@ -1,6 +1,6 @@
 # Food Truck (yemek kamyonu) — çalışma notları
 
-Yeni bir sohbet önce bu dosyayı okusun. AG-044, 2026-12-25. Durum: **oynanabilir, denendi**; öğretmen henüz görmedi. Yalnız dünya sayfası (`?world=1`); ekranda Türkçe yoktur.
+Yeni bir sohbet önce bu dosyayı okusun. AG-051 (dal adı claude/AG-044-food-truck), 2026-12-25. Durum: **oynanabilir, denendi**; öğretmen henüz görmedi. Yalnız dünya sayfası (`?world=1`); ekranda Türkçe yoktur.
 
 ## Oyun
 - 3B (Babylon.js). Oyuncu kamyonun içinden, servis penceresinden parka bakar. Müşteri gelir ve sipariş verir: "I'd like a hamburger with two tomatoes and one egg, please." Çocuk önce hamburger, sandwich ya da pancake seçer, malzemelere dokunur (ya da sürükler), yemek tabakta yığılır. Zil çalınca (ya da müşteriye dokununca) yemek gider. Soru ekranı yoktur; sipariş, işin kendisidir.
@@ -41,6 +41,3 @@ Bütün modeller özgün ve koddandır (`scripts/art/words/wk.py` ve `scripts/ar
 ## Kalanlar
 Gerçek telefon ve akıllı tahtada deneme; öğretmenin görüşü.
 
-## Son durum (2026-12-25 19:30)
-Kullanım sınırı yüzünden durduruldu. Yaklaşık %80. Oyun baştan sona oynanıyor; mekân resimlerinin son kalite çekimi (fin.sh, b2.sh) yarıda. Kalan: çekimleri paketlemek, preview.webp, bütün ekran boyları, testlerin son koşusu.
-Taslak çekimler aynı çalışma alanında /home/claude/tools/renders2 içinde olabilir; yoksa scripts/art/food-truck ile yeniden çizilir. Ortak kurallar: docs/SIX_GAMES.md.
