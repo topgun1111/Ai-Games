@@ -482,3 +482,5 @@ AG-041 • Checkpoint • 2026-12-25 UTC. The owner asked for the design; it gre
 Claude • Claimed 2026-12-25T02:56:31Z • claude/AG-042-moving • base 48c221e
 Owner asked (2026-12-25) for the Moving Day game: a dollhouse room in the style of Clock Town; the player puts things where the sentence says (in, on, under, next to, behind, in front of, near, between). World page only. First a playable demo with the sitting room for the owner.
 Scope: games/moving/, scripts/art/moving/, scripts/world/packs/moving.json, bank/world/, bank/voices/, tests of these.
+
+AG-042 • Checkpoint • 2026-12-25 UTC. Playable on claude/AG-042-moving at e0341a7, draft [PR #39](https://github.com/topgun1111/Ai-Games/pull/39), CI 51734171318. 168 pool sentences, 189 recordings. Not merged: the owner is trying a private test page first. Not tried on a real phone or smartboard; recordings not checked by ear.
