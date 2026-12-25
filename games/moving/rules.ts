@@ -55,4 +55,6 @@ export function nextTask(c:Course,level:Level,done:readonly Task[],taken:Readonl
 export const points=(score:readonly Mark[],team:number)=>score.reduce((n,m)=>n+(m.team===team?(m.gold?2:1):0),0);
 /** "It's under the table." — yalnız sesi kayıtlı cümleler söylenir (scripts/world/packs/moving.json). */
 export const where=(s:Spot)=>`It's ${s.is}.`;
+/** Doğru cevaptan sonra söylenen: yer cümlesi, istenen mobilyadan söz ediyorsa; "near" başka bir mobilyanın yanını da kabul eder. */
+export const praise=(t:Task,s:Spot)=>t.refs.every(r=>s.is.includes('the '+nameOf(r)))?where(s):"That's right!";
 export const nameOf=(item:string)=>item.replace('-',' ');

@@ -43,7 +43,7 @@ svg{width:66%;height:66%;fill:currentColor;stroke:none}svg .wave,svg .off{fill:n
 [data-team=red] #card{box-shadow:0 0 0 4px #e0483f,0 0 0 7px var(--ink),0 12px 22px rgba(8,16,44,.4)}[data-team=blue] #card{box-shadow:0 0 0 4px #2f86de,0 0 0 7px var(--ink),0 12px 22px rgba(8,16,44,.4)}
 #card{position:absolute;display:flex;align-items:center;gap:18px;background:var(--cream);border-radius:22px;padding:9px 16px 9px 10px;box-shadow:0 0 0 3px var(--gold),0 0 0 6px var(--ink),0 12px 22px rgba(8,16,44,.4);animation:drop .45s cubic-bezier(.2,1.4,.4,1)}
 @keyframes drop{from{transform:translateY(-16px) scale(.96);opacity:0}}
-#card>div{flex:1;min-width:0}
+#card>div{flex:1;min-width:0}#card{transition:opacity .18s}#card.thin{opacity:.3;pointer-events:none}
 #who{position:relative;width:var(--face,66px);aspect-ratio:1;border-radius:50%;background:#bfe3f2;flex:none;box-shadow:inset 0 0 0 3px var(--ink)}#face{width:100%;height:100%;object-fit:contain;display:block}
 .ear{position:absolute;right:-7px;bottom:-5px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2.5px var(--cream)}
 #who.on .ear{animation:beat .7s infinite}

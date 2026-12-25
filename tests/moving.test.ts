@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs'
 import {describe,expect,it} from 'vitest'
-import {ITEMS,LEVELS,SPOTS,courseOf,dayLength,fits,itemsOf,nextTask,places,points,rightPlaces,spotOf,taskOf,where,type Level,type Line,type Prep,type Task} from '../games/moving/rules'
+import {ITEMS,LEVELS,SPOTS,courseOf,dayLength,fits,itemsOf,nextTask,places,points,praise,rightPlaces,spotOf,taskOf,where,type Level,type Line,type Prep,type Task} from '../games/moving/rules'
 const made=JSON.parse(readFileSync('bank/world/patterns.json','utf8')) as {patterns:{id:string;lines:Line[]}[]}
 const words=JSON.parse(readFileSync('bank/world/words.json','utf8')) as {words:{id:string}[];sentences:{en:string}[]}
 const voices=JSON.parse(readFileSync('bank/voices/index.json','utf8')) as {packs:Record<string,{clips:Record<string,Record<string,unknown>>}>}
@@ -39,5 +39,6 @@ describe('Moving Day: a day',()=>{
  const play=(level:Level,teams:boolean,random:()=>number)=>{const done:Task[]=[],taken=new Set<string>(),n=dayLength(teams);for(let i=0;i<n;i++){const k=nextTask(course,level,done,taken,n-i-1,random);if(!k)break;const free=rightPlaces(k,taken);expect(free.length).toBeGreaterThan(0);taken.add(free[Math.floor(random()*free.length)].id);done.push(k)}return done}
  it('is always complete, with every thing once',()=>{for(const level of [1,2,3] as const)for(const teams of [false,true])for(let i=0;i<40;i++){const d=play(level,teams,seeded(i*7+level));expect(d.length,`level ${level}`).toBe(dayLength(teams));expect(new Set(d.map(k=>k.item)).size).toBe(d.length)}})
  it('mixes the prepositions of its level',()=>{for(let i=0;i<25;i++){expect(new Set(play(1,false,seeded(i)).map(k=>k.prep)).size).toBe(3);expect(new Set(play(2,false,seeded(i)).map(k=>k.prep)).size).toBeGreaterThanOrEqual(3);expect(play(3,false,seeded(i)).filter(k=>k.prep==='between').length).toBeGreaterThanOrEqual(3)}})
+ it('says where it is only when that names the same furniture',()=>{const near={id:'',text:'',item:'book',prep:'near' as Prep,refs:['sofa']};expect(praise(near,spotOf('us'))).toBe("It's under the sofa.");expect(praise(near,spotOf('wl'))).toBe("That's right!")})
  it('gives two points for gold and one for silver',()=>{const s=[{team:0,gold:true},{team:1,gold:false},{team:-1,gold:false},{team:0,gold:false}];expect([points(s,0),points(s,1)]).toEqual([3,1])})
 })

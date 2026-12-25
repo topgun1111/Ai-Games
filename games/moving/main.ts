@@ -1,4 +1,4 @@
-import {LEVELS,SPOTS,courseOf,dayLength,fits,nameOf,nextTask,places,points,rightPlaces,spotOf,where,type Course,type Level,type Mark,type Task} from './rules';
+import {LEVELS,SPOTS,courseOf,dayLength,fits,nameOf,nextTask,places,points,praise,rightPlaces,spotOf,where,type Course,type Level,type Mark,type Task} from './rules';
 import {homeUrl,storeKey} from '../../engine/world';
 import {askLines,loadLines} from '../../engine/world-bank';
 import {Stage,type Bit,type Meta,type Sprite,type View} from './stage';
@@ -40,7 +40,7 @@ function layout(){
     const line=Math.max(15,Math.min(38,W*.0205,H*.05));root.setProperty('--line',line+'px');root.setProperty('--face',line*2.8+'px');const cardH=Math.max(48,line*3.3);
     Object.assign(card.style,{left:round+(H<520?20:30)+'px',right:'auto',width:Math.min(W*.5,line*24)+'px',top:H<520?'7px':'12px',minHeight:cardH+'px'});cardEnd=12+cardH;if(screen==='end')Object.assign(card.style,{left:'50%',top:'auto',bottom:'14px',width:'auto',transform:'translateX(-50%)'});else Object.assign(card.style,{bottom:'auto',transform:'none'});
     const s=Math.max(W/meta.w,H/(yb-yt)),vh=H/s;let t=vh<=meta.h?Math.min(meta.h-vh,meta.h*.952-vh):(meta.h-vh)*.62;if(screen==='title'&&vh>1000)t=Math.max(yt,1048-(H-$('menu').getBoundingClientRect().height-Math.max(22,H*.04))/s);t=Math.min(yb-vh,Math.max(yt,t));base={s,ox:(W-meta.w*s)/2,oy:-t*s};
-    unit=k*s;const foot=Math.min(1128,t+vh-16/s);host={x:150,y:foot,k:1.02};crate={x:meta.w-158,y:foot+4,k:.84};Z=H<520?1.35:1;
+    unit=k*s;const foot=Math.min(1128,t+vh-16/s);host={x:150,y:foot,k:1.02};crate={x:meta.w-158,y:foot+4,k:.84};Z=1;
   }
   if(hold.mode==='home')Object.assign(hold,rest());moved=performance.now();
 }
@@ -85,6 +85,8 @@ function frame(ms:number){
   if(hint&&now&&(!busy||over))for(const f of rightPlaces(now,taken())){const p=stage.patch(now.item,f.id)!;glow.push({x:p[6],y:p[7],r:Math.max(120,(p[10]-p[8])*1.15),a:.55+.45*pulse});}const lit=hint&&now&&!focus?rightPlaces(now,taken())[0]:undefined;
   if(focus&&now&&!busy){const p=stage.patch(now.item,focus)!;glow.push({x:p[6],y:p[7],r:Math.max(105,(p[10]-p[8])*.95),a:.32+.14*pulse});}
   stage.draw(view,{still:still>1&&!stage.placed.some(p=>p.shake),sprites:s,ghost:focus&&now&&!busy?{item:now.item,spot:focus,a:.9+.1*pulse}:lit&&(!busy||over)?{item:now!.item,spot:lit.id,a:.25+.4*pulse}:undefined,glow,dots,lamp:screen==='end'});
+  // Üst raflara uzanırken cümle kartı yerin üstünü örtmesin.
+  const q=focus&&now?stage.anchor(now.item,focus):undefined,over_=q?toScreen(q.x,q.y):hold,cardBox=$('card');cardBox.classList.toggle('thin',screen==='play'&&(hold.mode==='drag'||hold.mode==='peek')&&over_.y<cardEnd+unit*.5&&over_.x<cardBox.offsetLeft+cardBox.offsetWidth+unit*.6);
   const tag=$('lift');if(!tag.hidden){const r=rest();tag.style.left=Math.min(W-tag.offsetWidth/2-8,r.x)+'px';tag.style.top=Math.max(cardEnd+6,r.y-size(hold.item)*unit*.5*hold.k-tag.offsetHeight-22)+'px';}
   // Oto kalite: ilk saniyelerden sonra sürekli yavaşsa küçük görsellere geçilir.
   if(!stage.low&&!test){frames++;if(frames>90){slow=Math.max(0,slow+(dt>.042?1:-1.2));if(slow>70&&store.quality==='auto'){store.found='low';keep();void quality(true);}}}
@@ -165,7 +167,7 @@ async function drop(spot:string){
 }
 async function won(id:number,spot:string){
   const t=now!,a=stage!.patch(t.item,spot)!;hint=false;score.push({team,gold:tries===0});pose='happy';jump=1;audio.play('right');puff(a[6],a[7],20,'star');track();$('line').replaceChildren(marked(t));note(tries?'Thank you!':'Perfect! Thank you!','good');
-  await sleep(650);if(id!==run)return;$('who').classList.add('on');await audio.say(where(spotOf(spot)));$('who').classList.remove('on');if(id!==run)return;await sleep(650);if(id===run)void ask(id);
+  await sleep(650);if(id!==run)return;$('who').classList.add('on');await audio.say(praise(t,spotOf(spot)));$('who').classList.remove('on');if(id!==run)return;await sleep(650);if(id===run)void ask(id);
 }
 /** Yanlış yer: eşya orada bir an komik durur, oyun nerede olduğunu söyler, sonra geri zıplar. */
 async function missed(id:number,spot:string,p:{shake:number}){

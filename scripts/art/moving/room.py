@@ -206,7 +206,7 @@ def place(item, spot):
         with G(x, y + .05, z, 0, 1, rx=-12): picture_(True)
         return
     if spot == 'ot' and item in ('guitar', 'umbrella'):  # masaya yatar
-        with G(x - .85, y - (.0 if item == 'guitar' else .1), z + (.14 if item == 'guitar' else .14), 0, .92, ry=90, rx=0):
+        with G(x - .55, y - (.0 if item == 'guitar' else .1), z + (.14 if item == 'guitar' else .14), 0, .92, ry=90, rx=0):
             with G(0, 0, 0, 90): guitar_(True) if item == 'guitar' else umbrella_(False)
         return
     if spot in ('ic',): k = .9
