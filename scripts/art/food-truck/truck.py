@@ -106,7 +106,7 @@ def jar_(x, y, z, c, lid, h=.42, r=.19): lathe([(0, 0), (r, 0), (r * 1.04, .05),
 def inside(tall):
     """Tezgâh, servis penceresi ve yan raflar. tall: telefonda pencere daha yüksek."""
     top = 5.55 if tall else 3.75; HX = 3.35
-    m = noise_mix(mat('top', lin(MINT), .28, 0, .5), lin('#A3DACC'), lin('#AFE1D5'), .8, 3, .35, .65); box((0, -3.2, -.3), (18, 8.5, .6), m, b=.05)
+    m = noise_mix(mat('top', lin(MINT), .28, 0, .5), lin('#7CC6B8'), lin('#8CD0C2'), .8, 3, .35, .65); box((0, -3.2, -.3), (18, 8.5, .6), m, b=.05)
     # tezgâhın arka eşiği ve dıştaki servis rafı
     box((0, 1.42, -.02), (2 * HX + .1, 1.15, .3), c_(CR), b=.07); box((0, 1.04, .1), (2 * HX, .1, .16), c_(CORAL), b=.03); box((0, .88, .05), (18, .1, .1), M('#8FCBBD', .3), b=.03)
     wl = [wood(c, .5, .25, .06, 1, 'z') for c in ('#FFF1D3', '#FBE8C4')]; n = 9; w = .42
@@ -174,7 +174,7 @@ def truck():
         box(((hx0 + hx1) / 2, -D_ / 2 - .3, hz0 - .02), (hx1 - hx0 + .2, .75, .1), raw('#D79A5B'), b=.03); box((-.5, .2, hz0 - .3), (4.4, 1.2, .1), M(MINT, .3), b=.02)
         for z in (hz0 + .75, hz0 + 1.45): box((-.5, 1.2, z), (4.2, .4, .07), raw('#C98B4E'), b=.02); [jar_(-2.3 + i * .42, 1.15, z + .03, c, l, .3, .13) if i % 3 else bottle(-2.3 + i * .42, 1.15, z + .03, c, l, .42, .1) for i, (c, l) in enumerate((('#D9382B', '#FFFFFF'), ('#7FB843', CORAL), ('#F0C35A', TEAL), ('#F5B921', '#FFFFFF'), ('#E98A2C', YEL), ('#C23B4E', TEAL), ('#4F9E57', YEL), ('#F7EBD0', CORAL), ('#4A90D9', YEL), ('#D9382B', '#FFFFFF')))]
         lamp((-1.6, -.4, hz1 - .1), 26, 'other', .3); lamp((.8, -.4, hz1 - .1), 26, 'other', .3); [ball((x, -.6, hz1 - .05), .13, glow('#FFE0A0', 7, 'other'), seg=16) for x in (-1.6, .8)]
-        man_ = dict(x=-.9, y=-.55, z=hz0 - 1.38, s=1.0, h=1.05, hair='short', hc='brown', shirt='#FFFFFF', pants='#3A3F58', apron=TEAL, face='laugh', L=(-.8, -.2, 1.25), Rr=(.5, -.4, .3), reach=1.0, tilt=4)
+        man_ = dict(x=-.9, y=-.55, z=hz0 - 1.1, s=1.0, h=1.05, hair='short', hc='brown', shirt='#FFFFFF', pants='#3A3F58', apron=TEAL, face='laugh', L=(-.8, -.2, 1.25), Rr=(.5, -.4, .3), reach=1.0, tilt=4)
         person(**man_, hat=lambda: chef_hat())
         awning(hx0 - .25, hx1 + .25, -D_ / 2 - .05, hz1 + .52, -D_ / 2 - 1.55, hz1 + .02, 13)
         # servis tarafında küçük şeyler
@@ -227,9 +227,9 @@ def meadow():
         x = -26 + (.5 if j % 2 else 0)
         while x < 26: w = r.uniform(.8, 1.3); box((x + w / 2, -1.5 - j * .62, GZ + .02), (w - .06, .56, .1), r.choice(cs), b=.045); x += w
 def light(ev, out):
-    st = dict(house=1.0, other=1.0, street=1.0) if ev else dict(house=.05, other=.3 if out else 0, street=.12)
+    st = dict(house=1.0, other=1.0, street=1.0) if ev else dict(house=.05, other=1.1 if out else 0, street=.12)
     for g in LAMPS:
-        for o, p in LAMPS[g]: o.hide_render = st[g] < .2; o.data.energy = p * st[g] * (1.6 if ev else 1)
+        for o, p in LAMPS[g]: o.hide_render = st[g] < .2; o.data.energy = p * st[g] * ((3.4 if out and g == 'street' else 1.6) if ev else 1)
         for m, p in GLOW[g]: m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = p * st[g]
     if ev:
         sky((.20, .20, .50), (.95, .52, .42), .55); sun((math.radians(66), math.radians(0), math.radians(-52)), 1.15, .1, (1, .55, .34))

@@ -19,7 +19,7 @@ export interface Mark{/** 0 kırmızı ya da tek kişi, 1 mavi */team:number;gol
 export const FULL=9;
 export const PATTERNS:Record<Level,readonly string[]>={1:['p-truck-one'],2:['p-truck-count','p-truck-and'],3:['p-truck-two','p-truck-no']};
 export const DRINK_PATTERN='p-truck-drink';
-export const LEVELS:readonly {level:Level;name:string;note:string}[]=[{level:1,name:'Level 1',note:'with cheese'},{level:2,name:'Level 2',note:'two tomatoes, and'},{level:3,name:'Level 3',note:'but no onions'}];
+export const LEVELS:readonly {level:Level;name:string;note:string}[]=[{level:1,name:'Level 1',note:'with cheese'},{level:2,name:'Level 2',note:'two tomatoes'},{level:3,name:'Level 3',note:'but no onions'}];
 const NUMBER:Record<string,number>={one:1,two:2,three:3};
 const isBase=(s:string):s is Base=>(BASES as readonly string[]).includes(s);
 /** Cümleyi boşluklarına giren kelimelerden okur; oyunda karşılığı olmayan cümle undefined. */

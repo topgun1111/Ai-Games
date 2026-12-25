@@ -38,7 +38,7 @@ R_ = lambda d: tuple(math.radians(v) for v in d)
 def seed(loc, r, c, s=(1, 1, 1)):
     import bmesh; b = bmesh.new(); bmesh.ops.create_icosphere(b, subdivisions=1, radius=r); me = bpy.data.meshes.new('t'); b.to_mesh(me); b.free(); me.materials.append(c); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); o = bpy.data.objects.new('t', me); bpy.context.collection.objects.link(o); o.location, o.scale = loc, s
 def _out(o):
-    import bmesh; b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.remove_doubles(b, verts=b.verts, dist=1e-5); bmesh.ops.recalc_face_normals(b, faces=b.faces); b.to_mesh(o.data); b.free(); o.data.polygons.foreach_set('use_smooth', [True] * len(o.data.polygons))
+    import bmesh; b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.remove_doubles(b, verts=b.verts, dist=1e-5); bmesh.ops.recalc_face_normals(b, faces=b.faces); (bmesh.ops.reverse_faces(b, faces=b.faces) if b.calc_volume(signed=True) < 0 else None); b.to_mesh(o.data); b.free(); o.data.polygons.foreach_set('use_smooth', [True] * len(o.data.polygons))
 def rev(kind, prof, col, n=56, wob=None, loc=(0, 0, 0), rot=(0, 0, 0), s=(1, 1, 1)):
     """(r, z) profilini döndürür; col(x, y, z, açı) renk, wob(açı, z) yarıçap çarpanı."""
     th = np.linspace(0, 2 * pi, n, endpoint=False); A = np.array([[(r * math.cos(t) * (w := wob(t, z) if wob else 1), r * math.sin(t) * w, z) for r, z in prof] for t in th]); B = col(A[..., 0], A[..., 1], A[..., 2], th[:, None] * np.ones(len(prof))) * np.ones(A.shape)
@@ -157,7 +157,7 @@ def rrect(w, d, r, z, n=6): return [(sx * (w / 2 - r) + r * math.cos(a), sy * (d
 def tub_shell(c='#FFF8EA', rim='#2B6CB0', w=TW, d=TD, h=TH):
     """Kenarı renkli emaye küvet."""
     rings = [(.0, .10, .0), (-.02, .11, .02), (.0, .12, h * .5), (.035, .13, h - .03), (.075, .14, h - .012), (.088, .145, h + .006), (.07, .14, h + .02), (.03, .12, h + .012), (.0, .11, h - .03), (-.04, .1, .06), (-.09, .08, .045)]
-    A = np.array([rrect(w - .09 + a, d - .09 + a, r, z) for a, r, z in rings]).transpose(1, 0, 2); col = np.array([[C(rim) if 4 <= i <= 6 else C(c) for i in range(len(rings))]] * A.shape[0]); o = kit.grid('t', A, K('enamel'), col, close_u=True); _out(o); box((0, 0, .04), (w - .12, d - .12, .02), K('enamel', c), b=.004)
+    A = np.array([rrect(w - .09 + a, d - .09 + a, r, z) for a, r, z in rings]).transpose(1, 0, 2); col = np.array([[C(rim) if 4 <= i <= 6 else C(c) for i in range(len(rings))]] * A.shape[0]); o = kit.grid('t', A, K('enamel'), col, close_u=True); _out(o); box((0, 0, .04), (w - .22, d - .22, .02), K('enamel', c), b=.004)
 def lay(f, x, y, z, rot=0, tilt=0, s=1, ry=0):
     with G(x, y, z, rot, s, rx=tilt, ry=ry): f()
 def whole_tomato():
@@ -166,7 +166,7 @@ def heap_tomato(): lay(whole_tomato, -.17, .13, .06, 0, 6); lay(whole_tomato, .1
 def heap_cheese():
     with G(-.02, .13, .06, 24, .92):
         o = prism([(-.36, -.17), (.3, -.23), (.34, .2)], .3, K('wax', '#FFC22E'), 'z', loc=(0, 0, .17), b=.02); [ball(p, r, K('wax', '#E59A15'), (1, 1, 1), seg=18) for p, r in (((-.02, -.2, .2), .055), ((.17, -.22, .1), .04), ((.12, -.08, .32), .06), ((-.12, -.11, .32), .035), ((.24, .05, .325), .045))]
-    lay(cheese, -.1, -.1, .23, 8, 36, .36); lay(cheese, .13, -.13, .23, -8, 32, .36)
+    lay(cheese, -.1, -.05, .25, 8, 34, .34); lay(cheese, .13, -.08, .25, -8, 30, .34)
 def head_lettuce():
     ball((0, 0, .17), .17, K('wax', '#CDEB8B'), (1, 1, .9), seg=20)
     for i, (n, t, z, s) in enumerate(((5, 58, .1, .46), (4, 74, .15, .42))):

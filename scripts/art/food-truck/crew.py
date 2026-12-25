@@ -16,13 +16,13 @@ CREW = [
  ('ada', True, dict(h=.8, hair='pigtails', hc='brown', girl=True, shirt='#F06A7A', skirt='#7A4FC9', shoes='#FFFFFF')),
  ('kofi', False, dict(h=.84, hair='curly', hc='black', skin='d', shirt='#F2B53A', pants='#2F6FC4', shoes='#E8433A', hat=curls)),
  ('rosa', True, dict(h=1.08, hair='bun', hc='red', girl=True, dress='#2F8FB8', shoes='#8E2445', collar='#FFFFFF')),
- ('ben', False, dict(h=1.12, hair='bald', hc='brown', beard='moustache', shirt='#3C8D5A', pants='#3A3F58', shoes='#4A2C1A', build=1.12, collar='#FFFFFF', hat=lambda: cap('#E8574B', '#FFF3DA'))),
+ ('ben', False, dict(h=1.12, hair='bald', brow=.003, hc='brown', beard='moustache', shirt='#3C8D5A', pants='#3A3F58', shoes='#4A2C1A', build=1.12, collar='#FFFFFF', hat=lambda: cap('#E8574B', '#FFF3DA'))),
  ('mei', True, dict(h=1.04, hair='bob', hc='black', skin='b', girl=True, dress='#E8A02F', shoes='#5A1D3A', glasses=True)),
  ('leo', False, dict(h=.84, hair='spiky', hc='blond', shirt='#2FA36B', pants='#2B4C8C', shoes='#F2B53A')),
  ('amina', True, dict(h=1.06, hair=None, skin='c', girl=True, dress='#8A5BC2', shoes='#4A2C5A', sleeve=1, hat=lambda: scarf('#F29CB7'))),
  ('omar', False, dict(h=1.08, hair='bald', hc='white', beard='moustache', glasses=True, skin='c', shirt='#F4E3C1', pants='#5A4A3A', shoes='#5A3420', build=1.12, coat='#3E6FA8', tie='#E8433A')),
  ('lily', True, dict(h=1.1, hair='long', hc='blond', girl=True, dress='#3FA9A0', shoes='#C0407A', hat=straw_hat)),
- ('sam', False, dict(h=.86, hair='bald', hc='red', skin='a', shirt='#4A79D0', pants='#6B4A3A', shoes='#2E8A66', sleeve=1, hat=lambda: beanie('#F2B53A', '#E8574B'))),
+ ('sam', False, dict(h=.86, hair='bald', brow=.003, hc='red', skin='a', shirt='#4A79D0', pants='#6B4A3A', shoes='#2E8A66', sleeve=1, hat=lambda: beanie('#F2B53A', '#E8574B'))),
 ]
 POSE = dict(
  idle=dict(face='smile', L=(-.46, -.2, .12), Rr=(.46, -.2, .12), tilt=2),
@@ -52,7 +52,7 @@ if __name__ == '__main__':
             path = f'{out}/{i}_{p}.png'
             if only and i not in only and p not in only and f'{i}_{p}' not in only or os.path.exists(path): continue
             w = round(PX * k); s = stage(w, round(w * H_U / W_U), n, W_U, H_U / 2 - FOOT); person(**{**q, **POSE[p]}); shot(s, path); print(i, p, flush=True)
-    if (not only or 'logo' in only) and not os.path.exists(out + '/logo.png'): s = stage(round(1500 * k), round(1000 * k), n + 16, 9.4, -.1, 5); logo(os.environ['TITLEFONT']); shot(s, out + '/logo.png')
+    if (not only or 'logo' in only) and not os.path.exists(out + '/logo.png'): s = stage(round(1500 * k), round(1000 * k), n + 16, 10.6, -.1, 5); logo(os.environ['TITLEFONT']); shot(s, out + '/logo.png')
     if (not only or 'face' in only) and not os.path.exists(out + '/face.png'): s = stage(round(300 * k), round(300 * k), n, 1.9, 2.12, 6); person(h=1.05, hair='short', hc='brown', shirt='#FFFFFF', pants='#3A3F58', apron=TEAL, face='laugh', L=(-.46, -.2, .12), Rr=(.46, -.2, .12), tilt=4, hat=chef_hat); shot(s, out + '/face.png')
     for c in ('coin', 'coin_silver'):
         if (not only or 'coin' in only) and not os.path.exists(f'{out}/{c}.png'):

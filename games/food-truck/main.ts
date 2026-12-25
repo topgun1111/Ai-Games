@@ -45,7 +45,7 @@ let leaving:Guest[]=[],seated:Guest[]=[];
 /* ---- yerleşim ---- */
 let cardEnd=0;
 function layout(){
-  if(!stage)return;stage.go(screen!=='play');const W=stage.W,H=stage.H,root=document.documentElement.style,card=$('card').style,p=stage.portrait,big=Math.min(W/1366,H/768),round=Math.round(Math.max(H<520?42:46,Math.min(96,46*big)));root.setProperty('--round',round+'px');
+  if(!stage)return;stage.go(screen!=='play',screen==='title');const W=stage.W,H=stage.H,root=document.documentElement.style,card=$('card').style,p=stage.portrait,big=Math.min(W/1366,H/768),round=Math.round(Math.max(H<520?42:46,Math.min(96,46*big)));root.setProperty('--round',round+'px');
   const grown=p||H<521||W<900?1:Math.max(1,Math.min(2.4,big*1.1));for(const i of ['menu','end'])$(i).style.setProperty('zoom',String(grown));root.setProperty('--grown',String(grown));
   if(p){const l=Math.max(18,Math.min(38,W*.052));root.setProperty('--line',l+'px');const top=round+18,h=Math.max(l*3.05+18,72);Object.assign(card,{left:'10px',right:'10px',width:'auto',top:top+'px',minHeight:h+'px'});cardEnd=top+h;}
   else{const l=Math.max(16,Math.min(56,W*.0205,H*.047));root.setProperty('--line',l+'px');const left=round+(H<520?22:32),w=Math.min(l*20.5,stage.screen(HOME.x-.62,1.5,HOME.z).x-left-8);Object.assign(card,{left:left+'px',right:'auto',width:w+'px',top:(H<520?8:14)+'px',minHeight:l*3.2+'px'});cardEnd=14+l*3.2;}
@@ -53,8 +53,8 @@ function layout(){
 }
 /** Ekrandaki düğme ve yazıları sahnedeki yerlerine koyar. */
 function markers(){
-  if(!stage||screen!=='play')return;const b=stage.bellAt(),c=stage.screen(b.x,-.02,b.z-.32),r=$('ring').style;r.left=Math.min(stage.W-$('ring').offsetWidth/2-6,c.x)+'px';r.top=c.y+3+'px';
-  const j=stage.portrait?stage.screen(-1.5,0,-.42):stage.screen(-1.55,.12,-.62),q=$('bin').style;q.left=Math.max(6,j.x-$('bin').offsetWidth/2)+'px';q.top=j.y-$('bin').offsetHeight/2+'px';
+  if(!stage||screen!=='play')return;const b=stage.bellAt(),c=stage.screen(b.x,.5*b.k,b.z),r=$('ring').style;r.left=Math.min(stage.W-$('ring').offsetWidth/2-6,c.x)+'px';r.top=c.y-$('ring').offsetHeight-9+'px';
+  const j=stage.portrait?{x:7+$('bin').offsetWidth/2,y:stage.screen(0,.1,-1.36).y}:stage.screen(-2.62,0,-.42),q=$('bin').style;q.left=Math.max(6,j.x-$('bin').offsetWidth/2)+'px';q.top=j.y-$('bin').offsetHeight/2+'px';
   const box=$('names');const want=new Set<string>();
   for(const t of stage.tubs){if(!t.to)continue;const on=store.labels||held===t.id||focus===t.id;let e=box.querySelector<HTMLElement>(`[data-id="${t.id}"]`);if(!e){e=document.createElement('span');e.dataset.id=t.id;e.textContent=nameOf(t.id);box.append(e);}want.add(t.id);e.className=(on&&t.show>.85?'on ':'')+(focus===t.id?'focus ':'')+(held===t.id?'held':'');const s=stage.screen(t.x,0,t.z-.36*t.k);e.style.left=s.x+'px';e.style.top=s.y+'px';e.style.setProperty('--w',(stage.portrait||stage.tubs.length>3?.78:1.2)*t.k*s.k+'px');}
   for(const e of [...box.children] as HTMLElement[])if(!want.has(e.dataset.id!))e.remove();
@@ -178,7 +178,7 @@ const glad=(g:Guest)=>{g.mood='happy';g.hop=1;const h=stage.screen(g.x,g.y+WHO[g
 async function eat(id:number,g:Guest,text:string,who:'customer'|'truck'){
   $('line').textContent=text;const said=say(text,who);await stage.give(g.x*.9,Math.max(.34,g.y+1.0*g.k),1.5);if(id!==run)return;g.mood='yum';
   for(const s of [.8,.52,.0]){audio.play('bite',.9,.9+Math.random()*.2);await stage.bite(s);if(id!==run)return;const c=stage.screen(stage.dish.position.x,stage.dish.position.y+.2,1.5);stage.burst(c.x,c.y,8,KINDS.dot,CRUMB,.45);await sleep(330);if(id!==run)return;}
-  void stage.dishAway();await said;
+  await Promise.all([stage.dishAway(),said]);
 }
 async function won(id:number,g:Guest){
   const at=done.length,gold=tries===0;hint=false;const c=now!;score.push({team,gold});glad(g);audio.play('right');sentence0(c.order.text);note(gold?'Perfect!':'Great!','good');track();stage.coin(gold);setTimeout(()=>audio.play('coin'),test?0:420);await sleep(420);if(id!==run)return;
@@ -211,7 +211,7 @@ function seat(){
   const T=stage.portrait?TABLES.tall:TABLES.wide,n=Math.min(total,WHO.length),per=T.map((_,i)=>n>=10?2:n===8?(i===0||i===1?1:2):n>i?1:0);let k=0;const old=seated;seated=[];
   T.forEach(([x,z,row],i)=>{for(let j=0;j<per[i];j++){const who=crowd[k%crowd.length],s=per[i]===1?0:j?.66:-.66,g:Guest={who,x:x+s,z:z+.95+(j?.1:0),y:-2.2,baseY:-2.2+.1,k:1.18,pose:'yum',mood:old[k]?.mood??(k%2?'yum':'happy'),a:old[k]?.a??0,rot:0,squash:0,row,dim:1,hop:0,walk:0};seated.push(g);k++;}});
 }
-function dress(){if(crowd.length<4)crowd=WHO.map((_,i)=>i);stage.dusk=.12;const at=stage.portrait?[[-1.75,-1.7],[.55,-1.9],[2.05,-1.75]]:[[-1.95,-1.7],[.75,-1.9],[2.35,-1.8]];seated=at.map(([x,z],i)=>({who:[0,1,8][i],x,z,y:-2.2,baseY:-2.2,k:1.12,pose:'idle',mood:(['happy','idle','talk'] as const)[i],a:1,rot:0,squash:0,row:0,dim:1,hop:0,walk:0}));void stage.meet([0,1,8],true);}
+function dress(){if(crowd.length<4)crowd=WHO.map((_,i)=>i);stage.dusk=.12;const at=stage.portrait?[[.1,-1.9],[1.35,-1.75],[2.55,-1.95]]:[[.15,-1.9],[1.5,-1.75],[2.85,-1.95]];seated=at.map(([x,z],i)=>({who:[0,1,8][i],x,z,y:-2.2,baseY:-2.2,k:1.12,pose:'idle',mood:(['happy','idle','talk'] as const)[i],a:1,rot:0,squash:0,row:0,dim:1,hop:0,walk:0}));void stage.meet([0,1,8],true);}
 async function finish(id:number){
   busy=true;now=undefined;guest=undefined;line=[];leaving=[];for(const t of stage.tubs)t.to=0;$('card').hidden=false;sentence0(SAY.closed);note('');const small=stage.meet(crowd.slice(0,total),true);await say(SAY.closed,'truck');if(id!==run)return;await small;if(id!==run)return;
   const p=[points(score,0),points(score,1)],title=store.teams?(p[0]===p[1]?"It's a draw!":`${NAMES[p[0]>p[1]?0:1]} wins!`):'What a day!',h=$('etitle');h.textContent=title;h.className=store.teams&&p[0]!==p[1]?['red','blue'][p[0]>p[1]?0:1]:'';

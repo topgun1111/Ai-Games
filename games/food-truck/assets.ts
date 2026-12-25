@@ -27,7 +27,7 @@ export class Models{
     return Object.entries(parts).map(([kind,p])=>{
       const [vs,vn]=p.v,[is,n]=p.i,view=new DataView(this.data,this.base+vs,vn*16),pos=new Float32Array(vn*3),nor=new Float32Array(vn*3),col=new Float32Array(vn*4);
       for(let k=0;k<vn;k++){
-        const o=k*16,g=.32+.68*view.getUint8(o+11)/255;pos[k*3]=view.getInt16(o,true)/16000;pos[k*3+1]=view.getInt16(o+4,true)/16000;pos[k*3+2]=view.getInt16(o+2,true)/16000;
+        const o=k*16,g=kind==='drink'?1:.32+.68*view.getUint8(o+11)/255;pos[k*3]=view.getInt16(o,true)/16000;pos[k*3+1]=view.getInt16(o+4,true)/16000;pos[k*3+2]=view.getInt16(o+2,true)/16000;
         nor[k*3]=view.getInt8(o+8)/126;nor[k*3+1]=view.getInt8(o+10)/126;nor[k*3+2]=view.getInt8(o+9)/126;for(let c=0;c<3;c++)col[k*4+c]=linear[view.getUint8(o+12+c)]*g;col[k*4+3]=1;
       }
       const I=new Uint16Array(this.data.slice(this.base+is,this.base+is+n*2)),d=new VertexData();for(let k=0;k<n;k+=3){const a=I[k+1];I[k+1]=I[k+2];I[k+2]=a;}// y ile z yer değişince üçgenlerin yönü de döner

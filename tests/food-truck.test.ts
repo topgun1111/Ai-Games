@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs'
 import {describe,expect,it} from 'vitest'
-import {BASES,DRINKS,FULL,LEVELS,PATTERNS,SAVOURY,SWEET,answer,check,courseOf,dayLength,nextCustomer,orderOf,playable,points,startOf,thirsty,toppingsOf,type Customer,type Level,type Line,type Topping} from '../games/food-truck/rules'
+import {BASES,DRINKS,FULL,LEVELS,PATTERNS,SAVOURY,SWEET,answer,check,courseOf,dayLength,nameOf,nextCustomer,orderOf,playable,points,startOf,thirsty,toppingsOf,type Customer,type Level,type Line,type Topping} from '../games/food-truck/rules'
 const made=JSON.parse(readFileSync('bank/world/patterns.json','utf8')) as {patterns:{id:string;lines:Line[]}[]}
 const words=JSON.parse(readFileSync('bank/world/words.json','utf8')) as {words:{id:string;en:string;plural?:string}[];sentences:{en:string}[]}
 const lines=made.patterns.flatMap(p=>p.lines.map(l=>({...l,pattern:p.id}))).filter(l=>l.pattern.startsWith('p-truck-')),course=courseOf(lines)
@@ -49,4 +49,10 @@ describe('Food Truck: a day',()=>{
  it('never gets stuck when the teacher hides most sentences',()=>{const few=courseOf(lines.filter((l,i)=>i%9===0&&l.pattern!=='p-truck-drink')),d:Customer[]=[];expect(few.drinks).toEqual([]);for(let i=0;i<10;i++)d.push(nextCustomer(few,1,true,d,seeded(i)));expect(d.every(c=>c.order)).toBe(true)})
  it('counts two points for gold, one for silver and one for a drink',()=>{expect([0,1].map(t=>points([{team:0,gold:true,tip:true},{team:1,gold:false},{team:0,gold:false}],t))).toEqual([4,1])})
  it('says only sentences of the pool',()=>{const has=new Set(words.sentences.map(s=>s.en)),src=readFileSync('games/food-truck/main.ts','utf8'),used=[...src.matchAll(/SAY\.\w+/g)];expect(used.length).toBeGreaterThan(5);for(const m of src.match(/const SAY=\{([\s\S]*?)\} as const/)![1].matchAll(/:(?:'((?:[^'\\]|\\.)*)'|"([^"]*)")/g))expect(has.has((m[1]??m[2]).replace("\\'","'")),m[1]??m[2]).toBe(true)})
+ it('has a recording of every line it speaks: orders, drinks, names, talk and teams',()=>{
+  const packs=(JSON.parse(readFileSync('bank/voices/index.json','utf8')) as {packs:Record<string,{clips:Record<string,Record<string,unknown>>}>}).packs,have=new Set(['p-food','w-food','teams'].flatMap(p=>Object.keys(packs[p].clips.main))),key=(t:string)=>t.toLowerCase().replace(/[.!]+$/,'')
+  const src=readFileSync('games/food-truck/main.ts','utf8'),say=[...src.match(/const SAY=\{([\s\S]*?)\} as const/)![1].matchAll(/:(?:'((?:[^'\\]|\\.)*)'|"([^"]*)")/g)].map(m=>m[1]??m[2])
+  expect(say.length).toBe(8);const all=[...orders.map(o=>o.text),...course.drinks.map(d=>d.text),...[...BASES,...SAVOURY,...SWEET,...DRINKS].map(nameOf),...say,...['Red team','Blue team'].flatMap(t=>[t+', your turn!',t+' wins!']),"It's a draw!"]
+  expect(all.filter(t=>!have.has(key(t)))).toEqual([])
+ })
 })
