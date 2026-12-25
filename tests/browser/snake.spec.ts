@@ -6,7 +6,7 @@ import {join} from 'node:path'
 import type {Game} from '../../games/snake/rules'
 // Derlenmiş site gerçek PHP ile açılır; bankada yalnız 2. sınıf 2. ünite onaylıdır. Ekran kartı olmadığı için kareler elle ilerletilir.
 const port=41000+Math.floor(Math.random()*9000),root=`http://127.0.0.1:${port}/`
-type Hook={game:Game|null;step(dt:number,n?:number,draw?:boolean):void;freeze(on:boolean):void;input:{heading:number|null;dash:boolean};stage:{quality:string;scene:{isReady():boolean}}}
+type Hook={game:Game|null;step(dt:number,n?:number,draw?:boolean):void;freeze(on:boolean):void;input:{heading:number|null;dash:boolean};stage:{quality:string;scene:{isReady():boolean}};things:{words:({en:string}|null)[]};project(p:unknown):[number,number]|null}
 let php:ChildProcess,dir=''
 test.beforeAll(async()=>{
  dir=mkdtempSync(join(tmpdir(),'snake-'))
@@ -24,6 +24,13 @@ const boot=async(page:Page,query:string)=>{
  await page.evaluate(()=>(window as unknown as {__snake:Hook}).__snake.freeze(true))
 }
 const running=(page:Page)=>page.waitForFunction(()=>(window as unknown as {__snake:Hook}).__snake.game?.running,undefined,{timeout:60000})
+/** Her meyvenin üstünde kendi kelimesi yazar ve sorulan kelime etiketlerin arasındadır. */
+const labelled=async(page:Page)=>{
+ await expect.poll(()=>page.evaluate(()=>{const S=(window as unknown as {__snake:Hook}).__snake,g=S.game!;S.step(1/60,1,false);return g.fruits.every((f,i)=>S.things.words[i]===f.word)&&g.fruits.some((f,i)=>S.things.words[i]===g.target)}),{timeout:20000}).toBe(true)
+}
+/** Meydanın bütün kenarı ekranın içindedir. */
+const whole=(page:Page)=>page.evaluate(()=>{const S=(window as unknown as {__snake:Hook}).__snake;S.step(1,3,false);const V=(S.stage as unknown as {camera:{position:{constructor:new(x:number,y:number,z:number)=>unknown}}}).camera.position.constructor
+ return Array.from({length:36},(_,i)=>S.project(new V(Math.cos(i*.1745)*24.4,0,Math.sin(i*.1745)*24.4))!).every(([x,y])=>x>=0&&x<=innerWidth&&y>=40&&y<=innerHeight)})
 /** Yılanı meyvelerden uzak bir noktada bekletir; kendi hâline bırakılırsa yoldaki meyveleri yer ve sonuç şansa kalır. */
 const wait=(page:Page,frames:number,settle=false)=>page.evaluate(([frames,settle])=>{
  const S=(window as unknown as {__snake:Hook}).__snake,g=S.game!
@@ -52,6 +59,7 @@ test('Word Snake • phone: approved unit, right and wrong fruit, pause, results
  await page.click('#start');await running(page)
  const target=await page.evaluate(()=>(window as unknown as {__snake:Hook}).__snake.game!.target.en)
  await expect(page.locator('#target-text')).toHaveText(target)
+ await labelled(page)
  const one=await eat(page,true);expect(one!.en).toBe(target)
  await expect(page.locator('#toast')).toHaveText(`${one!.en} = ${one!.tr}`);await expect(page.locator('#target-text')).not.toHaveText(target)
  await eat(page,true);await wait(page,40);await expect(page.locator('#combo')).toHaveText('×2')
@@ -66,6 +74,8 @@ test('Word Snake • phone: approved unit, right and wrong fruit, pause, results
  await expect(page.locator('#result')).toBeVisible({timeout:15000});await expect(page.locator('#r-right')).toHaveText('2');await expect(page.locator('#words .ok li')).not.toHaveCount(0);await expect(page.locator('#words .miss li')).toHaveCount(1)
  expect(await page.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('word-snake')!).best))).toEqual(['2-2-tr-60'])
  await page.click('#again');await running(page);expect(await page.evaluate(()=>(window as unknown as {__snake:Hook}).__snake.game!.correct)).toBe(0)
+ // Eski turun etiketleri kalmaz.
+ await labelled(page);expect(await whole(page)).toBe(true)
  expect(errors).toEqual([])
 })
 
@@ -78,6 +88,7 @@ test('Word Snake • board: listening mode hides the word, keyboard steers, unap
  await expect(page.locator('#target-text')).toHaveText('Listen!');await expect(page.locator('#target-pic')).toBeHidden()
  await page.keyboard.down('ArrowLeft');await page.evaluate(()=>(window as unknown as {__snake:Hook}).__snake.step(1/60,2,false))
  expect(await page.evaluate(()=>Math.abs((window as unknown as {__snake:Hook}).__snake.input.heading!))).toBeCloseTo(Math.PI,3);await page.keyboard.up('ArrowLeft')
+ expect(await whole(page)).toBe(true)
  // Oyun sırasında kalite değişse de sürer.
  await page.evaluate(()=>(window as unknown as {__snake:Hook}).__snake.step(1/60,1))
  expect(errors).toEqual([])

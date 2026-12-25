@@ -10,7 +10,7 @@ import {artUrl,Loader,type Models} from './assets';
 import {SnakeAudio,type Level} from './audio';
 import {Fx} from './fx';
 import {Jungle} from './jungle';
-import {ARENA,Deck,Game,stars,type Event,type Mode} from './rules';
+import {ARENA,Deck,FRUIT_R,Game,showsPicture,stickerText,stars,type Event,type Mode} from './rules';
 import {LEVEL,Stage,type Quality,type Theme} from './scene';
 import {SKINS,SnakeView,type Skin} from './snake';
 import {BERRY_COLORS,JUICE,Things,WORM_COLORS} from './things';
@@ -62,7 +62,7 @@ async function boot(){
   show('menu');
   let last=performance.now();
   stage.engine.runRenderLoop(()=>{const now=performance.now(),dt=Math.min(.1,(now-last)/1000);last=now;if(!frozen){measure(now);frame(dt);}});
-  if(query.get('test')==='1')Object.assign(window,{__snake:{get game(){return game;},stage,snake,things,jungle,fx,intro:(v:number)=>{intro=v;},step:(dt:number,n=1,draw=true)=>{for(let i=0;i<n;i++)frame(dt,!draw||i<n-1);},freeze:(on:boolean)=>{frozen=on;},camera:(p:number[],q:number[])=>{fixed=p?[new V(...p as [number,number,number]),new V(...q as [number,number,number])]:null;},input}});
+  if(query.get('test')==='1')Object.assign(window,{__snake:{get game(){return game;},stage,snake,things,overview,project,jungle,fx,intro:(v:number)=>{intro=v;},step:(dt:number,n=1,draw=true)=>{for(let i=0;i<n;i++)frame(dt,!draw||i<n-1);},freeze:(on:boolean)=>{frozen=on;},camera:(p:number[],q:number[])=>{fixed=p?[new V(...p as [number,number,number]),new V(...q as [number,number,number])]:null;},input}});
 }
 let frozen=false,fixed:[V,V]|null=null;
 
@@ -147,8 +147,8 @@ async function round(deck:Deck,me:number){
   seconds=Number(pick('time'))||60;
   if(mode==='listen'&&audio.level===0){audio.set(1);soundIcon();}
   things.mode=mode;things.pictures=pictures;
-  game=new Game(deck,rocks(),seconds,{guideAfter:Number(pick('guide'))});game.drain();
-  snake.reset();camAt.set(game.x,0,game.z);input.heading=null;input.dash=false;held.clear();
+  game=new Game(deck,rocks(),seconds,{guideAfter:Number(pick('guide')),size:Math.max(1,Math.min(1.5,96/(2*FRUIT_R*overview().ppu)))});game.drain();
+  snake.reset();input.heading=null;input.dash=false;held.clear();
   paused=false;lastTick=11;intro=0;ask();hud(true);el('toast').hidden=true;show('play');el('dash').focus({preventScroll:true});(document.activeElement as HTMLElement)?.blur();
   for(const n of ['3','2','1']){
     if(me!==run)return;el('count').hidden=false;el('count').textContent=n;el('count').style.animation='none';void el('count').offsetWidth;el('count').style.animation='';audio.play('count');
@@ -282,7 +282,7 @@ function steer(){
 }
 
 // ---- Kamera ----
-const camAt=new V(0,0,0),TILT=57*Math.PI/180;let zoom=1,shake=0,clock=0,lastTick=11;
+const TILT=57*Math.PI/180;let shake=0,clock=0,lastTick=11;
 function basis(){const c=stage.camera,f=c.getTarget().subtract(c.position).normalize(),r=V.Cross(V.Up(),f).normalize();return {f,r,u:V.Cross(f,r)};}
 function ground(px:number,py:number){
   const c=stage.camera,{f,r,u}=basis(),w=view.clientWidth,h=view.clientHeight,t=Math.tan(c.fov/2),x=(px/w*2-1)*t*w/h,y=(1-py/h*2)*t,d=f.add(r.scale(x)).add(u.scale(y));
@@ -292,26 +292,38 @@ function project(p:V):[number,number]|null{
   const c=stage.camera,{f,r,u}=basis(),d=p.subtract(c.position),z=V.Dot(d,f);if(z<.5)return null;
   const w=view.clientWidth,h=view.clientHeight,t=Math.tan(c.fov/2);return [(V.Dot(d,r)/z/(t*w/h)+1)/2*w,(1-V.Dot(d,u)/z/t)/2*h];
 }
+/** Bütün meydanı üstteki yazı alanının altına sığdıran kamera. ppu: ortada bir birimin piksel karşılığı. */
+let seen:{key:string;fov:number;dist:number;z:number;ppu:number}|null=null;
+function overview(){
+  const w=view.clientWidth,h=view.clientHeight,key=w+'x'+h;if(seen?.key===key)return seen;
+  const tall=h>w,rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16,top=tall?rem*9.5:rem*5.2,low=tall?rem*6:6,side=6;
+  const fov=tall?.95:.62,t=Math.tan(fov/2),s=Math.sin(TILT),c=Math.cos(TILT),R=ARENA+.5;
+  // Hedef noktası (0,0,z) ekranın ortasındadır; çemberin noktalarını izdüşürüp sınırları bulur.
+  const box=(dist:number,z:number)=>{let up=-1e9,down=1e9,wide=0;for(let i=0;i<72;i++){const a=i/72*Math.PI*2,x=Math.cos(a)*R,q=Math.sin(a)*R-z,d=dist+q*c,y=q*s/d/t;up=Math.max(up,y);down=Math.min(down,y);wide=Math.max(wide,Math.abs(x)/d/t*h/w);}return {up,down,wide};};
+  const hi=1-top/h*2,lo=low/h*2-1,wide=1-side/w*2;
+  let a=30,b=400,z=0;
+  for(let i=0;i<40;i++){
+    const m=(a+b)/2;let p=-30,q=30;
+    for(let j=0;j<30;j++){z=(p+q)/2;const o=box(m,z);if(o.up+o.down>hi+lo)p=z;else q=z;}
+    const o=box(m,z);if(o.up<=hi&&o.down>=lo&&o.wide<=wide)b=m;else a=m;
+  }
+  return seen={key,fov,dist:b,z,ppu:h/(2*b*t)};
+}
 function camera(dt:number){
   const c=stage.camera,w=view.clientWidth,h=view.clientHeight;
   if(fixed){c.position.copyFrom(fixed[0]);c.setTarget(fixed[1]);stage.aim(fixed[1].x,fixed[1].z,26);return;}
   if(game&&(screen==='play'||screen==='result')){
-    // Ekrandaki büyüklük: telefonda etiketler okunur, tahtada alanın çoğu görünür.
-    const ppu=Math.max(21,Math.min(48,Math.min(w,h)/23)),high=h/ppu*(1+.10*Math.min(1,(game.length-8)/30));
-    zoom+=((game.dashing?1.06:1)-zoom)*Math.min(1,dt*3);
-    const ahead=2.2*game.speed/8.4,k=1-Math.exp(-dt*3.4);
-    camAt.x+=(game.x+Math.cos(game.heading)*ahead-camAt.x)*k;camAt.z+=(game.z+Math.sin(game.heading)*ahead-camAt.z)*k;
-    const half=high/2,mx=Math.max(0,ARENA+4-half*w/h),mz=Math.max(0,ARENA+4-half/Math.sin(TILT)),tx=Math.max(-mx,Math.min(mx,camAt.x)),tz=Math.max(-mz,Math.min(mz,camAt.z));
-    intro=Math.min(1,intro+dt/2.0);const e=1-(1-intro)**3,tilt=.30+(TILT-.30)*e,dist=half/Math.tan(c.fov/2)*zoom*(1+.35*(1-e)),turn=(1-e)*.38;
-    const cy=Math.sin(tilt)*dist,back=Math.cos(tilt)*dist;
-    // Üstteki yazı alanı boş kalsın diye yılan ekranın biraz altında durur.
-    const off=high*(h>w?.05:.03);
-    c.position.set(tx-Math.sin(turn)*back,cy,tz+off-Math.cos(turn)*back);
-    if(shake>0){shake=Math.max(0,shake-dt*2.2);if(!calm()){c.position.x+=Math.sin(clock*61)*shake*.28;c.position.y+=Math.sin(clock*47)*shake*.2;}}
-    c.setTarget(new V(tx,0,tz+off));
-    stage.aim(tx,tz+off,Math.min(34,Math.max(high*.62,high*w/h*.56)+4),.35);stage.focusBlur(null);
+    // Bütün meydan hep ekrandadır; kamera yılanı izlemez.
+    const v=overview();c.fov=v.fov;
+    intro=Math.min(1,intro+dt/2.0);const e=1-(1-intro)**3,tilt=.30+(TILT-.30)*e,dist=v.dist*(1-.45*(1-e)),turn=(1-e)*.38;
+    const x=game.x*(1-e),z=game.z*(1-e)+v.z*e,back=Math.cos(tilt)*dist;
+    c.position.set(x-Math.sin(turn)*back,Math.sin(tilt)*dist,z-Math.cos(turn)*back);
+    if(shake>0){shake=Math.max(0,shake-dt*2.2);if(!calm()){c.position.x+=Math.sin(clock*61)*shake*.4;c.position.y+=Math.sin(clock*47)*shake*.3;}}
+    c.setTarget(new V(x,0,z));
+    stage.aim(0,0,30,.35*Math.min(1,75/v.dist));stage.focusBlur(null);
     return;
   }
+  c.fov=.62;
   // Menü: kıvrılmış yılanın çevresinde alçaktan süzülür.
   const wide=w>h,a=-Math.PI/2-.35+Math.sin(clock*.10)*.32,d=wide?9.6:17,y=2.6+.35*Math.sin(clock*.17);
   const side=wide?-.27:0,up=wide?.1:.27,t=Math.tan(c.fov/2),look=new V(0,1.25,0),pos=new V(Math.cos(a)*d,y,Math.sin(a)*d);
@@ -354,7 +366,7 @@ function frame(dt:number,quiet=false){
     if(!LEVEL[quality].shadow)blobs(game);
     if(!paused){
       const t=game.answer;
-      if(game.guide&&t&&game.running){const p=.5+.5*Math.sin(clock*4.5);fx.mark(t.x,.12,t.z,3.0+.35*p,new Color3(.25+.2*p,.75+.3*p,1.5),'ring');}
+      if(game.guide&&t&&game.running){const p=.5+.5*Math.sin(clock*4.5);fx.mark(t.x,.12,t.z,(3.0+.35*p)*game.size,new Color3(.25+.2*p,.75+.3*p,1.5),'ring');}
       if(game.freeze>0)for(let i=0;i<5;i++){const a=clock*4.2+i*Math.PI*.4,h=snake.head.position;fx.mark(h.x+Math.cos(a)*1.25,h.y+1.35+.12*Math.sin(clock*6+i),h.z+Math.sin(a)*1.25,.34,new Color3(2.6,1.9,.3));}
       if(game.magnetLeft>0){const q=clock*1.6%1;fx.mark(game.x,.25,game.z,7.5*(1-q),new Color3(.25*q,.6*q,1.3*q),'ring');}
       if(game.dashing)fx.sparks(snake.head.position.x,.5,snake.head.position.z,new Color3(1,.8,.35),1,.4);
@@ -367,13 +379,30 @@ function frame(dt:number,quiet=false){
     snake.update({trail:menuTrail,step:.14,x:menuTrail[0].x,z:menuTrail[0].z,heading:-Math.PI/2,length:27,radius:.62,speed:0,dt,time:clock,dash:false,dizzy:false,gape:0,look:c.add(new V(Math.sin(clock*.4)*3,Math.sin(clock*.6)*.8,0)),rise:1});
     jungle.update(clock,dt,menuTrail,27,.14,.62);
   }
-  fx.menu(screen==='menu');jungle.view(!!game&&screen!=='menu');fx.update(paused?0:dt,clock);camera(dt);
+  fx.menu(screen==='menu');jungle.view(!!game&&screen!=='menu');fx.update(paused?0:dt,clock);camera(dt);tags();
   if(!quiet)stage.scene.render();
+}
+/** Küçük ekranda meyvenin üstündeki yazı okunmaz; aynı yazı ekran boyunda bir etiketle gösterilir. */
+const tagEls:HTMLElement[]=[];
+function tags(){
+  const on=!!game&&screen==='play',small=on&&game!.fruitR*overview().ppu<74;
+  things.bare=small;
+  for(let i=0;i<Math.max(tagEls.length,game?.fruits.length??0);i++){
+    const f=on?game!.fruits[i]:undefined,pic=!!f&&!!pictures&&showsPicture(f.word,mode),c=pic?things.badge(i):null,show=small&&!!f&&(!pic||!!c)&&f.state!=='eaten'&&(f.state!=='spat'||f.gone<.7);
+    let n=tagEls[i];if(!n){if(!show)continue;n=tagEls[i]=document.createElement('b');el('tags').append(n);}
+    n.hidden=!show;if(!show)continue;
+    const p=project(things.screenOf(i));if(!p){n.hidden=true;continue;}
+    n.classList.toggle('pic',pic);
+    if(c){if(n.firstChild!==c)n.replaceChildren(c);}
+    else{const text=stickerText(f!.word,mode);if(n.textContent!==text){n.textContent=text;n.style.borderColor=JUICE[f!.kind];}}
+    const half=n.offsetWidth/2+4,x=Math.max(half,Math.min(view.clientWidth-half,p[0]));
+    n.style.transform=`translate(${x}px,${p[1]}px) translate(-50%,-50%) scale(${f!.state==='grow'?f!.grow:1})`;
+  }
 }
 /** Low kalitede gerçek gölge yoktur; altlara yumuşak koyu lekeler konur. */
 function blobs(g:Game){
   const c=Color3.Black(),L=LEVEL[quality].shadow?0:1;if(!L)return;
-  for(const f of g.fruits){const k=f.state==='grow'?f.grow:1-f.gone;if(k>.1)fx.mark(f.x+.25,.05,f.z+.2,2.5*k,c,'shade');}
+  for(const f of g.fruits){const k=f.state==='grow'?f.grow:1-f.gone;if(k>.1)fx.mark(f.x+.25,.05,f.z+.2,2.5*k*g.size,c,'shade');}
   for(let i=4;i<g.length/g.step&&i<g.trail.length;i+=6){const t=1-i*g.step/g.length;fx.mark(g.trail[i].x+.12,.04,g.trail[i].z+.1,g.radius*(1.1+.7*Math.min(1,t*2)),c,'shade');}
   for(const b of g.berries)fx.mark(b.x+.06,.03,b.z+.05,b.size*1.35*b.grow,c,'shade');
   for(const w of g.worms)for(const j of [0,12,24])fx.mark(w.trail[j].x,.03,w.trail[j].z,w.size*1.6*w.grow,c,'shade');

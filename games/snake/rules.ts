@@ -76,10 +76,11 @@ export class Game {
   time:number;freeze=0;magnetLeft=0;energy=1;dashing=false;asked=0;/** Bu soru sorulalı geçen süre */ since=0;
   /** Kılavuz kelebek görünsün mü? */ guide=false;
   running=false;over=false;
+  readonly size:number;
   private ids=1;private bumped=0;
   readonly events:Event[]=[];
-  constructor(readonly deck:Deck,readonly rocks:readonly Rock[],seconds=60,readonly o:{guideAfter?:number}={},private random:Rng=Math.random){
-    this.time=seconds;
+  constructor(readonly deck:Deck,readonly rocks:readonly Rock[],seconds=60,readonly o:{guideAfter?:number;/** Küçük ekranda meyve ve hayvanlar büyür (1..1.6); alan aynı kalır. */ size?:number}={},private random:Rng=Math.random){
+    this.time=seconds;this.size=o.size??1;
     this.lay();
     const board:BankWord[]=[];
     for(let i=0;i<FRUITS;i++){const w=deck.draw(board);if(!w)break;board.push(w);this.fruits.push(this.fruit(w,i%6));}
@@ -89,7 +90,8 @@ export class Game {
   }
   /** Başlangıçta gövde güneye doğru uzanır. */
   lay(){this.trail=Array.from({length:Math.ceil(46/STEP)},(_,i)=>({x:this.x-Math.cos(this.heading)*i*STEP+Math.sin(i*STEP*.55)*Math.min(1,i*STEP*.12)*.9*Math.sin(this.heading),z:this.z-Math.sin(this.heading)*i*STEP,y:0}));}
-  get radius(){return .62+.26*Math.min(1,(this.length-8)/22);}
+  get fruitR(){return FRUIT_R*this.size;}
+  get radius(){return (.62+.26*Math.min(1,(this.length-8)/22))*(1+(this.size-1)*.6);}
   get step(){return STEP;}
   get answer(){return this.fruits.find(f=>f.word===this.target&&f.state!=='eaten');}
   get wrongLook(){return this.freeze>0;}
@@ -99,7 +101,7 @@ export class Game {
     for(let i=0;i<tries;i++){
       const q=Math.sqrt(this.random())*(ARENA-r-.4),a=this.random()*TAU,p={x:Math.cos(a)*q,z:Math.sin(a)*q};
       let d=Math.hypot(p.x-this.x,p.z-this.z)-far;
-      for(const f of this.fruits)if(f.state!=='eaten')d=Math.min(d,Math.hypot(p.x-f.x,p.z-f.z)-(r>1?6.6:FRUIT_R+r+.5));
+      for(const f of this.fruits)if(f.state!=='eaten')d=Math.min(d,Math.hypot(p.x-f.x,p.z-f.z)-(r>1?6.6*this.size:this.fruitR+r+.5));
       for(const k of this.rocks)d=Math.min(d,Math.hypot(p.x-k.x,p.z-k.z)-k.r-r-.4);
       if(r>1)for(let j=0;j<this.length/STEP&&j<this.trail.length;j+=8)d=Math.min(d,Math.hypot(p.x-this.trail[j].x,p.z-this.trail[j].z)-r-1);
       if(d>gap){gap=d;best=p;}
@@ -107,9 +109,9 @@ export class Game {
     }
     return best;
   }
-  private fruit(word:BankWord,kind:number):Fruit{return {...this.free(FRUIT_R,8),word,kind,grow:0,gone:0,state:'grow',vx:0,vz:0,id:this.ids++};}
-  private berry(grow=0):Berry{return {...this.free(.4,grow?1.5:5,14),kind:Math.floor(this.random()*4),size:.34+this.random()*.12,grow,vx:0,vz:0,id:this.ids++};}
-  private worm(grow=0):Worm{const p=this.free(.5,5,20),a=this.random()*TAU;return {...p,a,turn:0,color:Math.floor(this.random()*6),size:.30+this.random()*.08,trail:Array.from({length:42},(_,i)=>({x:p.x-Math.cos(a)*i*.09,z:p.z-Math.sin(a)*i*.09})),grow,vx:0,vz:0};}
+  private fruit(word:BankWord,kind:number):Fruit{return {...this.free(this.fruitR,8,160),word,kind,grow:0,gone:0,state:'grow',vx:0,vz:0,id:this.ids++};}
+  private berry(grow=0):Berry{return {...this.free(.4,grow?1.5:5,14),kind:Math.floor(this.random()*4),size:(.34+this.random()*.12)*this.size,grow,vx:0,vz:0,id:this.ids++};}
+  private worm(grow=0):Worm{const p=this.free(.5,5,20),a=this.random()*TAU;return {...p,a,turn:0,color:Math.floor(this.random()*6),size:(.30+this.random()*.08)*this.size,trail:Array.from({length:42},(_,i)=>({x:p.x-Math.cos(a)*i*.09,z:p.z-Math.sin(a)*i*.09})),grow,vx:0,vz:0};}
 
   private ask(){
     const on=this.fruits.filter(f=>f.state!=='eaten'&&f.state!=='spat');
@@ -198,7 +200,7 @@ export class Game {
       let go=1.15;
       if(near<4.5){go=2.5;const away=Math.atan2(dz,dx),q=Math.atan2(Math.sin(away-w.a),Math.cos(away-w.a));w.turn+=q*dt*9;} // yılandan kaçar
       if(Math.hypot(w.x,w.z)>ARENA-1.6){const home=Math.atan2(-w.z,-w.x);w.turn+=Math.atan2(Math.sin(home-w.a),Math.cos(home-w.a))*dt*14;}
-      for(const k of [...this.rocks,...this.fruits.map(f=>({x:f.x,z:f.z,r:FRUIT_R}))]){const ax=w.x-k.x,az=w.z-k.z,q=Math.hypot(ax,az)||1;if(q<k.r+w.size){w.x=k.x+ax/q*(k.r+w.size);w.z=k.z+az/q*(k.r+w.size);w.a=Math.atan2(az,ax)+.9;}}
+      for(const k of [...this.rocks,...this.fruits.map(f=>({x:f.x,z:f.z,r:this.fruitR}))]){const ax=w.x-k.x,az=w.z-k.z,q=Math.hypot(ax,az)||1;if(q<k.r+w.size){w.x=k.x+ax/q*(k.r+w.size);w.z=k.z+az/q*(k.r+w.size);w.a=Math.atan2(az,ax)+.9;}}
       w.a+=w.turn*dt;w.x+=Math.cos(w.a)*go*dt;w.z+=Math.sin(w.a)*go*dt;
       const p=w.trail[0],d=Math.hypot(w.x-p.x,w.z-p.z),n=Math.min(12,Math.floor(d/.09));
       for(let i=1;i<=n;i++){w.trail.unshift({x:p.x+(w.x-p.x)*i/n,z:p.z+(w.z-p.z)*i/n});w.trail.pop();}
@@ -214,7 +216,7 @@ export class Game {
       this.score+=20;this.length=Math.min(44,this.length+.15);this.events.push({kind:'worm',x:w.x,z:w.z,color:w.color});Object.assign(w,this.worm());
     }
     for(const f of this.fruits){
-      if(f.state!=='on'||Math.hypot(f.x-mx,f.z-mz)>FRUIT_R*.86+r*.4)continue;
+      if(f.state!=='on'||Math.hypot(f.x-mx,f.z-mz)>this.fruitR*.86+r*.4)continue;
       if(f.word===this.target)this.right(f);else this.miss(f);
       break;
     }
