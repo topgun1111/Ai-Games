@@ -34,6 +34,8 @@ node scripts/art/monster/preview.mjs http://127.0.0.1:8080 games/monster/preview
 - `parts.py` parçalar, `lab.py` oda, şenlik salonu, mucit, çan, kol, tepsi, logo. Clock Town'ın takımını kullanır (`../clock`, `../words/wk.py`). Bütün modeller ve ezgiler özgündür ve koddandır. Yazı tipi Titan One (OFL, `fonts/TitanOne-OFL.txt`).
 - Deneme: `python render.py CIKTI plate wide 640 8`, `python render.py CIKTI sprites .5 16 host_idle`.
 
-## Son durum (2026-12-25 19:30)
-Kullanım sınırı yüzünden durduruldu. Yaklaşık %70. Oyun oynanıyor. Kalan: oda çekimleri (j.sh), başlıkta Monster'ın son harfi kesik, telefonda bitiş ekranı (sipariş kâğıdı arkada kalıyor, altta gri boşluk, bilim insanı canavarın önünde), telefonda canavar ve tepsiler büyütülmeli, preview.webp, son testler.
-Taslak çekimler aynı çalışma alanında /home/claude/tools/renders2 içinde olabilir; yoksa scripts/art/monster ile yeniden çizilir. Ortak kurallar: docs/SIX_GAMES.md.
+## Dikkat
+- Oda resimlerinin ölçüsü `room.json` içinde sabittir (1000, 460, 900, 460); `pack.py` çekimin pikselini bu ölçüye çevirir. Yerleşim sayıları bu ölçüye göredir.
+
+## Kalanlar
+Gerçek telefon ve akıllı tahtada deneme; öğretmenin görüşü.

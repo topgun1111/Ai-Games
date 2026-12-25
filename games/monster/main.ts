@@ -40,14 +40,14 @@ let moving:Promise<void>|null=null;
 function rightRoom(){const want=screen==='end'?partyRoom():labRoom();if(!stage||stage.room===want||moving)return;moving=stage.fetchRoom(want).then(()=>{moving=null;stage.enter(want);layout();if(want!==(screen==='end'?partyRoom():labRoom()))rightRoom();}).catch(()=>{moving=null;});}
 function layout(){
   if(!stage)return;W=innerWidth;H=innerHeight;let dpr=Math.min(devicePixelRatio||1,stage.low?1.1:2.5);dpr=Math.min(dpr,Math.sqrt((stage.low?1.1e6:3.7e6)/(W*H)));if(stage.c.width!==Math.round(W*dpr)||stage.c.height!==Math.round(H*dpr)||stage.dpr!==dpr)stage.size(W,H,dpr);
-  rightRoom();const r=stage.r,root=document.documentElement.style,card=$('card');portrait=W/H<1.02;const big=Math.min(W/1366,H/768),round=Math.round(Math.max(H<520?40:46,Math.min(70,46*big)));root.setProperty('--round',round+'px');
-  grown=portrait||H<521||W<900?(portrait&&W>640?Math.min(1.6,W/520):1):Math.max(1,Math.min(1.75,big*1.13));for(const i of ['menu','end'])$(i).style.setProperty('zoom',String(grown));
+  rightRoom();const r=stage.r,root=document.documentElement.style,card=$('card');portrait=W/H<1.02;const big=Math.min(W/1366,H/768),round=Math.round(Math.max(H<520?40:46,Math.min(120,46*big)));root.setProperty('--round',round+'px');
+  grown=portrait||H<521||W<900?(portrait&&W>640?Math.min(1.6,W/520):1):Math.max(1,Math.min(3,big*1.13));for(const i of ['menu','end'])$(i).style.setProperty('zoom',String(grown));
   const s=Math.max(W/r.w,H/r.h),vh=H/s,free=(t:number)=>clamp(t,0,r.h-vh);let t=0,ox=(W-r.w*s)/2;Object.assign(card.style,{bottom:'auto',transform:'none'});
   if(portrait){
     const line=Math.max(18,Math.min(38,W*.053)),face=Math.max(54,Math.min(104,W*.155)),cardH=Math.max(face+20,line*3.5+18),top=Math.max(68,H*.078);root.setProperty('--line',line+'px');root.setProperty('--face',face+'px');
     Object.assign(card.style,{left:'12px',right:'12px',width:'auto',top:top+'px',minHeight:cardH+'px'});cardEnd=top+cardH;
   }else{
-    const line=Math.max(15,Math.min(40,W*.0205,H*.05));root.setProperty('--line',line+'px');root.setProperty('--face',line*2.8+'px');const cardH=Math.max(48,line*3.3),top=H<520?7:12;
+    const line=Math.max(15,Math.min(84,W*.0205,H*.05));root.setProperty('--line',line+'px');root.setProperty('--face',line*2.8+'px');const cardH=Math.max(48,line*3.3),top=H<520?7:12;
     Object.assign(card.style,{left:round+(H<520?26:34)+'px',right:'auto',width:Math.min(W*.5,line*24)+'px',top:top+'px',minHeight:cardH+'px'});cardEnd=top+cardH;
     ox=Math.min(0,Math.max(W-r.w*s,(W-r.w*s)));if(W-r.w*s>0)ox=(W-r.w*s)/2;
   }

@@ -52,7 +52,10 @@ def room():
         if os.path.exists(whole): im = Image.open(whole).convert('RGB')
         else:
             a, b = (np.asarray(Image.open(f'{src}/../{v}.{k}.png').convert('RGB'), 'f4') for k in (0, 1)); o = a.shape[0] + b.shape[0] - H; w = np.linspace(1, 0, o)[:, None, None]; im = Image.fromarray(np.vstack([a[:-o], a[-o:] * w + b[:o] * (1 - w), b[o:]]).round().astype('u1'))
-        webp(im, v, 86); webp(im, v + '-low', 78, .5); J['u'] = round(J.pop('unit')[0][0] - J['feet'][0][0], 2); M['rooms'][v] = J
+        webp(im, v, 86); webp(im, v + '-low', 78, .5); J['u'] = J.pop('unit')[0][0] - J['feet'][0][0]
+        # Oyunun yerleşimi (layout.ts, main.ts) sabit bir ölçüyle yazılıdır; çekim kaç piksel olursa olsun noktalar o ölçüye çevrilir.
+        q = dict(wide=1000, tall=460, party=900, party_tall=460)[v] / W; f = lambda x: [f(i) for i in x] if isinstance(x, list) else round(x * q, 1)
+        J = {k: round(x * q, 2) if k == 'u' else round(x * q) if k in ('w', 'h') else f(x) for k, x in J.items()}; M['rooms'][v] = J
     K = []
     for n, (_, px, w, h, cz, _) in SPR.items():
         im = Image.open(f'{src}/../{n}.png').convert('RGBA'); b = im.getchannel('A').point(lambda v: 255 if v > 5 else 0).getbbox(); e = 0 if n in ('logo', 'gold', 'silver', 'tray_sq', 'tray_w') else EL; ppu = im.width / w
