@@ -521,3 +521,5 @@ AG-051 • Ready • 2026-12-25 UTC • branch claude/AG-044-food-truck, togethe
 ## AG-052 • Word Snake: labels after "Play again" and the whole field in view
 Claude • Claimed 2026-12-25T21:34:18Z • claude/AG-052-snake-view • base 2a7b406
 Owner reported (2026-12-26) that the asked word is sometimes missing among the fruit, and wants the camera to show the whole field. Scope: games/snake/, tests/snake.test.ts, tests/browser/snake.spec.ts.
+
+AG-052 • Review • 2026-12-25T21:58:05Z • PR #44 at bdbaafd, CI run 51852172123 passed. Cause: fruit ids restart each round, so labels of the previous round stayed after "Play again". Not merged yet; next step is the owner's merge approval in chat, then the publish run on main. Not tried on a real phone or smartboard.
