@@ -490,3 +490,7 @@ AG-042 • Done • 2026-12-25 UTC. Owner approved; PR #39 merged as 7b1127e, re
 AG-041 • Checkpoint • 2026-12-25 UTC. claude/AG-041-taxi at 83ce241 has main merged and 30 new pool sentences with recordings; draft PR open, waiting for the owner to try the test page.
 
 AG-041 • Checkpoint • 2026-12-25 UTC. Draft PR #40 at 3807eaf, CI 51774002438 passed. Also fixes the flaky Moving Day keyboard test (random walk replaced by the shortest path, games/moving/dots.ts). Only the owner's go-ahead is missing.
+
+## AG-043 • Steady browser tests
+Claude • Claimed 2026-12-25 • claude/AG-043-steady-tests • base 3475ed1
+Scope: tests/browser/snake.spec.ts, playwright config. Reason: AG-041 (PR #40, merged as 3475ed1 with the owner's approval) is on main but its release run 51775864367 failed twice on luck-dependent tests. Merging this publishes both.
