@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs'
 import {describe,expect,it} from 'vitest'
+import {LAYOUTS,LOAD,SLOTS,arrange,boxOf,cover,layoutFor,project,windowOf} from '../games/crane/layout'
 import {ALL,COLOURS,LEVELS,PATTERNED,PUT,ROOM,SIZE,alike,courseOf,enough,fits,orderOf,placeOf,points,present,roundLength,roundOf,sameToy,yardOf,yardSize,type Level,type Line,type Toy} from '../games/crane/rules'
 const made=JSON.parse(readFileSync('bank/world/patterns.json','utf8')) as {patterns:{id:string;lines:Line[]}[]}
 const voices=JSON.parse(readFileSync('bank/voices/index.json','utf8')) as {packs:Record<string,{clips:Record<string,Record<string,unknown>>}>}
@@ -63,4 +64,27 @@ describe('Crane Master: a round',()=>{
   for(const c of [none,some,few])for(const level of [1,2,3] as const)for(let i=0;i<60;i++){const r=roundOf(c,level,i%2===1,seeded(i));expect(r.jobs.length).toBe(roundLength(i%2===1));r.fleet.forEach((v,k)=>expect(r.jobs.filter(j=>j.to===k).length).toBeLessThanOrEqual(ROOM[v.kind]));for(const j of r.jobs)if(j.put)expect(j.put).toMatchObject(r.fleet[j.to])}
  })
  it('gives two points for gold and one for silver',()=>{expect(COLOURS.length).toBe(6);const s=[{team:0,gold:true},{team:1,gold:false},{team:0,gold:false}];expect([points(s,0),points(s,1)]).toEqual([3,1])})
+})
+
+describe('Crane Master: the picture',()=>{
+ const screens=[[390,844],[360,640],[412,915],[768,1024],[1024,1024],[1024,768],[844,390],[667,375],[1366,768],[1920,1080],[3840,2160],[2560,1080]] as const
+ it('things never hide each other in the yard',()=>{
+  for(const name of ['wide','tall'] as const)for(const l of orders)for(let i=0;i<3;i++){
+   const L=LAYOUTS[name],o=orderOf(l)!,y=yardOf(o,yardSize(levelOf(l)),seeded(i*17+l.en.length)),at=arrange(L,y,seeded(i+5)),b=y.map((t,k)=>boxOf(L,t,at[k][0],at[k][1]));expect(new Set(at.map(String)).size).toBe(y.length)
+   for(let j=0;j<b.length;j++)for(let k=0;k<j;k++)expect(cover(b[j],b[k]),`${name} ${l.en}`).toBeLessThan(.09)
+  }
+ })
+ it('every screen shows the whole yard, the vehicles and the ship, with room for the button',()=>{
+  for(const [W,H] of screens){
+   const name=layoutFor(W,H),L=LAYOUTS[name],w=windowOf(name,W,H,'play'),k=W/(w.u1-w.u0),at=(x:number,y:number,z:number)=>{const q=project(L,x,y,z);return{x:(q.u-w.u0)*k,y:(w.v1-q.v)*k}},big=L.yard.map(([x,y])=>boxOf(L,{thing:'truck',size:'big'},x,y)),s=`${W}x${H}`
+   for(const z of ['title','play','end'] as const){const v=windowOf(name,W,H,z);expect(v.v0,s).toBeGreaterThanOrEqual(L.tan[1]-1e-6);expect(v.v1,s).toBeLessThanOrEqual(L.tan[2]+1e-6);expect(v.u1,s).toBeLessThanOrEqual(L.tan[0]);expect((v.u1-v.u0)/(v.v1-v.v0)).toBeCloseTo(W/H,3)}
+   const left=(Math.min(...big.map(b=>b.u0))-w.u0)*k,right=(Math.max(...big.map(b=>b.u1))-w.u0)*k,low=(w.v1-Math.min(...big.map(b=>b.v0)))*k
+   expect(left,s).toBeGreaterThan(4);expect(right,s).toBeLessThan(W-4);expect(low,s).toBeLessThan(H-(name==='tall'?78:4));if(name==='wide')expect(W-right,s).toBeGreaterThan(84)
+   for(const e of [-1,1]){const c=at(e*(L.bay[1]+2.65*L.car),5.9,0);expect(c.x,s).toBeGreaterThan(0);expect(c.x,s).toBeLessThan(W)}
+   expect(at(0,11.9,3.4).y,s).toBeGreaterThan(H*.13);expect(L.toy*SIZE.small*k/project(L,0,L.yard[1][1],0).d,s).toBeGreaterThan(30)
+  }
+ })
+ it('the load fits side by side on every vehicle, and big stays big',()=>{
+  expect(LOAD.big/LOAD.small).toBeGreaterThanOrEqual(1.7);for(const k of ['truck','train','ship'] as const){expect(SLOTS[k].length).toBe(ROOM[k]);for(let i=1;i<SLOTS[k].length;i++)expect(SLOTS[k][i][0]-SLOTS[k][i-1][0]).toBeGreaterThan(1.2)}
+ })
 })

@@ -6,7 +6,7 @@ from toys import *
 from PIL import Image
 OUT = A[0]; os.makedirs(OUT, exist_ok=True); r = random.Random(7)
 def tint(h, k): c = [int(h[i:i + 2], 16) for i in (1, 3, 5)]; return '#%02X%02X%02X' % tuple(max(0, min(255, round(v * k))) for v in c)
-STONE = '#D6C7A9'
+STONE = '#C9B999'
 def slab(x, y, w, d, c, z=0, h=.3): box((x, y, z - h / 2), (w - .05, d - .05, h), M(c, .88), b=.035)
 def quay(L):
     e, lane = S['edge'], S['lane']; cx, cy = L['crane']; far = 30
@@ -70,6 +70,7 @@ def town(y0, x0, x1):
     # saat kulesi
     tx = x0 * .42; box((tx, y0 + 1, 7), (3.2, 3.2, 14), M('#F6EBD3', .7), b=.08); box((tx, y0 + 1, 11.2), (3.7, 3.7, .4), M('#C2603F', .7), b=.05); cyl((tx, y0 + 1, 16.2), 2.6, 4.6, M('#3F6F86', .6), r2=.05, seg=4, rot=(0, 0, 45)); cyl((tx, y0 - .65, 12.7), 1.05, .15, M('#FFFFFF', .4), (90, 0, 0)); box((tx, y0 - .76, 13.05), (.13, .05, .75), M('#22395E'), b=.01); box((tx + .25, y0 - .76, 12.72), (.55, .05, .13), M('#22395E'), b=.01)
     for i, (x, y, s, c) in enumerate(((-70, 70, 26, '#7FB56A'), (-28, 84, 30, '#8FC07A'), (22, 78, 25, '#74AD66'), (64, 74, 30, '#86BA72'), (110, 90, 40, '#7FB56A'), (-120, 95, 44, '#8FC07A'))): ball((x, y + y0 - 45, -3), s, M(c, .95), (1.5, .8, .42 + .08 * (i % 3)), seg=48)
+    for x, q, c in ((-150, 60, '#9CCB88'), (-40, 72, '#A6D193'), (70, 62, '#9CCB88'), (180, 78, '#A6D193')): ball((x, y0 + 190, -6), q, M(c, .95), (1.7, .8, .5), seg=48)
     for _ in range(46): x = r.uniform(-90, 90); treeb(x, y0 + r.uniform(14, 20), 2.2, r.uniform(1.8, 3), r.choice(('#5FA653', '#4E9450', '#6BA45A')))
 def lighthouse(x, y):
     for i in range(30): ball((x + r.uniform(-4.6, 4.6), y + r.uniform(-2.4, 2.4), -1.2 + r.uniform(-.2, .5)), r.uniform(.7, 1.3), M(tint('#A79F92', r.uniform(.9, 1.1)), .9), (1.1, 1, .7), seg=10)
@@ -93,8 +94,15 @@ def sea(mask=False):
     mx = n.new('ShaderNodeMix'); mx.data_type = 'RGBA'; l.new(rv.outputs[0], mx.inputs[0]); l.new(ra.outputs[0], mx.inputs[6]); mx.inputs[7].default_value = (*lin('#A8ECEB'), 1); l.new(mx.outputs[2], p.inputs['Base Color'])
     bp = n.new('ShaderNodeBump'); bp.inputs['Strength'].default_value, bp.inputs['Distance'].default_value = .35, .3; l.new(a.outputs['Fac'], bp.inputs['Height']); l.new(bp.outputs['Normal'], p.inputs['Normal']); me.materials.append(m); return o
 def clouds():
+    old = set(bpy.data.objects)
     for x, y, z, s in ((-52, 150, 44, 7), (18, 170, 56, 9), (72, 150, 40, 7), (-108, 165, 58, 9), (112, 170, 62, 8), (-14, 190, 84, 9), (48, 190, 92, 8), (-70, 190, 96, 9), (-26, 170, 31, 6), (24, 185, 37, 7), (3, 230, 46, 5)):
         for a, b, q in ((-1.1, -.12, .62), (-.35, .22, .85), (.5, .1, .75), (1.2, -.14, .52), (0, -.2, .8)): ball((x + a * s, y + b, z + b * s), q * s, mat('blt', (1, 1, 1), 1, emit=(1, .95, .9) if not DUSK else (1, .55, .4), emit_strength=.35 if not DUSK else .25), (1.15, .7, .8), seg=24)
+    for o in bpy.data.objects:
+        if o not in old: o.visible_shadow = False
+def gok(low, top):
+    """Kameranın gördüğü gök; ışığı veren gök ayrıdır (sky)."""
+    w = bpy.context.scene.world; n, l = w.node_tree.nodes, w.node_tree.links; tc, sp, r = n.new('ShaderNodeTexCoord'), n.new('ShaderNodeSeparateXYZ'), n.new('ShaderNodeValToRGB'); l.new(tc.outputs['Generated'], sp.inputs[0]); l.new(sp.outputs['Z'], r.inputs['Fac']); e = r.color_ramp.elements; e[0].position, e[1].position = .0, .24; e[0].color, e[1].color = (*low, 1), (*top, 1)
+    b = n.new('ShaderNodeBackground'); l.new(r.outputs['Color'], b.inputs['Color']); m, lp_ = n.new('ShaderNodeMixShader'), n.new('ShaderNodeLightPath'); o = next(x for x in n if x.type == 'OUTPUT_WORLD'); a = o.inputs['Surface'].links[0].from_socket; l.new(lp_.outputs['Is Camera Ray'], m.inputs[0]); l.new(a, m.inputs[1]); l.new(b.outputs[0], m.inputs[2]); l.new(m.outputs[0], o.inputs['Surface'])
 def build(name):
     L = S[name]; wide = name == 'wide'; quay(L); sea(); town(62, -84, 84); lighthouse(*((15.5, 39) if wide else (-9.5, 41))); clouds()
     sail(-15, 30, 1.0, '#E77B4C', 8); sail(4.5, 43, 1.1, '#3E8E96', -12); sail(-33, 46, 1.2, '#EDC35A', 10); sail(38, 48, 1.25, '#D85C5C', -10); sail(24, 27, .95, '#EDE3CE', 6); buoy(-9, 21, '#D8412F'); buoy(9.5, 24, '#3F9A5B')
@@ -107,8 +115,8 @@ def build(name):
         barrel(-6.6, 7.85, '#3E7F7A'); post(-5.75, 8.05, 3.9); barrel(8.6, 7.4, '#C98A5C')
 def shoot(name, kind, width, spp, part):
     global DUSK; DUSK = kind == 'dusk'; L = S[name]; tw, t0, t1 = L['tan']; w = width or L['px'][0]; h = round(w * (t1 - t0) / (2 * tw)); s = kit.reset(w, h, spp, False); s.cycles.max_bounces = 4; s.cycles.adaptive_threshold = .06; build(name)
-    if DUSK: sky((.30, .30, .74), (1.0, .56, .30), .72); a, b = 70, 200; power, c = 2.9, (1, .60, .34)
-    else: sky((.10, .40, 1), (.86, .93, .98), .95); a, b = S['sun']; power, c = 3.3, (1, .94, .84)
+    if DUSK: sky((.30, .30, .74), (1.0, .56, .30), .72); gok((1.0, .52, .24), (.42, .30, .62)); a, b = 70, 200; power, c = 2.9, (1, .60, .34)
+    else: sky((.10, .40, 1), (.86, .93, .98), .95); gok((.66, .88, .98), (.13, .46, .92)); a, b = S['sun']; power, c = 3.3, (1, .94, .84)
     d = Vector((math.sin(math.radians(a)) * math.cos(math.radians(b)), math.sin(math.radians(a)) * math.sin(math.radians(b)), math.cos(math.radians(a)))); sun(tuple(d.to_track_quat('Z', 'Y').to_euler()), power, .05, c)
     for m, p in LIT: m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = p if DUSK else .15
     if DUSK:

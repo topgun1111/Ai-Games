@@ -28,7 +28,7 @@ export const PAINT=Object.fromEntries(Object.entries(S.paint).map(([k,v])=>[k,li
 const rad=Math.PI/180,mix=(a:number,b:number,k:number)=>a+(b-a)*k;
 const toSun=(tilt:number,turn:number):P3=>[Math.sin(tilt*rad)*Math.cos(turn*rad),Math.sin(tilt*rad)*Math.sin(turn*rad),Math.cos(tilt*rad)];
 /** Gündüz ve akşam ışığı: güneş, gök, yer yansıması, ufuk */
-const DAY={sun:toSun(S.sun[0],S.sun[1]),light:[1.08,1.0,.88],sky:[.58,.70,.93],low:[.50,.47,.42],rim:[.95,.98,1.02]},DUSK={sun:toSun(58,205),light:[.86,.50,.28],sky:[.40,.33,.52],low:[.36,.25,.22],rim:[1.1,.62,.42]};
+const DAY={sun:toSun(S.sun[0],S.sun[1]),light:[1.2,1.1,.95],sky:[.47,.56,.74],low:[.40,.36,.31],rim:[.95,.98,1.02]},DUSK={sun:toSun(58,205),light:[.86,.50,.28],sky:[.40,.33,.52],low:[.36,.25,.22],rim:[1.1,.62,.42]};
 
 const HEAD='precision highp float;';
 Effect.ShadersStore.toyVertexShader=HEAD+`attribute vec3 position,normal;attribute vec4 color,surf;uniform mat4 world,viewProjection;varying vec3 vP,vN,vO,vW;varying vec4 vC,vS;
@@ -158,7 +158,7 @@ export class Stage{
     return this.dress(this.build(name,o),paint,parent,shadow);
   }
   private dress(mesh:Mesh,paint:Paint,parent:TransformNode|undefined,shadow:'floor'|'air'|'none'):Thing3D{
-    const m=new ShaderMaterial('oyuncak',this.scene,'toy',{attributes:['position','normal','color','surf'],uniforms:['world','viewProjection','paint','eye','sun','light','sky','low','rim','glow','look','soft','floorY','box']});m.backFaceCulling=true;m.sideOrientation=0;
+    const m=new ShaderMaterial('oyuncak',this.scene,'toy',{attributes:['position','normal','color','surf'],uniforms:['world','viewProjection','paint','eye','sun','light','sky','low','rim','glow','look','soft','floorY','box']});m.backFaceCulling=true;
     m.setVector3('paint',new Vector3(...PAINT[paint.colour??'red']));m.setFloat('look',paint.look==='striped'?1:paint.look==='spotted'?2:0);m.setFloat('box',paint.box?1:0);m.setVector3('glow',Vector3.Zero());m.setFloat('floorY',-90);m.setFloat('soft',.01);this.toys.add(m);this.lamp(m);
     const t=mesh as Thing3D;t.toy=m;t.material=m;t.isPickable=false;t.setEnabled(true);t.renderingGroupId=2;t.alwaysSelectAsActiveMesh=true;if(parent)t.parent=parent;this.shade(t,shadow);return t;
   }

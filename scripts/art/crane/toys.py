@@ -98,7 +98,7 @@ def lorry():
     bar((-.84, .6, .6), (-.84, .6, 2.2), .07, 'metal', 14); B((.72, 0, .77), (3.1, W, .14), 'body', b=.03); B((.72, 0, .85), (2.94, W - .16, .04), 'wood', b=.01); rim(-.83, 2.27, W, .82, .26, 'body')
     for x in (-.1, .7, 1.5): [B((x, s * (W / 2 + .005), .95), (.07, .03, .24), 'white', b=.01) for s in (-1, 1)]
     for y in (-.62, .62): B((2.29, y, .68), (.04, .22, .12), 'red', b=.015)
-    for x in (-1.62, 1.42): [P([(-.56, .0), (-.4, .3), (.4, .3), (.56, .0), (.44, .0), (.3, .18), (-.3, .18), (-.44, 0)], .2, 'dark', loc=(x, s * .8, .62), b=.02) for s in (-1, 1)]
+    for x in (-1.62, 1.42): [P([(-.56, .0), (-.44, .2), (.44, .2), (.56, .0), (.47, .0), (.36, .1), (-.36, .1), (-.47, 0)], .2, 'dark', loc=(x, s * .8, .62), b=.02) for s in (-1, 1)]
 def tyre():
     C((0, 0, 0), .42, .3, 'rubber', (90, 0, 0), .07, 36); C((0, -.13, 0), .25, .08, 'white', (90, 0, 0), .02, 28); C((0, -.17, 0), .09, .05, 'metal', (90, 0, 0), .015, 14); [O((.16 * math.cos(a), -.17, .16 * math.sin(a)), .028, 'metal', seg=8) for a in np.linspace(0, 2 * pi, 6)[:-1]]
 def train():
@@ -132,7 +132,7 @@ def ship():
     """z=0 su çizgisi; pruva sağda. Güverte 1.62."""
     sheer = lambda ring, k: [(x, y, z + k * max(0, (x + .5) / 4.6) ** 2.4) for x, y, z in ring]
     loft([hull_ring(-.7, 1.1, -3.7, 3.2, 2.0), hull_ring(.16, 1.42, -4.05, 3.9, 2.4)], 'dark'); loft([hull_ring(.16, 1.43, -4.06, 3.92, 2.4), hull_ring(.34, 1.47, -4.1, 3.98, 2.4)], 'white')
-    loft([sheer(hull_ring(.34, 1.47, -4.1, 3.98, 2.4), 0), sheer(hull_ring(1.1, 1.6, -4.2, 4.25, 2.5), .35), sheer(hull_ring(1.86, 1.68, -4.25, 4.5, 2.6), .8), sheer(hull_ring(1.86, 1.58, -4.13, 4.36, 2.55), .8), sheer(hull_ring(DECK, 1.55, -4.1, 4.3, 2.55), .5)], 'body', cap=False)
+    loft([sheer(hull_ring(.34, 1.47, -4.1, 3.98, 2.4), 0), sheer(hull_ring(1.1, 1.6, -4.2, 4.25, 2.5), .35), sheer(hull_ring(1.86, 1.68, -4.25, 4.5, 2.6), .8), sheer(hull_ring(1.86, 1.58, -4.13, 4.36, 2.55), .8), sheer(hull_ring(DECK - .04, 1.55, -4.1, 4.3, 2.55), 0)], 'body', cap=False)
     loft([hull_ring(DECK - .06, 1.6, -4.15, 4.0, 2.5), hull_ring(DECK, 1.6, -4.15, 4.0, 2.5)], 'wood'); rail = sheer(hull_ring(1.88, 1.63, -4.19, 4.43, 2.58), .8); line([Vector(p) for p in rail] + [Vector(rail[0])], .055, T('white'), 3)
     # köşk (kıçta, solda)
     B((-2.9, 0, DECK + .55), (1.8, 2.3, 1.1), 'white', b=.07); B((-2.9, 0, DECK + 1.13), (2.0, 2.5, .1), 'navy', b=.03); B((-2.8, 0, DECK + 1.62), (1.4, 1.9, .9), 'white', b=.07); B((-2.8, 0, DECK + 2.12), (1.72, 2.2, .12), 'body', b=.05)
@@ -182,8 +182,9 @@ def magnet():
     C((0, 0, .06), .62, .12, 'metal', b=.03, seg=48); C((0, 0, .2), .64, .2, 'red', b=.05, seg=48); C((0, 0, .33), .3, .1, 'dark', b=.03, seg=28); [bar((.42 * math.cos(a), .42 * math.sin(a), .3), (0, 0, .82), .025, 'metal', 6) for a in (.5, 2.6, 4.7)]; TR((0, 0, .85), .085, .035, 'metal', (90, 0, 0), 18)
     line([(0, 0, 1.22), (0, 0, 1.1), (.11, 0, 1.0), (.1, 0, .86), (0, 0, .8), (-.1, 0, .86), (-.09, 0, .93)], [.05, .055, .06, .06, .055, .05, .02], T('metal'), 4)
     B((0, 0, 1.42), (.46, .3, .42), 'crane', b=.07); [C((0, s * .16, 1.42), .15, .04, 'dark', (90, 0, 0), .01, 22) for s in (-1, 1)]
+def rope(): C((0, 0, .5), .5, 1, 'dark', b=0, seg=10)
 def gull(): O((0, 0, 0), .16, 'white', (1.9, .8, .75), 18); O((-.3, 0, .06), .1, 'white', seg=14); P([(-.5, .03), (-.37, .0), (-.37, .08)], .05, 'gold', b=.008); P([(.25, 0), (.5, .03), (.48, -.05), (.25, -.05)], .16, 'white', b=.01); [O((-.35, s * .075, .09), .018, 'dark', seg=8) for s in (-1, 1)]
 def wing():
     """Martının kanadı: kökü (0,0,0), ucu +y."""
     P([(-.14, 0), (.16, 0), (.2, .45), (.26, .85), (.12, .62), (-.12, .4)], .03, 'white', 'z', b=.008); P([(.2, .5), (.27, .87), (.13, .64)], .034, 'dark', 'z', b=.004)
-MODELS = {**TOYS, 'lorry': lorry, 'tyre': tyre, 'train': train, 'twheel': twheel, 'ship': ship, 'bunting': bunting, 'mast': mast, 'base': base, 'jib': jib, 'tip': tip, 'cab': cab, 'trolley': trolley, 'magnet': magnet, 'gull': gull, 'wing': wing}
+MODELS = {**TOYS, 'lorry': lorry, 'tyre': tyre, 'train': train, 'twheel': twheel, 'ship': ship, 'bunting': bunting, 'mast': mast, 'base': base, 'jib': jib, 'tip': tip, 'cab': cab, 'trolley': trolley, 'magnet': magnet, 'rope': rope, 'gull': gull, 'wing': wing}

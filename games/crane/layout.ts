@@ -11,7 +11,7 @@ export const layoutFor=(W:number,H:number):Name=>W/H<1.12?'tall':'wide';
 /** Ekrana göre levhanın görünen penceresi. Oyunda saha altta, girişte ve sonda gök görünür. */
 export function windowOf(name:Name,W:number,H:number,screen:'title'|'play'|'end'):Win{
   const L=LAYOUTS[name],a=W/H,[side,low,high]=L.tan;let u=name==='wide'?clamp(.35*a,.6,.76):clamp(.405*a,.213,side);u=Math.min(u,side,(high-low)*a/2);const h=2*u/a;
-  let v0=name==='wide'?-.405:-.36-(h-.69)*.42;if(screen==='title')v0=name==='wide'?.60-h:.93-h;if(screen==='end')v0=name==='wide'?Math.max(-.405,.47-h):.62-h;
+  let v0=name==='wide'?-.405:-.36-(h-.69)*.42;if(screen==='title')v0=name==='wide'?-.24:-.2;if(screen==='end')v0=name==='wide'?Math.max(-.405,.47-h):.62-h;
   v0=clamp(v0,low,high-h);return{u0:-u,u1:u,v0,v1:v0+h};
 }
 /** Kamera tanjantı (u,v) ve derinlik */

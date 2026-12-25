@@ -23,8 +23,8 @@ export const COLOURS:readonly Colour[]=['red','blue','yellow','green','orange','
 /** Desen yalnız geniş ve düz yüzlü eşyalarda okunur. */
 export const PATTERNED:readonly Thing[]=['ball','box','star'];
 const KINDS:readonly Kind[]=['truck','train','ship'];
-/** Sahadaki boylar (birim). Büyük, küçüğün 1,9 katıdır; tests en az 1,7 ister. */
-export const SIZE:Record<Size,number>={big:1.9,mid:1.45,small:1};
+/** Sahadaki boylar (birim). Büyük, küçüğün 1,75 katıdır; tests en az 1,7 ister. */
+export const SIZE:Record<Size,number>={big:1.86,mid:1.45,small:1.06};
 /** Bir araca sığan eşya */
 export const ROOM:Record<Kind,number>={ship:4,truck:2,train:2};
 /** Eski projektörde birbirine karışan renkler aynı sahada tek farkla yan yana gelmez. */

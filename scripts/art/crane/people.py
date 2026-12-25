@@ -7,8 +7,10 @@ from wk import _cap
 from PIL import Image
 OUT = A[0]; os.makedirs(OUT, exist_ok=True)
 def helmet():
-    y = M('#FFC21A', .28, coat=.7); _cap(.6, y, .22, .16, .08, .05); torus((0, -.02, .15), .57, .045, y); box((0, -.55, .15), (.62, .3, .05), y, (12, 0, 0), .02)
-    line([(0, -.56, .38), (0, -.36, .585), (0, 0, .67), (0, .36, .585)], [.05, .06, .06, .05], y); box((0, -.6, .34), (.2, .03, .17), M('#FFFFFF', .4), (-18, 0, 0), .02); box((0, -.618, .34), (.1, .02, .1), M('#E3221B', .4), (-18, 0, 0), .01)
+    y = M('#FFC21A', .28, coat=.7)
+    with G(0, .05, .06, 0, 1, rx=-13):   # biraz arkaya yatık: gözler siperin altında kalmaz
+        _cap(.6, y, .22, .16, .08, .05); torus((0, -.02, .15), .57, .045, y); box((0, -.5, .16), (.6, .24, .05), y, (4, 0, 0), .02)
+        line([(0, -.56, .38), (0, -.36, .585), (0, 0, .67), (0, .36, .585)], [.05, .06, .06, .05], y); box((0, -.6, .34), (.2, .03, .17), M('#FFFFFF', .4), (-18, 0, 0), .02); box((0, -.618, .34), (.1, .02, .1), M('#E3221B', .4), (-18, 0, 0), .01)
 def foreman(L=None, Rr=None, face='smile', nod=0, tilt=0, lean=0, radio=False, hand=None):
     v = '#FF6B12'
     person(h=1.16, build=1.16, hair='short', hc='grey', beard='moustache', brow=.03, shirt='#2F4F86', pants='#33496F', shoes='#6B4226', collar='#FFFFFF', L=L, Rr=Rr, reach=.86, face=face, nod=nod, tilt=tilt, lean=lean, sleeve=.62, hat=helmet, hands='#F6C9A0')
@@ -26,19 +28,17 @@ POSES = {'idle': dict(L=(-.52, -.1, .1), Rr=(.5, -.42, .5), hand=(1, (.5, -.5, .
 def beam(w, z):
     n = int(w / .5); box((0, 0, z), (w, .42, .34), M('#2B3038', .4, coat=.5), b=.05)
     for i in range(n): x = -w / 2 + (i + .5) * w / n; prism([(x - .2, z - .165), (x + .04, z - .165), (x + .2, z + .165), (x - .04, z + .165)], .03, M('#FFC21A', .35, coat=.5), loc=(0, -.21, 0), b=.004)
-def logo():
+def letters():
     f = bpy.data.fonts.load(os.environ['BOWLBY'])
-    def t(s, x, z, sz, c, y, off, ex):
-        o = text(s, (x, y, z), sz, c, d=ex); o.data.font = f; o.data.offset = off; o.data.bevel_depth = .04; o.data.bevel_resolution = 3; o.data.space_character = 1.04; return o
-    navy = M('#1C3156', .35, coat=.5)
-    for y, off, c, d, ex in ((.2, .08, navy, navy, .16), (0, 0, M('#FFC21A', .25, coat=.8), M('#FFFFFF', .25, coat=.8), .13)): t('CRANE', 0, .62, 1.95, c, y, off, ex); t('MASTER', 0, -1.72, 1.62, d, y, off, ex)
-    beam(7.4, -.42 + .1)
-    for s in (-1, 1): line([(s * 3.35, .1, -.2), (s * 1.8, .1, 1.95), (0, .1, 3.1)], .05, M('#2B3038', .4)); [bar((s * x, 0, -.45), (s * x, .1, -1.0), .045, 'metal') for x in (1.2, 2.9)]
+    for s, z, sz, c in (('CRANE', .4, 1.95, '#FFC21A'), ('MASTER', -1.5, 1.6, '#FFFFFF')): o = text(s, (0, 0, z), sz, M(c, .25, coat=.8), d=.16); o.data.font = f; o.data.bevel_depth = .022; o.data.bevel_resolution = 2; o.data.space_character = 1.09
+def rig():
+    beam(7.6, -.32)
+    for s in (-1, 1): line([(s * 3.5, .1, -.2), (s * 1.75, .1, 1.95), (0, .1, 3.1)], .05, M('#2B3038', .4)); [bar((s * x, .1, -.45), (s * x, .1, -1.2), .05, 'metal') for x in (1.0, 2.9)]
     B((0, .1, 4.0), (.62, .4, .55), 'crane', b=.09); C((0, -.13, 4.0), .2, .06, 'dark', (90, 0, 0), .02); line([(0, .1, 3.7), (0, .1, 3.55), (.2, .1, 3.4), (.2, .1, 3.15), (0, .1, 3.02), (-.2, .1, 3.14), (-.18, .1, 3.28)], [.08, .09, .1, .11, .1, .08, .03], T('metal'), 5); [bar((x, .1, 4.2), (x, .1, 5.6), .035, 'dark') for x in (-.14, .14)]
 def coin(c, d):
     m, e = M(c, .22, .95), M(d, .3, .95); cyl((0, 0, 0), .8, .16, m, (90, 0, 0), .04, seg=64); torus((0, -.08, 0), .7, .055, m, (90, 0, 0)); k = dict(r=.075)
     y = -.12; line([(0, y, .28), (0, y, -.42)], .07, e); torus((0, y, .37), .1, .045, e, (90, 0, 0)); line([(-.2, y, .16), (.2, y, .16)], .055, e); line([(-.42, y, -.1), (-.34, y, -.32), (0, y, -.45), (.34, y, -.32), (.42, y, -.1)], [.02, .075, .085, .075, .02], e); [line([(s * .42, y, -.08), (s * .27, y, -.14)], [.06, .03], e, 3) for s in (-1, 1)]
-SPR = {**{'man_' + k: (lambda k=k: foreman(**POSES[k]), 460, 2.5, 3.35, 1.52, 24) for k in POSES}, **{'face_' + k: (lambda k=k: foreman(**POSES[k]), 260, 1.62, 1.62, 1.98, 4) for k in POSES}, 'logo': (logo, 1100, 8.4, 7.4, 1.15, 5), 'gold': (lambda: coin('#F4B52E', '#FFD873'), 160, 1.72, 1.72, 0, 4), 'silver': (lambda: coin('#B9C4CE', '#EEF3F7'), 160, 1.72, 1.72, 0, 4)}
+SPR = {**{'man_' + k: (lambda k=k: foreman(**POSES[k]), 460, 2.5, 3.35, 1.52, 24) for k in POSES}, **{'face_' + k: (lambda k=k: foreman(**POSES[k]), 260, 1.62, 1.62, 1.98, 4) for k in POSES}, 'rig': (rig, 1100, 8.4, 7.4, 1.35, 5), 'letters': (letters, 1100, 8.4, 7.4, 1.35, 5), 'gold': (lambda: coin('#F4B52E', '#FFD873'), 160, 1.72, 1.72, 0, 4), 'silver': (lambda: coin('#B9C4CE', '#EEF3F7'), 160, 1.72, 1.72, 0, 4)}
 if __name__ == '__main__' and A[1:2] != ['pack']:
     k = float(A[1]) if len(A) > 1 else 1; n = int(A[2]) if len(A) > 2 else 40; only = A[3].split(',') if len(A) > 3 else None
     for nm, (f, px, w, h, cz, tilt) in SPR.items():
@@ -50,4 +50,6 @@ if __name__ == '__main__' and A[1:2] == ['pack']:
     g = A[2]; im = lambda n, w: (lambda i: i.resize((w, round(i.height * w / i.width)), Image.LANCZOS))(Image.open(f'{OUT}/{n}.png').convert('RGBA'))
     for pre, w in (('man_', 400), ('face_', 220)):
         l = [im(pre + k, w) for k in POSES]; s = Image.new('RGBA', (w * len(l), l[0].height)); [s.paste(i, (j * w, 0)) for j, i in enumerate(l)]; s.save(f'{g}/{pre[:-1]}.webp', quality=88, method=6)
-    im('logo', 1000).save(f'{g}/logo.webp', quality=88, method=6); [im(n, 128).save(f'{g}/{n}.webp', quality=88, method=6) for n in ('gold', 'silver')]
+    
+    from PIL import ImageFilter; rig_, let = im('rig', 1000), im('letters', 1000); a = let.split()[3].filter(ImageFilter.GaussianBlur(9)).point(lambda v: max(0, min(255, (v - 22) * 12))).filter(ImageFilter.GaussianBlur(.8)); dark = Image.new('RGBA', let.size, '#1C3156'); dark.putalpha(a); deep = Image.new('RGBA', let.size, '#13233F'); deep.putalpha(a)
+    lg = rig_.copy(); [lg.alpha_composite(deep, (0, k)) for k in range(9, 0, -1)]; lg.alpha_composite(dark); lg.alpha_composite(let); lg.crop(lg.getbbox()).save(f'{g}/logo.webp', quality=88, method=6); [im(n, 128).save(f'{g}/{n}.webp', quality=88, method=6) for n in ('gold', 'silver')]

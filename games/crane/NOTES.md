@@ -14,3 +14,7 @@ Kurallar ve testleri (14 test geçiyor), oyuncak modellerinin betiği.
 
 ## Kalanlar
 Liman, vinç, araçlar, görevli; oyun kodunun hemen hepsi, sesler, ekranlar, testler.
+
+## Son durum (2026-12-25 19:30)
+Kullanım sınırı yüzünden durduruldu. Yaklaşık %50. Oyun kodu ve sesler yazıldı. Kalan: liman ve insan çekimleri (harbour.py en çok 2048 px, people.py), ekran denemeleri, preview.webp, testler.
+Taslak çekimler aynı çalışma alanında /home/claude/tools/renders2 içinde olabilir; yoksa scripts/art/crane ile yeniden çizilir. Ortak kurallar: docs/SIX_GAMES.md.

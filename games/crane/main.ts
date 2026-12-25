@@ -81,7 +81,7 @@ function frame(ms:number){
   crane.step(FAST<1?dt*3:dt);audio.winch(screen==='play'?crane.speed/9+(lifting?.5:0):0);for(const c of fleet)c?.pose(clockT);weather(dt);if(screen==='title')idle(dt);
   marks();
   const p=pose!=='idle'?pose:talking&&Math.floor(clockT*4.6)%3!==0?'talk':'idle',i=POSES.indexOf(p);if(i!==shown){shown=i;$('face').style.backgroundPosition=`${i/3*100}% 0`;man.material.setVector4('cell',new Vector4(i*.25,0,.25,1));}
-  const hop=pose==='happy'&&!calm?Math.abs(Math.sin(clockT*8))*.22:0,breath=1+Math.sin(clockT*2.2)*.006;man.scaling.set(2.5*1.02,3.35*1.02*breath,3.35*1.02*breath);man.position.y=hop;const e=stage.evening;man.material.setVector3('tint',new Vector3(1-e*.12,1-e*.32,1-e*.36));
+  const hop=pose==='happy'&&!calm?Math.abs(Math.sin(clockT*8))*.22:0,breath=1+Math.sin(clockT*2.2)*.006;man.scaling.set(2.5*1.02,3.35*1.02*breath,3.35*1.02*breath);man.position.y=hop-.15;const e=stage.evening;man.material.setVector3('tint',new Vector3(1-e*.12,1-e*.32,1-e*.36));
   stage.draw(dt);
   // Oto kalite: ilk saniyelerden sonra sürekli yavaşsa küçük görsellere geçilir.
   if(!stage.low&&!test&&++frames>90){slow=Math.max(0,slow+(real>.042?1:-1.2));if(slow>70&&store.quality==='auto'){store.found='low';keep();void quality(true);}}
@@ -95,7 +95,7 @@ function marks(){
   for(const i of yard)if(i!==held)stage.glow(i.mesh,i===right?[1,.86,.3]:[1,1,1],i===right?.28+.4*pulse:i===below?.13:0);
   for(const c of fleet)if(c)stage.glow(c.body,c===right?[1,.86,.3]:[1,1,1],c===right?.2+.34*pulse:c===below?.1:0);
   // Halka
-  const r=ring,b=below??(on?undefined:undefined);if(screen!=='play'||phase==='none'&&!held){r.setEnabled(false);}else{
+  const r=ring,b=below;if(screen!=='play'||phase==='none'&&!held){r.setEnabled(false);}else{
     r.setEnabled(true);const over=held?over_():undefined;let x=crane.x,y=crane.y,z=.012,s=1.7;if(b instanceof Item&&crane.off<.8){x=b.x;y=b.y;s=Math.max(1.9,b.k*1.75);}else if(over){z=over;s=1.9;}else if(held)s=2;
     stage.place(r,x,y,z);r.scaling.set(s*(1+.03*pulse),1,s*(1+.03*pulse));const hot=!!b;r.material.setVector3('tint',hot?new Vector3(1,.95,.55):new Vector3(1,1,1));r.material.setFloat('power',busy?.0:hot?1:.72);
   }
@@ -106,7 +106,7 @@ function over_(){const c=aim;return c instanceof Car&&Math.hypot(crane.x-c.next[
 /* ---- girişteki canlı liman ---- */
 let stroll=0;
 function idle(dt:number){stroll-=dt;if(stroll<0){stroll=calm?99:4.2;const w=stage.name==='wide';crane.goto((Math.random()*2-1)*(w?6:3),Math.random()<.4?9:Math.random()*3);}}
-const REST=3.55,yardTop=()=>REST;
+const REST=3.55;
 /* ---- vinçle iş ---- */
 const nearItem=(x:number,y:number,reach:number)=>{let best:Item|undefined,d=reach;for(const i of yard)if(i!==held&&i.show>.5){const q=Math.hypot(i.x-x,i.y-y);if(q<d){d=q;best=i;}}return best;};
 /** Ekranda dokunulan eşya: gövdesine en yakın olan */
@@ -148,7 +148,7 @@ async function press(){
 }
 const lower=(ms:number,to:number,ease=smooth)=>{const a=crane.z;return tween(ms,k=>{crane.z=a+(to-a)*k;},ease);};
 /** Kaldırırken önce halat gerilir, sonra ağır ağır kalkar. */
-async function hoist(i:Item,ms=950){lifting=true;const a=crane.z,big=i.toy.size==='big'?1.25:i.toy.size==='mid'?1:.8;crane.load=i.toy.size==='big'?1:.45;await tween(170,k=>{i.squash=-.05*k;i.swing();i.mesh.scaling.y=i.k*(1+.05*k);},smooth);await tween(ms*big,k=>{crane.z=a+(yardTop()+i.tall*.62-a)*k;i.mesh.scaling.y=i.k*(1+.05*(1-k));});i.squash=0;lifting=false;}
+async function hoist(i:Item,ms=950){lifting=true;const a=crane.z,big=i.toy.size==='big'?1.25:i.toy.size==='mid'?1:.8;crane.load=i.toy.size==='big'?1:.45;await tween(170,k=>{i.squash=-.05*k;i.swing();i.mesh.scaling.y=i.k*(1+.05*k);},smooth);await tween(ms*big,k=>{crane.z=a+(REST+i.tall*.62-a)*k;i.mesh.scaling.y=i.k*(1+.05*(1-k));});i.squash=0;lifting=false;}
 async function grab(id:number,i:Item){
   const z=i.tall;await lower(560,z);if(id!==run)return;audio.play('clank');stage.burst('puff',[i.x,i.y,z],4,{speed:.8,r:.14,life:.4});held=i;const x=i.x,y=i.y;i.hang(crane.hook);phaseLook();
   if(fits(job!.order.want,i.toy)){
@@ -162,7 +162,7 @@ async function grab(id:number,i:Item){
   }
 }
 /** Yanlış: usta söyler; takımda sıra ötekine geçer. */
-async function wrong(id:number){tries++;miss++;pose='oops';audio.play('wrong');note("That's not the right one.",'bad');void tween(700,k=>{crane.hook.rotation.y=calm?0:Math.sin(k*22)*(1-k)*.35;},even);await audio.say("That's not the right one.");if(id===run)pose='idle';}
+async function wrong(id:number){tries++;miss++;pose='oops';audio.play('wrong');note("That's not the right one.",'bad');void tween(700,k=>{crane.twist=calm?0:Math.sin(k*22)*(1-k)*.35;},even);await audio.say("That's not the right one.");if(id===run)pose='idle';}
 async function again(id:number){
   if(store.teams){team=1-team;track();note(`${NAMES[team]}, your turn!`);await audio.say(`${NAMES[team]}, your turn!`);if(id!==run)return;}else note('Listen again.');
   if(miss>=2){hint=true;note('Look at the light!');}show_();phaseLook();busy=false;await speak();
@@ -179,7 +179,7 @@ async function deliver(id:number,c:Car){
   }
 }
 async function won(id:number,c:Car){
-  hint=false;phase='none';act();const gold=tries===0;score.push({team,gold});track();pose='happy';note(gold?'Perfect!':'Good job!','good');const p=c.chimney;stage.burst('star',[c.x+(c.v.kind==='ship'?.4:.9)*c.k,c.y-.3,2.2+(c.at?0:.6)],16,{speed:3.2,up:3.2,g:6,r:.24,grow:0,life:1.1,a:1,c:SKY_});void p;
+  hint=false;phase='none';act();const gold=tries===0;score.push({team,gold});track();pose='happy';note(gold?'Perfect!':'Good job!','good');stage.burst('star',[c.x+(c.v.kind==='ship'?.4:.9)*c.k,c.y-.3,2.2+(c.at?0:.6)],16,{speed:3.2,up:3.2,g:6,r:.24,grow:0,life:1.1,a:1,c:SKY_});
   if(at===0||at%4===2)audio.play(c.v.kind==='ship'?'horn':c.v.kind==='train'?'toot':'truck',.35);await sleep(1300);if(id!==run)return;pose='idle';at++;void ask(id);
 }
 /** Yer söylenmediyse (panelde gizliyse) yükü vinç kendisi götürür. */
@@ -213,7 +213,7 @@ async function begin(){
 }
 /** Araçlar sağdan gelir, sırası dolanlar soldan gider. */
 async function arrive(half:0|1){
-  const id=run,l=present(half).slice(1).map(n=>{const c=addCar(n);c.place(OUT()+(n%2?0:6.5),LANE);return c;});audio.play(l[0].v.kind==='train'?'toot':'truck',.45);await Promise.all(l.map((c,i)=>{const to=bay(c)[0],a=c.x;return sleep(i*120).then(()=>tween(1900,k=>{if(id!==run)return;const b=bay(c)[0];void to;c.speed=k<1?1:0;c.place(a+(b-a)*k,LANE);},k=>1-Math.pow(1-k,3)));}));
+  const id=run,l=present(half).slice(1).map(n=>{const c=addCar(n);c.place(OUT()+(n%2?0:6.5),LANE);return c;});audio.play(l[0].v.kind==='train'?'toot':'truck',.45);await Promise.all(l.map((c,i)=>{const a=c.x;return sleep(i*120).then(()=>tween(1900,k=>{if(id!==run)return;const b=bay(c)[0];c.speed=k<1?1:0;c.place(a+(b-a)*k,LANE);},k=>1-Math.pow(1-k,3)));}));
 }
 async function leave(half:0|1){
   const id=run,l=present(half).slice(1).map(n=>fleet[n]!);audio.play(l[0].v.kind==='train'?'toot':'truck',.45);await Promise.all(l.map((c,i)=>{const a=c.x;c.away=true;return sleep(i*100).then(()=>tween(1700,k=>{if(id!==run)return;c.speed=1;c.place(a+(-OUT()-6-a)*k,LANE);},k=>k*k));}));for(const c of l){c.speed=0;c.node.setEnabled(false);}
@@ -249,7 +249,7 @@ function scene(){
   const load:[number,Toy][]=[[0,T('box','yellow','mid','striped')],[0,T('robot','blue')],[0,T('ball','green','mid','spotted')],[1,T('ball','red')],[2,T('star','purple')]];for(const n of [0,1,2])addCar(n).place(...bay(fleet[n]??({at:n} as Car)));for(const [n,t] of load){const i=new Item(stage,t);i.show=1;fleet[n]!.take(i);}
   const l=[T('car','orange'),T('ball','blue','mid','striped'),T('robot','red'),T('box','green'),T('truck','yellow')],s=stage.L.five;yard=l.map((t,n)=>{const i=new Item(stage,t);i.show=1;i.home=s[n];i.place(s[n][0],s[n][1]);return i;});
 }
-function home(){run++;tweens.clear();audio.stop();audio.winch(0);hint=false;job=undefined;phase='none';busy=true;pointer=-1;party=0;lifting=false;pose='idle';stage.clearBits();crane.hook.rotation.y=0;Object.assign(crane,{z:REST,load:0,steady:false});clear();show('title');scene();}
+function home(){run++;tweens.clear();audio.stop();audio.winch(0);hint=false;job=undefined;phase='none';busy=true;pointer=-1;party=0;lifting=false;pose='idle';stage.clearBits();crane.twist=0;Object.assign(crane,{z:REST,load:0,steady:false});clear();show('title');scene();}
 /* ---- menü ---- */
 const radios=(id:string,list:[string,string,boolean][],set:(i:number)=>void)=>$(id).replaceChildren(...list.map(([k,text,on],i)=>{const b=document.createElement('button');b.id=k;b.setAttribute('role','radio');b.setAttribute('aria-checked',String(on));b.textContent=text;b.onclick=()=>{set(i);keep();audio.unlock();audio.play('tap');menu();$(k).focus({preventScroll:true});};return b;}));
 function menu(){
