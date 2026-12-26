@@ -559,3 +559,7 @@ AG-058 • Review • 2026-12-26 UTC • claude/AG-058-body-detective. Name, log
 AG-060 • Review • 2026-12-26 UTC • same branch and PR #51. Word Wheel, owner's request: with two teams the left SPIN button belongs to Red and the right one (now blue) to Blue; the other team's button does not spin. wheel.spec passed locally. Also checked the way back in all 15 games on a phone-sized screen (menu, in play, the phone's own back): all work, nothing changed.
 
 AG-061 • Review • same branch and PR #51. Monster Lab on a phone: the monster's right arm lies over the lever, and a tap on it always pulled the lever (it also made monster.spec fail by luck). The nearer of the two is taken now.
+
+## AG-059 • Five new world games
+Claude • Claimed 2026-12-26T18:49:22Z • branches claude/AG-059-<game> • base 054bcc8
+Owner asked (2026-12-26) for Echo Cave, Freeze!, Zoo Olympics, Weather Wizard and Time Machine Mess, one at a time (working names). Tiny Taxi is dropped: games/taxi already is that game. Plan, order and voice test: docs/FIVE_GAMES.md. First step is the owner's choice of a voice; no game code yet.
