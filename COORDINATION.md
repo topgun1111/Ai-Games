@@ -543,3 +543,5 @@ Owner asked (2026-12-26) to play every game, report errors and then fix them. Sc
 Claude • Claimed 2026-12-26T14:05:00Z • claude/AG-055-achoo • base 6a76614
 Owner asked (2026-12-26) for a new game for the Türkiye half: grade 2 unit 3 (Personal Life), parts of the body, putting them in their places; a wrong place gives a funny look; must work on the smartboard. A toy sneezes and loses its parts. Artwork included.
 Scope: games/achoo/, scripts/art/achoo/, scripts/voices/achoo.py, tests/achoo.test.ts, tests/browser/achoo.spec.ts. The game keeps its own recordings in games/achoo/voice, so bank/voices is not touched (AG-054 works there).
+
+AG-054 • Done • 2026-12-26T15:28:45Z • PR #49 merged as 1dd7973 with the owner's approval; publish run 51964119249 passed, release game-deploy-1dd7973. 293 unit tests and 85 browser tests passed. Word Wheel's odds unchanged (owner's decision). Records the teacher already approved in the panel keep their old text. Not tried on a real phone or smartboard; nine corrected recordings not checked by ear.
