@@ -569,3 +569,5 @@ AG-059 • Checkpoint • 2026-12-26T19:38:46Z. The owner chose voice B (Superto
 Claude • Claimed 2026-12-26T19:10:00Z • claude/AG-060-free-time • base 357039c
 Owner asked (2026-12-26) for a 2D smartboard game for grade 4 unit 4 (Free Time) with every free time activity of the unit and sentence building by ordering words ("I like fishing, but I don't like playing the piano"). Three modes, two sets of 16 activities, two teams. Working name. Scope: games/free-time/, scripts/art/free-time/, scripts/voices/free_time.py, tests; one line in games/achoo/stage.ts (`pole`), because the game borrows the children and effects of games/achoo.
 AG-060 • Merged with the owner's standing permission to publish • notes: games/free-time/NOTES.md. Not tried on a real smartboard; recordings not checked by ear.
+
+AG-062 • Free Time Club with the voice the owner chose (Supertonic 2, voice 5) for the boys and the narrator; the girls keep Kokoro. "Computer-made voice" is on the start screen (model licence).

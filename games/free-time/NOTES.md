@@ -15,6 +15,9 @@ Yeni bir sohbet önce bu dosyayı okusun. AG-060, 2026-12-26. Yalnız Türkiye t
 - Kelime listesi sabittir, öğretmen panelinden değişmez.
 - `?test=1` testlere `window.club` açar ve beklemeleri kısaltır. Testler: `tests/free-time.test.ts`, `tests/browser/free-time.spec.ts`.
 
+## Ses
+Oğlanlar ve anlatıcı (`main`): Supertonic 2, ses 5 (öğretmenin seçimi, 2026-12-26; AG-062). Doğru duyulmayan kayıt Kokoro ile söyletilir. Giriş ekranındaki "Computer-made voice" yazısı model lisansı gereğidir, silinmemeli.
+
 ## Üretim
 ```
 TITAN=titan.ttf python scripts/art/free-time/park.py /is/park logo 1500 20      # bpy 5.x; wide 2400 14; tall 1200 14
@@ -25,4 +28,4 @@ python scripts/art/free-time/sounds.py games/free-time/sound
 2400 genişlikte çekimle ses kaydı aynı anda 8 GB belleğe sığmaz; ayrı ayrı çalıştırın.
 
 ## Kalanlar
-Gerçek akıllı tahtada deneme, kayıtları kulakla dinleme (409 kayıt konuşma tanımadan hatasız geçti), öğretmenin görüşü. Öğretmen yeni bir ses seçerse (docs/FIVE_GAMES.md) kayıtlar yenilenmeli.
+Gerçek akıllı tahtada deneme, kayıtları kulakla dinleme (409 kayıt konuşma tanımadan hatasız geçti), öğretmenin görüşü. Kızların sesi Kokoro af_heart; öğretmen yeni bir kız sesi seçerse yalnız `second` yenilenir.
