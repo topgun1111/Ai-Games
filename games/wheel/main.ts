@@ -111,7 +111,8 @@ function turn(me:number){
   if(game.done){void finish(me);return;}
   game.scores.forEach((_,i)=>mood(i,'idle'));board();
   el('tell').textContent=game.teams===1?'Spin the wheel!':`${teamName(game.turn)}, spin the wheel!`;
-  for(const b of spins())b.disabled=false;busy=false;document.body.dataset.wait='1';
+  // İki takımda soldaki düğme kırmızının, sağdaki mavinindir: sırası gelmeyenin düğmesi çevirmez.
+  spins().forEach((b,i)=>{b.disabled=game.teams===2&&i!==game.turn;});busy=false;document.body.dataset.wait='1';
 }
 async function spin(){
   if(busy||wheel.spinning||el('play').hidden)return;
