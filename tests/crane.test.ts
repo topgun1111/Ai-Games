@@ -88,3 +88,5 @@ describe('Crane Master: the picture',()=>{
   expect(LOAD.big/LOAD.small).toBeGreaterThanOrEqual(1.7);for(const k of ['truck','train','ship'] as const){expect(SLOTS[k].length).toBe(ROOM[k]);for(let i=1;i<SLOTS[k].length;i++)expect(SLOTS[k][i][0]-SLOTS[k][i-1][0]).toBeGreaterThan(1.2)}
  })
 })
+
+describe('Crane Master: reach',()=>{it('the crane reaches every toy on both layouts',()=>{for(const L of [LAYOUTS.wide,LAYOUTS.tall])for(const [x,y] of [...L.yard,...L.five])expect(Math.hypot(x-L.crane[0],y-L.crane[1]),`${x},${y}`).toBeLessThan(L.reach-.05)})})

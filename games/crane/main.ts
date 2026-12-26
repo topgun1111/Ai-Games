@@ -29,7 +29,8 @@ let ring:ReturnType<Stage['ring']>,man:Awaited<ReturnType<Stage['picture']>>|und
 /* ---- canlandırma ---- */
 const tweens=new Set<(dt:number)=>void>(),smooth=(k:number)=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,back=(k:number)=>1+2.2*Math.pow(k-1,3)+1.2*Math.pow(k-1,2),fall=(k:number)=>k*k,even=(k:number)=>k;
 function tween(ms:number,f:(k:number)=>void,ease=smooth){return new Promise<void>(ok=>{let a=0;const T=Math.max(1,ms*FAST*(calm?.6:1)),g=(dt:number)=>{a+=dt*1000;const k=Math.min(1,a/T);f(ease(k));if(k>=1){tweens.delete(g);ok();}};tweens.add(g);});}
-const until=(f:()=>boolean)=>new Promise<void>(ok=>{const g=()=>{if(f()){tweens.delete(g);ok();}};tweens.add(g);});
+/** Koşul gerçekleşene dek bekler; en çok 4 saniye, oyun hiçbir zaman takılı kalmaz. */
+const until=(f:()=>boolean)=>new Promise<void>(ok=>{let t=0;const g=(dt:number)=>{t+=dt;if(f()||t>4){tweens.delete(g);ok();}};tweens.add(g);});
 /* ---- yerleşim ---- */
 let win:Win={u0:-.6,u1:.6,v0:-.3,v1:.3},from:Win=win,slide=1,W=0,H=0,cardLow=0;
 const target=()=>windowOf(stage.name,W,H,screen);
@@ -75,10 +76,10 @@ function weather(dt:number){
 /* ---- döngü ---- */
 let before=0,slow=0,frames=0,shown=-1,clockT=0;
 function frame(ms:number){
-  requestAnimationFrame(frame);const real=(ms-before)/1000||.016,dt=Math.min(.05,real);before=ms;if(document.hidden||!man)return;clockT+=dt;
-  for(const f of [...tweens])f(dt);
+  requestAnimationFrame(frame);const real=(ms-before)/1000||.016,wide=Math.min(.34,real),dt=Math.min(.05,real);before=ms;if(document.hidden||!man)return;clockT+=dt;
+  for(const f of [...tweens])f(wide);
   if(slide<1){slide=Math.min(1,slide+dt/(FAST<1?.15:1.5));const k=smooth(slide),t=target(),m=(a:number,b:number)=>a+(b-a)*k;win={u0:m(from.u0,t.u0),u1:m(from.u1,t.u1),v0:m(from.v0,t.v0),v1:m(from.v1,t.v1)};stage.window(win);if(slide>=1)dress();}
-  crane.step(FAST<1?dt*3:dt);audio.winch(screen==='play'?crane.speed/9+(lifting?.5:0):0);for(const c of fleet)c?.pose(clockT);weather(dt);if(screen==='title')idle(dt);
+  {const all=FAST<1?wide*3:wide,n=Math.max(1,Math.ceil(all/.05));for(let i=0;i<n;i++)crane.step(all/n);}audio.winch(screen==='play'?crane.speed/9+(lifting?.5:0):0);for(const c of fleet)c?.pose(clockT);weather(dt);if(screen==='title')idle(dt);
   marks();
   const p=pose!=='idle'?pose:talking&&Math.floor(clockT*4.6)%3!==0?'talk':'idle',i=POSES.indexOf(p);if(i!==shown){shown=i;$('face').style.backgroundPosition=`${i/3*100}% 0`;man.material.setVector4('cell',new Vector4(i*.25,0,.25,1));}
   const hop=pose==='happy'&&!calm?Math.abs(Math.sin(clockT*8))*.22:0,breath=1+Math.sin(clockT*2.2)*.006;man.scaling.set(2.5*1.02,3.35*1.02*breath,3.35*1.02*breath);man.position.y=hop-.15;const e=stage.evening;man.material.setVector3('tint',new Vector3(1-e*.12,1-e*.32,1-e*.36));
@@ -133,6 +134,8 @@ const KEYS:Record<string,[number,number]>={ArrowLeft:[-1,0],ArrowRight:[1,0],Arr
 /** Ok yönündeki en yakın seçenek (ekrandaki yerine göre) */
 function neighbour(d:[number,number]){
   const l=phase==='pick'?yard.map(i=>({t:i as Item|Car,...stage.at(i.x,i.y,i.tall*.5)})):here().map(n=>fleet[n]!).map(c=>({t:c as Item|Car,x:c.box().x,y:c.box().y})),o=l.find(q=>q.t===aim);if(!o)return l.sort((a,b)=>a.x-b.x)[0]?.t;
+  // Sağ/sol: ekrandaki sırayla dolaşır ve başa döner; böylece her eşyaya ulaşılır.
+  if(d[0]){l.sort((a,b)=>a.x-b.x||a.y-b.y);return l[(l.indexOf(o)+d[0]+l.length)%l.length].t;}
   let best:Item|Car|undefined,m=1e9;for(const q of l)if(q!==o){const x=q.x-o.x,y=q.y-o.y,f=x*d[0]+y*d[1],s=Math.abs(x*d[1])+Math.abs(y*d[0]);if(f<4||(d[1]&&s>f*6))continue;const c=f+s*(d[0]?.9:2.2);if(c<m){m=c;best=q.t;}}return best;
 }
 addEventListener('keydown',e=>{

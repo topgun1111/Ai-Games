@@ -17,7 +17,7 @@ export class Crane{
     for(let i=0;i<2;i++){const r=s.add('rope',{},undefined,'none');this.ropes.push(r);}
     this.snap(this.x,this.y);
   }
-  private polar(x:number,y:number){const c=this.stage.L.crane,dx=x-c[0],dy=y-c[1];let a=Math.atan2(dy,dx);if(a<0)a+=Math.PI*2;return{a,r:Math.max(1.5,Math.min(this.stage.L.reach-.4,Math.hypot(dx,dy)))};}
+  private polar(x:number,y:number){const c=this.stage.L.crane,dx=x-c[0],dy=y-c[1];let a=Math.atan2(dy,dx);if(a<0)a+=Math.PI*2;return{a,r:Math.max(1.5,Math.min(this.stage.L.reach,Math.hypot(dx,dy)))};}
   goto(x:number,y:number){this.tx=x;this.ty=y;}
   snap(x:number,y:number){this.goto(x,y);const p=this.polar(x,y);this.a=p.a;this.r=p.r;this.va=this.vr=this.sx=this.sy=this.vx=this.vy=0;this.x=this.px=x;this.y=this.py=y;this.pvx=this.pvy=0;this.pose();}
   /** Hedefe ne kadar uzak */
