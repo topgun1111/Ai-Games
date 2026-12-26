@@ -17,7 +17,7 @@ const hex=(h:string):RGB=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)) as RGB,mix
 export class Stage{
   readonly c:HTMLCanvasElement;readonly g:CanvasRenderingContext2D;private back:HTMLCanvasElement;private bg:CanvasRenderingContext2D;private key='';
   dpr=1;low=false;W=0;H=0;cam:Cam={x:0,s:50,by:400};bits:Bit[]=[];route:string[]=[];
-  private atlas?:CanvasImageSource;private night?:HTMLCanvasElement;private q=1;private img=new Map<string,HTMLImageElement>();private asked=new Map<string,Promise<void>>();private dark=0;
+  private atlas?:CanvasImageSource;private night?:CanvasImageSource;private nightFor?:CanvasImageSource;private q=1;private img=new Map<string,HTMLImageElement>();private asked=new Map<string,Promise<void>>();private dark=0;
   constructor(c:HTMLCanvasElement,private files:Record<string,string>,readonly meta:Meta){this.c=c;this.g=c.getContext('2d',{alpha:false})!;this.back=document.createElement('canvas');this.bg=this.back.getContext('2d')!;}
   size(w:number,h:number,dpr:number){this.W=w;this.H=h;this.dpr=dpr;this.c.width=Math.round(w*dpr);this.c.height=Math.round(h*dpr);this.key='';}
   private file(n:string){return this.low&&this.files[n+'-low']?n+'-low':n;}
@@ -27,7 +27,7 @@ export class Stage{
   /** Tren parçaları ve ilk manzara; ötekiler yolda iner (need). */
   async load(low:boolean,first:readonly string[],step:(k:number)=>void=()=>{}){
     this.low=low;this.img.clear();this.asked.clear();this.key='';let n=0;const all=1+first.length;
-    const parts=async()=>{const a=await this.fetchImage(this.file('parts'));this.atlas=a;this.q=low&&this.files['parts-low']?.5:1;this.night=undefined;step(++n/all);};
+    const parts=async()=>{const a=await this.fetchImage(this.file('parts'));this.atlas=a;this.q=low&&this.files['parts-low']?.5:1;this.night=undefined;this.nightFor=undefined;setTimeout(()=>this.nightParts(),1500);step(++n/all);};
     await Promise.all([parts(),...first.map(async f=>{await this.need(f);step(++n/all);})]);
   }
   /** Bir manzarayı ya da büyük parçayı (tünel, köprü) indirir. */
@@ -38,10 +38,13 @@ export class Stage{
   sx(x:number){return (x-this.cam.x)*this.cam.s+this.W/2;}
   sy(y:number){return this.cam.by-y*this.cam.s;}
   world(px:number,py:number){return{x:(px-this.W/2)/this.cam.s+this.cam.x,y:(this.cam.by-py)/this.cam.s};}
-  /** Akşam: parçaların mavimsi kopyası bir kez hazırlanır. */
+  /**
+   * Akşam: parçaların mavimsi kopyası hazır resimden gelir (parts-night). Oyunun içinde boyanan bir tuval kullanmayın:
+   * bazı tarayıcılar büyük bir tuvali her çizimde yeniden küçültüyor, bellek saniyeler içinde birkaç GB'a çıkıyor.
+   */
   private nightParts(){
-    if(this.night||!this.atlas)return this.night;const a=this.atlas as HTMLImageElement,n=document.createElement('canvas');n.width=a.naturalWidth;n.height=a.naturalHeight;const g=n.getContext('2d')!;
-    g.drawImage(a,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='rgba(38,34,104,.40)';g.fillRect(0,0,n.width,n.height);return this.night=n;
+    if(!this.night&&this.atlas&&this.nightFor!==this.atlas){const a=this.nightFor=this.atlas;this.fetchImage(this.file('parts-night')).then(i=>{if(a===this.atlas){this.night=i;this.key='';}},()=>{if(a===this.atlas)this.nightFor=undefined;});}
+    return this.night;
   }
   /** Çizimin ortası: dünya noktası (x,y); parça kendi (0,0) noktasıyla oraya konur. */
   put(name:string,x:number,y:number,o:Put={},g=this.g){

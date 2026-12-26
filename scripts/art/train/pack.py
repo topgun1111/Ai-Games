@@ -25,6 +25,9 @@ for n, im, x0, y1, u in items:
     if x + im.width > W: x, y, h = 0, y + h + 4, 0
     place.append((n, im, x, y)); meta['sprites'][n] = [x, y, im.width, im.height, round(x0, 3), round(y1, 3), round(u, 3)]; x += im.width + 4; h = max(h, im.height)
 sheet = Image.new('RGBA', (W, (y + h + 1) // 2 * 2)); [sheet.paste(im, (x, y)) for n, im, x, y in place]; save(sheet, 'parts', 88, 84); print('parts', sheet.size)
+# akşam: aynı sayfanın mavimsi kopyası (oyun içinde boyanırsa bazı tarayıcılarda bellek taşar)
+def night(im): a = im.getchannel('A'); r = Image.blend(im.convert('RGB'), Image.new('RGB', im.size, (38, 34, 104)), .40); r.putalpha(a); return r
+save(night(sheet), 'parts-night', 86, 82)
 for n in ALONE: x0, x1, y0, y1, _ = SP[n]; save(pop(Image.open(f'{src}/{n}.png').convert('RGBA')), n); meta['alone'][n] = [x0, y1, x1 - x0, y1 - y0]
 lg = pop(Image.open(f'{src}/logo.png').convert('RGBA')); lg.crop(lg.getbbox()).save(f'{out}/logo.webp', quality=88, method=6)
 e = Image.open(f'{src}/engine.png').convert('RGBA'); s = max(e.size); ic = Image.new('RGBA', (s, s)); ic.paste(e, (0, (s - e.height) // 2)); ic.resize((96, 96), Image.LANCZOS).save(f'{out}/icon.webp', quality=88)
