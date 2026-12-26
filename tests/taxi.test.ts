@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {describe,expect,it} from 'vitest';
 import {loadLines} from '../engine/world-bank';
+import {Drive} from '../games/taxi/drive';
 import {PLACES,build,facing,inside,linesFrom,lotAt,plan,same,step,sides,stopsOn,turn,type Ride,type Town} from '../games/taxi/town';
 const files=(async(url:string|URL|Request)=>{const p=String(url).split('?')[0];return p.endsWith('api.php')?new Response('',{status:404}):new Response(readFileSync(p));}) as typeof fetch;
 const lines=linesFrom((await loadLines({base:'bank/',fetch:files})).lines);
@@ -19,7 +20,7 @@ describe('taksi: şehir ve tarifler',()=>{
   it('sol, taksinin soludur',()=>{expect(turn(0,'left')).toBe(3);expect(turn(2,'left')).toBe(1);expect(turn(2,'right')).toBe(3);});
   for(const level of [1,2,3] as const)it(`seviye ${level}: her oyunda yeterli yolculuk çıkar ve hepsi doğru yere varır`,()=>{
     for(let s=1;s<=25;s++){
-      const {town,rides}=plan(level,level===3?6:8,lines,seeded(s*977+level));expect(rides.length,'tohum '+s).toBe(level===3?6:8);
+      const {town,rides}=plan(level,8,lines,seeded(s*977+level));expect(rides.length,'tohum '+s).toBe(8);
       for(const r of rides){
         drive(town,r);
         for(const o of r.orders){
@@ -42,4 +43,11 @@ it('her yerin iki dönüşü ve iki durma cümlesi havuzda',()=>{
     expect(lines.turn.filter(l=>l.fill[1]===p).map(l=>l.fill[0]).sort(),p).toEqual(['left','right']);
     expect(lines.stop.filter(l=>l.fill[1]===p).map(l=>l.fill[0]),p).toEqual(expect.arrayContaining(['next-to','in-front-of']));
   }
+});
+
+it('dönüş sürerken taksi bunu söyler: erken basılan STOP yola çıkınca sayılır',()=>{
+  const d=new Drive(),run=(f:()=>boolean)=>{for(let i=0;i<4000&&!f();i++)d.update(.05);return f();};
+  d.start({x:1,y:0},0);d.go();expect(run(()=>d.waiting)).toBe(true);expect(d.turning).toBe(false);
+  d.choose('left');expect(d.turning).toBe(true);expect(run(()=>!d.turning)).toBe(true);expect(d.heading).toBe(3);expect(d.along).toBeLessThan(.1);
+  expect(run(()=>d.waiting)).toBe(true);d.choose('right',true);expect(d.turning).toBe(false);expect(d.astray).toBe(true);expect(run(()=>!d.astray)).toBe(true);expect(d.waiting).toBe(true);
 });

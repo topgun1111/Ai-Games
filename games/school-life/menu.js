@@ -1,6 +1,7 @@
 // Bölüm haritası ve garaj ekranları
 import {HATS,KARTS,isOpen} from './rules'
 import {looks} from './driver'
+import {homeUrl} from '../../engine/world'
 import {medals,reset,save,saved} from './save'
 const $=id=>document.getElementById(id)
 const tree=(x,y,c,h=26)=>`<path d="M${x} ${y-h}l${h*.45} ${h}h${-h*.9}z" fill="${c}"/>`
@@ -52,9 +53,11 @@ export function createMenu({source,pick,look,play}){
  const screens=['home','map','garage']
  function show(id){
   for(const s of screens)$(s).hidden=s!==id
+  $('site').hidden=id!=='home'
   if(id==='map')map()
   if(id==='garage')garage()
  }
+ $('site').href=homeUrl(location.search)
  $('play').onclick=()=>{play('click');teams=false;show('map')}
  $('open-teams').onclick=()=>{play('click');teams=true;show('map')}
  $('open-garage').onclick=()=>{play('click');show('garage')}
@@ -63,5 +66,5 @@ export function createMenu({source,pick,look,play}){
  $('reset').onclick=()=>$('confirm').showModal()
  $('keep').onclick=()=>$('confirm').close()
  $('clear').onclick=()=>{reset();look();$('confirm').close();map()}
- return {show,refresh(){if(!$('map').hidden)map()},map(t=teams){teams=t;show('map')},hide(){for(const s of screens)$(s).hidden=true},get garage(){return !$('garage').hidden}}
+ return {show,refresh(){if(!$('map').hidden)map()},map(t=teams){teams=t;show('map')},hide(){$('site').hidden=true;for(const s of screens)$(s).hidden=true},get garage(){return !$('garage').hidden}}
 }
