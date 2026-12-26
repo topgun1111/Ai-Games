@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Little Detective</title>
+<meta name="description" content="A funny mystery at a village party for learning English words for people: hair, eyes, freckles, clothes and colours. Listen to the clues, send away the guests who do not match and find out who ate the cake.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#5b2a6e">
+<link rel="icon" href="./img/icon.webp">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="A village party with guests. Arrow keys choose a guest, Enter sends the guest to the dance floor, N asks for the next clue, L looks closely, Space repeats the clue."></canvas>
+<div id="ui">
+  <section id="loading"><b>Little Detective</b><div class="bar"><i id="bar"></i></div><p id="loadnote">Baking the cake…</p></section>
+
+  <section id="title" hidden>
+    <img id="logo" alt="Little Detective">
+    <div id="menu">
+      <div id="levels" role="radiogroup" aria-label="Level"></div>
+      <div class="row">
+        <div id="players" class="pair" role="radiogroup" aria-label="Players"></div>
+        <button id="play" class="big">Play</button>
+      </div>
+      <div class="row small">
+        <button id="mode" class="check" aria-pressed="false"><i></i>Listening only</button>
+        <button id="quality" class="check"></button>
+        <a id="site" class="check" href="../../index.php">All games</a>
+      </div>
+    </div>
+  </section>
+
+  <header id="top" hidden>
+    <button id="home" class="round" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z"/></svg></button>
+    <ol id="prizes" aria-label="Badges"></ol>
+    <div id="teams" hidden><div class="team red"><b>Red</b><i></i></div><span id="count"></span><div class="team blue"><b>Blue</b><i></i></div></div>
+    <button id="sound" class="round" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M17.4 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="m15 9.5 5 5m0-5-5 5"/></svg></button>
+  </header>
+
+  <section id="card" hidden aria-live="polite">
+    <button id="who" aria-label="Listen again"><canvas id="face" width="168" height="168"></canvas><span class="ear"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M17.4 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></span></button>
+    <div><p id="line"></p><p id="note"></p></div>
+    <ol id="pips" aria-label="Clues"></ol>
+  </section>
+  <button id="next" class="big" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><g class="more"><path d="M6 3h9l4 4v14H6z" fill="#fff3d0"/><path d="M9 11h7M9 14.5h7M9 18h4.5" stroke="#b98a55" stroke-width="1.7" fill="none" stroke-linecap="round"/></g><g class="glass"><circle cx="10" cy="10" r="6" fill="#d8f1ff" stroke="#ffd24a" stroke-width="2.6"/><path d="m14.8 14.8 5.700 5.700" stroke="#ffd24a" stroke-width="3.6" stroke-linecap="round"/></g></svg><span></span></button>
+  <div id="stamp" hidden><img id="medal" alt=""><b></b></div>
+  <p id="where" class="sr" aria-live="assertive"></p>
+
+  <section id="end" hidden>
+    <h2 id="etitle"></h2><div id="keys"></div><p>Tap a guest and listen.</p>
+    <div class="row"><button id="again" class="big">Play again</button><button id="exit" class="plain">Home</button></div>
+  </section>
+</div>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
