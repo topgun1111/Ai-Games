@@ -86,8 +86,8 @@ function weather(dt:number){
 /* ---- döngü ---- */
 let before=0,lag=0,frames=0,sky=0;
 function frame(ms:number){
-  requestAnimationFrame(frame);if(!stage)return;const dt=Math.min(.05,(ms-before)/1000||.016),t=ms/1000;before=ms;if(document.hidden)return;
-  for(const f of [...tweens])f(dt);stage.step(dt);weather(dt);mouth+=((talking?1:0)-mouth)*(1-Math.pow(.0001,dt));if(!stage.ready)return;stage.begin();
+  requestAnimationFrame(frame);if(!stage)return;const wide=Math.min(.34,(ms-before)/1000||.016),dt=Math.min(.05,wide),t=ms/1000;before=ms;if(document.hidden)return;
+  for(const f of [...tweens])f(wide);stage.step(dt);weather(dt);mouth+=((talking?1:0)-mouth)*(1-Math.pow(.0001,dt));if(!stage.ready)return;stage.begin();
   if(screen==='end')skyScene(t,dt);else hallScene(t,dt);
   stage.drawBits();if(white>.01){const g=stage.ctx;g.fillStyle=`rgba(255,255,255,${white})`;g.fillRect(0,0,W,H);}
   // Oto kalite: ilk saniyelerden sonra sürekli yavaşsa küçük görsellere geçilir.
