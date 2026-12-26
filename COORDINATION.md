@@ -549,3 +549,7 @@ AG-054 • Done • 2026-12-26T15:28:45Z • PR #49 merged as 1dd7973 with the o
 AG-055 • Merged • 2026-12-26T15:49:21Z • PR #50. Three modes (listen, read, free play), face / body / all, two teams. Notes: games/achoo/NOTES.md. Not tried on a real smartboard; recordings not checked by ear; the sentences "Where is my...?" and "Touch my...!" wait for the teacher's approval.
 AG-056 • Merged • same PR • link previews (scripts/share-tags.mjs, scripts/art/share.py, index.php). Run share.py after adding a game or changing a preview.
 AG-057 • Merged • same PR • Little Detective: the owner was stuck on his phone when only matching guests were left; the next clue now comes by itself.
+
+## AG-058 • Achoo! is now called Body Detective
+Claude • Claimed 2026-12-26T17:42:00Z • claude/AG-058-body-detective • base 5ac58be
+Owner chose the name "Body Detective" (2026-12-26). New logo, title, preview and share picture. The folder stays games/achoo, so links that were already shared keep working. Scope: games/achoo/, scripts/art/achoo/, home/share.jpg, tests/achoo.test.ts.
