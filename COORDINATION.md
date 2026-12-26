@@ -545,3 +545,7 @@ Owner asked (2026-12-26) for a new game for the Türkiye half: grade 2 unit 3 (P
 Scope: games/achoo/, scripts/art/achoo/, scripts/voices/achoo.py, tests/achoo.test.ts, tests/browser/achoo.spec.ts. The game keeps its own recordings in games/achoo/voice, so bank/voices is not touched (AG-054 works there).
 
 AG-054 • Done • 2026-12-26T15:28:45Z • PR #49 merged as 1dd7973 with the owner's approval; publish run 51964119249 passed, release game-deploy-1dd7973. 293 unit tests and 85 browser tests passed. Word Wheel's odds unchanged (owner's decision). Records the teacher already approved in the panel keep their old text. Not tried on a real phone or smartboard; nine corrected recordings not checked by ear.
+
+AG-055 • Merged • 2026-12-26T15:49:21Z • PR #50. Three modes (listen, read, free play), face / body / all, two teams. Notes: games/achoo/NOTES.md. Not tried on a real smartboard; recordings not checked by ear; the sentences "Where is my...?" and "Touch my...!" wait for the teacher's approval.
+AG-056 • Merged • same PR • link previews (scripts/share-tags.mjs, scripts/art/share.py, index.php). Run share.py after adding a game or changing a preview.
+AG-057 • Merged • same PR • Little Detective: the owner was stuck on his phone when only matching guests were left; the next clue now comes by itself.
