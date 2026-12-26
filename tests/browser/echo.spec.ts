@@ -37,3 +37,9 @@ test('Echo Cave • with the sound off the word can be read; low graphics and se
  await open(page);await fits(page);await shot(page,'echo-6-land');await expect(page.locator('#level-2')).toHaveAttribute('aria-checked','true');await page.click('#play');let s=await ready(page,0);expect(s.low).toBe(true);await expect(page.locator('#again')).toHaveText('Listen again');await page.click('#sound')
  await expect(page.locator('#again')).toHaveText('Fly to: '+s.fork!.signs[s.fork!.target]);await page.reload();await expect(page.locator('#title')).toBeVisible({timeout:60000});await page.click('#play');s=await ready(page,0);await expect(page.locator('#again')).toHaveText('Fly to: '+s.fork!.signs[s.fork!.target]);await shot(page,'echo-7-land-play')
 })
+test('Echo Cave • small phone: the longest words fit the signs and the end card',async({browser})=>{
+ test.setTimeout(120000);for(const [level,pair,width] of [[1,'mountain-fountain',360],[1,'mountain-fountain',320],[2,'plate-plane',320],[3,'house-horse',320]] as const){
+  const page=await browser.newPage({viewport:{width,height:640},hasTouch:true});await open(page,'&pair='+pair);await fits(page);await page.click('#level-'+level);await page.click('#play');let s=await ready(page,0);expect(s.total).toBe(1);await tap(page,1-s.fork!.target);s=await ready(page,0,1);await tap(page,s.fork!.target)
+  await expect(page.locator('#end')).toBeVisible({timeout:40000});await fits(page);const wide=await page.evaluate(()=>[...document.querySelectorAll('.pair button')].filter(b=>b.scrollWidth>b.clientWidth+1).map(b=>b.textContent));expect(wide).toEqual([]);await shot(page,`echo-8-${pair}-${width}`);await page.close()
+ }
+})

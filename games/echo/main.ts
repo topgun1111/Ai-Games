@@ -57,7 +57,7 @@ function drawSign(s:Side,t:number){
   g.save();if(lit===s||hint&&s===fork.target&&!busy){const q=.55+.45*Math.sin(t*7);if(!low){g.shadowColor='#ffe27a';g.shadowBlur=b.h*.3*q*D;}g.strokeStyle='#ffd35a';g.lineWidth=Math.max(4,b.h*.055);g.strokeRect(b.x-2,b.y-2,b.w+4,b.h+4);g.shadowBlur=0;}
   g.translate(b.x+b.w/2,b.y+b.h/2);const e=back(k);g.scale(e,e);if(lit===s)g.scale(1.07,1.07);picture(w,-p/2,-b.h/2+b.h*.02,p);
   if(!read){g.restore();return;}
-  g.fillStyle='#2b1b5e';g.font=`700 ${f}px Andika,Verdana,sans-serif`;g.textAlign='center';g.textBaseline='alphabetic';g.fillText(w,0,b.h/2-f*.36);g.restore();
+  g.fillStyle='#2b1b5e';g.font=`700 ${f}px Andika,Verdana,sans-serif`;g.textAlign='center';g.textBaseline='alphabetic';g.fillText(w,0,b.h/2-f*.36,b.w*.95);g.restore();
 }
 function drawBat(t:number){
   if(bat.a<=.01)return;const w=sizeOf()*bat.k,h=w*.66,n=bat.mood==='dizzy'?-1:t*13*bat.speed,q=Math.floor(n)%6,i=q>3?6-q:q,name=bat.mood==='dizzy'?'dizzy':bat.mood==='back'?'back'+i:bat.mood==='joy'?'joy'+i:(bat.mood==='talk'&&Math.floor(t*6)%2?'talk':'fly')+i;
@@ -99,7 +99,7 @@ function track(){
 function show(s:Screen){screen=s;$('title').hidden=s!=='title';$('top').hidden=s!=='play';$('end').hidden=true;$('again').hidden=true;note();if(s!=='play')document.body.dataset.team='';document.documentElement.dataset.screen=s;layout();}
 function home(){run++;tweens.clear();audio.stop();show('title');place='exit';flip=false;dark=0;zoom.k=0;signs=0;fork=undefined;busy=true;rings=[];Object.assign(bat,{mood:'joy',a:0});}
 async function begin(){
-  const id=++run;tweens.clear();audio.unlock();audio.stop();total=+(query.get('forks')??0)||flightLength(store.teams);forks=flight(pairsOf(store.level,w=>hidden.has(w)),total);total=forks.length;team=0;at=0;score=[];busy=true;rings=[];bits=[];show('play');track();await enter(id,true);
+  const id=++run;tweens.clear();audio.unlock();audio.stop();total=+(query.get('forks')??0)||flightLength(store.teams);const only=test?query.get('pair'):null;forks=flight(pairsOf(store.level,w=>hidden.has(w)).filter(p=>!only||p.join('-')===only),total);total=forks.length;team=0;at=0;score=[];busy=true;rings=[];bits=[];show('play');track();await enter(id,true);
 }
 const roomOf=(i:number)=>'room'+(i%3+1);
 /** Yeni oda karanlıktan açılır, yarasa aşağıdan süzülür, levhalar resimlenir. */
