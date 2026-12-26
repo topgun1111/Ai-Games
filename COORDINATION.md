@@ -557,3 +557,8 @@ Owner chose the name "Body Detective" (2026-12-26). New logo, title, preview and
 ## AG-059 • Five new world games
 Claude • Claimed 2026-12-26T18:49:22Z • branches claude/AG-059-<game> • base 054bcc8
 Owner asked (2026-12-26) for Echo Cave, Freeze!, Zoo Olympics, Weather Wizard and Time Machine Mess, one at a time (working names). Tiny Taxi is dropped: games/taxi already is that game. Plan, order and voice test: docs/FIVE_GAMES.md. First step is the owner's choice of a voice; no game code yet.
+
+## AG-060 • Free Time Club (folder games/free-time)
+Claude • Claimed 2026-12-26T19:10:00Z • claude/AG-060-free-time • base 357039c
+Owner asked (2026-12-26) for a 2D smartboard game for grade 4 unit 4 (Free Time) with every free time activity of the unit and sentence building by ordering words ("I like fishing, but I don't like playing the piano"). Three modes, two sets of 16 activities, two teams. Working name. Scope: games/free-time/, scripts/art/free-time/, scripts/voices/free_time.py, tests; one line in games/achoo/stage.ts (`pole`), because the game borrows the children and effects of games/achoo.
+AG-060 • Merged with the owner's standing permission to publish • notes: games/free-time/NOTES.md. Not tried on a real smartboard; recordings not checked by ear.
