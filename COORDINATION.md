@@ -534,3 +534,7 @@ Owner reported (2026-12-26) that the asked word is sometimes missing among the f
 AG-052 • Review • 2026-12-25T21:58:05Z • PR #44 at bdbaafd, CI run 51852172123 passed. Cause: fruit ids restart each round, so labels of the previous round stayed after "Play again". Not merged yet; next step is the owner's merge approval in chat, then the publish run on main. Not tried on a real phone or smartboard.
 
 AG-052 • Done • 2026-12-25T22:22:01Z • PR #44 merged as a555186 with the owner's approval; publish run 51854441224 passed, release game-deploy-a555186. Not tried on a real phone or smartboard.
+
+## AG-054 • Fixes from playing every game
+Claude • Claimed 2026-12-26T13:36:21Z • claude/AG-054-play-fixes • base f7ca0b8
+Owner asked (2026-12-26) to play every game, report errors and then fix them. Scope: games/taxi (stop, listening only, team turns, 8 rides, keys), games/crane (space bar), "Listening only" while muted (clock, crane, detective, food-truck, luggage, monster, moving, train, taxi, cowboy), a way back to the games list (clock, match, school-life, wheel), English slips in bank/seed and scripts/world/packs with new recordings, tests and notes of these. Word Wheel gets only the back button; its odds stay (owner's decision).
