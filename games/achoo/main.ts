@@ -35,9 +35,9 @@ function layout(){
   const want=portrait?'tall':'wide';stage.room=want;if(!stage.has(want))void stage.load([want]).catch(()=>{});
   const r=stage.art.rooms[want],title=screen==='title',f=FIG[toy?.figure??'face'];let s=Math.max(W/r.w,H/r.h),cx=W/2;
   if(title&&!portrait){cx=W*.29;s=Math.max(s,(W-cx)*2/r.w);}
-  const n=tiles.length||8,gap=em*.45;let top=title?(portrait?H*.2:$('logo').offsetHeight+H*.03):em*(portrait?6.1:4.4),side=W/2-em*.5,tile=0;
+  const n=tiles.length||8,gap=em*.45;let top=title?(portrait?H*.2:$('logo').offsetHeight+H*.03):em*(portrait?6.9:4.4),side=W/2-em*.5,tile=0;
   if(portrait){
-    const cols=n>8?5:4,rows=Math.ceil(n/cols);tile=Math.min((W-em-gap*(cols-1))/cols,(H*.36-gap*rows)/rows);const menu=title?$('menu').offsetHeight+em*1.5:tile*rows+gap*(rows+1)+em*.3;
+    const cols=n>8||n===5?5:4,rows=Math.ceil(n/cols);tile=Math.min((W-em-gap*(cols-1))/cols,(H*.36-gap*rows)/rows);const menu=title?$('menu').offsetHeight+em*1.5:tile*rows+gap*(rows+1)+em*.3;
     const oy=clamp(H-menu-r.u*s*.55-r.feet[1]*s,H-r.h*s,0);stage.view={s,ox:cx-r.feet[0]*s,oy};stage.foot.x=cx;stage.foot.y=Math.min(r.feet[1]*s+oy,H-menu-em*.6);
     tiles.forEach((q,i)=>{const row=Math.floor(i/cols),m=row===rows-1?n-row*cols:cols;q.s=tile;q.x=W/2-(m*tile+(m-1)*gap)/2+(i%cols)*(tile+gap);q.y=H-menu+gap+row*(tile+gap);});
   }else{

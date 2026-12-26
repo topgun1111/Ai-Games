@@ -77,6 +77,8 @@ export class Stage{
     g.translate(this.foot.x,this.foot.y-q.lift*u);g.rotate(q.lean);g.scale(u*(1+q.squash),u*(1-q.squash));g.translate(0,-f.bottom);
     const on=(sl:Slot)=>t.on.get(sl.id),own=(k:Kind)=>slots.filter(x=>x.kind===k&&on(x)===k);
     const face=t.figure!=='body',[hx,hy,hk]=f.head;
+    // Oyuncağın sehpası: bacaklar yokken gövde havada durmasın
+    if(t.figure!=='face'){const q=g.createLinearGradient(-.09,0,.09,0);q.addColorStop(0,'#b9822c');q.addColorStop(.35,'#ffe7a3');q.addColorStop(1,'#a8701f');g.fillStyle=q;g.fillRect(-.09,.2,.18,f.bottom-.24);g.fillStyle='#c78f35';g.beginPath();g.ellipse(0,f.bottom-.05,.34,.07,0,0,TAU);g.fill();g.fillStyle='#f3cf7a';g.beginPath();g.ellipse(0,f.bottom-.08,.34,.07,0,0,TAU);g.fill();}
     if(t.figure==='face'){g.save();g.translate(0,1.02);g.scale(.92,.92);this.spr(g,t.kid,'bust');g.restore();}
     for(const k of ORDER){
       if(k==='head'&&face){g.save();g.translate(hx,hy);g.scale(hk,hk);this.blank(g,t.kid);g.restore();if(t.figure==='all')this.spr(g,t.kid,'torso');}
@@ -100,7 +102,7 @@ export class Stage{
       g.save();g.scale(z/2.06,z/2.06);this.spr(g,'all','tile');g.restore();
       g.globalAlpha=1-q.dim*.78;
       if(q.word)this.word(g,q.word,q.s*.78,q.s*.3);
-      else{const b=BOX[q.kind],lab=q.label?.12:0,k=Math.min(q.s*.7/(b[2]-b[0]),q.s*(.7-lab*1.3)/(b[3]-b[1]),q.s*.95);g.save();g.translate(0,-q.s*lab*.75);g.scale(k,k);this.lone(g,kid,q.kind,calm);g.restore();if(q.label){g.translate(0,q.s*.29);this.word(g,q.label,q.s*.7,q.s*.17);}}
+      else{const b=BOX[q.kind],lab=q.label?.12:0,k=Math.min(q.s*.7/(b[2]-b[0]),q.s*(.7-lab*1.7)/(b[3]-b[1]),q.s*.95);g.save();g.translate(0,-q.s*lab*.75);g.scale(k,k);this.lone(g,kid,q.kind,calm);g.restore();if(q.label){g.translate(0,q.s*.29);this.word(g,q.label,q.s*.7,q.s*.17);}}
       g.restore();
     }
     for(const l of s.loose){g.save();g.globalAlpha=l.a;g.translate(l.x,l.y);g.rotate(l.rot);if(l.word){const w=l.u*1.0;this.card(g,l.word,w);}else{g.scale(l.u*(l.flip?-1:1),l.u);this.dark(g,.06,.2,.5,.5,.25);this.lone(g,kid,l.kind,s.toy?{...calm,look:s.toy.pose.look}:calm);}g.restore();}
