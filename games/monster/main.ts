@@ -121,9 +121,13 @@ function takeOff(i:number){if(!canPlay()||!m!.parts[i])return;const p=m!.parts[i
 /* ---- parmak ---- */
 const hold={mode:'none' as 'none'|'tray'|'spot'|'part'|'lever'|'body',id:-1,x:0,y:0,sx:0,sy:0,touch:false,tray:null as Tray|null,at:-1,item:null as Loose|null,from:0};
 /** Dokunulan canavar parçası: kendi boyuna göre en yakın olan */
-function partAt(x:number,y:number){if(!hero||!stage)return -1;let best=-1,d=1.12;const D=stage.dpr;for(const s of hero.p.spots){const q=Math.hypot(x-s.x/D,y-s.y/D)/Math.max(hold.touch?23:15,s.r/D);if(q<=d){d=q-.02;best=s.at;}}return best;}
+function partAt(x:number,y:number){return partNear(x,y).at;}
+function partNear(x:number,y:number){if(!hero||!stage)return{at:-1,d:9};let best=-1,d=1.12;const D=stage.dpr;for(const s of hero.p.spots){const q=Math.hypot(x-s.x/D,y-s.y/D)/Math.max(hold.touch?23:15,s.r/D);if(q<=d){d=q-.02;best=s.at;}}return{at:best,d};}
 const over=(x:number,y:number)=>{if(!hero)return false;const u=hero.k*stage!.r.u*view.s,a=toScreen(hero.x,hero.y);return Math.abs(x-a.x)<u*2.5&&y<a.y+u*.7&&y>a.y-u*4.6;};
-const onLever=(x:number,y:number)=>{if(!stage?.r.lever)return false;const k=stage.knob(machine.lever),a=toScreen(k.x,k.y),b=toScreen(k.x,stage.r.lever[0][1]),u=stage.r.u*view.s;return Math.hypot(x-a.x,y-a.y)<Math.max(34,u*.62)||Math.abs(x-b.x)<Math.max(26,u*.55)&&y>a.y&&y<b.y+u*1.25;};
+/** Kola uzaklık: 1'den küçükse kolun üstünde. */
+const leverNear=(x:number,y:number)=>{if(!stage?.r.lever)return 9;const k=stage.knob(machine.lever),a=toScreen(k.x,k.y),b=toScreen(k.x,stage.r.lever[0][1]),u=stage.r.u*view.s;return Math.min(Math.hypot(x-a.x,y-a.y)/Math.max(34,u*.62),y>a.y&&y<b.y+u*1.25?Math.abs(x-b.x)/Math.max(26,u*.55):9);};
+/** Telefonda canavarın sağ eli kolun üstüne gelir: parmak hangisine daha yakınsa o tutulur. */
+const onLever=(x:number,y:number)=>{const k=leverNear(x,y);if(k>=1)return false;const p=partNear(x,y);return p.at<0||k<=p.d+.02;};
 $('stage').addEventListener('pointerdown',e=>{
   audio.unlock();sel=null;if(!stage||hold.mode!=='none')return;const x=e.clientX,y=e.clientY;look={x,y,at:performance.now()};Object.assign(hold,{x,y,sx:x,sy:y,touch:e.pointerType!=='mouse'});
   if(screen==='end'){const a=partyAt(x,y);if(a)void tell(a);return;}

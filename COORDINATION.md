@@ -554,6 +554,12 @@ AG-057 • Merged • same PR • Little Detective: the owner was stuck on his p
 Claude • Claimed 2026-12-26T17:42:00Z • claude/AG-058-body-detective • base 5ac58be
 Owner chose the name "Body Detective" (2026-12-26). New logo, title, preview and share picture. The folder stays games/achoo, so links that were already shared keep working. Scope: games/achoo/, scripts/art/achoo/, home/share.jpg, tests/achoo.test.ts.
 
+AG-058 • Review • 2026-12-26 UTC • claude/AG-058-body-detective. Name, logo, preview and share picture changed; unit tests, achoo.spec and home.spec passed locally. Merge when the PR's CI is green; do not push to main while the publish run is going (the release would stay a draft).
+
+AG-060 • Review • 2026-12-26 UTC • same branch and PR #51. Word Wheel, owner's request: with two teams the left SPIN button belongs to Red and the right one (now blue) to Blue; the other team's button does not spin. wheel.spec passed locally. Also checked the way back in all 15 games on a phone-sized screen (menu, in play, the phone's own back): all work, nothing changed.
+
+AG-061 • Review • same branch and PR #51. Monster Lab on a phone: the monster's right arm lies over the lever, and a tap on it always pulled the lever (it also made monster.spec fail by luck). The nearer of the two is taken now.
+
 ## AG-059 • Five new world games
 Claude • Claimed 2026-12-26T18:49:22Z • branches claude/AG-059-<game> • base 054bcc8
 Owner asked (2026-12-26) for Echo Cave, Freeze!, Zoo Olympics, Weather Wizard and Time Machine Mess, one at a time (working names). Tiny Taxi is dropped: games/taxi already is that game. Plan, order and voice test: docs/FIVE_GAMES.md. First step is the owner's choice of a voice; no game code yet.

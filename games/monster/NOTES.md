@@ -8,6 +8,7 @@ Yeni bir sohbet önce bu dosyayı okusun. AG-047, 2026-12-25. Yalnız dünya say
 - Seviyeler kalıpla belirlenir (`PATTERNS`, rules.ts): 1 `p-monster-count`, `p-monster-colour`; 2 `p-monster-and`; 3 `p-monster-many`, `p-monster-not`, `p-monster-none` (istenmeyen parça canavarın üstünde gelir, çıkarılır). `p-monster-mood` uyanıştaki yüzdür ve söylenir.
 - İlk denemede altın, sonra gümüş. İki yanlıştan sonra eksik parçaların tepsisi, yanlış parçalar ve her şey doğru olunca kol parlar; "Listening only" kipinde cümle de yazılır. Değişmemiş canavarla ya da boş canavarla kol çekmek yanlış sayılmaz.
 - İki takım: yanlışta sıra öteki takıma geçer (canavar olduğu gibi kalır, gümüş 1, altın 2 puan). İkisi de bilemezse makine canavarı kendi düzeltir, puan yoktur.
+- Telefonda sağ el makine kolunun üstüne gelir; dokunuş hangisine daha yakınsa onundur (`onLever`). Önce hep kol kazanıyordu ve o el çıkarılamıyordu (2026-12-26).
 - Kullanım: tepsiye dokun (parça uçup takılır), canavardaki parçaya dokun (çıkar); sürükleme de olur. Kol: dokun ya da aşağı çek. Klavye: sağ/sol tepsiler ve kol, yukarı/aşağı canavarın parçaları, Enter, geri tuşu son parçayı çıkarır, 1-4 tepsiler, boşluk cümleyi yineler.
 
 ## Kurallar (`rules.ts`, `tests/monster.test.ts`)
