@@ -15,7 +15,7 @@ Teker teker yapılır: önce tek bölümlük deneme, öğretmen telefonda ve tah
 Tiny Taxi listeden çıktı: aynı oyun zaten yayında (`games/taxi`).
 
 ## Ses denemesi (2026-12-26)
-Öğretmen yeni kayıtların daha doğal olmasını istiyor. 16 kelime (ship/sheep, bat/bet, cat/cut, pen/pan, sick/thick, bag/back, pool/pull, fan/van) her sesle söyletildi, konuşma tanıma ile denetlendi. Dört örnek öğretmene gönderildi; **seçim bekleniyor**.
+Öğretmen yeni kayıtların daha doğal olmasını istiyor. 16 kelime (ship/sheep, bat/bet, cat/cut, pen/pan, sick/thick, bag/back, pool/pull, fan/van) her sesle söyletildi, konuşma tanıma ile denetlendi. Öğretmen **B**'yi seçti (2026-12-26): yeni oyunların sesi budur.
 
 | Örnek | Ses | İlk denemede doğru | En çok 4 denemede doğru |
 |---|---|---|---|
@@ -26,8 +26,8 @@ Tiny Taxi listeden çıktı: aynı oyun zaten yayında (`games/taxi`).
 
 - Elenenler: Supertonic 7, 8, 9 (kelime ya da cümle yutuyor); Pocket TTS (tek kelimeyi atlıyor, "a" ekliyor).
 - Aksan ve doğallık kulakla denetlenmedi; tanıma yalnız kelimenin anlaşıldığını gösterir.
-- Supertonic: k2-fsa/sherpa-onnx `tts-models` içindeki `sherpa-onnx-supertonic-tts-int8-2026-03-06`, sherpa-onnx 2.0.4 ile çalışır. Seçilirse model ağırlığının lisansı reklamlı site için ayrıca okunmalı (indirilen paketteki LICENSE dosyası MIT).
+- Supertonic: k2-fsa/sherpa-onnx `tts-models` içindeki `sherpa-onnx-supertonic-tts-int8-2026-03-06`, sherpa-onnx 2.0.4 ile çalışır. Kod MIT, model OpenRAIL-M: reklamlı sitede kullanılabilir, ama sesin yapay olduğu belirtilmelidir (giriş ekranında "Computer-made voice").
 - Kurulum: Python 3.12 gerekir (3.13'te spacy kurulmuyor).
 
 ## Sırada
-1. Öğretmen sesi seçer. 2. Echo Cave'in ses çiftleri kaydedilir, öğretmen dinler. 3. Tek bölümlük Echo Cave denemesi.
+1. Echo Cave tamamlandı (`games/echo/NOTES.md`). 2. Freeze! denemesi.
