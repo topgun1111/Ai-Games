@@ -79,8 +79,8 @@ function weather(dt:number){
 /* ---- döngü ---- */
 let before=0,slow=0,frames=0;
 function frame(ms:number){
-  requestAnimationFrame(frame);if(!stage)return;const dt=Math.min(.05,(ms-before)/1000||.016),t=ms/1000;before=ms;if(document.hidden)return;
-  for(const f of [...tweens])f(dt);stage.step(dt);weather(dt);stage.paints.prepare();jump*=Math.pow(.004,dt);if(look&&ms-look.at>4200)look=null;
+  requestAnimationFrame(frame);if(!stage)return;const wide=Math.min(.34,(ms-before)/1000||.016),dt=Math.min(.05,wide),t=ms/1000;before=ms;if(document.hidden)return;
+  for(const f of [...tweens])f(wide);stage.step(dt);weather(dt);stage.paints.prepare();jump*=Math.pow(.004,dt);if(look&&ms-look.at>4200)look=null;
   if(hero){const goal=fitK(hero.p);monsterK+=(goal-monsterK)*(1-Math.pow(.0008,dt));hero.k=monsterK*machine.squeeze;hero.p.talk=talking&&speaker==='monster'?1:0;hero.p.step(dt,calm);}
   for(const a of party){a.p.step(dt,calm);a.p.talk=0;}
   for(const q of trays){q.hop=Math.max(0,q.hop-dt*2.6);q.shake=Math.max(0,q.shake-dt*2);const g=lit(q.part)?1:0;q.glow+=(g-q.glow)*(1-Math.pow(.01,dt));}
