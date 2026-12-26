@@ -1,6 +1,6 @@
-# Achoo! (organları yerine takma) — çalışma notları
+# Body Detective (organları yerine takma) — çalışma notları
 
-Yeni bir sohbet önce bu dosyayı okusun. AG-055, 2026-12-26. Yalnız Türkiye tarafı: 2. sınıf 3. ünite (Personal Life). Oyunun adı geçicidir, öğretmen değiştirebilir (`index.html`, `game.json`, `scripts/art/achoo/toys.py` içindeki `logo`).
+Yeni bir sohbet önce bu dosyayı okusun. AG-055, 2026-12-26. Yalnız Türkiye tarafı: 2. sınıf 3. ünite (Personal Life). Adını öğretmen koydu (26.12.2026); önceki adı "Achoo!" idi. Klasör `achoo` olarak kaldı ki paylaşılmış bağlantılar bozulmasın. Ad: `index.html`, `game.json`, `scripts/art/achoo/toys.py` içindeki `logo`.
 
 ## Oyun
 - Oyuncak çocuk hapşırır, parçaları saçılır. **Listen:** "Where is my nose?" duyulur, parça minderden alınıp yerine takılır. **Read:** minderlerde parçanın kendisi değil yazılı kelimesi vardır; takınca parça ortaya çıkar. **Free play:** her parça her yere takılır, puan yoktur.

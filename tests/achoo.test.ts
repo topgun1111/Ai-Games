@@ -4,7 +4,7 @@ import {BANK,KINDS,LINES,SLOTS,TOUCH,angleOf,growOf,isRight,kindsOf,orderOf,poin
 import voice from '../games/achoo/voice/voice.json';
 import art from '../games/achoo/img/art.json';
 const FIGURES:Figure[]=['face','body','all'];
-describe('Achoo!',()=>{
+describe('Body Detective',()=>{
   it('kelimeler 2. sınıf 3. ünitededir',()=>{
     const unit=JSON.parse(readFileSync('bank/seed/grade-2.json','utf8')).units.find((u:{unit:number})=>u.unit===3);
     for(const [en,[id,tr]] of Object.entries(BANK)){const w=unit.words.find((w:{id:string})=>w.id===id);expect(w?.en).toBe(en);expect(w.tr).toBe(tr);}

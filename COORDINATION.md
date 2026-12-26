@@ -553,3 +553,5 @@ AG-057 • Merged • same PR • Little Detective: the owner was stuck on his p
 ## AG-058 • Achoo! is now called Body Detective
 Claude • Claimed 2026-12-26T17:42:00Z • claude/AG-058-body-detective • base 5ac58be
 Owner chose the name "Body Detective" (2026-12-26). New logo, title, preview and share picture. The folder stays games/achoo, so links that were already shared keep working. Scope: games/achoo/, scripts/art/achoo/, home/share.jpg, tests/achoo.test.ts.
+
+AG-058 • Review • 2026-12-26 UTC • claude/AG-058-body-detective. Name, logo, preview and share picture changed; unit tests, achoo.spec and home.spec passed locally. Merge when the PR's CI is green; do not push to main while the publish run is going (the release would stay a draft).
