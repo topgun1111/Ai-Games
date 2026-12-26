@@ -164,14 +164,16 @@ function skyThings(t:number){
 }
 let night=0,before=0,slow=0,frames=0,still=0,lastCam='';
 function frame(ms:number){
-  requestAnimationFrame(frame);let dt=Math.min(.05,(ms-before)/1000||.016);const real=dt,t=ms/1000;before=ms;if(document.hidden)return;dt*=rush;
+  requestAnimationFrame(frame);const real=Math.min(.34,(ms-before)/1000||.016),t=ms/1000,cam=stage.cam;before=ms;if(document.hidden)return;
+  // Çok yavaş tahtada hareket ağır çekime dönmesin: uzun kare küçük adımlara bölünür, resim bir kez çizilir.
+  const steps=Math.max(1,Math.ceil(real/.05)),dt=real/steps*rush;for(let n=0;n<steps;n++){
   for(const f of [...tweens])f(dt);blink-=dt;if(blink<0)blink=rnd(2.2,4.6);
   if(mode==='ride')drive(dt);audio.roll(mode==='ride'?eng.v/7:0);
   if(yard&&screen!=='end')settle(false,dt);for(const c of [...cars,...later])if(c.hop>0)c.hop=Math.max(0,c.hop-dt*2.8);for(const r of riders)if(r.hop>0)r.hop=Math.max(0,r.hop-dt*2.4);van.jolt=Math.max(0,van.jolt-dt*2.2);read(dt);{const k=mode==='yard'&&screen==='play'&&yard?.rows>1?.83:1;vanK+=(k-vanK)*(1-Math.exp(-dt*6/FAST));}
   const k=calm?1:1-Math.exp(-dt*lineS*2.6/FAST);look.off+=(goal.off-look.off)*k;look.s+=(goal.s-look.s)*k;look.by+=(goal.by-look.by)*k;if(Math.abs(goal.s-look.s)<.02&&Math.abs(goal.by-look.by)<.1&&Math.abs(goal.off-look.off)<.002)look={...goal};
-  const cam=stage.cam;cam.x=eng.x+look.off;cam.s=look.s;cam.by=look.by;if(mode==='yard'&&screen==='play')cam.x=yard.engine+look.off;
+  cam.x=eng.x+look.off;cam.s=look.s;cam.by=look.by;if(mode==='yard'&&screen==='play')cam.x=yard.engine+look.off;
   eng.smoke-=dt*(mode==='ride'?1+eng.v*.75:.42);if(eng.smoke<0){eng.smoke=.42;if(!calm||mode==='ride')smoke(mode==='ride'?1.15:.72);if(mode==='ride'&&eng.v<3)audio.play('chuff',.35,.9+Math.random()*.2);}
-  stage.step(dt);works(dt);
+  stage.step(dt);works(dt);}
   /* --- kare --- */
   const N=Math.max(1,stage.route.length-1),[a,b,q]=lightAt(Math.max(0,Math.min(1,-cam.x/STEP/N)));night=a.dark+(b.dark-a.dark)*q;stage.sky(a,b,q,t);skyThings(t);
   const id=[cam.x,cam.s,cam.by].map(v=>v.toFixed(3)).join();still=id===lastCam?still+1:0;lastCam=id;stage.land(still>2,yardsVersion+screen,tracks);
@@ -419,7 +421,8 @@ function menu(){
 }
 async function quality(low:boolean){if(!stage||stage.low===low)return;faces.clear();await stage.load(low,[...new Set([stage.route[Math.min(at,stage.route.length-1)],stage.route[Math.min(at+1,stage.route.length-1)]])]).catch(()=>{});for(const c of [...cars,...later])c.key='';layout();}
 $('quality').onclick=()=>{store.quality=store.quality==='auto'?'high':store.quality==='high'?'low':'auto';if(store.quality==='auto')store.found='high';slow=frames=0;keep();audio.unlock();audio.play('tap');void quality(store.quality==='low');menu();};
-$('play').onclick=()=>void begin();$('home').onclick=home;$('exit').onclick=home;$('again').onclick=()=>void begin();$('go').onclick=()=>void go();$('who').onclick=()=>{audio.unlock();void speak();};$<HTMLAnchorElement>('site').href=homeUrl(location.search);
+$('play').onclick=()=>void begin();$('home').onclick=home;$('exit').onclick=home;$('again').onclick=()=>void begin();// Son vagona dokunan parmağın altında beliren düğme, o dokunuşla kendiliğinden basılmasın: basış düğmenin üstünde başlamalı (klavyede detail 0'dır).
+let goDown=false;$('go').addEventListener('pointerdown',()=>{goDown=true;});$('go').onclick=e=>{if(e.detail&&!goDown)return;goDown=false;void go();};$('who').onclick=()=>{audio.unlock();void speak();};$<HTMLAnchorElement>('site').href=homeUrl(location.search);
 $('mode').onclick=()=>{store.listen=!store.listen;keep();menu();audio.unlock();audio.play('tap');};
 $('sound').onclick=()=>{store.sound=(store.sound===2?1:store.sound===1?0:2);keep();$('sound').dataset.level=String(store.sound);audio.unlock();audio.set(store.sound);audio.play('tap');};
 addEventListener('resize',()=>layout());addEventListener('orientationchange',()=>setTimeout(()=>layout(),250));document.addEventListener('contextmenu',e=>e.preventDefault());
