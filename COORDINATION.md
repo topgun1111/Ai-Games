@@ -517,6 +517,13 @@ AG-045 to AG-049 and AG-051 • Paused by the owner • 2026-12-25 UTC. The owne
 AG-045 to AG-049 and AG-051 • Continued • 2026-12-25 UTC. The owner said to go on.
 AG-050 • Ready, not merged. 7 words with pictures, 871 pattern sentences, 994 recordings; the voice size limit went from 60 to 80 MB. Single words "an" and "horses" need a human ear. Browser tests were not run.
 AG-051 • Ready • 2026-12-25 UTC • branch claude/AG-044-food-truck, together with AG-050. Whole day with the mouse, phone 360x640 with two teams and listening only, and 1920x1080 keyboard only tested in a browser with software drawing. Not tried on a real phone or smartboard. The other five games stay on their branches; one by one from now on.
+AG-050 and AG-051 • Done • 2026-12-25 UTC. PR #43 merged as 2a7b406 with the owner's approval; publish run 51848784257 passed. The owner reported on his phone that Food Truck stopped at the opening on the first visit; the second visit worked. See AG-053.
+AG-046 • Merged • 2026-12-26T01:30:18Z • PR #45 as 0dee61b; the owner confirmed publishing for all games. CI run 51874709731 passed. Its earlier failures were real: a large canvas used as a picture source made the browser fill several GB of memory at night. Use ready-made pictures, not repainted canvases, for big sheets.
+AG-045, AG-047, AG-048, AG-049 • Review • 2026-12-26T01:30:18Z • one branch claude/AG-049-four-games (replaces PR #46). Tested in browsers with software drawing (wide, phone and smartboard sizes). Not tried on a real phone or smartboard.
+
+## AG-053 • Food Truck on a real phone
+Claude • Claimed 2026-12-26T01:30:18Z • claude/AG-053-food-truck-phone • base main
+Owner's report (2026-12-26): no sound and no food on the first visit. Scope: games/food-truck/, bank/voice.js, their tests.
 
 ## AG-052 • Word Snake: labels after "Play again" and the whole field in view
 Claude • Claimed 2026-12-25T21:34:18Z • claude/AG-052-snake-view • base 2a7b406
