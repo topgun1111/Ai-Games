@@ -8,6 +8,15 @@ export const voiceKey = text => text.toLowerCase().replace(/[’‘]/g, "'").rep
 
 const PRAISE = ['Well done!', 'Great job!', 'Excellent!', 'Fantastic!', 'Brilliant!', "That's right!", 'Correct!', 'You did it!', 'Amazing!', 'Perfect!'];
 const AGAIN = ['Not quite. Try again!', 'Try again!', 'Nearly! Have another go.', 'Listen again.'];
+/** Hiç bitmeyen bir bekleme (takılan bağlantı, sesi açamayan telefon) oyunu durduramaz: süre dolunca 'late' hatası verir. İş arkada sürer. */
+const LATE = 'late';
+const within = (work, ms) => new Promise((ok, no) => {
+  const t = setTimeout(() => no(Error(LATE)), ms);
+  work.then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); no(e); });
+});
+/** Süreler (ms): dosyalar, tek kelimelik parça, çözme; say() kaydı ilk kez ve gecikme yaşandıktan sonra bu kadar bekler; cihaz sesi bu sürede başlamalıdır. */
+const LIMIT = { index: 20000, pack: 90000, part: 8000, decode: 5000, first: 4000, again: 2000, device: 2500, deviceAgain: 800, afterwards: 8000 };
+
 const EFFECTS = {
   correct: [[523, 0], [659, .07], [784, .14], [1047, .21]],
   wrong: [[300, 0, 'triangle'], [215, .13, 'triangle']],
@@ -32,6 +41,8 @@ export class SoundEngine {
     this.quietSince = -9;
     this.clips = new Map();
     this.turn = 0;
+    this.slow = false; // Son kayıt zamanında gelmedi.
+    this.dumb = false; // Cihaz sesi istendi ama başlamadı.
     this.last = '';
     /** Son say() neden kayıt çalmadı: '' | 'muted' | 'files' | 'missing' | 'locked' | 'decode'. Ayrıntı: detail. */
     this.problem = '';
@@ -60,8 +71,8 @@ export class SoundEngine {
   mute(on) { this.muted = on; if (on) this.stop(); }
 
   index() {
-    return this.list ??= this.get(this.base + 'index.json', { cache: 'no-cache' })
-      .then(r => { if (!r.ok) throw Error('HTTP ' + r.status); return r.json(); })
+    return this.list ??= within(this.get(this.base + 'index.json', { cache: 'no-cache' })
+      .then(r => { if (!r.ok) throw Error('HTTP ' + r.status); return r.json(); }), LIMIT.index)
       .then(d => {
         if (d?.v !== 1) throw Error('Unknown voice index');
         const where = new Map();
@@ -87,8 +98,8 @@ export class SoundEngine {
     await load(['feedback']);
   }
   pack(list, name) {
-    const load = () => this.get(this.base + list.packs[name].file)
-      .then(r => { if (!r.ok) throw Error('HTTP ' + r.status); return r.arrayBuffer(); });
+    const load = () => within(this.get(this.base + list.packs[name].file)
+      .then(r => { if (!r.ok) throw Error('HTTP ' + r.status); return r.arrayBuffer(); }), LIMIT.pack);
     // Bağlantı bir an koparsa bir kez daha dene.
     if (!this.packs.has(name)) this.packs.set(name, load().catch(load).then(b => { this.loaded.add(name); return b; })
       .catch(e => { this.packs.delete(name); throw e; }));
@@ -102,8 +113,8 @@ export class SoundEngine {
   /** Bir kaydın baytları. Ünite dosyası henüz inmediyse yalnız o kelimenin parçası (birkaç KB) istenir. */
   async bytes(list, [name, from, size]) {
     if (!this.loaded.has(name) && !this.wholeOnly) try {
-      const r = await this.get(this.base + list.packs[name].file, { headers: { Range: `bytes=${from}-${from + size - 1}` }, cache: 'no-store' });
-      if (r.status === 206) { const b = await r.arrayBuffer(); if (b.byteLength === size) return b; }
+      const r = await within(this.get(this.base + list.packs[name].file, { headers: { Range: `bytes=${from}-${from + size - 1}` }, cache: 'no-store' }), LIMIT.part);
+      if (r.status === 206) { const b = await within(r.arrayBuffer(), LIMIT.part); if (b.byteLength === size) return b; }
       else if (r.ok) { this.wholeOnly = true; void r.body?.cancel().catch(() => {}); } // Sunucu parça göndermiyor.
     } catch { /* bütün dosyayla denenir */ }
     return (await this.pack(list, name)).slice(from, from + size);
@@ -114,7 +125,7 @@ export class SoundEngine {
     const list = await this.index(), place = list && this.place(list, text, voice);
     if (!place) return null;
     const bytes = got ?? await this.bytes(list, place);
-    const audio = await new Promise((ok, no) => { const p = this.ctx.decodeAudioData(bytes, ok, no); p?.catch?.(no); });
+    const audio = await within(new Promise((ok, no) => { const p = this.ctx.decodeAudioData(bytes, ok, no); p?.catch?.(no); }), LIMIT.decode);
     if (this.clips.size > 120) this.clips.delete(this.clips.keys().next().value);
     this.clips.set(id, audio);
     return audio;
@@ -122,6 +133,7 @@ export class SoundEngine {
 
   /**
    * Metni okur; okuma bitince biter. Yeni bir say() öncekini susturur.
+   * Kayıt birkaç saniyede hazır olmazsa beklemez, cihaz sesini dener ve biter; kayıt sonradan gelirse, araya başka söz girmediyse o zaman çalar.
    * voice: 'main' (Amerikan erkek) ya da 'second' (Amerikan kadın; soruya verilen cevaplar için).
    * Dönen değer: 'recorded' kayıt, 'device' cihaz sesi, 'none' ses çıkmadı.
    * @param {string} text @param {{voice?: 'main'|'second', device?: boolean}} o
@@ -133,29 +145,39 @@ export class SoundEngine {
     this.detail = '';
     if (this.muted || !text?.trim()) return 'none';
     this.unlock();
-    let step = 'files';
+    let step = 'files', load, late = false;
     try {
-      const voice = o.voice ?? 'main';
-      const open = this.ready(), list = await this.index();
-      if (list) {
-        const who = [voice, voice === 'main' ? 'second' : 'main'].find(v => list.where.has(v + '|' + voiceKey(text)));
-        step = who ? 'files' : 'missing';
-        if (who) {
-          const got = this.clips.has(who + '|' + voiceKey(text)) ? undefined : await this.bytes(list, this.place(list, text, who));
-          step = 'locked';
-          if (await open) {
-            step = 'decode';
-            const audio = await this.clip(text, who, got);
-            if (!mine()) return 'none';
-            step = 'locked';
-            if (await this.play(audio, this.level.voice, mine)) return 'recorded';
-          }
-        }
+      load = this.find(text, o.voice ?? 'main', s => { step = s; });
+      load.then(() => { this.slow = false; }, () => {});
+      const audio = await within(load, this.slow ? LIMIT.again : LIMIT.first);
+      if (!mine()) return 'none';
+      if (audio) {
+        step = 'locked';
+        if (await this.play(audio, this.level.voice, mine)) return 'recorded';
       }
-    } catch (e) { this.detail = e?.message ?? ''; }
+    } catch (e) { this.detail = e?.message ?? ''; late = this.detail === LATE; }
     if (!mine()) return 'none';
     this.problem = step;
-    return o.device === false ? 'none' : this.device(text, mine);
+    if (late) this.slow = true;
+    const got = o.device === false ? 'none' : await this.device(text, mine);
+    if (late && got === 'none' && mine()) void within(load, LIMIT.afterwards).then(audio => {
+      if (!audio || !mine()) return;
+      globalThis.speechSynthesis?.cancel();
+      return this.play(audio, this.level.voice, mine);
+    }).catch(() => {});
+    return got;
+  }
+  /** Metnin çalmaya hazır kaydı; yoksa null. at: hangi adımda olduğunu bildirir. */
+  async find(text, voice, at) {
+    const open = this.ready(), list = await this.index();
+    if (!list) return null;
+    const who = [voice, voice === 'main' ? 'second' : 'main'].find(v => list.where.has(v + '|' + voiceKey(text)));
+    if (!who) { at('missing'); return null; }
+    const got = this.clips.has(who + '|' + voiceKey(text)) ? undefined : await this.bytes(list, this.place(list, text, who));
+    at('locked');
+    if (!await open) return null;
+    at('decode');
+    return this.clip(text, who, got);
   }
   /** Konuşma: [['How are you?'], ["I'm fine, thanks!", 'second']] */
   async dialogue(lines) {
@@ -239,8 +261,15 @@ export class SoundEngine {
       let started = false, ended = false;
       const end = () => { if (ended) return; ended = true; clearTimeout(limit); if (started && mine()) this.onspeak(false); done(started && mine() ? 'device' : 'none'); };
       // Bazı Android tarayıcılar bitiş olayını göndermez.
-      const limit = setTimeout(end, 2500 + text.length * 110);
-      u.onstart = () => { started = true; if (mine()) this.onspeak(true); };
+      let limit = setTimeout(() => { this.dumb = true; end(); }, this.dumb ? LIMIT.deviceAgain : LIMIT.device); // Sesi olmayan cihaz hiç başlamaz.
+      u.onstart = () => {
+        this.dumb = false;
+        if (ended) return;
+        started = true;
+        clearTimeout(limit);
+        limit = setTimeout(end, 2500 + text.length * 110);
+        if (mine()) this.onspeak(true);
+      };
       u.onend = u.onerror = end;
       synth.speak(u);
     });

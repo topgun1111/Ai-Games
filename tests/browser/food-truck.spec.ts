@@ -79,3 +79,18 @@ test('Food Truck • smartboard: keyboard only, level 3, low graphics',async({pa
  }
  await expect(page.locator('#end')).toBeVisible({timeout:60000});const s=await state(page);expect(s.score.every(m=>m.gold)).toBe(true);expect(s.device).toEqual([]);await fits(page);await page.waitForTimeout(2500);await shot(page,'truck-9-board-end');expect(errors).toEqual([])
 })
+
+// Öğretmenin telefonunda ilk açılışta ses hiç gelmedi ve yiyecek çıkmadı (2026-12-26). Oyun hiçbir sesi süresiz beklemez. Burada test=1 yoktur: gerçek süreler ve gerçek ekran.
+for(const [name,stuck] of [
+ ['voice files never arrive',()=>{const real=window.fetch;window.fetch=(u,...a)=>/bank\/voices|\.mp3/.test(String(u))?new Promise(()=>{}):real(u,...a)}],
+ ['sound never decodes',()=>{BaseAudioContext.prototype.decodeAudioData=()=>new Promise(()=>{})}],
+ ['sound output never opens',()=>{Object.defineProperty(BaseAudioContext.prototype,'state',{get:()=>'suspended'});AudioContext.prototype.resume=()=>new Promise(()=>{})}],
+] as const)test('Food Truck • phone without sound: '+name+', the food and the order still come',async({browser})=>{
+ test.setTimeout(240000);const page=await browser.newPage({viewport:{width:392,height:767},hasTouch:true}),errors:string[]=[];page.on('pageerror',e=>errors.push(e.message))
+ await page.addInitScript(stuck);await page.addInitScript(()=>{const silent={speak(){},cancel(){},getVoices:()=>[]};Object.defineProperty(window,'speechSynthesis',{get:()=>silent})})
+ await page.goto(root+'games/food-truck/?world=1');await expect(page.locator('#title')).toBeVisible({timeout:90000});await page.locator('#play').tap()
+ await expect(page.locator('#names span')).toHaveCount(3,{timeout:12000});await expect(page.locator('#line')).toHaveText(/^I'd like /,{timeout:45000});await page.waitForTimeout(2500)
+ // Yiyecek gerçekten alınabiliyor: kabın üstüne dokununca zil düğmesi çıkar.
+ const at=(await page.locator('#names span').first().evaluate(e=>({x:parseFloat((e as HTMLElement).style.left),y:parseFloat((e as HTMLElement).style.top)})));await page.touchscreen.tap(at.x,at.y-14)
+ await expect(page.locator('#ring')).toBeVisible({timeout:20000});await shot(page,'truck-silent-'+name.replace(/ /g,'-'));expect(errors).toEqual([]);await page.close()
+})

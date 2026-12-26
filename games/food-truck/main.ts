@@ -8,6 +8,8 @@ const $=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(
 const audio=new TruckAudio(),query=new URLSearchParams(location.search),test=query.has('test'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /** Oyunun söylediği sözler; hepsi havuzda (scripts/world/packs/food-truck.json) ve kayıtlıdır. */
 const SAY={open:'The food truck is open!',hello:'Hello! What would you like?',next:'Next, please!',hungry:"I'm very hungry!",enjoy:'Enjoy your meal!',yummy:'Yummy! Thank you!',sorry:"Sorry, that's not my order.",closed:'The food truck is closed. See you tomorrow!'} as const;
+/** Sözlerin paketleri giriş ekranında inmeye başlar; ilk dokunuşta hazır olsunlar. */
+const PACKS=['p-food','w-food','teams'];
 const sleep=(ms:number)=>new Promise<void>(r=>setTimeout(r,test?ms*.15:ms));
 /* ---- ayarlar (yalnız bu cihazda; öğrenci bilgisi yok) ---- */
 const KEY=storeKey('food-truck'),store={level:1 as Level,listen:false,labels:false,sound:2 as 0|1|2,teams:false,quality:'auto' as 'auto'|Quality,found:'high' as Quality,best:0};
@@ -153,16 +155,16 @@ async function begin(){
   const id=++run;audio.unlock();audio.stop();stage.stopAll();stage.noCoins();stage.resetDish();total=dayLength(store.teams);if(query.has('jobs'))total=+query.get('jobs')!;
   done=[];score=[];now=undefined;hint=false;busy=true;team=0;phase='food';rain=0;seated=[];leaving=[];guest=undefined;stage.dusk=0;audio.evening=0;stage.useEnv();for(const t of stage.tubs)t.to=0;
   crowd=WHO.map((_,i)=>i).sort(()=>Math.random()-.5);void stage.meet(crowd.slice(0,3));line=[];show('play');track();line=[0,1].filter(i=>i<total).map(i=>wait(crowd[i%crowd.length],i));line.forEach((g,i)=>{const q=queueSpot(i);void go(g,q.x,q.z,4.5);});
-  void audio.prepare(['p-food','w-food','teams']);audio.play('bell',.8);stage.ring();$('card').hidden=false;$('line').textContent=SAY.open;note('');await say(SAY.open,'truck');if(id!==run)return;await sleep(150);if(id===run)void ask(id);
+  void audio.prepare(PACKS);audio.play('bell',.8);stage.ring();$('card').hidden=false;$('line').textContent=SAY.open;note('');await say(SAY.open,'truck');if(id!==run)return;await sleep(150);if(id===run)void ask(id);
 }
 async function ask(id:number){
   if(done.length>=total)return void finish(id);
   const at=done.length;now=nextCustomer(course,store.level,store.teams,done);done.push(now);phase='food';tries=0;hint=false;busy=true;team=store.teams?at%2:0;track();clock(at);started=startOf(now.order);stage.resetDish();if(started.base){stage.fill(started.base,started.items);void stage.slideDish();audio.play('slide',.7);}
   void stage.meet([crowd[at%crowd.length],crowd[(at+1)%crowd.length],crowd[(at+2)%crowd.length]]);
   const g=guest=line.shift()??wait(crowd[at%crowd.length],0);if(at+2<=total&&line.length<2&&at+2<total)line.push(wait(crowd[(at+2)%crowd.length],1));line.forEach((x,i)=>{const q=queueSpot(i);void go(x,q.x,q.z,3);});
-  const come=go(g,HOME.x,HOME.z,4.6);audio.play('step',.5);$('line').textContent=at?SAY.next:SAY.hello;$('card').hidden=false;note(store.teams?`${NAMES[team]}, your turn!`:'');
+  const come=go(g,HOME.x,HOME.z,4.6);audio.play('step',.5);$('line').textContent=at?SAY.next:SAY.hello;$('card').hidden=false;note(store.teams?`${NAMES[team]}, your turn!`:'');counter();// Yiyecekler sözleri beklemez.
   if(store.teams){await say(`${NAMES[team]}, your turn!`,'truck');if(id!==run)return;if(!at)await say(SAY.hello,'truck');}else await say(at?SAY.next:SAY.hello,'truck');
-  if(id!==run)return;await come;if(id!==run)return;g.hop=.4;
+  if(id!==run)return;await Promise.race([come,new Promise(r=>setTimeout(r,3000))]);if(id!==run)return;g.hop=.4;
   if(at===2||at===total-2&&at>3){$('line').textContent=SAY.hungry;await say(SAY.hungry,'customer');if(id!==run)return;await sleep(150);if(id!==run)return;}
   sentence();busy=false;counter();note(guide());await speak();
 }
@@ -213,7 +215,7 @@ function seat(){
 }
 function dress(){if(crowd.length<4)crowd=WHO.map((_,i)=>i);stage.dusk=.12;const at=stage.portrait?[[.1,-1.9],[1.35,-1.75],[2.55,-1.95]]:[[.15,-1.9],[1.5,-1.75],[2.85,-1.95]];seated=at.map(([x,z],i)=>({who:[0,1,8][i],x,z,y:-2.2,baseY:-2.2,k:1.12,pose:'idle',mood:(['happy','idle','talk'] as const)[i],a:1,rot:0,squash:0,row:0,dim:1,hop:0,walk:0}));void stage.meet([0,1,8],true);}
 async function finish(id:number){
-  busy=true;now=undefined;guest=undefined;line=[];leaving=[];for(const t of stage.tubs)t.to=0;$('card').hidden=false;sentence0(SAY.closed);note('');const small=stage.meet(crowd.slice(0,total),true);await say(SAY.closed,'truck');if(id!==run)return;await small;if(id!==run)return;
+  busy=true;now=undefined;guest=undefined;line=[];leaving=[];for(const t of stage.tubs)t.to=0;$('card').hidden=false;sentence0(SAY.closed);note('');const small=stage.meet(crowd.slice(0,total),true);await say(SAY.closed,'truck');if(id!==run)return;await Promise.race([small,new Promise(r=>setTimeout(r,5000))]);if(id!==run)return;
   const p=[points(score,0),points(score,1)],title=store.teams?(p[0]===p[1]?"It's a draw!":`${NAMES[p[0]>p[1]?0:1]} wins!`):'What a day!',h=$('etitle');h.textContent=title;h.className=store.teams&&p[0]!==p[1]?['red','blue'][p[0]>p[1]?0:1]:'';
   if(store.teams)$('keys').replaceChildren(...p.map((n,i)=>{const d=document.createElement('div'),b=document.createElement('b'),c=document.createElement('i');d.className='team '+['red','blue'][i];b.textContent=['Red','Blue'][i];c.textContent=String(n);d.append(b,c);return d;}));
   else{const all=score.flatMap(m=>[coinPic(m),...m.tip?[coinPic({team:0,gold:true})]:[]]),n=points(score,0);$('keys').replaceChildren(...all);if(n>store.best){store.best=n;keep();}}
@@ -243,7 +245,7 @@ async function boot(){
   try{const [pool]=await Promise.all([loadLines(),stage.load(new Loader(stage.scene,k=>{$('bar').style.width=4+k*96+'%';}),store.quality==='low'||store.quality==='auto'&&store.found==='low')]);course=courseOf(askLines(pool,{topic:'food',pattern:['p-truck-one','p-truck-drink','p-truck-count','p-truck-and','p-truck-two','p-truck-no']}));}
   catch(e){console.warn(e);return bad('The game could not load. Please try again.');}
   if(!playable(course))return bad('The sentences for this game are not ready yet.');
-  $<HTMLImageElement>('logo').src=artUrl('logo.webp');show('title');requestAnimationFrame(frame);const l=$('loading');l.style.opacity='0';setTimeout(()=>{l.hidden=true;},test?0:500);void stage.evening();
+  $<HTMLImageElement>('logo').src=artUrl('logo.webp');show('title');requestAnimationFrame(frame);const l=$('loading');l.style.opacity='0';setTimeout(()=>{l.hidden=true;},test?0:500);void stage.evening();void audio.prepare(PACKS);
 }
 if(test)(window as unknown as {foodtruck:unknown}).foodtruck={
   get state(){const f=stage.stack.map(p=>p.id);return{screen,busy,at:done.length-1,phase,order:now&&{...now.order},drink:now?.drink?.drink,base:stage.base,items:f,onBoard:stage.drink,check:now&&phase==='food'?check(now.order,food()):undefined,right:!!now&&right(),tries,team,hint,score:score.map(m=>({...m})),total,tubs:stage.tubs.filter(t=>t.to).map(t=>t.id),settled:stage.tubs.every(t=>t.to&&t.show>.9)&&stage.stack.every(p=>p.mode==='rest'),focus,dusk:stage.dusk,quality:stage.quality,device:audio.device,portrait:stage.portrait};},

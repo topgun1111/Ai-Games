@@ -127,4 +127,14 @@ describe('sound engine',()=>{
     expect(await sound.say('teacher')).toBe('recorded');expect(await sound.say('friend')).toBe('recorded');
     expect(got).toHaveLength(2);expect(ctx.played).toHaveLength(2);
   });
+  it('never waits for ever: files, decoding or an output that hang end the sentence, and it is heard if it comes a little later',async()=>{
+    vi.useFakeTimers();try{
+      const never=()=>new Promise<never>(()=>{}),timed=async(s:SoundEngine)=>{const from=Date.now();let end=0;const p=s.say('teacher').then(r=>{end=Date.now()-from;return r;});await vi.advanceTimersByTimeAsync(60000);expect(end).toBeGreaterThan(0);return {got:await p,end};};
+      const files=setup();(files.sound as unknown as {get:unknown}).get=never;let r=await timed(files.sound);expect(r.got).toBe('none');expect(r.end).toBeLessThan(5000);expect([files.sound.problem,files.sound.detail]).toEqual(['files','late']);
+      const mp3=setup(),real=(mp3.sound as unknown as {get:typeof fetch}).get;(mp3.sound as unknown as {get:unknown}).get=(u:string)=>u.endsWith('.mp3')?never():real(u);expect((await timed(mp3.sound)).end).toBeLessThan(5000);r=await timed(mp3.sound);expect(r.end).toBeLessThan(2500);
+      const dec=setup();dec.ctx.decodeAudioData=never;r=await timed(dec.sound);expect(r.end).toBeLessThan(5500);expect(dec.sound.problem).toBe('decode');
+      const slow=setup(),get=(slow.sound as unknown as {get:typeof fetch}).get;(slow.sound as unknown as {get:unknown}).get=(u:string)=>new Promise(ok=>setTimeout(ok,3000)).then(()=>get(u));
+      const p=slow.sound.say('teacher');await vi.advanceTimersByTimeAsync(4500);expect(await p).toBe('none');expect(slow.ctx.played).toHaveLength(0);await vi.advanceTimersByTimeAsync(6000);expect(slow.ctx.played).toHaveLength(1);
+    }finally{vi.useRealTimers();}
+  });
 });

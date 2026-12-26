@@ -524,6 +524,8 @@ AG-045, AG-047, AG-048, AG-049 • Review • 2026-12-26T01:30:18Z • one branc
 ## AG-053 • Food Truck on a real phone
 Claude • Claimed 2026-12-26T01:30:18Z • claude/AG-053-food-truck-phone • base main
 Owner's report (2026-12-26): no sound and no food on the first visit. Scope: games/food-truck/, bank/voice.js, their tests.
+AG-045, AG-047, AG-048, AG-049 • Merged • 2026-12-26T02:09:40Z • PR #47 as f67f411, CI run 51877791695 passed.
+AG-053 • Review • 2026-12-26T02:09:40Z • PR #48. The opening waited for speech; four waits in bank/voice.js (index, pack, range, decode) had no time limit. All are bounded now, for every game. Reproduced by simulation; which wait stalled on the owner's phone is not known. Not tried again on the real phone.
 
 ## AG-052 • Word Snake: labels after "Play again" and the whole field in view
 Claude • Claimed 2026-12-25T21:34:18Z • claude/AG-052-snake-view • base 2a7b406

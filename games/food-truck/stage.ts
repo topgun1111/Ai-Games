@@ -123,7 +123,7 @@ export class Stage{
     }
   }
   /** Kişinin poz resmini getirir; henüz inmediyse undefined. */
-  private pic(who:number,small:boolean){const k='p_'+WHO[who].id+(small||this.quality==='low'?'_s':''),t=this.pics.get(k);if(t instanceof Promise)return undefined;if(t)return t;const p=new Loader(this.scene,()=>{}).texture(k,true).then(x=>{this.pics.set(k,x);return x;});p.catch(()=>this.pics.delete(k));this.pics.set(k,p);return undefined;}
+  private pic(who:number,small:boolean){const k='p_'+WHO[who].id+(small||this.quality==='low'?'_s':''),t=this.pics.get(k);if(t instanceof Promise)return undefined;if(t)return t;const p=new Loader(this.scene,()=>{}).texture(k,true).then(x=>{this.pics.set(k,x);return x;});p.catch(()=>setTimeout(()=>this.pics.delete(k),1500));this.pics.set(k,p);return undefined;}
   /** Sıradaki müşterilerin resimleri önceden iner. */
   async meet(list:readonly number[],small=false){for(const w of list)this.pic(w,small);await Promise.all(list.map(w=>this.pics.get('p_'+WHO[w].id+(small||this.quality==='low'?'_s':''))).map(p=>p instanceof Promise?p.catch(()=>{}):p));}
   /** Artık görünmeyen büyük resimler bellekten atılır. */
@@ -200,7 +200,7 @@ export class Stage{
       const parts:[string,number][]=kind==='topping'?[['tub',0],['heap_'+id,0]]:kind==='drink'?[['d_'+(id==='fruit-juice'?'juice':id),0]]:[['tray',0],...(id==='hamburger'?[['bun_bottom',.035],['patty',.22],['bun_top',.39]]:id==='sandwich'?[['bread',.035],['bread',.17]]:[['pancakes',.035]]) as [string,number][]];
       const node=this.node('kap_'+id,parts),big=kind==='drink'?1.2:kind==='base'?.98:1;for(const m of node.getChildMeshes())if(m.name.endsWith('glass'))m.alphaIndex=6;
       if(kind==='base'&&id==='sandwich')node.getChildMeshes().filter(m=>m.position.y>.1).forEach(m=>{m.rotation.y=.35;});
-      const t:Tub={id,...s[i],node,show:0,to:1,wait:.05+i*.06,press:0,glow:0,lift:big,shade:this.blob(kind==='topping'?1.12:kind==='drink'?.78:1.85)};node.setEnabled(!this.outside);t.shade.setEnabled(!this.outside);this.tubs.push(t);
+      const t:Tub={id,...s[i],node,show:0,to:1,wait:.05+i*.06,press:0,glow:0,lift:big,shade:this.blob(kind==='topping'?1.12:kind==='drink'?.78:1.85)};node.setEnabled(false);t.shade.setEnabled(false);this.tubs.push(t);// Sırası gelene kadar görünmez; yoksa bir an tabağın üstünde durur.
     });
     return true;
   }
@@ -306,7 +306,7 @@ export class Stage{
       for(const p of this.stack){const s=Math.sin(this.time*31+p.tx*40)*p.shake;p.node.position.set(p.x+s*.12,p.y+(p.bad?.03+.03*Math.sin(this.time*7):0),p.z);p.node.rotation.set(p.tilt,p.rot+s*.25,s*.12);const k=1+p.squash*.6;p.node.scaling.set(k,1-p.squash,k);p.shake=Math.max(0,p.shake-dt*.9);}
       const dp=this.dish.position;this.dishShade.position.set(dp.x+.05,.075,dp.z+.04);this.dishShade.setEnabled(dp.y<.3&&Math.abs(dp.x)<5);
       for(let i=this.tubs.length-1;i>=0;i--){
-        const t=this.tubs[i];if(t.wait>0&&t.to){t.wait-=dt;continue;}t.show+=((t.to-t.show)*(1-Math.pow(t.to?.0004:.00001,dt)))||0;if(!t.to&&t.show<.04){this.drop(t.node);t.shade.dispose();this.tubs.splice(i,1);continue;}
+        const t=this.tubs[i];if(t.wait>0&&t.to){t.wait-=dt;continue;}if(!t.node.isEnabled())t.node.setEnabled(true);t.show+=((t.to-t.show)*(1-Math.pow(t.to?.0004:.00001,dt)))||0;if(!t.to&&t.show<.04){this.drop(t.node);t.shade.dispose();this.tubs.splice(i,1);continue;}
         t.press*=Math.pow(.004,dt);const up=t.to?Math.sin(Math.min(1,t.show)*Math.PI*.5)+Math.sin(t.show*Math.PI)*.18:t.show,g=t.glow>0?.5+.5*Math.sin(this.time*5):0,k=t.k*t.lift;t.node.position.set(t.x,(up-1)*1.1+g*t.glow*.07,t.z);t.node.scaling.set(k*(1+t.press*.05),k*(1-t.press*.16),k*(1+t.press*.05));t.node.rotation.y=0;t.shade.position.set(t.x+.04,.005,t.z+.03);t.shade.visibility=1;t.shade.setEnabled(up>.8);t.shade.scaling.x=1.0*t.shade.scaling.z*1.0;
       }
       let r=0;for(const t of this.tubs)if(t.glow>0&&t.show>.8){const m=this.rings[r]??(this.rings[r]=this.blob(1,true));const s=1.75+.12*Math.sin(this.time*5);m.scaling.set(s,1,s*.95);m.position.set(t.x,.012,t.z);m.setEnabled(true);r++;}for(;r<this.rings.length;r++)this.rings[r].setEnabled(false);
