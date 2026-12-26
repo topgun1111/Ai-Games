@@ -20,8 +20,8 @@ const ready=async(page:Page,n:number,step:number,tries=0)=>{await expect.poll(as
 const click=async(page:Page,i:number)=>{const p=await at(page,i);await page.mouse.click(p.x,p.y)}
 const fits=async(page:Page)=>expect(async()=>{const out=await page.evaluate(()=>{const out:string[]=[];for(const e of document.querySelectorAll<HTMLElement>('#menu,#logo,#levels button,#card,#top>*,#end,#end button,#next')){const b=e.getBoundingClientRect();if(!b.width)continue;if(b.left<-1||b.top<-1||b.right>innerWidth+1||b.bottom>innerHeight+1||(e.tagName==='BUTTON'&&e.scrollWidth>e.clientWidth+2))out.push(e.id||e.textContent!)}return out});expect(out).toEqual([])}).toPass({timeout:15000})
 /** Bir olayı hatasız çözer: uymayanlar gider, kalan gösterilir. */
-async function solve(page:Page,n:number,from=0){
- for(let step=from;;step++){let s=await ready(page,n,step,step===from?(await state(page)).tries:0);const last=step===s.clues.length-1
+async function solve(page:Page,n:number,from=0,tries=0){
+ for(let step=from;;step++){let s=await ready(page,n,step,step===from?tries:0);const last=step===s.clues.length-1
   for(const i of s.out)await click(page,i)
   await expect.poll(async()=>(await state(page)).out.length).toBe(0)
   if(!last){await page.click('#next');continue}
@@ -38,7 +38,7 @@ test('Little Detective • laptop: a whole round with the mouse, every kind of m
  await page.click('#next');await expect(page.locator('#note')).toHaveText(/^Look again!/);s=await ready(page,0,0,2);expect(s.hint).toBe(true);await expect(page.locator('#note')).toHaveText('Look at the lights! These guests match.');await shot(page,'detective-4-hint')
  // Son ipucuna kadar doğru; sonra yanlış kişi gösterilir.
  for(let i=0;i<s.clues.length-1;i++){s=await ready(page,0,i,i?0:2);for(const g of s.out)await click(page,g);await page.click('#next')}
- s=await ready(page,0,s.clues.length-1);await page.click('#next');await expect.poll(async()=>(await state(page)).aim).toBe(true);await click(page,s.out[0]);await expect(page.locator('#line')).toHaveText("It wasn't me!",{timeout:20000});s=await ready(page,0,s.clues.length-1,1);await solve(page,0,s.clues.length-1)
+ s=await ready(page,0,s.clues.length-1);await page.click('#next');await expect.poll(async()=>(await state(page)).aim).toBe(true);await click(page,s.out[0]);await expect(page.locator('#line')).toHaveText("It wasn't me!",{timeout:20000});s=await ready(page,0,s.clues.length-1,1);await solve(page,0,s.clues.length-1,1)
  for(let i=1;i<5;i++)await solve(page,i)
  await expect(page.locator('#end')).toBeVisible({timeout:60000});await expect(page.locator('#etitle')).toHaveText('You are a great detective!');s=await state(page);expect(s.score.map(m=>m.gold)).toEqual([false,true,true,true,true]);await fits(page);await page.waitForTimeout(600);await shot(page,'detective-5-end')
  // Partide her misafir kendisi için doğru bir cümle söyler.

@@ -78,8 +78,8 @@ let before=0,slow=0,frames=0;const pointer={id:-1,x:0,y:0,sx:0,sy:0,timer:0,touc
 const headOf=(a:Actor)=>({x:a.x,y:a.y-1.4*a.s});
 const lensHome=()=>({x:kid.x+kid.s*.9,y:kid.y-kid.s*2.05,r:kid.s*.42});
 function frame(ms:number){
-  requestAnimationFrame(frame);if(!stage||!P)return;const dt=Math.min(.05,(ms-before)/1000||.016),t=ms/1000;before=ms;if(document.hidden)return;
-  for(const f of [...tweens])f(dt);stage.step(dt);weather(dt);
+  requestAnimationFrame(frame);if(!stage||!P)return;const wide=Math.min(.34,(ms-before)/1000||.016),dt=Math.min(.05,wide),t=ms/1000;before=ms;if(document.hidden)return;
+  for(const f of [...tweens])f(wide);stage.step(dt);weather(dt);
   const pulse=.55+.45*Math.sin(t*5);for(const a of actors){const on=screen==='play'&&solve&&(hinting&&!busy&&!aim&&solve.hint&&solve.here.has(a.id)&&fits(solve.k.guests[a.id],solve.clue)===true||aim&&!busy&&solve.here.size===1&&solve.here.has(a.id));const want=on?pulse:0;a.glow+=(want-a.glow)*Math.min(1,dt*9);}
   if(talking&&screen!=='end'&&kid.mood==='idle')feel(kid,'talk');else if(!talking&&kid.mood==='talk')feel(kid,'idle');
   drive(dt,t);
