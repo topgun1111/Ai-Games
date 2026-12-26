@@ -538,3 +538,8 @@ AG-052 • Done • 2026-12-25T22:22:01Z • PR #44 merged as a555186 with the o
 ## AG-054 • Fixes from playing every game
 Claude • Claimed 2026-12-26T13:36:21Z • claude/AG-054-play-fixes • base f7ca0b8
 Owner asked (2026-12-26) to play every game, report errors and then fix them. Scope: games/taxi (stop, listening only, team turns, 8 rides, keys), games/crane (space bar), "Listening only" while muted (clock, crane, detective, food-truck, luggage, monster, moving, train, taxi, cowboy), a way back to the games list (clock, match, school-life, wheel), English slips in bank/seed and scripts/world/packs with new recordings, tests and notes of these. Word Wheel gets only the back button; its odds stay (owner's decision).
+
+## AG-055 • Achoo! (folder games/achoo)
+Claude • Claimed 2026-12-26T14:05:00Z • claude/AG-055-achoo • base 6a76614
+Owner asked (2026-12-26) for a new game for the Türkiye half: grade 2 unit 3 (Personal Life), parts of the body, putting them in their places; a wrong place gives a funny look; must work on the smartboard. A toy sneezes and loses its parts. Artwork included.
+Scope: games/achoo/, scripts/art/achoo/, scripts/voices/achoo.py, tests/achoo.test.ts, tests/browser/achoo.spec.ts. The game keeps its own recordings in games/achoo/voice, so bank/voices is not touched (AG-054 works there).
