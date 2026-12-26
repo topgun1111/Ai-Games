@@ -23,8 +23,7 @@ Kalıplar: 1. p-crane-pick ve p-crane-put; 2. p-crane-size; 3. p-crane-look, p-c
 cd scripts/art/crane                 # bpy 5.x, numpy, pillow; BOWLBY=Bowlby One ttf
 python3 harbour.py CEKIM wide day 2048 24     # sonra dusk 1024 20, water 512 4; aynısı tall 1200 ile
 python3 people.py KISILER 1 24
-python3 toys.py                               # oyuncak modelleri (models.bin)
-python3 pack.py                               # başındaki açıklamaya bakın
+python3 pack.py ../../../games/crane/art/models.bin   # oyuncak modelleri (toys.py)
 python3 sounds.py
 ```
 
