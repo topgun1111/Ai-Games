@@ -81,3 +81,11 @@ test('Monster Lab • smartboard: keyboard only, level 2, low graphics',async({p
  }
  await expect(page.locator('#end')).toBeVisible({timeout:60000});await expect.poll(async()=>(await state(page)).busy,{timeout:20000}).toBe(false);expect((await state(page)).score.every(m=>m.gold)).toBe(true);await fits(page);await shot(page,'monster-9-board-end');expect(errors).toEqual([])
 })
+
+test('Monster Lab • phone: an arm that lies over the lever can be taken off, and the lever still works',async({browser})=>{
+ test.setTimeout(180000);const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true}),errors=watch(page),tap=finger(page);await open(page,'&jobs=1');await page.click('#level-3');let seen=false
+ for(let round=0;round<12&&!seen;round++){await page.click('#play');const s=await ready(page,0),i=s.trays.findIndex(t=>t.kind==='arm')
+  if(i>=0){const n=s.parts!.length;await tap(await at(page,'tray',i));await count(page,n+1);await page.waitForTimeout(500);const a=await at(page,'spot',n),l=await point(page,'lever');if(Math.hypot(a.x-l.x,a.y-l.y)<40){seen=true;await tap(a);await count(page,n);expect((await state(page)).tries).toBe(0);await tap(await at(page,'tray',i));await count(page,n+1);await page.waitForTimeout(400);await tap(l);await expect.poll(async()=>{const q=await state(page);return q.busy||q.tries>0||q.score.length>0},{timeout:8000}).toBe(true)}}
+  if(!seen){await page.click('#home');await expect(page.locator('#title')).toBeVisible()}}
+ expect(seen).toBe(true);expect(errors).toEqual([]);await page.close()
+})

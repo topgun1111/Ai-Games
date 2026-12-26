@@ -1,4 +1,4 @@
-"""Achoo! oyuncaklarının parçaları (bpy 5.x): python toys.py CIKTI [ölçek örnek] [ad,ad]
+"""Body Detective oyuncaklarının parçaları (bpy 5.x): python toys.py CIKTI [ölçek örnek] [ad,ad]
 Kamera tam önden, paralel bakar; birim: başın yarıçapı. Her parça kendi takılma noktası (0,0) olacak biçimde durur:
 kol, el, bacak ve ayak aşağı doğru uzanır, kulak sağa, saç başın merkezine göredir. Ortak takım: ../words/wk.py, ../clock/town.py"""
 import sys, os
@@ -153,13 +153,21 @@ def tile():
     def rr(w, r): return [(sx * (w - r) + math.cos(a) * r, sz * (w - r) + math.sin(a) * r) for sx, sz, a0 in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)) for a in np.radians(np.linspace(a0, a0 + 90, 12))]
     prism(rr(1.0, .32), .3, wood('#F2A93B', .3, .6, .08), loc=(0, .15, 0), b=.07); prism(rr(.86, .24), .1, M('#FFF6E2', .95), loc=(0, .0, 0), b=.045)
 def logo():
-    f = bpy.data.fonts.load(os.environ['TITAN']); K = ('#FFC93C', '#F2607A', '#5FC96B', '#4FB4F0', '#FF8A3C', '#B07AF0'); s = 'Achoo!'; dark = wood('#23415C', .4, .5)
-    for y, off, ex in ((.24, .11, .16), (0, 0, .13)):
-        cx = -3.55
-        for i, ch in enumerate(s):
-            o = text(ch, (0, 0, 0), 2.3, dark if y else wood(K[i], .2, .9, .03), d=ex); o.data.font = f; o.data.bevel_depth = .06; o.data.bevel_resolution = 4; ap(); w = o.dimensions.x; o.data.offset = off; k = 1 + .05 * i
-            o.location = (cx + w * k / 2, y, .16 * math.sin(i * 1.9) + .05 * i); o.rotation_euler = (pi / 2, math.radians((-8, 5, -4, 6, -6, 10)[i]), 0); o.scale = (k,) * 3; cx += w * k + .1
-    [ball((x, .5, z), r_, M('#FFFFFF', .9), (1, .4, 1)) for x, z, r_ in ((-3.2, -.5, 1.0), (-2, .3, 1.25), (-.6, .1, 1.35), (.8, .3, 1.35), (2.2, .1, 1.35), (3.4, .4, 1.1), (-2.6, -.6, .9), (.2, -.6, 1.1), (3.0, -.5, 1.0), (-4.1, -.2, .5), (4.5, .1, .8), (5.2, -.4, .4))]
+    """Body Detective: iki satır ve içinden göz bakan büyüteç."""
+    f = bpy.data.fonts.load(os.environ['TITAN']); K = ('#FFC93C', '#F2607A', '#5FC96B', '#4FB4F0', '#FF8A3C', '#B07AF0'); dark = wood('#23415C', .4, .5)
+    def row(s, x0, z, size, c0, tilt):
+        for y, off, ex in ((.24, .11, .16), (0, 0, .13)):
+            cx = x0
+            for i, ch in enumerate(s):
+                o = text(ch, (0, 0, 0), size, dark if y else wood(K[(i + c0) % 6], .2, .9, .03), d=ex); o.data.font = f; o.data.bevel_depth = .055; o.data.bevel_resolution = 4; ap(); w = o.dimensions.x; o.data.offset = off
+                o.location = (cx + w / 2, y, z + .08 * math.sin(i * 1.9)); o.rotation_euler = (pi / 2, math.radians(tilt[i % len(tilt)]), 0); cx += w + .1
+        return cx
+    row('Body', -4.35, 1.25, 2.5, 0, (-6, 5, -4, 6)); row('Detective', -4.6, -1.15, 1.8, 3, (-5, 4, -3, 5, -4, 3))
+    # büyüteç: çerçeve, cam, sap ve meraklı bir göz
+    x, z = 3.05, 1.5; cyl((x, .1, z), 1.02, .1, M('#DFF4FF', .1, coat=1), (90, 0, 0), .02, seg=72); torus((x, 0, z), 1.08, .2, dark, (90, 0, 0)); torus((x, -.12, z), 1.08, .13, brass(), (90, 0, 0))
+    line([(x + .84, .1, z - .84), (x + 1.3, .1, z - 1.3), (x + 1.75, .1, z - 1.75)], [.2, .27, .27], dark, 10); ball((x + 1.75, .1, z - 1.75), .27, dark); line([(x + .84, -.1, z - .84), (x + 1.3, -.1, z - 1.3), (x + 1.72, -.1, z - 1.72)], [.13, .19, .19], wood('#F2607A', .25, .8), 10); ball((x + 1.72, -.1, z - 1.72), .19, wood('#F2607A', .25, .8))
+    with G(x, -.12, z, 0, 2.5): white()
+    with G(x - .1, -.62, z - .06, 0, 2.6): iris('#3E8FE0')
 # ad -> (çizen, piksel/birim, x0, x1, z0, z1)
 S = {}
 for k in KIDS:
@@ -168,7 +176,7 @@ for k in KIDS:
 S['white'] = (white, 340, -.36, .36, -.38, .38)
 for n, c in (('brown', '#8A4B22'), ('blue', '#3E8FE0'), ('green', '#3FA45B'), ('dark', '#5A3018')): S['iris_' + n] = (lambda c=c: iris(c), 340, -.2, .2, -.2, .2)
 for n in ('smile', 'laugh', 'talk', 'oh', 'grump'): S['mouth_' + n] = (lambda n=n: mouth(n), 340, -.52, .52, -.48, .28)
-S['stud'] = (stud, 240, -.17, .17, -.17, .17); S['tile'] = (tile, 150, -1.1, 1.1, -1.1, 1.1); S['logo'] = (logo, 150, -4.9, 5.9, -1.9, 2.1)
+S['stud'] = (stud, 240, -.17, .17, -.17, .17); S['tile'] = (tile, 150, -1.1, 1.1, -1.1, 1.1); S['logo'] = (logo, 150, -5.2, 6.0, -2.7, 3.1)
 def shoot(out, name, k=1, n=48):
     f, u, x0, x1, z0, z1 = S[name]; s = scene(64, n); s.view_settings.view_transform = 'Khronos PBR Neutral'; s.render.resolution_x, s.render.resolution_y = round((x1 - x0) * u * k), round((z1 - z0) * u * k); random.seed(2); f()
     sky((.92, .95, 1), (.98, .86, .78), .72); sun((math.radians(46), math.radians(-14), math.radians(-24)), 2.7, .3, (1, .95, .87)); kit.area((4, -7, 1), (0, 0, 0), 90, 5, (.85, .92, 1))

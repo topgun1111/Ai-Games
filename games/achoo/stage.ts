@@ -30,7 +30,7 @@ export function spotOf(f:Figure,s:Slot,part:Kind,arm=38):Spot{
 }
 const ORDER:readonly Kind[]=['leg','foot','ear','head','hair','eye','nose','mouth','arm','hand'];
 export class Stage{
-  private g:G;private img=new Map<string,HTMLImageElement>();private back=document.createElement('canvas');private key='';dpr=1;low=false;room:'wide'|'tall'='wide';bits:Bit[]=[];
+  private g:G;private img=new Map<string,HTMLImageElement>();private back=document.createElement('canvas');private key='';dpr=1;low=false;room:'wide'|'tall'='wide';bits:Bit[]=[];/** Parçaları dökülmeyen oyuncakta (games/free-time) sehpa çizilmez */pole=true;
   view={s:1,ox:0,oy:0};/** Oyuncağın ayağı (css piksel) ve birimi */foot={x:0,y:0,u:100};
   private soft=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d')!,q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'rgba(60,24,30,.9)');q.addColorStop(.5,'rgba(60,24,30,.42)');q.addColorStop(1,'rgba(60,24,30,0)');g.fillStyle=q;g.fillRect(0,0,64,64);return c;})();
   private gold=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d')!,q=g.createRadialGradient(32,32,8,32,32,32);q.addColorStop(0,'rgba(255,236,120,1)');q.addColorStop(.55,'rgba(255,214,60,.7)');q.addColorStop(1,'rgba(255,205,40,0)');g.fillStyle=q;g.fillRect(0,0,64,64);return c;})();
@@ -78,7 +78,7 @@ export class Stage{
     const on=(sl:Slot)=>t.on.get(sl.id),own=(k:Kind)=>slots.filter(x=>x.kind===k&&on(x)===k);
     const face=t.figure!=='body',[hx,hy,hk]=f.head;
     // Oyuncağın sehpası: bacaklar yokken gövde havada durmasın
-    if(t.figure!=='face'){const q=g.createLinearGradient(-.09,0,.09,0);q.addColorStop(0,'#b9822c');q.addColorStop(.35,'#ffe7a3');q.addColorStop(1,'#a8701f');g.fillStyle=q;g.fillRect(-.09,.2,.18,f.bottom-.24);g.fillStyle='#c78f35';g.beginPath();g.ellipse(0,f.bottom-.05,.34,.07,0,0,TAU);g.fill();g.fillStyle='#f3cf7a';g.beginPath();g.ellipse(0,f.bottom-.08,.34,.07,0,0,TAU);g.fill();}
+    if(this.pole&&t.figure!=='face'){const q=g.createLinearGradient(-.09,0,.09,0);q.addColorStop(0,'#b9822c');q.addColorStop(.35,'#ffe7a3');q.addColorStop(1,'#a8701f');g.fillStyle=q;g.fillRect(-.09,.2,.18,f.bottom-.24);g.fillStyle='#c78f35';g.beginPath();g.ellipse(0,f.bottom-.05,.34,.07,0,0,TAU);g.fill();g.fillStyle='#f3cf7a';g.beginPath();g.ellipse(0,f.bottom-.08,.34,.07,0,0,TAU);g.fill();}
     if(t.figure==='face'){g.save();g.translate(0,1.02);g.scale(.92,.92);this.spr(g,t.kid,'bust');g.restore();}
     for(const k of ORDER){
       if(k==='head'&&face){g.save();g.translate(hx,hy);g.scale(hk,hk);this.blank(g,t.kid);g.restore();if(t.figure==='all')this.spr(g,t.kid,'torso');}

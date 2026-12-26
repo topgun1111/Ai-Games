@@ -554,7 +554,18 @@ AG-057 • Merged • same PR • Little Detective: the owner was stuck on his p
 Claude • Claimed 2026-12-26T17:42:00Z • claude/AG-058-body-detective • base 5ac58be
 Owner chose the name "Body Detective" (2026-12-26). New logo, title, preview and share picture. The folder stays games/achoo, so links that were already shared keep working. Scope: games/achoo/, scripts/art/achoo/, home/share.jpg, tests/achoo.test.ts.
 
+AG-058 • Review • 2026-12-26 UTC • claude/AG-058-body-detective. Name, logo, preview and share picture changed; unit tests, achoo.spec and home.spec passed locally. Merge when the PR's CI is green; do not push to main while the publish run is going (the release would stay a draft).
+
+AG-060 • Review • 2026-12-26 UTC • same branch and PR #51. Word Wheel, owner's request: with two teams the left SPIN button belongs to Red and the right one (now blue) to Blue; the other team's button does not spin. wheel.spec passed locally. Also checked the way back in all 15 games on a phone-sized screen (menu, in play, the phone's own back): all work, nothing changed.
+
+AG-061 • Review • same branch and PR #51. Monster Lab on a phone: the monster's right arm lies over the lever, and a tap on it always pulled the lever (it also made monster.spec fail by luck). The nearer of the two is taken now.
+
 ## AG-059 • Five new world games
 Claude • Claimed 2026-12-26T18:49:22Z • branches claude/AG-059-<game> • base 054bcc8
 Owner asked (2026-12-26) for Echo Cave, Freeze!, Zoo Olympics, Weather Wizard and Time Machine Mess, one at a time (working names). Tiny Taxi is dropped: games/taxi already is that game. Plan, order and voice test: docs/FIVE_GAMES.md. First step is the owner's choice of a voice; no game code yet.
 AG-059 • Checkpoint • 2026-12-26T19:38:46Z. The owner chose voice B (Supertonic 2, voice 5). Echo Cave one-level demo on claude/AG-059-echo-cave at e9d55eb: 14 pairs, 8 rooms, own Blender art; 4 unit tests and scripted full rounds on five screen sizes passed. No game.json yet, so it is not on the front page. Recordings were checked by speech recognition only. Next: the owner tries the private test page. Read games/echo/NOTES.md.
+
+## AG-060 • Free Time Club (folder games/free-time)
+Claude • Claimed 2026-12-26T19:10:00Z • claude/AG-060-free-time • base 357039c
+Owner asked (2026-12-26) for a 2D smartboard game for grade 4 unit 4 (Free Time) with every free time activity of the unit and sentence building by ordering words ("I like fishing, but I don't like playing the piano"). Three modes, two sets of 16 activities, two teams. Working name. Scope: games/free-time/, scripts/art/free-time/, scripts/voices/free_time.py, tests; one line in games/achoo/stage.ts (`pole`), because the game borrows the children and effects of games/achoo.
+AG-060 • Merged with the owner's standing permission to publish • notes: games/free-time/NOTES.md. Not tried on a real smartboard; recordings not checked by ear.
