@@ -51,3 +51,5 @@ Grand Tour bütün bölümlerden sorar ve konu değişince dünyayı değiştiri
 - Ayarlar `rules.ts` başındaki `PACES` tablosunda. Parkur kuralı değişirse test, her parkurun çarpmadan bitebildiğini doğrular.
 - İlerleme `localStorage` içinde `schoolyard-express` anahtarındadır; isim ya da öğrenci verisi yoktur. Ortak tahtada bütün sınıf aynı ilerlemeyi görür.
 - Gerçek telefon ve akıllı tahtada denenmedi.
+
+Menüdeki ev düğmesi / "All games" bağlantısı (`#site`) gelinen sayfaya döner: oyun listesi ya da ünite (`homeUrl`, AG-054).

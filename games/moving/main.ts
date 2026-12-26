@@ -153,7 +153,7 @@ async function ask(id:number){
   now=t;tasks.push(t);tries=0;hint=false;busy=true;pose='idle';team=store.teams?(tasks.length-1)%2:0;track();$('card').hidden=true;layout();await sleep(120);if(id!==run)return;
   // Eşya kutudan zıplar
   Object.assign(hold,{item:t.item,mode:'fly',rot:0,a:0});const r=rest(),b=toScreen(crate.x,crate.y,base);hold.x=r.x;audio.play('lift');void tween(420,k=>{hold.pop=Math.sin(k*Math.PI);});
-  $('card').hidden=false;if(store.listen){$('line').textContent='Listen!';}else $('line').textContent=t.text;note(store.teams?`${NAMES[team]}, your turn!`:'');
+  $('card').hidden=false;if(store.listen&&store.sound){$('line').textContent='Listen!';}else $('line').textContent=t.text;note(store.teams?`${NAMES[team]}, your turn!`:'');
   await tween(430,k=>{hold.y=b.y-unit*.9+(r.y-b.y+unit*.9)*k;hold.k=r.k*(.3+.7*k);hold.a=Math.min(1,k*3);},back);if(id!==run)return;hold.mode='home';Object.assign(hold,rest());
   if(store.teams){await audio.say(`${NAMES[team]}, your turn!`);if(id!==run)return;}
   busy=false;ready();await speak();
@@ -214,7 +214,7 @@ async function quality(low:boolean){if(!stage||stage.low===low)return;await stag
 $('quality').onclick=()=>{store.quality=store.quality==='auto'?'high':store.quality==='high'?'low':'auto';if(store.quality==='auto')store.found='high';slow=frames=0;keep();audio.unlock();audio.play('tap');void quality(store.quality==='low');menu();};
 $('play').onclick=()=>void begin();$('home').onclick=home;$('exit').onclick=home;$('again').onclick=()=>void begin();$('who').onclick=()=>{audio.unlock();void speak();};$<HTMLAnchorElement>('site').href=homeUrl(location.search);
 $('mode').onclick=()=>{store.listen=!store.listen;keep();menu();audio.unlock();audio.play('tap');};
-$('sound').onclick=()=>{store.sound=(store.sound===2?1:store.sound===1?0:2);keep();$('sound').dataset.level=String(store.sound);audio.unlock();audio.set(store.sound);audio.play('tap');};
+$('sound').onclick=()=>{store.sound=(store.sound===2?1:store.sound===1?0:2);keep();$('sound').dataset.level=String(store.sound);audio.unlock();audio.set(store.sound);audio.play('tap');if(!store.sound&&$('line').textContent==='Listen!')$('line').textContent=now!.text;};
 addEventListener('resize',layout);addEventListener('orientationchange',()=>setTimeout(layout,250));document.addEventListener('contextmenu',e=>e.preventDefault());
 /* ---- açılış ---- */
 async function boot(){

@@ -195,7 +195,7 @@ async function ask(id:number){
   trays=task.trays.map(part=>({part,x:0,y:0,w:1,h:1,u:1,hop:0,shake:0,glow:0}));layout();hero.x=stage!.r.feet[0][0];trays.forEach((q,i)=>{const y=q.y;q.y=y+H;void sleep(90*i).then(()=>{if(id!==run)return;audio.play('tap',.5,.8+i*.12);void tween(420,k=>{q.y=y+(1-k)*(portrait?H*.4:H);},back).then(placeTrays);});});
   // Gövde borudan platforma düşer.
   audio.play('whoosh');const y0=hero.y,h=hero;let hit=false;await tween(560,k=>{h.y=y0+(stage!.r.feet[0][1]-y0)*k;if(k>.985&&!hit){hit=true;audio.play('drop');h.p.kick(-3.4);smoke(h.x,h.y,5,1.3);}},fall);if(id!==run)return;h.y=stage!.r.feet[0][1];
-  $('card').hidden=false;$('line').textContent=store.listen?'Listen!':o.text;note(store.teams?`${NAMES[team]}, your turn!`:'');
+  $('card').hidden=false;$('line').textContent=store.listen&&store.sound?'Listen!':o.text;note(store.teams?`${NAMES[team]}, your turn!`:'');
   if(store.teams){await say(`${NAMES[team]}, your turn!`);if(id!==run)return;}
   busy=false;note(help());await speak();
 }
@@ -286,7 +286,7 @@ async function quality(low:boolean){if(!stage||stage.low===low)return;await stag
 $('quality').onclick=()=>{store.quality=store.quality==='auto'?'high':store.quality==='high'?'low':'auto';if(store.quality==='auto')store.found='high';slow=frames=0;keep();audio.unlock();audio.play('tap');void quality(store.quality==='low');menu();};
 $('play').onclick=()=>void begin();$('home').onclick=home;$('exit').onclick=home;$('again').onclick=()=>void begin();$('who').onclick=()=>{audio.unlock();void speak();};$<HTMLAnchorElement>('site').href=homeUrl(location.search);
 $('mode').onclick=()=>{store.listen=!store.listen;keep();menu();audio.unlock();audio.play('tap');};
-$('sound').onclick=()=>{store.sound=(store.sound===2?1:store.sound===1?0:2);keep();$('sound').dataset.level=String(store.sound);audio.unlock();audio.set(store.sound);audio.play('tap');};
+$('sound').onclick=()=>{store.sound=(store.sound===2?1:store.sound===1?0:2);keep();$('sound').dataset.level=String(store.sound);audio.unlock();audio.set(store.sound);audio.play('tap');if(!store.sound&&$('line').textContent==='Listen!')$('line').textContent=task!.order.text;};
 addEventListener('resize',layout);addEventListener('orientationchange',()=>setTimeout(layout,250));document.addEventListener('contextmenu',e=>e.preventDefault());
 /* ---- açılış ---- */
 async function boot(){

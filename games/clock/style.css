@@ -74,3 +74,4 @@ select:focus-visible{outline:4px solid #2f86de;outline-offset:2px}
 @media(orientation:landscape){#top{gap:14px;padding:12px 14px}#top #prizes,#top #teams{margin-right:0}#options{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:16px}}
 @media(max-width:520px){#title{padding-inline:10px}#levels{gap:6px}#levels button{padding-inline:11px;min-height:44px;font-size:16px}#menu .big{padding-inline:27px}#menu .plain{padding-inline:17px;font-size:18px}#menu .big,#menu .plain{min-height:52px}#menu{gap:9px;padding:12px 8px 6px}#menu .row{gap:8px 10px}#unit{padding-left:14px;padding-right:34px}.pair button{padding-inline:12px}.small .check{font-size:15px}#teams{gap:6px}.team{padding-left:10px;gap:6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#site{pointer-events:auto;color:inherit;text-decoration:underline;text-underline-offset:3px}

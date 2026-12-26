@@ -29,3 +29,5 @@ python3 sounds.py
 
 ## Kalanlar
 Gerçek telefon ve akıllı tahtada deneme; öğretmenin görüşü.
+
+Klavye: ok tuşları seçer, Enter kancayı indirir, boşluk (ya da L) cümleyi yineler (AG-054; bütün oyunlarda aynı).

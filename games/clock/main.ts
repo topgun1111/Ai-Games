@@ -1,6 +1,6 @@
 import {JOBS,LEVELS,check,day,mod,options,part,phrase,points,reach,sentence,shown,step,visible as played,DAY,type Job,type Level,type Mark,type Task} from './time';
 import {PLACES,firstPlace,loadCourse,loadNames,type Course,type Place} from './course';
-import {world} from '../../engine/world';
+import {homeUrl,world} from '../../engine/world';
 import {loadHidden} from '../../engine/world-bank';
 import {Stage,type Meta,type Shown} from './stage';
 import {skyAt} from './light';
@@ -154,7 +154,7 @@ async function ask(id:number){
   const turnNote=store.teams?`${NAMES[team]}! `:'';
   if(k.kind==='find'){$('line').textContent=k.job.ask;note(`${turnNote}${store.teams?'':'Turn the clock. '}Look ${part(k.at)}.`);}
   else if(k.kind==='read'){$('line').textContent=k.job.ask;note(`${turnNote}Read the clock.`);}
-  else if(store.listen){$('line').textContent='Listen!';note(store.teams?`${turnNote}Set the clock.`:'Set the clock. Tap the face to listen.');}
+  else if(store.listen&&store.sound){$('line').textContent='Listen!';note(store.teams?`${turnNote}Set the clock.`:'Set the clock. Tap the face to listen.');}
   else{$('line').replaceChildren(mark(k.job,k.at));note(store.teams?`${turnNote}Set the clock.`:'Set the clock, then ring the bell.');}
   if(k.kind==='read'){
     answers=options(k.at,store.level);$('options').replaceChildren(...answers.map((a,i)=>{const b=document.createElement('button');b.textContent=phrase(a);b.disabled=true;b.onclick=()=>void choose(i);return b;}));$('options').hidden=false;layout();
@@ -238,9 +238,9 @@ $('unit').onchange=()=>{place=places.find(p=>`${p.grade}-${p.unit}`===$<HTMLSele
 async function ready(){if(world)return;const p=place,c=await loadCourse(p);if(p!==place)return;course=c;courseKey=`${p.grade}-${p.unit}`;$('hint').hidden=c.approved||!c.reached;$('hint').textContent='Bankada bu oyun için 8 onaylı günlük iş yok; hazır listeyle açılır.';}
 function quality(q:'high'|'low'){if(!stage||stage.quality===q)return;stage.quality=q;layout();if(q==='low')void stage.loadAll(()=>{}).catch(()=>{});else void stage.sharpen();}
 $('quality').onclick=()=>{store.quality=store.quality==='auto'?'high':store.quality==='high'?'low':'auto';if(store.quality==='auto')store.found='high';slow=frames=0;keep();audio.unlock();audio.play('tap');quality(store.quality==='auto'?'high':store.quality);menu();};
-$('play').onclick=begin;$('free').onclick=free;$('home').onclick=home;$('exit').onclick=home;$('again').onclick=()=>void begin();$('watch').onclick=()=>{run++;void replay(run);};$('ding').onclick=()=>void ding();$('who').onclick=()=>{audio.unlock();void speak();};
+($('site') as HTMLAnchorElement).href=homeUrl(location.search);$('play').onclick=begin;$('free').onclick=free;$('home').onclick=home;$('exit').onclick=home;$('again').onclick=()=>void begin();$('watch').onclick=()=>{run++;void replay(run);};$('ding').onclick=()=>void ding();$('who').onclick=()=>{audio.unlock();void speak();};
 $('mode').onclick=()=>{store.listen=!store.listen;keep();menu();audio.unlock();audio.play('tap');};
-$('sound').onclick=()=>{store.sound=(store.sound===2?1:store.sound===1?0:2);keep();$('sound').dataset.level=String(store.sound);audio.unlock();audio.set(store.sound);audio.play('tap');};
+$('sound').onclick=()=>{store.sound=(store.sound===2?1:store.sound===1?0:2);keep();$('sound').dataset.level=String(store.sound);audio.unlock();audio.set(store.sound);audio.play('tap');if(!store.sound&&$('line').textContent==='Listen!')$('line').replaceChildren(mark(tasks[at].job,tasks[at].at));};
 addEventListener('resize',layout);addEventListener('orientationchange',()=>setTimeout(layout,250));document.addEventListener('contextmenu',e=>e.preventDefault());
 /* ---- açılış ---- */
 async function boot(){

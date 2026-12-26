@@ -24,7 +24,7 @@ h1,h2,.big,.plain,.name,output,.spin,#worth,#flash b,.step b,.step span{font-fam
 @media (hover:hover){.big:hover,.plain:hover,.option:not(:disabled):hover,.spin:not(:disabled):hover{filter:brightness(1.14)}}
 /* Üst düğmeler */
 #tools{position:fixed;z-index:70;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));display:flex;gap:.5rem;pointer-events:none}#tools span{flex:1}
-#tools button{pointer-events:auto;width:max(44px,2.7rem);height:max(44px,2.7rem);padding:.56rem;border-radius:50%;background:#2a0a10c9;color:var(--cream)}#tools button:hover{background:var(--wine)}
+#tools :is(button,a){pointer-events:auto;width:max(44px,2.7rem);height:max(44px,2.7rem);padding:.56rem;border-radius:50%;background:#2a0a10c9;color:var(--cream)}#tools :is(button,a):hover{background:var(--wine)}
 svg{display:block;width:100%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 #sound .x,#sound[data-level="1"] .w2,#sound[data-level="0"] :is(.w1,.w2){display:none}#sound[data-level="0"] .x{display:inline}
 /* Menü */
@@ -136,3 +136,4 @@ dialog{max-width:min(38rem,98vw);padding:0;margin:auto;background:none;color:var
 @media (prefers-reduced-motion:reduce){*,::before{animation-duration:.01s!important;animation-iteration-count:1!important}}
 /* İki kapı: engine/world.ts */
 html[data-world] [lang=tr],html:not([data-world]) .world{display:none!important}
+#site{display:block}#site[hidden]{display:none}

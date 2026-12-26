@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 import {loadPictures,pictureOf,type WordPictures} from '../../engine/pictures';
 import {createUnitPicker,type UnitPicker} from '../../engine/unit-picker';
-import {closedNote,storeKey,world} from '../../engine/world';
+import {closedNote,homeUrl,storeKey,world} from '../../engine/world';
 import {listUnits,shuffled,type BankUnit} from '../../engine/bank';
 import {Match,OctoBrain,Chest,chooseWords,deal,chestSentences,type Card,type Flip,type Mode,type Players} from './rules';
 import {Clam,calm,el,frame,layout,make,preload,smooth,tween,wait} from './view';
@@ -41,7 +41,7 @@ stage.set(chosen??(LEVELS.includes(String(saved.found))?saved.found as Quality:'
 function show(screen:'menu'|'play'|'chest'|'result'){
   document.body.dataset.screen=screen;
   for(const id of ['menu','play','chest','result'])el(id).hidden=id!==screen;
-  el('home').hidden=screen==='menu';
+  el('home').hidden=screen==='menu';el('site').hidden=screen!=='menu';
 }
 function note(text:string){el('note').textContent=text;el('note').hidden=!text;}
 
@@ -341,6 +341,7 @@ function results(){
 }
 el('new-round').onclick=()=>{tap();const me=++run;void round(me);};
 function menu(){run++;busy=true;skip();audio.voice.stop();pet.hidden=true;show('menu');}
+el<HTMLAnchorElement>('site').href=homeUrl(location.search);
 el('to-menu').onclick=()=>{tap();menu();};el('home').onclick=()=>{tap();menu();};
 
 // ---- Üst düğmeler ----

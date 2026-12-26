@@ -263,7 +263,7 @@ async function begin(){
   tasks=plan(course,store.level,total,fits);total=Math.min(total,tasks.length);route=route.slice(0,total).concat('finale');stage.route=route;stage.keep([route[0]]);void stage.need(route[1]);
   for(const t of tasks.slice(0,2))void picturesFor(t);void audio.prepare([...new Set(tasks.map(t=>t.pack))].filter(p=>p));
   const fresh=buildCars(now());for(const c of cars)c.on=false;const old=cars;train=[];later=[];cars=fresh;nextYard=undefined;riders=[];waiting=tasks.map((t,i)=>({toy:TOYS[i%TOYS.length],...spot(i),k:.95,seat:-1,hop:0,stop:i,task:t}));eng.pose='idle';eng.v=0;lineS=1;trip();
-  $('card').hidden=false;write(undefined);note('');void board(now(),!store.listen);layout();void old;
+  $('card').hidden=false;write(undefined);note('');void board(now(),!store.listen||!store.sound);layout();void old;
   // Vagonlar gökten yan hatlara iner.
   busy=true;for(const c of cars){c.fly=1;c.y=c.home.y+14;}settle(true);snapLook();
   $('who').classList.add('on');void say('Put the words in order.').then(()=>$('who').classList.remove('on'));note(store.teams?`${NAMES[0]}, your turn!`:'Put the words in order.');
@@ -324,7 +324,7 @@ async function depart(id:number,t:Task,way:Way){
   // Yeni durak: eski vagonlar çözülüp yan hatta iner ve gider.
   const old=train;train=[];at=to;yard=nextYard!;cars=[...later,...old];later=[];nextYard=undefined;yardsVersion++;eng.x=yard.engine;aim();lineS=1.5;for(const c of old)c.on=false;$('card').hidden=true;write(undefined);note('');
   audio.play('unhook',.8);audio.play('roll',.8,.8);const away=old.map(async(c,i)=>{c.fly=1;const x0=c.x,y0=c.y,y1=-1.35;await sleep((old.length-1-i)*45);await tween(900,k=>{c.x=x0+(k*k)*34;c.y=y0+(y1-y0)*Math.min(1,k*3.2);c.a=k>.86?Math.max(0,(1-k)/.14):1;},flat);});
-  await sleep(420);if(id!==run)return;$('card').hidden=false;void board(now(),!store.listen);note(store.teams?`${NAMES[at%2]}, your turn!`:'');layoutText();if(stage.route[at+1])void stage.need(stage.route[at+1]);
+  await sleep(420);if(id!==run)return;$('card').hidden=false;void board(now(),!store.listen||!store.sound);note(store.teams?`${NAMES[at%2]}, your turn!`:'');layoutText();if(stage.route[at+1])void stage.need(stage.route[at+1]);
   await Promise.all(away);if(id!==run)return;cars=cars.filter(c=>!old.includes(c));replan(false);audio.play('clank',.6);void ask(id);
 }
 let rushable=false;
@@ -424,7 +424,7 @@ $('quality').onclick=()=>{store.quality=store.quality==='auto'?'high':store.qual
 $('play').onclick=()=>void begin();$('home').onclick=home;$('exit').onclick=home;$('again').onclick=()=>void begin();// Son vagona dokunan parmağın altında beliren düğme, o dokunuşla kendiliğinden basılmasın: basış düğmenin üstünde başlamalı (klavyede detail 0'dır).
 let goDown=false;$('go').addEventListener('pointerdown',()=>{goDown=true;});$('go').onclick=e=>{if(e.detail&&!goDown)return;goDown=false;void go();};$('who').onclick=()=>{audio.unlock();void speak();};$<HTMLAnchorElement>('site').href=homeUrl(location.search);
 $('mode').onclick=()=>{store.listen=!store.listen;keep();menu();audio.unlock();audio.play('tap');};
-$('sound').onclick=()=>{store.sound=(store.sound===2?1:store.sound===1?0:2);keep();$('sound').dataset.level=String(store.sound);audio.unlock();audio.set(store.sound);audio.play('tap');};
+$('sound').onclick=()=>{store.sound=(store.sound===2?1:store.sound===1?0:2);keep();$('sound').dataset.level=String(store.sound);audio.unlock();audio.set(store.sound);audio.play('tap');if(!store.sound&&screen==='play'&&$('pics').hidden)void board(now(),true);};
 addEventListener('resize',()=>layout());addEventListener('orientationchange',()=>setTimeout(()=>layout(),250));document.addEventListener('contextmenu',e=>e.preventDefault());
 /* ---- açılış ---- */
 async function boot(){

@@ -139,8 +139,8 @@ function neighbour(d:[number,number]){
   let best:Item|Car|undefined,m=1e9;for(const q of l)if(q!==o){const x=q.x-o.x,y=q.y-o.y,f=x*d[0]+y*d[1],s=Math.abs(x*d[1])+Math.abs(y*d[0]);if(f<4||(d[1]&&s>f*6))continue;const c=f+s*(d[0]?.9:2.2);if(c<m){m=c;best=q.t;}}return best;
 }
 addEventListener('keydown',e=>{
-  const on=(e.target as HTMLElement).tagName;if((on==='BUTTON'||on==='A')&&(e.key==='Enter'||e.key===' '))return;if(screen!=='play')return;if(e.key==='l'||e.key==='L'){void speak();return;}if(!free())return;
-  const d=KEYS[e.key];if(d){e.preventDefault();audio.unlock();const t=neighbour(d);if(t)aimAt(t);}else if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();void press();}
+  const on=(e.target as HTMLElement).tagName;if((on==='BUTTON'||on==='A')&&(e.key==='Enter'||e.key===' '))return;if(screen!=='play')return;if(e.key===' '||e.key==='l'||e.key==='L'){e.preventDefault();void speak();return;}if(!free())return;
+  const d=KEYS[e.key];if(d){e.preventDefault();audio.unlock();const t=neighbour(d);if(t)aimAt(t);}else if(e.key==='Enter'&&!e.repeat){e.preventDefault();void press();}
 });
 $('act').onclick=()=>{audio.unlock();void press();};
 /** Büyük düğme: kancayı indir. */
@@ -192,7 +192,7 @@ const now=()=>phase==='put'&&job?.put?job.put.text:job?.order.text??'';
 const write=(s:string)=>{$('line').textContent=s;};
 const note=(s:string,c='')=>{const n=$('note');n.textContent=s;n.className=c;};
 /** Cümle; "Listening only" açıksa iki yanlıştan sonra yazılır. */
-const show_=()=>write(store.listen&&!hint?'Listen!':now());
+const show_=()=>write(store.listen&&store.sound>0&&!hint?'Listen!':now());
 const act=()=>{$('act').hidden=screen!=='play';$('actname').textContent=phase==='put'?'Put down':'Pick up';};
 const phaseLook=()=>{$('actname').textContent=held?'Put down':'Pick up';};
 async function speak(){if(!job||screen!=='play'||phase==='none')return;$('who').classList.add('on');await audio.say(now());$('who').classList.remove('on');}
@@ -263,7 +263,7 @@ async function quality(low:boolean){if(!stage||stage.low===low)return;stage.thri
 $('quality').onclick=()=>{store.quality=store.quality==='auto'?'high':store.quality==='high'?'low':'auto';if(store.quality==='auto')store.found='high';slow=frames=0;keep();audio.unlock();audio.play('tap');void quality(store.quality==='low');menu();};
 $('play').onclick=()=>void begin();$('home').onclick=home;$('exit').onclick=home;$('again').onclick=()=>void begin();$('who').onclick=()=>{audio.unlock();void speak();};$<HTMLAnchorElement>('site').href=homeUrl(location.search);
 $('mode').onclick=()=>{store.listen=!store.listen;keep();menu();audio.unlock();audio.play('tap');};
-$('sound').onclick=()=>{store.sound=(store.sound===2?1:store.sound===1?0:2);keep();$('sound').dataset.level=String(store.sound);audio.unlock();audio.set(store.sound);audio.play('tap');};
+$('sound').onclick=()=>{store.sound=(store.sound===2?1:store.sound===1?0:2);keep();$('sound').dataset.level=String(store.sound);audio.unlock();audio.set(store.sound);audio.play('tap');if(!store.sound&&$('line').textContent==='Listen!')show_();};
 addEventListener('resize',layout);addEventListener('orientationchange',()=>setTimeout(layout,250));document.addEventListener('contextmenu',e=>e.preventDefault());
 /* ---- açılış ---- */
 async function boot(){

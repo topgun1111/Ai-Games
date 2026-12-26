@@ -1,6 +1,6 @@
 # Taksi oyunu (geçici ad: Taxi Town) — tasarım
 
-Yeni bir sohbet önce bu dosyayı okusun. AG-041, 2026-12-25. Durum: **tasarım ve gri kutulu sürüş denemesi**; ana sayfada yok. Adı ve klasör adını öğretmen kesinleştirir. Yalnız dünya sayfası.
+Yeni bir sohbet önce bu dosyayı okusun. AG-041, 2026-12-25. Durum: **yayında** (AG-041, düzeltmeler AG-054); aşağıdaki tasarım notlarının sonunda bugünkü durum yazar. Adı ve klasör adını öğretmen kesinleştirir. Yalnız dünya sayfası.
 
 ## Fikir
 Çocuk taksi sürer. Yolcu İngilizce yol tarif eder: "Turn left at the bank." Doğru anlayan varır. Soru ekranı yoktur; cevap direksiyondur.
@@ -14,7 +14,7 @@ Yeni bir sohbet önce bu dosyayı okusun. AG-041, 2026-12-25. Durum: **tasarım 
 ## Bir yolculuk
 1. Yolcu el sallar, biner: "I want to go to the zoo, please." Varılacak yerin resmi yalnız 1. seviyede görünür.
 2. Yolda tarif eder. Balona dokununca yeniden okur.
-3. Yanlış dönüşte kaza olmaz: yolcu "Oops!" der, taksi kavşağa döner, cümle yavaş okunur. İkinci yanlışta yolcu eliyle doğru yönü gösterir.
+3. Yanlış dönüşte kaza olmaz: yolcu "Oops!" der, taksi kavşağa döner, cümle yavaş okunur. İkinci yanlıştan sonra doğru düğme yanıp söner, "Listening only" açıksa cümle de yazılır.
 4. Varınca iner, teşekkür eder. İlk denemede altın, sonra gümüş bahşiş.
 Tek kişi 6 yolcu, iki takım 8 yolcu (sırayla; yanlışta hak karşı takıma geçer).
 
@@ -74,3 +74,9 @@ Bahşiş: hatasız altın (3), bir hata gümüş (2), daha çoğu bronz (1). Ayn
 
 ### Kalanlar
 - Gerçek telefonda ve tahtada hız ve ses denenmedi. Görünen sahne 300–400 bin üçgen; yavaş cihazda çözünürlük, sonra uzak evler kendiliğinden azalır.
+
+## AG-054 (2026-12-26): oynarken bulunan hatalar
+- "Stop here, please." taksi dönerken söylenir. Yer adı olmadığı için yolun her yerinde durmak doğrudur; dönüş sırasında basılan STOP yola çıkınca sayılır (`early`, `Drive.turning`). Yer adı geçen cümlelerde yer kuralı aynıdır.
+- İki takım: her seviyede 8 yolcu. Yanlışta hak öteki takıma geçer; bahşişi yolcuyu götüren takım alır (`team`, `owner`).
+- Boşluk cümleyi yineler (bütün oyunlarda aynı), Enter ya da aşağı ok durdurur.
+- Ses kapalıysa cümle her zaman yazılır.

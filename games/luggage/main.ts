@@ -165,7 +165,7 @@ const note=(s:string,c='')=>{const n=$('note');n.textContent=s;n.className=c;};
 const say=(s:string)=>{$('line').textContent=s;};
 /** Cümleyi yazar; doğru sözler yeşil, uymayan sözler kırmızı olur. */
 function write(t:Task,words:readonly string[]=[],bad=false){const f=document.createDocumentFragment();for(const p of parts(t.text,words,t.want.mark?[t.want.mark.colour]:[])){if(!p.on){f.append(p.t);continue;}const e=document.createElement('em');e.textContent=p.t;if(bad)e.className='bad';f.append(e);}$('line').replaceChildren(f);}
-const written=()=>!store.listen||hint;
+const written=()=>!store.listen||!store.sound||hint;
 const tag=(m:Score)=>{const i=new Image();i.src=files[m.gold?'tag_gold':'tag_silver'];i.alt=m.gold?'gold tag':'silver tag';return i;};
 function face(who:string|null){if(facing===who)return;facing=who;stage!.face($<HTMLCanvasElement>('face'),who);}
 function track(){
@@ -251,7 +251,7 @@ async function quality(low:boolean){if(!stage||stage.low===low)return;await stag
 $('quality').onclick=()=>{store.quality=store.quality==='auto'?'high':store.quality==='high'?'low':'auto';if(store.quality==='auto')store.found='high';lag=frames=0;keep();audio.unlock();audio.play('tap');void quality(store.quality==='low');menu();};
 $('play').onclick=()=>void begin();$('home').onclick=home;$('exit').onclick=home;$('again').onclick=()=>void begin();$('who').onclick=()=>{audio.unlock();if(!busy)void speak();};$<HTMLAnchorElement>('site').href=homeUrl(location.search);
 $('mode').onclick=()=>{store.listen=!store.listen;keep();menu();audio.unlock();audio.play('tap');};
-$('sound').onclick=()=>{store.sound=(store.sound===2?1:store.sound===1?0:2);keep();$('sound').dataset.level=String(store.sound);audio.unlock();audio.set(store.sound);audio.play('tap');};
+$('sound').onclick=()=>{store.sound=(store.sound===2?1:store.sound===1?0:2);keep();$('sound').dataset.level=String(store.sound);audio.unlock();audio.set(store.sound);audio.play('tap');if(!store.sound&&$('line').textContent==='Listen!')write(now!);};
 addEventListener('resize',layout);addEventListener('orientationchange',()=>setTimeout(layout,250));document.addEventListener('contextmenu',e=>e.preventDefault());void document.fonts?.ready.then(layout);
 /* ---- açılış ---- */
 async function boot(){

@@ -37,3 +37,5 @@ python sounds.py ../../../games/wheel/sound
 - 36 ünitede üretilen sorularla 360x640, 844x390 ve 1366x768 ekranda taşma denetlendi.
 - Ekran kartsız 1920x1080 denemede High 37 kare/sn; dört kat yavaşlatılmış işlemcide High 10, Low 29 kare/sn. Gerçek telefon ve akıllı tahtada denenmedi; sesler kulakla değil ölçümle denetlendi.
 - Ses yüksekliği (2026-12-24, öğretmen kısık buldu): çalışan oyundan kaydedilip ölçüldü. Kelime sesi -23'ten yaklaşık -15'e, müzik -32'den -23 LUFS'a çıktı. Efekt düzeltmeleri `audio.ts` içindeki `TRIM` tablosundadır.
+
+Menüdeki ev düğmesi / "All games" bağlantısı (`#site`) gelinen sayfaya döner: oyun listesi ya da ünite (`homeUrl`, AG-054).

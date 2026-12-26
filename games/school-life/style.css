@@ -113,3 +113,5 @@ dialog p{line-height:1.45;margin:.6em 0}dialog{overflow:auto}
 .chapter small{padding:0 8px}
 @media(max-aspect-ratio:1/1){#chapters{flex:none}.chapter{min-height:0;justify-content:flex-start}.chapter svg{flex:none;height:84px}.bar #units{order:3;width:100%;flex-wrap:nowrap}#units label:last-child{flex:1;display:flex;align-items:center;gap:6px;min-width:0}#units label:last-child select{flex:1;min-width:0;max-width:none}}
 @media(max-height:520px){#chapters{flex:none}.chapter svg{flex:none;height:64px}.bar #units select{max-width:30vw}#note{font-size:13px;padding:.3em .8em}}
+#tools{white-space:nowrap}#site{display:inline-grid;vertical-align:top;margin-right:4px;place-items:center;height:44px;min-width:44px;border-radius:14px;background:#113366ed;box-shadow:0 3px #071f42}#site[hidden]{display:none}#site svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-height:520px){#site{min-width:34px;height:34px}}

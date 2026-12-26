@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 import {loadPictures,pictureOf,type WordPictures} from '../../engine/pictures';
 import {createUnitPicker,type UnitPicker} from '../../engine/unit-picker';
-import {closedNote,storeKey,world} from '../../engine/world';
+import {closedNote,homeUrl,storeKey,world} from '../../engine/world';
 import {listUnits,type BankUnit,type BankWord} from '../../engine/bank';
 import {Deck,Game,SLICES,SOLO,pickSlice,type Mode,type Quiz} from './rules';
 import {Wheel} from './wheel';
@@ -36,7 +36,7 @@ function setQuality(q:'low'|'high',byDevice:boolean){
 }
 function show(screen:'menu'|'play'|'result'){
   document.body.dataset.screen=screen;for(const id of ['menu','play','result'])el(id).hidden=id!==screen;
-  el('home').hidden=screen==='menu';if(screen!=='play'){el('quiz').hidden=true;el('flash').hidden=true;audio.hush(false);}layout();
+  el('home').hidden=screen==='menu';el('site').hidden=screen!=='menu';if(screen!=='play'){el('quiz').hidden=true;el('flash').hidden=true;audio.hush(false);}layout();
 }
 function layout(){
   const spot=el('spot');if(el('play').hidden)return;const r=spot.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
@@ -212,6 +212,7 @@ async function finish(me:number){
 }
 el('again').onclick=()=>{tap();begin();};
 const menu=()=>{run++;busy=true;quiz=null;audio.voice.stop();who();show('menu');};
+el<HTMLAnchorElement>('site').href=homeUrl(location.search);
 el('to-menu').onclick=()=>{tap();menu();};el('home').onclick=()=>{tap();menu();};
 
 // ---- Konfeti: 48 karelik hazır görüntü, 16 kare/sn ----
