@@ -553,3 +553,7 @@ AG-057 • Merged • same PR • Little Detective: the owner was stuck on his p
 ## AG-058 • Achoo! is now called Body Detective
 Claude • Claimed 2026-12-26T17:42:00Z • claude/AG-058-body-detective • base 5ac58be
 Owner chose the name "Body Detective" (2026-12-26). New logo, title, preview and share picture. The folder stays games/achoo, so links that were already shared keep working. Scope: games/achoo/, scripts/art/achoo/, home/share.jpg, tests/achoo.test.ts.
+
+## AG-059 • Five new world games
+Claude • Claimed 2026-12-26T18:49:22Z • branches claude/AG-059-<game> • base 054bcc8
+Owner asked (2026-12-26) for Echo Cave, Freeze!, Zoo Olympics, Weather Wizard and Time Machine Mess, one at a time (working names). Tiny Taxi is dropped: games/taxi already is that game. Plan, order and voice test: docs/FIVE_GAMES.md. First step is the owner's choice of a voice; no game code yet.
