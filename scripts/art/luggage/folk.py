@@ -113,21 +113,21 @@ def jet(c='#E3432F'):
 # ---- son sahne: iki katlı tombul uçak; pencereler deliktir, yolcular arkadan görünür
 PW = [(x, z) for z in (1.42, -.62) for x in (-3.55, -1.7, .15, 2.0, 3.85)]; PR = .74
 def plane():
-    w, m, n = M('#FFFFFF', .28, coat=.7), M('#E3432F', .32, coat=.6), M('#1F62DE', .3, coat=.6)
+    w, m, n = M('#EDF1F8', .3, coat=.6), M('#E3432F', .32, coat=.6), M('#1F62DE', .3, coat=.6)
     prof = lambda x: max(0, 1 - min(1, max(0, (x - 3.4) / 3.6)) ** 2.3) ** .5 if x > 3.4 else (1 - .62 * max(0, (-3.9 - x) / 3.6) ** 1.5)
     xs = np.concatenate([np.linspace(-7.5, -3.9, 14), np.linspace(-3.6, 3.4, 26), 3.4 + 3.6 * np.sin(np.linspace(.08, pi / 2, 18))])
     A = np.array([[(x, math.cos(a) * 2.0 * max(prof(x), .012), .35 + (.5 * max(0, (-3.9 - x) / 3.6)) + math.sin(a) * 2.75 * max(prof(x), .012)) for a in np.linspace(0, 2 * pi, 97)] for x in xs]); body = kit.grid('body', A, w)
     body.data.materials.append(m)
     for p in body.data.polygons:
-        if p.center.z < -1.62: p.material_index = 1
+        if p.index % 96 in range(61, 83): p.material_index = 1
     for x, z in PW:
-        yy = -2.0 * math.sqrt(max(0, 1 - ((z - .35) / 2.75) ** 2)); k = cyl((x, yy + .22, z), PR + .02, .6, w, (90, 0, 0), 0, 64); k.is_holdout = True; k.visible_shadow = k.visible_glossy = k.visible_diffuse = False   # pencere: saydam delik
+        yy = -2.0; k = cyl((x, yy + .15, z), PR + .02, .6, w, (90, 0, 0), .001, seg=64); k.is_holdout = True; k.visible_shadow = k.visible_glossy = k.visible_diffuse = False   # pencere: saydam delik
         torus((x, yy - .02, z), PR + .06, .1, n if z > 0 else M('#FFC928', .3, coat=.6), (90, 0, 0))
-    ball((5.3, 0, 1.35), 1.05, M('#5BC0EB', .08, coat=1), (1.05, 1.28, .82), (0, 28, 0))                       # pilot camı
+    ball((5.62, 0, 1.35), 1.05, M('#5BC0EB', .08, coat=1), (.82, 1.56, .72), (0, 24, 0))                       # pilot camı
     prism([(-7.7, .9), (-5.7, 1.6), (-6.9, 5.4), (-8.6, 5.4)], .34, m, b=.12); prism(SHAPE['star'](.62), .06, M('#FFC928', .3, coat=.6), loc=(-7.35, -.2, 3.9), b=.02)
     prism([(-1.4, 0), (1.5, 0), (-.6, -4.2), (-2.2, -4.2)], .3, m, 'z', (0, -1.6, -1.55), .12); prism([(-7.3, 0), (-5.9, 0), (-7.0, -2.4), (-8.0, -2.4)], .22, m, 'z', (0, -.3, 1.35), .09)
     cyl((.0, -3.5, -2.15), .58, 1.9, n, (0, 90, 0), .14); torus((.95, -3.5, -2.15), .5, .1, M('#FFFFFF', .3), (0, 90, 0)); cyl((.94, -3.5, -2.15), .42, .06, '#23252E', (0, 90, 0), .02); ball((1.0, -3.5, -2.15), .16, M('#FFC928', .3))
-    line([(3.9, -1.35, -1.85), (4.9, -1.15, -1.72), (5.6, -.85, -1.3)], .055, '#7A1D16')                       # gülümseme
+    on = lambda x, z: (x, -2.0 * prof(x) * math.sqrt(max(0, 1 - ((z - .35) / 2.75 / prof(x)) ** 2)) - .03, z); line([on(4.95 + q * .3, -.55 - .42 * math.sin(pi * (.12 + q * .19))) for q in range(5)], .075, '#7A1D16'); ball(on(5.0, -.5), .13, '#F59AA2', (1, .5, 1))   # gülümseme
     ch = M('#D6DEE6', .25, .85)                                                                          # üstte bagaj ızgarası
     for y in (-1.0, 1.0): line([(-5.4, y, 3.35), (0, y, 3.35), (4.4, y, 3.35)], .08, ch); [line([(x, y, 2.6), (x, y, 3.0), (x, y, 3.35)], .06, ch) for x in (-5.0, -2.6, -.2, 2.0, 4.0)]
 def cloud_(k):
@@ -137,13 +137,13 @@ def cloud_(k):
 def logo():
     f = bpy.data.fonts.load(os.environ['CORBEN'])
     def t(s, x, z, sz, c, y, off, ex): o = text(s, (x, y, z), sz, c, d=ex); o.data.font = f; o.data.offset = off; o.data.bevel_depth = .035; o.data.bevel_resolution = 3; o.data.space_character = 1.03
-    for y, off, c, ex in ((.2, .085, wood('#1B2F52', .35, .6), .14), (0, 0, None, .12)): t('Lost', -1.0, 1.12, 1.95, c or wood('#FFD24A', .28, .8, .05), y, off, ex); t('Luggage', 0, -.8, 1.95, c or wood('#FF7F6E', .28, .8, .05), y, off, ex)
-    with G(2.35, -.1, .28, 0, .92): 
+    for y, off, c, ex in ((.2, .085, wood('#1B2F52', .35, .6), .14), (0, 0, None, .12)): t('Lost', -1.0, .84, 1.95, c or wood('#FFD24A', .28, .8, .05), y, off, ex); t('Luggage', 0, -.8, 1.95, c or wood('#FF7F6E', .28, .8, .05), y, off, ex)
+    with G(2.35, -.1, .08, 0, .92): 
         with G(0, 0, 0, -14, 1, ry=9): [mark(*a) for a in [(('star', 'heart', 'flower')[i], 'yellow', r, x, y, z) for i, (r, x, y, z, rx) in enumerate(suitcase('green'))]]
 SPR = {**{f'{w}_{p}': ((lambda w=w, p=p: traveller(w, p)), 3.0, 3.75, 1.62, 26, True) for w in WHO for p in POSE}, **{f'{w}_arms': ((lambda w=w: arms(w)), 3.0, 3.75, 1.62, 26, False) for w in WHO}}
 PROP = dict(trolley=(trolley, 3.4, 3.4, 1.05, 36, True), duck=(duck, 1.4, 1.6, .5, 20, False), balloon_red=(lambda: balloon('#E3261F'), 1.3, 2.7, .55, 10, False), balloon_blue=(lambda: balloon('#2C8BF0'), 1.3, 2.7, .55, 10, False), balloon_yellow=(lambda: balloon('#FFC928'), 1.3, 2.7, .55, 10, False), ball=(beach, 1.2, 1.2, 0, 10, False), teddy=(teddy, 1.4, 1.7, .6, 16, False),
     jet_red=(lambda: jet('#E3432F'), 6.4, 3.4, 0, 14, False), jet_blue=(lambda: jet('#1F62DE'), 6.4, 3.4, 0, 14, False), jet_green=(lambda: jet('#23A346'), 6.4, 3.4, 0, 14, False), tag_gold=(lambda: tag('#F2B233'), 1.6, 2.1, .18, 6, False), tag_silver=(lambda: tag('#C9D3DC'), 1.6, 2.1, .18, 6, False), cloud1=(lambda: cloud_(1), 5.2, 2.2, .3, 8, False), cloud2=(lambda: cloud_(5), 5.2, 2.2, .3, 8, False))
-BIG = dict(plane=(plane, 17.4, 10.6, 1.0, 7, False)); LOGO = dict(logo=(logo, 9.6, 5.0, .2, 6, False))
+BIG = dict(plane=(plane, 17.4, 10.6, 1.0, 7, False)); LOGO = dict(logo=(logo, 9.6, 5.4, .2, 6, False))
 def run(job, out, k, n, only, todo):
     for name, (f, w, h, z, el, sh) in dict(folk=SPR, props=PROP, plane=BIG, logo=LOGO)[job].items():
         p = f'{out}/{name}.png'

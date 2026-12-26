@@ -74,9 +74,9 @@ def sign(g):
     Y = g['Y']; w = 6.6 if g['x1'] > 10 else 5.0; z = 6.75; f = bpy.data.fonts.load(os.environ['CORBEN']); nv = wood('#1B2F52', .4, .5)
     box((0, Y - .5, z), (w, .34, 1.9), nv, b=.12); box((0, Y - .69, z), (w - .28, .02, 1.62), M('#28457A', .5), b=.05); [line([(s * w * .36, Y - .45, z + .9), (s * w * .36, Y - .4, z + 1.6), (s * w * .36, Y - .3, 9.8)], .04, M('#D6DEE6', .3, .8)) for s in (-1, 1)]
     def t(s, zz, sz): o = text(s, (0, Y - .72, zz), sz, M('#FFD24A', .3, emit=.25), d=.03); o.data.font = f; o.data.space_character = 1.05
-    k = .8 if w > 6 else .62; t('LOST', z + .36, k); t('LUGGAGE', z - .42, k)
+    k = .8 if w > 6 else .62; t('LOST', z + .62, k); t('LUGGAGE', z - .14, k)
     for s in (-1, 1): ball((s * (w / 2 - .32), Y - .72, z), .1, brass(), seg=16)
-    for s in (-1, 1): o = box((s * (w * .27 if w > 6 else w * .33), Y - .74, z + .33), (.5, .05, .42), M('#FF7F6E', .4), b=.05); torus((s * (w * .27 if w > 6 else w * .33), Y - .74, z + .6), .11, .03, M('#FF7F6E', .4), (90, 0, 0))
+    for s in (-1, 1): o = box((s * (w * .27 if w > 6 else w * .33), Y - .74, z + .5), (.5, .05, .42), M('#FF7F6E', .4), b=.05); torus((s * (w * .27 if w > 6 else w * .33), Y - .74, z + .77), .11, .03, M('#FF7F6E', .4), (90, 0, 0))
 def palm(x, y, s=1, pot='#FF7F6E'):
     with G(x, y, 0, 0, s):
         lathe([(0, 0), (.52, 0), (.66, .85), (.74, .87), (.74, 1.02), (.6, 1.02), (.58, .8), (0, .8)], M(pot, .4, coat=.4)); cyl((0, 0, .86), .58, .04, M('#5A3A25', .95), b=0); g = M('#2E9E52', .55, coat=.2); g2 = M('#4DBB62', .55, coat=.2)
