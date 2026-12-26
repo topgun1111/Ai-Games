@@ -1,0 +1,5 @@
+{
+  "title": "Echo Cave",
+  "description": "Yarasa birbirine benzeyen iki kelimeden birini söyler (ship, sheep); doğru tünele uç, mağaradan çık. Sesleri ayırt etme; üç seviye, tek kişi ya da iki takım.",
+  "world": {"description": "Ship or sheep? Listen to the little bat and its echo, tell two words that sound almost the same and fly into the right tunnel until you are out of the cave. For one player or two teams."}
+}

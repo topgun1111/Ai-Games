@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#241b52">
+<link rel="icon" href="./img/gem.webp">
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -15,15 +16,20 @@
   <section id="loading"><b>Echo Cave</b><div class="bar"><i id="bar"></i></div><p id="loadnote">Waking the bat…</p></section>
   <section id="title" hidden>
     <img id="logo" alt="Echo Cave">
-    <div id="menu"><p>Two words sound almost the same.<br>Listen and fly into the right tunnel!</p><button id="play" class="big">Play</button><small>Computer-made voice</small></div>
+    <div id="menu"><p>Two words sound almost the same. Listen and fly into the right tunnel!</p>
+      <div id="levels" role="radiogroup" aria-label="Level"></div>
+      <div class="line"><div id="players" class="pick" role="radiogroup" aria-label="Players"></div><button id="play" class="big">Play</button></div>
+      <div class="line small"><button id="mode" class="check" aria-pressed="false"><i></i>Listening only</button><button id="quality" class="check"></button><a id="site" class="check" href="../../index.php">All games</a></div>
+      <small>Computer-made voice</small></div>
   </section>
   <header id="top" hidden>
     <button id="home" class="round" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z"/></svg></button>
     <ol id="gems" aria-label="Gems"></ol>
+    <div id="teams" hidden><div class="team red"><b>Red</b><i></i></div><span id="count"></span><div class="team blue"><b>Blue</b><i></i></div></div>
     <button id="sound" class="round" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M17.4 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="m15 9.5 5 5m0-5-5 5"/></svg></button>
   </header>
   <p id="note" hidden aria-live="polite"></p>
-  <button id="again" hidden><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M17.4 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>Listen again</button>
+  <button id="again" hidden><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M17.4 6.6a7.6 7.6 0 0 1 0 10.8"/></svg><span id="say">Listen again</span></button>
   <section id="end" hidden>
     <h2 id="etitle"></h2><div id="row"></div><p id="etip"></p><div id="pairs"></div>
     <div class="btns"><button id="more" class="big">Fly again</button><button id="exit" class="plain">Home</button></div>
