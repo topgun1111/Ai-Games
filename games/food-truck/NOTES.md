@@ -38,6 +38,8 @@ Bütün modeller özgün ve koddandır (`scripts/art/words/wk.py` ve `scripts/ar
 - `pack.py` küvetten taşan köşeleri içeri alır.
 - Yeni malzeme: havuzda kelime ve `scripts/world/packs/food-truck.json` kalıbı, `rules.ts` listesi, `food.py` içinde parça ve `heap_` modeli, `stage.ts` içinde `THICK`.
 
+- **Ses oyunu bekletmez (AG-053, 2026-12-26).** Öğretmenin telefonunda ilk açılışta oyun "The food truck is open!" sözünde kaldı: ses yok, yiyecek yok; ikinci açılışta çalıştı. Ses dosyasının inmesi ve çözülmesi süresiz bekleniyordu. Artık `bank/voice.js` her beklemeye süre koyar (bütün oyunlar için); `audio.say` 2,5 saniyede başlamayan sesi beklemez, geç gelen söz araya başka söz girmediyse sonradan duyulur. Yiyecekler ilk müşteriyle birlikte, sözler bitmeden çıkar. Söz paketleri giriş ekranında inmeye başlar. Yeni bir `await` eklerken süre sınırı koyun. Test: "phone without sound".
+
 ## Kalanlar
 Gerçek telefon ve akıllı tahtada deneme; öğretmenin görüşü.
 
