@@ -1,0 +1,8 @@
+// Ana sayfa resmi (1280x720) ve sekme simgesi, oyunun kendisinden. Site çalışırken depo kökünde: CHROMIUM_PATH=... node scripts/art/free-time/preview.mjs http://127.0.0.1:8080 games/free-time
+import {createRequire} from 'node:module';import {execFileSync} from 'node:child_process';
+const {chromium}=createRequire(process.cwd()+'/package.json')('@playwright/test'),[root,out]=process.argv.slice(2);
+const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']}),p=await b.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1.5});
+await p.addInitScript(()=>localStorage.setItem('free-time',JSON.stringify({sound:0,mode:'words',set:'1'})));await p.goto(root+'/games/free-time/?test=1');await p.waitForSelector('#title:not([hidden])',{timeout:60000});await p.click('#play');await p.waitForFunction(()=>!window.club.state.busy);
+await p.addStyleTag({content:'#top,#bottom{opacity:0}#title{display:block!important;z-index:5}#menu{display:none}#logo{right:4%!important;top:3%!important;height:46%!important}#board{top:54%!important;left:36%!important;right:2%!important;bottom:3%!important}.bubble:nth-child(n+4){display:none}.bubble{left:auto!important;top:0!important;width:290px!important;height:290px!important;animation:none!important}.bubble:nth-child(1){left:0!important}.bubble:nth-child(2){left:262px!important;top:14px!important}.bubble:nth-child(3){left:524px!important}'});
+await p.waitForTimeout(900);await p.screenshot({path:'/tmp/preview.png'});await b.close();
+execFileSync('ffmpeg',['-y','-loglevel','error','-i','/tmp/preview.png','-vf','scale=1280:720:flags=lanczos','-quality','88',out+'/preview.webp']);
