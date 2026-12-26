@@ -557,3 +557,4 @@ Owner chose the name "Body Detective" (2026-12-26). New logo, title, preview and
 ## AG-059 • Five new world games
 Claude • Claimed 2026-12-26T18:49:22Z • branches claude/AG-059-<game> • base 054bcc8
 Owner asked (2026-12-26) for Echo Cave, Freeze!, Zoo Olympics, Weather Wizard and Time Machine Mess, one at a time (working names). Tiny Taxi is dropped: games/taxi already is that game. Plan, order and voice test: docs/FIVE_GAMES.md. First step is the owner's choice of a voice; no game code yet.
+AG-059 • Checkpoint • 2026-12-26T19:38:46Z. The owner chose voice B (Supertonic 2, voice 5). Echo Cave one-level demo on claude/AG-059-echo-cave at e9d55eb: 14 pairs, 8 rooms, own Blender art; 4 unit tests and scripted full rounds on five screen sizes passed. No game.json yet, so it is not on the front page. Recordings were checked by speech recognition only. Next: the owner tries the private test page. Read games/echo/NOTES.md.
