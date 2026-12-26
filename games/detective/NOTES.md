@@ -9,7 +9,7 @@ Tek kişi 5, iki takım 6 olay; sonda herkesin dans ettiği şenlik.
 ## Kararlar
 Kalıplar: 1. p-detective-hair, p-detective-wears; 2. p-looks, p-wears, p-detective-both; 3. p-detective-mix, p-detective-not, p-wears-not. Her ipucu en az bir konuğu eler, hepsi birlikte tek kişi bırakır. Suç ve polis havası yoktur; pastayı yiyen güler, özür diler.
 
-- Uyan misafir gönderilmez: başını sallar, ipucu yinelenir, yanlış sayılır. Unutulan misafir varken sıradaki ipucu gelmez. İki yanlıştan sonra uyanlar parlar.
+- Uyan misafir gönderilmez: başını sallar, ipucu yinelenir, yanlış sayılır. Uymayan son misafir gidince sıradaki ipucu kendi gelir (öğretmen "Next clue"da takıldı, 2026-12-26); düğme yalnız erken ilerlemek isteyene kalır ve unutulan misafir varken ipucu getirmez. İki yanlıştan sonra uyanlar parlar.
 - Basılı tutunca büyüteç yüzü gösterir (göz rengi, çil); ipucu kartının altında kalır.
 
 ## Dosyalar

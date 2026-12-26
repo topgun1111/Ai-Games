@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Achoo!</title>
+<meta name="description" content="A toy sneezes and loses its nose, ears and arms. Listen, find the right part and put it back. In the wrong place it looks very funny!">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#8fd6cb">
+<link rel="icon" href="./img/face.webp">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="A toy and the parts of its body. Left and right arrow keys choose a part, Enter picks it up, then the arrow keys choose a place and Enter puts it there. Space repeats the sentence."></canvas>
+<div id="ui">
+  <section id="loading"><b>Achoo!</b><div class="bar"><i id="bar"></i></div><p id="loadnote"></p></section>
+  <section id="title" hidden>
+    <img id="logo" alt="Achoo!">
+    <div id="menu">
+      <div id="modes" role="radiogroup" aria-label="Game"></div>
+      <div id="figures" role="radiogroup" aria-label="Parts"></div>
+      <div id="players" role="radiogroup" aria-label="Players"></div>
+      <button id="play" class="big">Play</button>
+      <div class="small"><button id="hear" class="check" aria-pressed="false"><i></i><span>Listening only <small lang="tr">Yazıyı gizle</small></span></button><a id="site">Games</a></div>
+    </div>
+  </section>
+  <header id="top" hidden>
+    <button id="home" class="round" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z"/></svg></button>
+    <div id="card" hidden><button id="again" aria-label="Listen again"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M17.4 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></button><p id="line" aria-live="polite"></p></div>
+    <button id="sound" class="round" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M17.4 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="m15 9.5 5 5m0-5-5 5"/></svg></button>
+  </header>
+  <ol id="stars" hidden aria-label="Stars"></ol>
+  <div id="teams" hidden><div class="team red"><b>Red</b><i>0</i></div><div class="team blue"><b>Blue</b><i>0</i></div></div>
+  <div id="free" hidden><button id="sneeze" class="big">Achoo!</button><button id="next" class="plain">Next toy</button></div>
+  <section id="end" hidden><h2 id="etitle"></h2><div id="result"></div><div class="row"><button id="more" class="big">Play again</button><button id="exit" class="plain">Menu</button></div></section>
+</div>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

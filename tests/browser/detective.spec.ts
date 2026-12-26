@@ -23,8 +23,8 @@ const fits=async(page:Page)=>expect(async()=>{const out=await page.evaluate(()=>
 async function solve(page:Page,n:number,from=0,tries=0){
  for(let step=from;;step++){let s=await ready(page,n,step,step===from?tries:0);const last=step===s.clues.length-1
   for(const i of s.out)await click(page,i)
+  if(!last)continue // son uymayan gidince sıradaki ipucu kendi gelir
   await expect.poll(async()=>(await state(page)).out.length).toBe(0)
-  if(!last){await page.click('#next');continue}
   s=await state(page);expect(s.here).toEqual([s.who]);expect(s.aim).toBe(true);await expect(page.locator('#next')).toBeHidden();await click(page,s.who);await expect.poll(async()=>{const q=await state(page);return q.at>n||q.closed||q.screen==='end'},{timeout:20000}).toBe(true);return}
 }
 
@@ -37,7 +37,7 @@ test('Little Detective • laptop: a whole round with the mouse, every kind of m
  await click(page,s.right[0]);await expect(page.locator('#note')).toHaveText('No! This guest matches the clue.');s=await ready(page,0,0,1);expect(s.here.length).toBe(6);expect(s.hint).toBe(false)
  await page.click('#next');await expect(page.locator('#note')).toHaveText(/^Look again!/);s=await ready(page,0,0,2);expect(s.hint).toBe(true);await expect(page.locator('#note')).toHaveText('Look at the lights! These guests match.');await shot(page,'detective-4-hint')
  // Son ipucuna kadar doğru; sonra yanlış kişi gösterilir.
- for(let i=0;i<s.clues.length-1;i++){s=await ready(page,0,i,i?0:2);for(const g of s.out)await click(page,g);await page.click('#next')}
+ for(let i=0;i<s.clues.length-1;i++){s=await ready(page,0,i,i?0:2);for(const g of s.out)await click(page,g)}
  s=await ready(page,0,s.clues.length-1);await page.click('#next');await expect.poll(async()=>(await state(page)).aim).toBe(true);await click(page,s.out[0]);await expect(page.locator('#line')).toHaveText("It wasn't me!",{timeout:20000});s=await ready(page,0,s.clues.length-1,1);await solve(page,0,s.clues.length-1,1)
  for(let i=1;i<5;i++)await solve(page,i)
  await expect(page.locator('#end')).toBeVisible({timeout:60000});await expect(page.locator('#etitle')).toHaveText('You are a great detective!');s=await state(page);expect(s.score.map(m=>m.gold)).toEqual([false,true,true,true,true]);await fits(page);await page.waitForTimeout(600);await shot(page,'detective-5-end')
@@ -51,7 +51,7 @@ test('Little Detective • phone: two teams, a mistake passes the turn, listenin
  const tap=async(i:number)=>{const p=await at(page,i);await page.touchscreen.tap(p.x,p.y)}
  let s=await ready(page,0,0);await fits(page);await expect(page.locator('#line')).toHaveText('Listen!');await shot(page,'detective-8-phone-play')
  await tap(s.right[0]);s=await ready(page,0,0,1);expect(s.team).toBe(1);await expect(page.locator('#line')).toHaveText('Listen!');await tap(s.right[0]);s=await ready(page,0,0,2);expect(s.team).toBe(0);await expect(page.locator('#line')).toHaveText(s.clue);await tap(s.right[0]);s=await ready(page,0,0,3);expect(s.team).toBe(1)
- for(let n=0;n<2;n++)for(let i=0;;i++){s=await ready(page,n,i,n||i?0:3);for(const g of s.out)await tap(g);await expect.poll(async()=>(await state(page)).out.length).toBe(0);if(i<s.clues.length-1){await page.tap('#next');if(!n&&!i){s=await ready(page,0,1);expect(s.score).toEqual([{team:1,gold:false}]);expect(s.team).toBe(1)}continue}await tap(s.who);await expect.poll(async()=>{const q=await state(page);return q.at>n||q.closed||q.screen==='end'},{timeout:20000}).toBe(true);break}
+ for(let n=0;n<2;n++)for(let i=0;;i++){s=await ready(page,n,i,n||i?0:3);for(const g of s.out)await tap(g);if(i<s.clues.length-1){if(!n&&!i){s=await ready(page,0,1);expect(s.score).toEqual([{team:1,gold:false}]);expect(s.team).toBe(1)}continue}await tap(s.who);await expect.poll(async()=>{const q=await state(page);return q.at>n||q.closed||q.screen==='end'},{timeout:20000}).toBe(true);break}
  await expect(page.locator('#end')).toBeVisible({timeout:60000});await expect(page.locator('#etitle')).toHaveText(/wins!|draw/);await fits(page);await page.waitForTimeout(600);await shot(page,'detective-9-phone-end');s=await state(page);expect(s.missing).toEqual([])
  expect(Object.keys(JSON.parse(await page.evaluate(()=>localStorage.getItem('little-detective-world')!))).sort()).toEqual(['best','found','level','listen','quality','sound','teams']);expect(errors).toEqual([]);await page.close()
 })
@@ -63,7 +63,7 @@ test('Little Detective • smartboard: keyboard only, level 3, low graphics',asy
  let s:State
  for(let i=0;;i++){s=await ready(page,0,i);if(!i){expect(s.guests).toBe(7);await fits(page);await go(s.out[0]);await page.keyboard.press('l');expect((await state(page)).peek).toBe(s.out[0]);await page.waitForTimeout(400);await shot(page,'detective-10-board');await page.keyboard.press('l')}
   for(const g of s.out){await go(g);await page.keyboard.press('Enter')}
-  if(i<s.clues.length-1){await page.keyboard.press('n');continue}
+  if(i<s.clues.length-1)continue
   await go(s.who);await page.keyboard.press('Enter');break}
  await expect(page.locator('#end')).toBeVisible({timeout:60000});s=await state(page);expect(s.score).toEqual([{team:0,gold:true}]);expect(s.missing).toEqual([]);await fits(page);await shot(page,'detective-11-board-end');expect(errors).toEqual([])
 })

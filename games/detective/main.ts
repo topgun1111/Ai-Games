@@ -192,8 +192,10 @@ async function speak(){
 }
 /** Uymayan misafir el sallar, dans pistine gider. Beklenmez: çocuk hızlı hızlı gönderebilir. */
 async function send(i:number){
-  const id=run,s=solve!,a=actors.find(x=>x.id===i)!,v=s.send(i);if(v==='gone')return;if(v==='stays')return void refuse(id,a);
-  away.push(i);if(focus===i)focus=null;audio.play('bye',.9,.94+Math.random()*.14);feel(a,'wave');puff(a.x,a.y-a.s*2.1,7,'star',.6);button();const done=s.last&&s.here.size===1;if(done)startAim();
+  // Uymayan kimse kalmadıysa sıradaki ipucuna kendisi geçer; kalan misafire dokunmak yanlış sayılmaz.
+  if(!solve!.last&&!solve!.out.length)return void next();
+  const id=run,s=solve!,a=actors.find(x=>x.id===i)!,step=s.step,v=s.send(i);if(v==='gone')return;if(v==='stays')return void refuse(id,a);
+  away.push(i);if(focus===i)focus=null;audio.play('bye',.9,.94+Math.random()*.14);feel(a,'wave');puff(a.x,a.y-a.s*2.1,7,'star',.6);button();const done=s.last&&s.here.size===1;if(done)startAim();else if(!s.last&&!s.out.length){note('Well done!','good');void sleep(1100).then(()=>{if(id===run&&s===solve&&s.step===step)void next();});}
   const m=moved;await sleep(620);if(id!==run||m!==moved||!actors.includes(a))return;feel(a,'walk');const p={...a},q=P.dance(away.indexOf(i),s.k.guests.length-1);puff(a.x,a.y,4,'dust',.6);
   await tween(900,k=>{if(id!==run||m!==moved)return;a.x=p.x+(q.x-p.x)*k;a.y=p.y+(q.y-p.y)*k;a.s=p.s+(q.s-p.s)*k;},k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2);if(id===run&&actors.includes(a)&&screen==='play')feel(a,'dance');
 }
