@@ -37,6 +37,8 @@ export class Drive {
   get along(){const [p,u]=this.where();return p.kind==='road'?u/p.len:0;}
   get next():Node{return step(this.from,this.heading);}
   get waiting(){return this.asked;}
+  /** Doğru yön seçildi, taksi daha yeni yola çıkmadı */ get turning(){return this.mark<0&&this.pieces.length>1;}
+  /** Yanlış yola girdi ya da geri geliyor */ get astray(){return this.mark>=0;}
   private where():[Piece,number,number]{let u=this.s,i=0;while(i<this.pieces.length-1&&u>this.pieces[i].len){u-=this.pieces[i].len;i++;}return [this.pieces[i],Math.min(u,this.pieces[i].len),i];}
   private get end(){return this.pieces.reduce((a,p)=>a+p.len,0);}
   /** Kavşaktaki seçim. wrong: biraz gidip geri döner. */

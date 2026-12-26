@@ -49,6 +49,8 @@ function board(a:Ask){
     for(let k=0;k<a.count.n;k++){const s=el('i');s.style.backgroundPosition=`${i%info.cols/(info.cols-1)*100}% ${Math.floor(i/info.cols)/(info.rows-1)*100}%`;s.style.animationDelay=k*24+'ms';big.append(s);}}
   else if(a.row){big.className='row';big.append(...a.row.map(x=>el('span',x===null?'hole':'',x===null?'?':String(x))));}
   else if(a.big){big.className=/\d/.test(a.big)?'digits':'words';big.textContent=a.big;}
+  // Ses kapalıysa duyulacak sayı yazıyla verilir.
+  else if(a.kind==='hear'&&!store.sound){$('text').textContent='Hit the number!';big.className='words';big.textContent=word(a.values[a.answer]);}
   else if(a.kind==='hear'){big.className='ear';big.innerHTML='<svg viewBox="0 0 48 48"><path class="fill" d="M8 19v10h7l10 8V11L15 19z"/><path d="M31 18q4 6 0 12M36 13q8 11 0 22"/></svg>';}
   big.hidden=!big.childNodes.length;
 }
@@ -144,7 +146,7 @@ $('sign').addEventListener('change',()=>{
   const low=$<HTMLInputElement>('low').checked;if(low!==(stage.quality==='low')){store.quality=low?'low':'auto';store.slow=false;stage.setQuality(low?'low':'high');}keep();tap();const b=store.best[store.level];$('best').hidden=!b||teams();$('best').textContent=b?`Your best score: ${b}`:'';
 });
 $('again-say').onclick=()=>{audio.unlock();hear();};$('again').onclick=()=>{tap();void begin();};$('to-menu').onclick=$('leave').onclick=()=>{tap();menu();};
-$('sound').onclick=()=>{store.sound=((store.sound+2)%3) as 0|1|2;keep();audio.unlock();audio.set(store.sound);sync();tap();};
+$('sound').onclick=()=>{store.sound=((store.sound+2)%3) as 0|1|2;keep();audio.unlock();audio.set(store.sound);sync();tap();if(!store.sound&&screen==='play'&&$('big').className==='ear')board(asks[at]);};
 ($('home') as HTMLAnchorElement).href=homeUrl(location.search||'?world=1');
 /* ---- döngü ---- */
 let before=0,slow=0,frames=0;

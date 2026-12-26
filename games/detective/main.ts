@@ -160,7 +160,7 @@ function track(){
 function button(){const b=$<HTMLButtonElement>('next'),last=!!solve?.last,one=solve?.here.size===1;b.hidden=screen!=='play'||!solve||solve.closed||last&&one&&aim||$('card').hidden;b.disabled=busy;b.className='big '+(last?'last':'');b.querySelector('span')!.textContent=last?(aim?'Back':'I know who!'):'Next clue';}
 const hold=(b:boolean)=>{busy=b;button();if(b)peek=null;};
 /** Cümle yazılır mı? Yalnız dinleme seçiliyse iki yanlıştan sonra yazılır. */
-const written=()=>!store.listen||!!solve?.hint;
+const written=()=>!store.listen||!store.sound||!!solve?.hint;
 function card(text?:string){$('card').hidden=false;$('line').textContent=text??(written()?solve!.clue.text:'Listen!');}
 let first=true;
 async function begin(){
@@ -266,7 +266,7 @@ async function quality(low:boolean){if(!stage||stage.low===low)return;await stag
 $('quality').onclick=()=>{store.quality=store.quality==='auto'?'high':store.quality==='high'?'low':'auto';if(store.quality==='auto')store.found='high';slow=frames=0;keep();audio.unlock();audio.play('tap');void quality(store.quality==='low');menu();};
 $('play').onclick=()=>void begin();$('home').onclick=home;$('exit').onclick=home;$('again').onclick=()=>void begin();$('next').onclick=()=>void next();$('who').onclick=()=>{audio.unlock();void speak();};$<HTMLAnchorElement>('site').href=homeUrl(location.search);
 $('mode').onclick=()=>{store.listen=!store.listen;keep();menu();audio.unlock();audio.play('tap');};
-$('sound').onclick=()=>{store.sound=(store.sound===2?1:store.sound===1?0:2);keep();$('sound').dataset.level=String(store.sound);audio.unlock();audio.set(store.sound);audio.play('tap');};
+$('sound').onclick=()=>{store.sound=(store.sound===2?1:store.sound===1?0:2);keep();$('sound').dataset.level=String(store.sound);audio.unlock();audio.set(store.sound);audio.play('tap');if(!store.sound&&$('line').textContent==='Listen!')$('line').textContent=solve!.clue.text;};
 addEventListener('resize',layout);addEventListener('orientationchange',()=>setTimeout(layout,250));document.addEventListener('contextmenu',e=>e.preventDefault());
 /* ---- açılış ---- */
 async function boot(){

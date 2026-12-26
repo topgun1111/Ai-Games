@@ -88,3 +88,9 @@ const pictures = await loadPictures(units); void sound.prepare(units);
 ## Kaynak
 Resimler: kendi Blender çekimlerimiz ve Microsoft Fluent Emoji 3D (MIT, `bank/pictures/LICENSE.txt`). Sesler: [SOUND.md](SOUND.md).
 Millî ve dinî günler, kişiyi küçük düşürebilecek sözler ve Türkiye'ye özgü kelimeler havuza alınmadı.
+
+## Her oyunda aynı olanlar (AG-054)
+Test: `tests/browser/fixes.spec.ts`; yeni oyunu oradaki listelere ekleyin.
+- Menüde oyun listesine dönüş (`#site`, `homeUrl`).
+- "Listening only" açık ama ses kapalıysa görev yazılı gelir; oyun sırasında ses kapatılırsa da yazılır.
+- Boşluk tuşu cümleyi yineler.
