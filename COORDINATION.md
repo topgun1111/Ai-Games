@@ -585,3 +585,5 @@ AG-062 • Free Time Club with the voice the owner chose (Supertonic 2, voice 5)
 ## AG-063 • Games that do not open in Opera and Vivaldi
 Claude • Claimed 2026-12-27T14:40:00Z • claude/AG-063-no-bin • base 16d9530
 Owner's screenshots (2026-12-27): Word Snake ("Failed to fetch") and Cowboy Numbers do not open in Opera and Vivaldi; Chrome is fine. Blocking only `.bin` files gives exactly these two screens; the usual suspect is a download manager. Not confirmed on the owner's PC. Fix for all games: the build publishes `.bin` as `.glb` (docs/GAME_DEPLOYMENT.md). Scope: vite.config.ts, tests/asset-names.test.ts, docs/GAME_DEPLOYMENT.md.
+
+AG-063 • Done • 2026-12-27T20:30:00Z. Owner approved; PR #56 merged as 95ffd3d, run 52158430332 passed, release game-deploy-95ffd3d is live with 44 `.glb` and no `.bin` files. Not yet tried in the owner's Opera and Vivaldi. If a game opens there without sound, the same program may be taking the `.mp3` files too.
