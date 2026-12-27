@@ -1,13 +1,13 @@
 # AI Games
 
-AI Games is a collection of eight browser games for young English learners. Players can practise listening, vocabulary, time, numbers and directions on a phone, computer or classroom board. Teachers in Türkiye can choose a grade and unit and review the language their class will use.
+AI Games is a collection of 17 browser games for young English learners. Players can practise listening, vocabulary, sentences, similar sounds, time, numbers and directions on a phone, computer or classroom board. Teachers in Türkiye can choose a grade and unit and review the language their class will use.
 
 **For teachers** · [Choose a game](#choose-a-game) · [Prepare a lesson](#prepare-a-lesson)  
 **For developers** · [Run locally](#run-locally) · [Follow a request](#follow-a-request) · [Add a game](#add-a-game) · [Test and publish](#test-and-publish) · [Troubleshooting](#troubleshooting)
 
 ## Choose a game
 
-Open the home page for the English catalogue. Choose **Türkiye** to browse by grade and unit. Both paths can open the same game with different language content. Seven games appear on the English home page and five appear in at least one classroom unit.
+Open the home page for the English catalogue. Choose **Türkiye** to browse by grade and unit. Both paths can open the same game with different language content. Fourteen games appear on the English home page and seven appear in at least one classroom unit.
 
 | Game and source | What players do | English home | Türkiye |
 | --- | --- | :---: | --- |
@@ -19,6 +19,15 @@ Open the home page for the English catalogue. Choose **Türkiye** to browse by g
 | [Cowboy Numbers](games/cowboy/) | Listen to the sheriff and hit the correct number from 1 to 100. | Yes | — |
 | [Moving Day](games/moving/) | Follow spoken instructions to place objects in a room and practise prepositions. | Yes | — |
 | [Taxi Town](games/taxi/) | Follow a passenger’s directions, turn at landmarks and stop at the destination. | Yes | — |
+| [Food Truck](games/food-truck/) | Listen to customers and make hamburgers, sandwiches and pancakes to order. | Yes | — |
+| [Crane Master](games/crane/) | Load the toy with the right colour, size and pattern in a harbour. | Yes | — |
+| [Sentence Train](games/train/) | Put word wagons in order to build a sentence, then ride the train. | Yes | — |
+| [Monster Lab](games/monster/) | Build the described monster from eyes, arms, horns and tails. | Yes | — |
+| [Little Detective](games/detective/) | Use clues about hair, eyes and clothes to find who ate the cake. | Yes | — |
+| [Lost Luggage](games/luggage/) | Find the described bag on an airport belt and return it. | Yes | — |
+| [Echo Cave](games/echo/) | Tell apart words that sound almost the same, such as ship and sheep. | Yes | — |
+| [Body Detective](games/achoo/) | Put a toy’s body parts back in place by listening or reading. | — | G2 U3 |
+| [Free Time Club](games/free-time/) | Practise free time activities, likes and dislikes, and put words in order. | — | G4 U4 |
 
 The links above open source folders. Unit counts come from each game’s `game.json`. A listing means the game supports that unit. The available activities also depend on the words, recordings and pictures the game needs.
 
@@ -92,8 +101,8 @@ All paths below are relative to the installed site. This matters when the server
 
 Start with [AGENTS.md](AGENTS.md) and [COORDINATION.md](COORDINATION.md). Reserve the work, use a task branch and check existing claims. The teacher approves curriculum and direction, ChatGPT handles visual production and Claude handles technical integration by default. See [CLAUDE.md](CLAUDE.md) for additional handoff notes.
 
-1. Create `games/<slug>/index.html`, its entry script, styles and assets. Keep scoring and rules easy to test separately from drawing. Register the HTML page in [vite.config.ts](vite.config.ts) under `rollupOptions.input`.
-2. Add `game.json` and a 1280×720 `preview.webp`. PNG and JPG previews are also supported. Add `preview-world.webp` if the main preview contains Turkish. Here is an illustrative entry for a game that implements both modes.
+1. Create `games/<slug>/index.html`, its entry script, styles and assets. Keep scoring and rules easy to test separately from drawing. The build finds every `games/<slug>/index.html` by itself.
+2. Add `game.json` and a 1280×720 `preview.webp`. PNG and JPG previews are also supported. Add `preview-world.webp` if the main preview contains Turkish. Run [share.py](scripts/art/share.py) to make the picture that messaging apps show for a shared link. Here is an illustrative entry for a game that implements both modes.
 
 ```json
 {
@@ -107,7 +116,7 @@ Start with [AGENTS.md](AGENTS.md) and [COORDINATION.md](COORDINATION.md). Reserv
 
 3. For a classroom-only game, omit `world`. For a world-only game, omit `units` and the classroom picker. Metadata advertises features. The game must implement its controls, language and return navigation.
 4. Reuse the [world pool](docs/WORLD_WORDS.md) for English topics, levels 1–3 and recorded sentences. Add missing words, pictures and recordings there. Keep scene details such as roads and furniture positions in the game. For classroom content, use the approved bank and handle insufficient content visibly.
-5. Add rule tests in [tests/](tests/) and a browser scenario in [tests/browser/](tests/browser/). Check each advertised launch route, audio after a tap, keyboard and touch controls, resizing, restart and the trip back home. Record asset sources and licences alongside the work.
+5. Add rule tests in [tests/](tests/) and a browser scenario in [tests/browser/](tests/browser/). Check each advertised launch route, audio after a tap, keyboard and touch controls, resizing, restart and the trip back home. Record asset sources and licences alongside the work. A game that uses the Supertonic voice must show “Computer-made voice” on its start screen ([audio guide](docs/SOUND.md)).
 
 ## Test and publish
 

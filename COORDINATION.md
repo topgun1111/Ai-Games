@@ -6,10 +6,10 @@ This file is the shared working state of ChatGPT and Claude. Read it from main b
 
 ## Current project state
 
-- [Design strategy](docs/DESIGN_STRATEGY.md) documented: original concepts, phase-specific MEB hardware research, adaptive performance/graphics proposal, classroom features and roadmap. Technical options and benchmark targets remain proposals; no runtime work completed.
+- [Design strategy](docs/DESIGN_STRATEGY.md) documented: original concepts, phase-specific MEB hardware research, adaptive performance/graphics proposal, classroom features and roadmap. Technical options and benchmark targets remain proposals; see the entries below for what was built.
 - Repository initialized for curriculum-driven ESL browser games.
-- Engine v0.1.0 merged via PR #1; no approved curriculum dataset.
-- No live site deployed.
+- Engine v0.1.0 merged via PR #1. Words and sentences: docs/WORD_BANK.md (class) and docs/WORLD_WORDS.md (world).
+- 17 games; releases are published from main and installed by Rust Web Server Advanced (README.md, docs/GAME_DEPLOYMENT.md).
 - AG-003 / AG-008 completed and merged; AG-005 skiing demo implemented and merged after successful CI.
 - Claude access and automatic orchestration have not been configured or verified.
 
@@ -52,10 +52,10 @@ This file is the shared working state of ChatGPT and Claude. Read it from main b
 - Known limits: no physical smartboard or real GPU performance verification; sample art not production quality; production GLB decode not end-to-end verified; Rust Server Advanced 0.2.11 static extension allowlist blocks .glb and some future asset types, server change requires separate authorization. No deployment; merged after owner authorization.
 - Next: review PR/CI; owner authorizes merge; collect Phase I/II/III real-board diagnostics; coordinate production art asset manifest and teacher-approved curriculum with Claude.
 
-## Active claim: AG-005 — Alpine Word Run
+## Completed claim: AG-005 — Alpine Word Run
 
 - Owner: ChatGPT (owner explicitly asked to implement skiing demo and merge engine)
-- Status: Done (merged)
+- Status: Done (merged); the ski game was removed from the site on 2026-12-23 at the owner's request
 - Branch: chatgpt/AG-005-ski
 - Base commit: b714ce5639d2adb7b97c792717bf2a86d3545acd
 - Claimed at (UTC): 2026-12-20
@@ -66,7 +66,7 @@ This file is the shared working state of ChatGPT and Claude. Read it from main b
 - Rust Advanced 0.2.12 public game asset MIME support pushed as 69bf2c65758c0c7f87c983a926102db76793c7e4; [release workflow](https://github.com/topgun1111/android-web-server/actions/runs/50675451288) in progress. Existing private-path guards retained. New routing/HTTP tests pass. Two Unix socket tests excluded locally due sandbox permissions; real PHP interpreter unavailable.
 - Limits: demo vocabulary is not curriculum approved; stylized procedural graphics, no Blender assets; real MEB Phase II and phone GPU performance not yet verified. No live site deployment. CI run 50675508186 completed successfully; merged as 568e0f887ff3d189ba23852dca7077da75e5ebae. Next: collect hardware benchmark and replace demo pack with approved curriculum.
 
-## Active claim: AG-011 — PHP game list page
+## Completed claim: AG-011 — PHP game list page
 
 - Owner: Claude (owner asked for a PHP page that lists games; games live one-per-folder under games/)
 - Status: Done (merged as 2c614a5; its game-deploy release stayed a draft because a ledger commit reached main during the build)
@@ -79,7 +79,7 @@ This file is the shared working state of ChatGPT and Claude. Read it from main b
 - Local tests: php -l; fixture site with hostile game.json, unsafe/hidden folder names, symlink, folder without index, invalid JSON, empty games/; build; package (75 files); 15 unit + 3 packaging tests. Not verified: real PHP host/FTP, Rust Advanced PHP routing of this page, devices.
 - Next: owner authorizes merge (merging publishes a new game-deploy release); decide whether PHP should ever go through the sync (needs allowlist changes in publisher, GameSync.java, GameDeployment.cs).
 
-## Active claim: AG-012 — allow .php in verified game releases
+## Completed claim: AG-012 — allow .php in verified game releases
 
 - Owner: Claude (owner explicitly asked: merge AG-011 and support PHP everywhere)
 - Status: Done (merged as 31de976, PR #5; release game-deploy-31de976 published with index.php and units.php)
@@ -136,7 +136,7 @@ Copy this section for each active task; update only your own task record unless 
 
 No development handoffs yet. For each handoff, record timestamp, task, previous and next owner, branch/commit, test evidence, unresolved issues, and agreed next step.
 
-## Active claim: AG-010 — verified game deployment releases
+## Completed claim: AG-010 — verified game deployment releases
 
 - Owner: ChatGPT (explicit owner request to implement GitHub synchronization in Rust Advanced; authorization for deployment tooling only, no gameplay changes or live domain changes)
 - Status: Done (publisher merged and first release verified)
@@ -325,6 +325,8 @@ AG-024 • Done • 2026-12-23 UTC. Owner authorized; PR #24 merged as b23f22e8e
 
 AG-025 • ChatGPT • chatgpt/AG-025 • 2026-12-23 20:46 UTC • Active from fae5a0d6399f465d4d44ebfff96c5e6d84f8e8bc • games/maze/ and vite.config.ts for standalone 3D monster maze with bank and voice.
 
+AG-025 • Closed • 2026-12-27T13:35:46Z. PR #25 (Crystal Escape, games/maze) was closed on 2026-12-23 without merging; the owner confirmed on 2026-12-27 that this was intentional.
+
 ## AG-029 • Word Wheel quiz game (folder games/wheel)
 Claude • Claimed 2026-12-23T20:49:36Z • claude/AG-029-wheel • base 898a7f2
 Owner's wheel game (bilgi) rebuilt on the word bank: owner's own Blender wheel and sounds kept, all questions in English, unit picker, 1-4 teams, 3D word pictures. Owner let Claude choose name and folder. Scope: games/wheel/, scripts/art/wheel/, its tests, one input line in vite.config.ts, docs/WORD_BANK.md. No class lists or student names. For ChatGPT (AG-025): both tasks add one line to vite.config.ts; keep both.
@@ -506,6 +508,8 @@ ChatGPT • Claimed 2026-12-25T17:34:28Z • chatgpt/AG-044-readme • base 5a22
 Scope limited to README.md. Explain the catalogue, content, build, tests and deployment for teachers and contributors.
 
 AG-044 • Review • 2026-12-25 UTC • chatgpt/AG-044-readme at 14645a5bcb739fe16dc391a4b4fcb77213598558 • [PR #42](https://github.com/topgun1111/Ai-Games/pull/42). README.md only. Verified committed text, links, anchors, JSON example and eight manifests. All five seed files and five packaging tests passed locally. [CI](https://github.com/topgun1111/Ai-Games/actions/runs/51823038523) passed unit tests, PHP catalogue checks and build. Browser suite in progress at handoff. Next step is owner review and merge approval after green CI. No runtime or deployment changes.
+
+AG-044 • Done • 2026-12-27T13:35:46Z. Claude updated the README to 17 games with the owner's approval; merged with PR #42.
 
 ## AG-045 to AG-051 • Six new world games
 Claude • Claimed 2026-12-25T10:39:22Z • base 7b1127e
