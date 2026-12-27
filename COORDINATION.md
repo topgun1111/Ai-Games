@@ -577,6 +577,8 @@ AG-059 • Freeze! done • 2026-12-27T16:27:53Z. PR #55, merge 6ad42f0, run 521
 
 AG-059 • Checkpoint • 2026-12-27T21:17:30Z. Zoo Olympics demo on claude/AG-059-zoo at 8716a07: comparatives and superlatives, four contests, eight animals, own Blender art; 4 unit tests and scripted full rounds on five screen sizes passed. No game.json or share picture yet, so the two share-picture tests fail on this branch. The name needs changing before release ("Olympics" is a protected mark); asked the owner. Not tried on a real phone or smartboard; recordings checked by speech recognition only. Read games/zoo/NOTES.md.
 
+AG-059 • Animal Champions done • 2026-12-27T23:40:57Z. PR #58, merge 6cadb9e, run 52181874350 passed, release game-deploy-6cadb9e published. It is the former Zoo Olympics demo, now games/champions. Not tried on a real phone or smartboard; the recordings were checked by speech recognition only. PR #57 (AG-064) now conflicts with main and needs main merged into its branch. Notes: games/champions/NOTES.md. Next: Weather Wizard demo, once the owner says so.
+
 ## AG-060 • Free Time Club (folder games/free-time)
 Claude • Claimed 2026-12-26T19:10:00Z • claude/AG-060-free-time • base 357039c
 Owner asked (2026-12-26) for a 2D smartboard game for grade 4 unit 4 (Free Time) with every free time activity of the unit and sentence building by ordering words ("I like fishing, but I don't like playing the piano"). Three modes, two sets of 16 activities, two teams. Working name. Scope: games/free-time/, scripts/art/free-time/, scripts/voices/free_time.py, tests; one line in games/achoo/stage.ts (`pole`), because the game borrows the children and effects of games/achoo.
