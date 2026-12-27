@@ -579,3 +579,7 @@ Owner asked (2026-12-26) for a 2D smartboard game for grade 4 unit 4 (Free Time)
 AG-060 • Merged with the owner's standing permission to publish • notes: games/free-time/NOTES.md. Not tried on a real smartboard; recordings not checked by ear.
 
 AG-062 • Free Time Club with the voice the owner chose (Supertonic 2, voice 5) for the boys and the narrator; the girls keep Kokoro. "Computer-made voice" is on the start screen (model licence).
+
+## AG-063 • Games that do not open in Opera and Vivaldi
+Claude • Claimed 2026-12-27T14:40:00Z • claude/AG-063-no-bin • base 16d9530
+Owner's screenshots (2026-12-27): Word Snake ("Failed to fetch") and Cowboy Numbers do not open in Opera and Vivaldi; Chrome is fine. Blocking only `.bin` files gives exactly these two screens; the usual suspect is a download manager. Not confirmed on the owner's PC. Fix for all games: the build publishes `.bin` as `.glb` (docs/GAME_DEPLOYMENT.md). Scope: vite.config.ts, tests/asset-names.test.ts, docs/GAME_DEPLOYMENT.md.
