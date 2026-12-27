@@ -27,7 +27,8 @@ let W=1,H=1,D=1,tall=false,S=1,ox=0,oy=0,PW=1920,PH=1080,ready=false;
 const names=()=>[tall?'tall-day':'wide-day',tall?'tall-night':'wide-night'];
 function layout(){
   W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,Math.sqrt(2.1e6/(W*H)),2);tall=W/H<1.15;[PW,PH]=tall?[1080,2160]:[1920,1080];for(const e of [c,people.c,beam.c]){e.width=Math.round(W*D);e.height=Math.round(H*D);}
-  S=Math.max(W/PW,H/PH);ox=(W-PW*S)/2;const free=H-PH*S,low=Math.max(...M().map(p=>p[1]))*PH*S,room=Math.max(74,H*.13);
+  // Geniş tablette iki sıra heykel de sığsın diye sahne küçülür; yanlar aynadaki devamıyla dolar.
+  S=Math.max(W/PW,H/PH);if(tall)S=Math.max(H/PH,Math.min(S,(H-Math.max(74,H*.13)-Math.max(64,H*.075))/(PH*(M()[2][1]+.05-M()[0][1])+M()[0][2]*PW*3.45)));ox=(W-PW*S)/2;const free=H-PH*S,low=Math.max(...M().map(p=>p[1]))*PH*S,room=Math.max(74,H*.13);
   // Öndeki kaideler alttaki düğmenin üstünde kalır; fazlalık üstten kesilir.
   oy=Math.max(free,Math.min(0,H-room-low-(tall?W*.13:H*.06)));$('note').style.top=(tall?H*.5:H*.2)+'px';if(ready)void load(names()).catch(()=>{});
 }
@@ -39,14 +40,14 @@ const hit=(x:number,y:number)=>{let best=-1,d=1e9;for(let i=0;i<cast.length;i++)
 /** Karenin sayfadaki yeri: iş satırı ya da son satırdaki duruş */
 function cellOf(a:Actor):[number,number]{return a.mode==='stone'?[0,6]:a.mode==='caught'?[1,6]:[a.frame,ACTIONS.indexOf(a.act)];}
 /** Şimdiki duruşun taş rengi; yalnız donarken bir kez üretilir. */
-function petrify(a:Actor){const e=a.stone??=document.createElement('canvas');e.width=CW;e.height=CH;const q=e.getContext('2d')!,[x,y]=cellOf(a),im=pic.get(a.who)!,put=()=>q.drawImage(im,x*CW,y*CH,CW,CH,0,0,CW,CH);put();q.globalCompositeOperation='color';q.fillStyle='#b9b3a8';q.fillRect(0,0,CW,CH);q.globalCompositeOperation='soft-light';q.fillStyle='rgba(255,250,240,.45)';q.fillRect(0,0,CW,CH);q.globalCompositeOperation='destination-in';put();q.globalCompositeOperation='source-over';}
+function petrify(a:Actor){const e=a.stone??=document.createElement('canvas');e.width=CW;e.height=CH;const q=e.getContext('2d')!,[x,y]=cellOf(a),im=pic.get(a.who)!,put=()=>q.drawImage(im,x*CW,y*CH,CW,CH,0,0,CW,CH);put();q.globalCompositeOperation='color';q.fillStyle='#b9b3a8';q.fillRect(0,0,CW,CH);q.globalCompositeOperation='soft-light';q.fillStyle='rgba(255,250,240,.45)';q.fillRect(0,0,CW,CH);if(a.who==='mummy'){q.globalCompositeOperation='multiply';q.fillStyle='#a9adb8';q.fillRect(0,0,CW,CH);}q.globalCompositeOperation='destination-in';put();q.globalCompositeOperation='source-over';}
 function drawCast(q:CanvasRenderingContext2D){
   cast.forEach((a,i)=>{const b=box(i),p=spot(i),e=1+.12*a.pop;q.save();q.translate(p.x+(a.off?Math.sin(a.off*40)*a.off*p.u*.12:0),p.y);q.fillStyle='rgba(20,12,30,.26)';q.beginPath();q.ellipse(0,0,p.u*.62,p.u*.15,0,0,7);q.fill();q.scale(e,e);const x=-b.w/2,y=-b.h*FOOT;
     if(a.warm>0){const [u,v]=cellOf(a);q.drawImage(pic.get(a.who)!,u*CW,v*CH,CW,CH,x,y,b.w,b.h);}
     if(a.warm<1&&a.stone){q.globalAlpha=1-a.warm;q.drawImage(a.stone,x,y,b.w,b.h);}q.restore();});
 }
 function drawGuard(q:CanvasRenderingContext2D,t:number){if(!guard.on)return;const u=(tall?W*.15:H*.135),w=UNITS*u,h=w*CH/CW,y=H-Math.max(4,H*.01);q.save();q.translate(guard.x*W,y);q.scale(guard.dir,1);q.drawImage(pic.get('guard')!,Math.floor(t*9)%6*CW,0,CW,CH,-w/2,-h*FOOT,w,h);q.restore();}
-const plate=(q:CanvasRenderingContext2D,n:string)=>{const p=pic.get(n);if(p)q.drawImage(p,ox,oy,PW*S,PH*S);};
+const plate=(q:CanvasRenderingContext2D,n:string)=>{const p=pic.get(n);if(!p)return;const w=PW*S,h=PH*S;q.drawImage(p,ox,oy,w,h);if(ox>0)for(const x of [ox,ox+2*w]){q.save();q.translate(x,0);q.scale(-1,1);q.drawImage(p,-.5,oy,w+1,h);q.restore();}};
 let last=0,stepAt=0;
 function frame(ms:number){
   requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last)/1000||.016),t=ms/1000;last=ms;if(document.hidden)return;for(const f of [...tweens])f(dt);
@@ -57,7 +58,7 @@ function frame(ms:number){
   g.setTransform(D,0,0,D,0,0);g.imageSmoothingQuality='high';g.fillStyle='#0f1638';g.fillRect(0,0,W,H);const [day,night]=names(),dim=1-light;
   if(dim>0){
     plate(g,night);const p=people.g;p.setTransform(D,0,0,D,0,0);p.globalCompositeOperation='source-over';p.clearRect(0,0,W,H);drawCast(p);p.globalCompositeOperation='source-atop';p.fillStyle='rgba(16,24,84,.66)';p.fillRect(0,0,W,H);g.drawImage(people.c,0,0,W,H);
-    if(torch.on>0){const x=torch.x*W,y=torch.y*H,r=(tall?W*.3:H*.31)*(1+.012*Math.sin(t*9)),q=beam.g;q.setTransform(D,0,0,D,0,0);q.globalCompositeOperation='source-over';q.clearRect(0,0,W,H);q.save();q.beginPath();q.rect(x-r,y-r,2*r,2*r);q.clip();plate(q,day);drawCast(q);q.globalCompositeOperation='destination-in';const m=q.createRadialGradient(x,y,r*.55,x,y,r);m.addColorStop(0,'#000');m.addColorStop(.75,'rgba(0,0,0,.75)');m.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=m;q.fillRect(x-r,y-r,2*r,2*r);q.restore();
+    if(torch.on>0){const x=torch.x*W,y=torch.y*H,r=(tall?W*.3:H*.31)*(1+.012*Math.sin(t*9)),q=beam.g;q.setTransform(D,0,0,D,0,0);q.globalCompositeOperation='source-over';q.clearRect(0,0,W,H);q.save();q.beginPath();q.rect(x-r,y-r,2*r,2*r);q.clip();plate(q,day);drawCast(q);q.restore();q.globalCompositeOperation='destination-in';const m=q.createRadialGradient(x,y,r*.55,x,y,r);m.addColorStop(0,'#000');m.addColorStop(.75,'rgba(0,0,0,.75)');m.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=m;q.fillRect(0,0,W,H);
       g.globalAlpha=torch.on;g.drawImage(beam.c,0,0,W,H);const w=g.createRadialGradient(x,y,0,x,y,r*1.25);w.addColorStop(0,'rgba(255,226,150,.16)');w.addColorStop(1,'rgba(255,226,150,0)');g.fillStyle=w;g.fillRect(x-r*1.3,y-r*1.3,r*2.6,r*2.6);g.globalAlpha=1;}
   }
   if(light>0){g.globalAlpha=light;plate(g,day);drawCast(g);g.globalAlpha=1;}
