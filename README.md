@@ -1,13 +1,13 @@
 # AI Games
 
-AI Games is a collection of 17 browser games for young English learners. Players can practise listening, vocabulary, sentences, similar sounds, time, numbers and directions on a phone, computer or classroom board. Teachers in Türkiye can choose a grade and unit and review the language their class will use.
+AI Games is a collection of 18 browser games for young English learners. Players can practise listening, vocabulary, sentences, similar sounds, time, numbers and directions on a phone, computer or classroom board. Teachers in Türkiye can choose a grade and unit and review the language their class will use.
 
 **For teachers** · [Choose a game](#choose-a-game) · [Prepare a lesson](#prepare-a-lesson)  
 **For developers** · [Run locally](#run-locally) · [Follow a request](#follow-a-request) · [Add a game](#add-a-game) · [Test and publish](#test-and-publish) · [Troubleshooting](#troubleshooting)
 
 ## Choose a game
 
-Open the home page for the English catalogue. Choose **Türkiye** to browse by grade and unit. Both paths can open the same game with different language content. Fourteen games appear on the English home page and seven appear in at least one classroom unit.
+Open the home page for the English catalogue. Choose **Türkiye** to browse by grade and unit. Both paths can open the same game with different language content. Fifteen games appear on the English home page and seven appear in at least one classroom unit.
 
 | Game and source | What players do | English home | Türkiye |
 | --- | --- | :---: | --- |
@@ -26,6 +26,7 @@ Open the home page for the English catalogue. Choose **Türkiye** to browse by g
 | [Little Detective](games/detective/) | Use clues about hair, eyes and clothes to find who ate the cake. | Yes | — |
 | [Lost Luggage](games/luggage/) | Find the described bag on an airport belt and return it. | Yes | — |
 | [Echo Cave](games/echo/) | Tell apart words that sound almost the same, such as ship and sheep. | Yes | — |
+| [Freeze!](games/freeze/) | Listen and catch the right museum statue: is, isn’t and was with -ing verbs. | Yes | — |
 | [Body Detective](games/achoo/) | Put a toy’s body parts back in place by listening or reading. | — | G2 U3 |
 | [Free Time Club](games/free-time/) | Practise free time activities, likes and dislikes, and put words in order. | — | G4 U4 |
 
