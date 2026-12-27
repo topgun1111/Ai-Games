@@ -1,0 +1,95 @@
+{
+ "game": "freeze",
+ "topics": {
+  "actions": "Actions",
+  "hobbies": "Free time",
+  "routines": "Every day",
+  "stories": "Stories"
+ },
+ "words": [
+  {
+   "en": "knight",
+   "type": "noun",
+   "topic": "stories",
+   "level": 2
+  },
+  {
+   "en": "queen",
+   "type": "noun",
+   "topic": "stories",
+   "level": 2
+  },
+  {
+   "en": "mummy",
+   "type": "noun",
+   "topic": "stories",
+   "level": 2
+  },
+  {
+   "en": "dinosaur",
+   "type": "noun",
+   "topic": "stories",
+   "level": 1
+  },
+  {
+   "en": "pirate",
+   "type": "noun",
+   "topic": "stories",
+   "level": 2
+  },
+  {
+   "en": "robot",
+   "type": "noun",
+   "topic": "stories",
+   "level": 2
+  },
+  {
+   "en": "dance",
+   "type": "verb",
+   "topic": "actions",
+   "level": 1
+  },
+  {
+   "en": "read",
+   "type": "verb",
+   "topic": "actions",
+   "level": 2
+  },
+  {
+   "en": "eat",
+   "type": "verb",
+   "topic": "actions",
+   "level": 1
+  },
+  {
+   "en": "sleep",
+   "type": "verb",
+   "topic": "actions",
+   "level": 1
+  },
+  {
+   "en": "jump",
+   "type": "verb",
+   "topic": "actions",
+   "level": 2
+  },
+  {
+   "en": "sing",
+   "type": "verb",
+   "topic": "actions",
+   "level": 2
+  },
+  {
+   "en": "paint",
+   "type": "verb",
+   "topic": "hobbies",
+   "level": 2
+  },
+  {
+   "en": "cook",
+   "type": "verb",
+   "topic": "routines",
+   "level": 2
+  }
+ ]
+}

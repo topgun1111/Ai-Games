@@ -3,7 +3,7 @@ python folk.py CIKTI [genişlik örnek ad,ad]   ad: knight-dancing-0 ... ; knigh
 import sys, os, math, random
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'words'))
 from wk import *
-ACTIONS = ('dancing', 'reading', 'eating', 'sleeping', 'jumping', 'singing'); WHO = ('knight', 'queen', 'mummy', 'dinosaur'); N = 6
+ACTIONS = ('dancing', 'reading', 'eating', 'sleeping', 'jumping', 'singing', 'painting', 'cooking'); WHO = ('knight', 'queen', 'mummy', 'dinosaur', 'pirate', 'robot'); N = 6
 INK = '#2B2038'
 def limb(a, b, l1, l2, bend, r, m, m2=None, joint=None):
     """İki kemikli kol ya da bacak: a'dan b'ye, dirsek bend yönünde."""
@@ -33,6 +33,17 @@ def cake(p, bite):
     with G(*p, 0, 1): cyl((0, 0, .0), .16, .16, M('#B9713F', .8), b=.03); ball((0, 0, .1), .19, M('#FF9CC0', .5), (1, 1, .62 if not bite else .45), seg=28); ball((.02, -.02, .22 if not bite else .17), .06, M('#E0333B', .25), seg=16)
 def mic(p, d):
     a = Vector(p); b = a + Vector(d); line([tuple(a), tuple(a.lerp(b, .5)), tuple(b)], .042, M('#39324F', .4)); ball(tuple(b), .1, M('#C9CEDA', .3, .8), seg=24)
+def brush(p):
+    line([(p[0] + .1, p[1] - .02, p[2] - .16), (p[0], p[1] - .05, p[2]), (p[0] - .1, p[1] - .08, p[2] + .2)], .026, M('#C98B4A', .5)); ball((p[0] - .125, p[1] - .09, p[2] + .25), .05, M('#FF5D73', .5), (1, 1, 1.6), seg=16)
+def palette(p):
+    ball(p, .27, M('#D9A566', .6), (1.15, .22, .85), seg=36); [ball((p[0] + math.cos(a) * .17, p[1] - .06, p[2] + math.sin(a) * .13), .05, M(c, .4), (1, .5, 1), seg=14) for a, c in ((.3, '#E5484D'), (1.4, '#F7C933'), (2.5, '#4FA845'), (3.7, '#3D8BFF'))]
+def easel(q):
+    """Heykelin yanında küçük tuval; yüzü örtmez."""
+    w = M('#A5673A', .7); [line([(.82 + a, .1, .0), (.86 + a * .6, .02, .8), (.9, -.02, 1.75)], .035, w) for a in (-.3, .3)]; box((.9, -.1, 1.2), (.66, .06, .8), M('#FFFFFF', .9), b=.015); box((.9, -.16, .79), (.72, .14, .05), w, b=.01)
+    cyl((.9, -.14, 1.32), .13, .02, M('#F7C933', .7), (90, 0, 0), b=.004); prism([(-.3, -.36), (.3, -.36), (.3, -.1), (.08, .0), (-.12, -.14), (-.3, -.04)], .02, M('#4FA845', .8), loc=(.9, -.14, 1.2), b=.003)
+def pan(p, k, t):
+    d = M('#3A3F52', .35, .6); lathe([(0, 0), (.27, 0), (.33, .09), (.3, .09), (.25, .035), (0, .035)], d, p, 36); line([(p[0] - .3, p[1] + .02, p[2] + .06), (p[0] - .4, p[1] + .02, p[2] + .05), (p[0] - .54, p[1] + .04, p[2] + .02)], .042, M('#7A4A2A', .6))
+    with G(p[0], p[1], p[2] + .1 + .85 * k, 0, 1, rx=math.degrees(2 * pi * t) if k > 0 else 0): cyl((0, 0, 0), .23, .06, M('#E8A94F', .7), b=.025); ball((0, 0, .04), .06, M('#FFE27A', .4), (1.3, 1.3, .5), seg=14)
 def note(x, z, c):
     m = M(c, .3, 0, False, .35); ball((x, -.3, z), .075, m, (1.25, .7, .9), seg=18); line([(x + .075, -.3, z), (x + .075, -.3, z + .16), (x + .075, -.3, z + .3)], .02, m); line([(x + .075, -.3, z + .3), (x + .13, -.3, z + .27), (x + .17, -.3, z + .2)], .024, m)
 def letter(x, z, s, c):
@@ -46,6 +57,8 @@ def pose(act, t):
     elif act == 'sleeping': p.update(hl=(-.42, -.5, .92), hr=(.42, -.5, .92), eye='shut', mouth='o' if s > .2 else 'flat', head=17 + 3 * s, tilt=5 + 1.5 * s, z=.018 * s, extra=lambda: [letter(.66 + .2 * i + .04 * s, 2.28 + .28 * i + .08 * ((t * 2 + i * .3) % 1), .075 + .035 * i, '#9FE3FF') for i in range(3)])
     elif act == 'jumping': h = max(0, s); p.update(z=.62 * h - .1 * max(0, -s), hl=(-.86, -.1, 1.25 + .6 * h), hr=(.86, -.1, 1.25 + .6 * h), fl=(-.3 - .12 * h, -.1, .1 + .5 * h), fr=(.3 + .12 * h, -.1, .1 + .5 * h), mouth='big' if h > .3 else 'smile')
     elif act == 'singing': p.update(hr=(.26, -.72, 1.32), hl=(-.86, -.25, 1.5 + .16 * s), mouth='big' if s > -.3 else 'open', head=9 * s, tilt=3 * s, extra=lambda: (mic((.26, -.78, 1.36), (-.1, -.03, .2)), note(-.95 + .06 * c, 2.2 + .1 * s, '#FFD35A'), note(.92 - .06 * c, 2.35 - .1 * s, '#FF9EC2')))
+    elif act == 'painting': q = (.42 + .2 * c, -.72, 1.34 + .2 * s); p.update(hl=(-.46, -.6, 1.0), hr=q, head=-4 + 5 * c, mouth='smile', extra=lambda: (easel(q), palette((-.5, -.74, 1.04)), brush(q)))
+    elif act == 'cooking': k = max(0, s); p.update(hl=(-.7, -.3, .98), hr=(.52, -.5, .98 + .07 * k), head=7 * k, mouth='big' if k > .5 else 'smile', eye='open', extra=lambda: pan((.98, -.56, 1.0 + .07 * k), k, t))
     elif act == 'walk': p.update(fl=(-.2, -.42 * s, .1 + .16 * max(0, c)), fr=(.2, .42 * s, .1 + .16 * max(0, -c)), hl=(-.62, .3 * s, .86), hr=(.62, -.5, 1.05), z=.03 * abs(c))
     elif act == 'caught': p.update(hl=(-.72, -.3, 1.85), hr=(.72, -.3, 1.85), eye='wide', mouth='o', fl=(-.32, 0, .1), fr=(.32, 0, .1))
     return p
@@ -99,6 +112,25 @@ def figure(who, act, t=0.):
                 ball((0, .02, .46), .5, gr, (1, .95, .95), seg=56); ball((0, -.36, .27), .36, gr, (1.08, .88, .72), seg=48); ball((0, -.38, .17), .33, be, (1.02, .86, .55), seg=40); [ball((q * .1, -.665, .36), .03, M('#2E6B3A', .6), seg=12) for q in (-1, 1)]
                 eyes(.62, -.41, .18, p['eye'], 1.1); mouth(.2, -.68, p['mouth'], 1.1)
                 for k, a in enumerate((20, 52, 84)): a = math.radians(a); lathe([(.12, 0), (.07, .13), (0, .24)], sp, (0, .02 + math.sin(a) * .44 - .05, .46 + math.cos(a) * .44), 18, )
+        elif who == 'pirate':
+            red, wh, skin, bk = M('#C8372F', .75), M('#FFF6E6', .85), M('#D99A6C', .6), M('#2A2A3C', .6)
+            limbs(red, M('#3B5B8C', .8), skin, M('#5A3622', .5), .112, .135, None, .125)
+            lathe([(0, .62), (.36, .64), (.42, .88), (.42, 1.12), (.38, 1.36), (.22, 1.52), (0, 1.54)], red, (0, 0, z), 40); prism([(-.13, -.42), (.13, -.42), (.2, .3), (-.2, .3)], .05, wh, loc=(0, -.385, 1.14 + z), b=.015)
+            [line([(-.1, -.44, 1.08 + z + i * .14), (0, -.45, 1.08 + z + i * .14), (.1, -.44, 1.08 + z + i * .14)], .02, M('#3B5B8C', .7)) for i in range(3)]; torus((0, 0, .8 + z), .415, .055, bk); box((0, -.43, .8 + z), (.17, .05, .15), gold(), b=.02)
+            with head():
+                ball((0, 0, .4), .48, skin, (1, .95, 1), seg=48); eyes(.43, -.445, .16, p['eye']); mouth(.2, -.455, p['mouth'], .95); ball((0, -.49, .335), .065, M('#C4814F', .6), seg=18); [ball((q * .47, 0, .38), .1, skin, (.5, 1, 1.2), seg=20) for q in (-1, 1)]; torus((.5, -.03, .24), .06, .018, gold(), (0, 90, 0))
+                for a in np.linspace(-1.15, 1.15, 9): ball((math.sin(a) * .4, -math.cos(a) * .34 - .02, .06 + .1 * abs(math.sin(a)) ** 2), .11, M('#7A3E22', .9), seg=18)
+                prism([(-.68, .0), (.68, .0), (.62, .16), (.3, .42), (0, .5), (-.3, .42), (-.62, .16)], .2, bk, loc=(0, -.2, .68), b=.05); lathe([(0, .3), (.36, .26), (.46, .0)], bk, (0, .02, .7), 36); line([(-.64, -.31, .76), (0, -.33, .74), (.64, -.31, .76)], .03, gold())
+                ball((0, -.32, .97), .1, wh, (1, .4, .95), seg=20); [ball((q * .037, -.36, .98), .025, bk, seg=10) for q in (-1, 1)]; [line([(-.13 * q, -.335, .82), (0, -.34, .86), (.13 * q, -.335, .9)], .02, wh) for q in (-1, 1)]
+        elif who == 'robot':
+            bl = M('#4FB3D9', .3, .35); wh, dk, og = M('#F2F6FA', .3, .1), M('#42506B', .4, .5), M('#FF9A3D', .4)
+            limbs(dk, dk, og, og, .085, .1, wh, .14)
+            box((0, 0, 1.1 + z), (.86, .66, .92), bl, b=.16); box((0, -.34, 1.16 + z), (.56, .04, .44), wh, b=.05); [ball((-.16 + .16 * i, -.37, 1.26 + z), .05, M(c, .3, 0, False, .8), seg=14) for i, c in enumerate(('#FF5D6C', '#FFD35A', '#5FD98A'))]; box((0, -.37, 1.06 + z), (.38, .03, .1), M('#2B3350', .3), b=.02); [ball((q * .43, 0, 1.4 + z), .15, og, seg=24) for q in (-1, 1)]; cyl((0, 0, 1.6 + z), .14, .14, dk)
+            with head():
+                box((0, 0, .46), (1.06, .82, .8), bl, b=.2); box((0, -.4, .45), (.84, .06, .56), M('#1F2A4A', .15, 0, False, 0, .8), b=.12); eyes(.52, -.45, .19, p['eye'], 1.05, '#7FF0FF')
+                if p['mouth'] in ('big', 'open', 'o'): ball((0, -.45, .27), 1, M('#FF9A3D', .4, 0, False, .9), ({'big': .13, 'open': .1, 'o': .06}[p['mouth']], .03, .065), seg=24)
+                else: line([(math.sin(t_) * .13, -.45, .33 - math.cos(t_) * .08) for t_ in np.linspace(-1.1, 1.1, 11)], .02, M('#7FF0FF', .3, 0, False, 1.4))
+                [cyl((q * .56, 0, .46), .13, .1, og, (0, 90, 0), b=.03) for q in (-1, 1)]; line([(0, 0, .86), (0, 0, .98), (0, 0, 1.08)], .03, dk); ball((0, 0, 1.14), .085, M('#FF5D6C', .25, 0, False, 1.2), seg=20)
         elif who == 'guard':
             nv = M('#2F4E8C', .7); skin = M('#C98A5E', .6); dk = M('#23263F', .5)
             limbs(nv, M('#27375F', .7), skin, dk, .115, .135, None, .125)
