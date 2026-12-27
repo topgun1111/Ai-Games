@@ -37,3 +37,5 @@ Bütün sahne ve karakterler bu oyun için Blender koduyla modellendi. Sesler ve
 - `color-scheme: only light` kaldırılmaz: tarayıcının zorunlu koyu modu istiridyedeki yazıları beyaza çeviriyordu (2026-12-23, öğretmenin telefonu, Vivaldi). Vivaldi bu isteği dinlemediği için kelimeler canvas'a çizilir (`drawWord`) ve takım işaretleri resimdir; kapaktaki yazıyı CSS rengine geri döndürmeyin. Denemek için Chrome: `--blink-settings=forceDarkModeEnabled=true`.
 - Akıllı tahta: Chrome/Edge 88 ya da Firefox 98 ve üstü gerekir. Ekran kartsız, 4 kat yavaşlatılmış 1920x1080 denemede 24 istiridyeyle 34 kare/sn (kalite kendiliğinden düştü).
 - Gerçek telefon ve akıllı tahtada denenmedi; sesler kulakla değil ölçümle denetlendi.
+
+Menüdeki ev düğmesi / "All games" bağlantısı (`#site`) gelinen sayfaya döner: oyun listesi ya da ünite (`homeUrl`, AG-054).

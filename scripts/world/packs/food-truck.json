@@ -1,0 +1,22 @@
+{
+ "game": "food-truck",
+ "topics": {"food": "Food and drinks"},
+ "sentences": [
+  {"en": "Hello! What would you like?", "type": "question", "topic": "food", "level": 1},
+  {"en": "Next, please!", "type": "social", "topic": "food", "level": 1},
+  {"en": "Enjoy your meal!", "type": "social", "topic": "food", "level": 1},
+  {"en": "Yummy! Thank you!", "type": "social", "topic": "food", "level": 1},
+  {"en": "Sorry, that's not my order.", "type": "social", "topic": "food", "level": 1},
+  {"en": "I'm very hungry!", "type": "social", "topic": "food", "level": 1},
+  {"en": "The food truck is open!", "type": "social", "topic": "food", "level": 1},
+  {"en": "The food truck is closed. See you tomorrow!", "type": "social", "topic": "food", "level": 1}
+ ],
+ "patterns": [
+  {"id": "truck-one", "use": "order", "topic": "food", "level": 1, "type": "statement", "en": "I'd like {a:1} with {like:2}, please.", "fill": [["hamburger sandwich", "cheese tomato lettuce onion egg cucumber mushroom"], ["pancake", "honey strawberry banana chocolate cherry"]]},
+  {"id": "truck-drink", "use": "order", "topic": "food", "level": 1, "type": "statement", "en": "And {one:1}, please.", "fill": [["lemonade milk water fruit-juice milkshake tea"]]},
+  {"id": "truck-count", "use": "order", "topic": "food", "level": 2, "type": "statement", "en": "I'd like {a:1} with {en:2} {count:3}, please.", "fill": [["hamburger sandwich", "one two three", "tomato onion egg cucumber mushroom"], ["pancake", "one two three", "strawberry banana cherry"]]},
+  {"id": "truck-and", "use": "order", "topic": "food", "level": 2, "type": "statement", "en": "I'd like {a:1} with {like:2} and {like:3}, please.", "fill": [["hamburger sandwich", "cheese egg mushroom", "tomato lettuce onion cucumber"], ["pancake", "honey chocolate", "strawberry banana cherry"]]},
+  {"id": "truck-two", "use": "order", "topic": "food", "level": 3, "type": "statement", "en": "I'd like {a:1} with {en:2} {count:3} and {en:4} {count:5}, please.", "fill": [["hamburger sandwich", "one two three", "tomato onion", "one two three", "egg mushroom cucumber"], ["pancake", "one two three", "strawberry", "one two three", "banana cherry"]], "take": 34},
+  {"id": "truck-no", "use": "order", "topic": "food", "level": 3, "type": "statement", "en": "I'd like {a:1} with {like:2} and {like:3}, but no {like:4}, please.", "fill": [["hamburger sandwich", "cheese egg mushroom", "tomato lettuce", "onion cucumber"], ["hamburger sandwich", "cheese egg mushroom", "onion cucumber", "tomato lettuce"], ["pancake", "honey chocolate", "strawberry", "banana cherry"], ["pancake", "honey chocolate", "banana cherry", "strawberry"]], "take": 36}
+ ]
+}

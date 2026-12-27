@@ -1,6 +1,7 @@
 import {pictureOf,type WordPictures} from '../../engine/pictures';
 import {showsPicture,stickerText,type Mode} from './rules';
 import type {BankWord} from '../../engine/bank';
+import {world} from '../../engine/world';
 
 export const LABEL_W=640,LABEL_H=326,BADGE=512;
 const FONT='"Sansita",Andika,sans-serif';
@@ -19,7 +20,7 @@ export function fit(g:CanvasRenderingContext2D,text:string,w:number,h:number,max
   return best;
 }
 const sheets=new Map<string,Promise<HTMLImageElement>>();
-const image=(url:string)=>{let p=sheets.get(url);if(!p){p=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url;});sheets.set(url,p);}return p;};
+const image=(url:string)=>{let p=sheets.get(url);if(!p){p=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=e=>{sheets.delete(url);no(e);};i.src=url;});sheets.set(url,p);}return p;};
 /** Ortak resim motorunun (engine/pictures.ts) gösterdiği resmi canvas'a çizer. */
 export async function drawPicture(g:CanvasRenderingContext2D,pictures:WordPictures,key:string,x:number,y:number,size:number){
   const el=document.createElement('i');pictures.show(el,key);
@@ -34,6 +35,13 @@ const oval=(g:CanvasRenderingContext2D,pad:number,W=LABEL_W,H=LABEL_H,n=2.6)=>{
   for(let i=0;i<=96;i++){const t=i/96*Math.PI*2,c=Math.cos(t),s=Math.sin(t);g.lineTo(W/2+a*Math.sign(c)*Math.abs(c)**e,H/2+b*Math.sign(s)*Math.abs(s)**e);}
   g.closePath();
 };
+/** Resim inmediğinde yuvarlak etikete konan yedek: emoji, o da yoksa yazı. */
+export function drawSpare(g:CanvasRenderingContext2D,w:BankWord){
+  const text=w.emoji??stickerText(w,world?'en':'tr'),{size,lines}=fit(g,text,BADGE-130,BADGE-190,260);
+  g.fillStyle='#fff6de';g.beginPath();g.arc(BADGE/2,BADGE/2,BADGE/2-46,0,Math.PI*2);g.fill();
+  g.font=`800 ${size}px ${FONT}`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#2a1406';
+  lines.forEach((l,i)=>g.fillText(l,BADGE/2,BADGE/2+(i-(lines.length-1)/2)*size));
+}
 /** Meyve etiketi: krem kâğıt, meyvenin renginde kenar, koyu yazı. */
 export async function drawLabel(g:CanvasRenderingContext2D,w:BankWord,mode:Mode,color:string,pictures:WordPictures|null){
   if(pictures&&showsPicture(w,mode)){

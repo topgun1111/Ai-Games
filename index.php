@@ -24,6 +24,8 @@ declare(strict_types=1);
  */
 
 const GAMES_DIR = __DIR__ . '/games';
+// Bağlantı paylaşınca (WhatsApp vb.) görünen resim; tam adres olmalı. Bkz. scripts/share-tags.mjs
+const SHARE_IMAGE = 'https://raw.githubusercontent.com/topgun1111/Ai-Games/main/home/share.jpg';
 const MAX_JSON_BYTES = 16384;
 
 function e(string $s): string
@@ -208,6 +210,14 @@ header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="only light">
 <title><?= e($title) ?></title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="English Games">
+<meta property="og:title" content="<?= e($title) ?>">
+<meta property="og:description" content="<?= $world ? 'Free games for learning English: words, listening and sentences. Play in the browser, alone or in teams.' : 'Ünitelere göre İngilizce oyunları. Tarayıcıda, telefonda ve akıllı tahtada oynanır.' ?>">
+<meta property="og:image" content="<?= SHARE_IMAGE ?>">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <?php if ($world): ?>
 <meta name="description" content="Free games for learning English: words, listening, sentences and telling the time. Play in the browser, alone or in teams. No sign-up.">
 <?php endif; ?>

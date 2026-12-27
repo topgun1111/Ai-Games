@@ -1,0 +1,24 @@
+{
+ "game": "detective",
+ "topics": {"jobs": "Jobs", "clothes": "Clothes", "body": "Body", "food": "Food and drinks"},
+ "words": [
+  {"en": "detective", "type": "noun", "topic": "jobs", "level": 2}
+ ],
+ "sentences": [
+  {"en": "Who ate the cake?", "type": "question", "topic": "food", "level": 1, "use": "person"},
+  {"en": "It was me! Sorry!", "type": "social", "topic": "food", "level": 1},
+  {"en": "It wasn't me!", "type": "social", "topic": "food", "level": 1},
+  {"en": "Case closed!", "type": "social", "topic": "jobs", "level": 1},
+  {"en": "Look at the clues.", "type": "instruction", "topic": "jobs", "level": 1},
+  {"en": "You are a great detective!", "type": "social", "topic": "jobs", "level": 1},
+  {"en": "Here is a new clue.", "type": "statement", "topic": "jobs", "level": 1},
+  {"en": "Thank you, detective!", "type": "social", "topic": "jobs", "level": 1}
+ ],
+ "patterns": [
+  {"id": "detective-hair", "use": "person", "topic": "body", "level": 1, "type": "statement", "en": "{En:1}'s got {en:2} {en:3}.", "fill": [["$he $she", "black brown red grey", "hair"]]},
+  {"id": "detective-wears", "use": "person", "topic": "clothes", "level": 1, "type": "statement", "en": "{En:1}'s wearing {adj:2} {en:3}.", "fill": [["$he $she", "red blue yellow green orange purple", "hat scarf t-shirt jumper"]]},
+  {"id": "detective-both", "use": "person", "topic": "body", "level": 2, "type": "statement", "en": "{En:1}'s got {own:2} and {own:3}.", "fill": [["$she", "long-hair curly-hair ponytail plaits freckles", "brown-eyes blue-eyes green-eyes"], ["$he", "beard moustache curly-hair freckles", "brown-eyes blue-eyes green-eyes"]]},
+  {"id": "detective-mix", "use": "person", "topic": "clothes", "level": 3, "type": "statement", "en": "{En:1}'s got {own:2} and {en:1}'s wearing {adj:3} {en:4}.", "fill": [["$she", "long-hair curly-hair ponytail plaits freckles", "red blue yellow green orange purple", "hat scarf t-shirt jumper"], ["$he", "beard moustache curly-hair freckles", "red blue yellow green orange purple", "hat scarf t-shirt jumper"]], "take": 56},
+  {"id": "detective-not", "use": "person", "topic": "clothes", "level": 3, "type": "statement", "en": "{En:1} isn't wearing {adj:2} {en:3}.", "fill": [["$he $she", "red blue yellow green orange purple", "hat scarf t-shirt jumper"]], "take": 32}
+ ]
+}

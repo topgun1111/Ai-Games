@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Monster Lab</title>
+<meta name="description" content="A monster-making game for learning English words for the body. Listen to the young scientist, take eyes, arms, legs, ears, horns, teeth and tails from the trays, build the monster and pull the lever: it's alive!">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#5e4585">
+<link rel="icon" href="./img/face.webp">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="A monster machine with trays of body parts. Left and right arrow keys choose a tray or the lever, up and down arrow keys choose a part on the monster, Enter uses it, Backspace takes off the last part, Space repeats the sentence."></canvas>
+<div id="ui">
+  <section id="loading"><b>Monster Lab</b><div class="bar"><i id="bar"></i></div><p id="loadnote">Warming up the machine…</p></section>
+
+  <section id="title" hidden>
+    <img id="logo" alt="Monster Lab">
+    <div id="menu">
+      <div id="levels" role="radiogroup" aria-label="Level"></div>
+      <div class="row">
+        <div id="players" class="pair" role="radiogroup" aria-label="Players"></div>
+        <button id="play" class="big">Play</button>
+      </div>
+      <div class="row small">
+        <button id="mode" class="check" aria-pressed="false"><i></i>Listening only</button>
+        <button id="quality" class="check"></button>
+        <a id="site" class="check" href="../../index.php">All games</a>
+      </div>
+    </div>
+  </section>
+
+  <header id="top" hidden>
+    <button id="home" class="round" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z"/></svg></button>
+    <ol id="prizes" aria-label="Monsters"></ol>
+    <div id="teams" hidden><div class="team red"><b>Red</b><i></i></div><span id="count"></span><div class="team blue"><b>Blue</b><i></i></div></div>
+    <button id="sound" class="round" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M17.4 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="m15 9.5 5 5m0-5-5 5"/></svg></button>
+  </header>
+
+  <section id="card" hidden aria-live="polite">
+    <button id="who" aria-label="Listen again"><img id="face" alt=""><span class="ear"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M17.4 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></span></button>
+    <div><p id="line"></p><p id="note"></p></div>
+  </section>
+  <p id="pull" hidden>Pull!</p>
+  <p id="where" class="sr" aria-live="assertive"></p>
+
+  <section id="end" hidden>
+    <h2 id="etitle"></h2><div id="keys"></div><p id="told" aria-live="polite">Tap a monster and listen.</p>
+    <div class="row"><button id="again" class="big">Play again</button><button id="exit" class="plain">Home</button></div>
+  </section>
+</div>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

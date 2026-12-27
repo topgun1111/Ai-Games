@@ -31,3 +31,6 @@ The grade and unit pages for classes in Türkiye are behind the "Türkiye" butto
 - The browser's forced dark mode (Vivaldi) turns dark text white, so notebook cover colours must be dark enough for white text.
 
 `node --test scripts/games-index.test.mjs` and `tests/browser/home.spec.ts` check the page with real PHP.
+
+## Link previews (WhatsApp and others) (AG-056)
+Shared links show a title, a sentence and a picture. `scripts/share-tags.mjs` writes the tags into every game page during the build, `index.php` has its own. The picture must have a full address, but the site can stand at any address, so it is read from this public repository (`games/<name>/share.jpg`, `home/share.jpg` on main); if the repository becomes private, change `IMAGES` there and `SHARE_IMAGE` in `index.php`. After adding a game or changing a preview run `python scripts/art/share.py`; `tests/share.test.ts` checks that every game has a picture of 1200x630 under 300 KB. An app can show the preview only if it can open the page without a password. Apps remember a preview for days; add `&v=2` to the link to see a new one.

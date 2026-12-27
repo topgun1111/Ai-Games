@@ -1,0 +1,22 @@
+{
+ "game": "luggage",
+ "topics": {"travel": "Holidays", "describing": "Describing things"},
+ "words": [
+  {"en": "suitcase", "type": "noun", "topic": "travel", "level": 1},
+  {"en": "backpack", "type": "noun", "topic": "travel", "level": 1}
+ ],
+ "sentences": [
+  {"en": "Excuse me! Where is my suitcase?", "type": "question", "topic": "travel", "level": 1},
+  {"en": "That's my bag! Thank you!", "type": "social", "topic": "travel", "level": 1},
+  {"en": "That isn't my bag.", "type": "statement", "topic": "travel", "level": 1},
+  {"en": "Have a good trip!", "type": "social", "topic": "travel", "level": 1},
+  {"en": "Welcome to the airport!", "type": "social", "topic": "travel", "level": 1},
+  {"en": "I can't find my bag!", "type": "social", "topic": "travel", "level": 1}
+ ],
+ "patterns": [
+  {"id": "luggage-colour", "use": "find", "topic": "travel", "level": 1, "type": "statement", "en": "My {en:1} is {en:2}.", "fill": [["suitcase backpack bag box", "red blue yellow green orange purple pink black"]]},
+  {"id": "luggage-size", "use": "find", "topic": "travel", "level": 2, "type": "statement", "en": "My {en:1} is {en:2} and {en:3}.", "fill": [["suitcase backpack bag box", "big small", "red blue yellow green orange purple pink black"]], "take": 44},
+  {"id": "luggage-with", "use": "find", "topic": "travel", "level": 3, "type": "statement", "en": "It's {adj:1} {en:2} {en:3} with {en:4} {many:5}.", "fill": [["big small", "red blue yellow green orange purple black", "suitcase backpack bag", "yellow white pink", "star heart flower"]], "take": 52},
+  {"id": "luggage-not", "use": "find", "topic": "travel", "level": 3, "type": "statement", "en": "It isn't {en:1}. It's {en:2} and {en:3}.", "fill": [["red blue yellow green orange purple", "big small", "red blue yellow green orange purple pink black"]], "take": 30}
+ ]
+}

@@ -28,49 +28,54 @@ const cam=new FreeCamera('k',V.Zero(),scene);cam.minZ=.3;cam.maxZ=130;cam.fovMod
 const city=new City(scene),cab=new Cab(scene);
 
 // ---- oyun durumu
-let lines:Lines,all:PoolLine[]=[],town:Town,rides:Ride[]=[],r=0,at=0,misses=0,here=0,busy=true,line:PoolLine|undefined,game=0,playing=false;const tips:number[]=[],log:string[]=[];
+let lines:Lines,all:PoolLine[]=[],town:Town,rides:Ride[]=[],r=0,at=0,misses=0,here=0,busy=true,line:PoolLine|undefined,game=0,playing=false,/** Sıradaki takım: 0 kırmızı, 1 mavi */team=0,/** Dönerken basılan STOP, yola çıkınca sayılır */early=false,spoken='';const tips:number[]=[],/** Bahşişi alan takım */owner:number[]=[],log:string[]=[];
 const drive=new Drive({ask:()=>choices(true),back:()=>{void tell();if(drive.waiting)choices(true);}});
 const say=async(text:string,second=false)=>{const g=game;if(await voice.say(text,second?{voice:'second'}:{})==='none')await wait(1100);return g===game;};
 const write=(text:string,wrong=false)=>{$('line').textContent=text;$('card').classList.toggle('wrong',wrong);};
-/** Yolcunun son söylediği. "Listening only" açıksa yazılmaz. */
-const tell=()=>{if(!line)return;write(save.quiet?'Listen…':line.en);void voice.say(line.en);};
+/** Yolcunun sözü. "Listening only" açıksa iki yanlıştan sonra yazılır; ses kapalıysa hep yazılır. */
+const talk=(text:string)=>{spoken=text;write(save.quiet&&save.sound>0&&here<2?'Listen…':text);};
+const tell=()=>{if(!line)return;talk(line.en);void voice.say(line.en);};
+const TEAM=['Red team','Blue team'],who=(i:number)=>owner[i]??i%2;
 let shoutTimer=0;const shout=(t:string)=>{const e=$('shout');e.hidden=true;void e.offsetWidth;e.textContent=t;e.hidden=false;clearTimeout(shoutTimer);shoutTimer=window.setTimeout(()=>e.hidden=true,1100);};
 function choices(on:boolean){const m=rides[r]?.moves[at];for(const g of GOES){const e=$(g);e.hidden=!on||!inside(step(drive.next,turn(drive.heading,g)));e.classList.toggle('hint',here>1&&m?.kind==='go'&&m.go===g);}}
 const order=()=>{const o=rides[r].orders.find(x=>x.at===at);if(o){line=o.line;tell();}};
 const next=()=>{at++;here=0;$('halt').classList.remove('hint');order();};
-const slip=(why:string)=>{misses++;here++;log.push(why);};
+/** Yanlış: iki takımda hak öteki takıma geçer. */
+const slip=(why:string)=>{misses++;here++;log.push(why);if(!save.teams)return;team=1-team;board();shout(TEAM[team]+'!');};
+const yourTurn=()=>say(`${TEAM[team]}, your turn!`);
 const wipe=async(shut:boolean)=>{$('wipe').classList.toggle('shut',shut);await wait(460);};
 function board(){
-  const ol=$('tips');ol.replaceChildren(...rides.map((_,i)=>{const li=document.createElement('li');li.className='tip'+(save.teams?i%2?' blue':' red':'')+(i===r&&tips[i]===undefined?' now':'');if(tips[i])li.dataset.t=String(tips[i]);return li;}));
-  if(save.teams&&r<rides.length)$('ui').dataset.team=r%2?'blue':'red';else delete $('ui').dataset.team;
+  const ol=$('tips');ol.replaceChildren(...rides.map((_,i)=>{const li=document.createElement('li');li.className='tip'+(save.teams?(i===r?team:who(i))?' blue':' red':'')+(i===r&&tips[i]===undefined?' now':'');if(tips[i])li.dataset.t=String(tips[i]);return li;}));
+  if(save.teams&&r<rides.length)$('ui').dataset.team=team?'blue':'red';else delete $('ui').dataset.team;
 }
 async function begin(){
   const g=game;if(r>=rides.length)return finish();
-  busy=true;at=0;misses=0;here=0;line=undefined;choices(false);$('halt').hidden=true;const ride=rides[r];drive.start(ride.from,ride.heading);snap=true;board();
+  busy=true;at=0;misses=0;here=0;line=undefined;early=false;team=save.teams?r%2:0;choices(false);$('halt').hidden=true;const ride=rides[r];drive.start(ride.from,ride.heading);snap=true;board();
   const f=faces[`./faces/${RIDERS[r%RIDERS.length]}.webp`];$<HTMLImageElement>('face').hidden=!f;if(f)$<HTMLImageElement>('face').src=f;write('…');
   await cab.enter(r);if(g!==game)return;await wipe(false);if(g!==game)return;audio.play('door');
-  if(save.teams){shout(r%2?'Blue team!':'Red team!');await wait(700);if(g!==game)return;}
+  if(save.teams){shout(TEAM[team]+'!');await wait(700);if(g!==game)return;}
   const want=all.find(l=>l.pattern==='p-taxi'&&l.fill[0]===ride.place);
-  if(want){write(save.quiet?'Listen…':want.en);if(!await say(want.en))return;if(!await say(want.reply!,true))return;}
+  if(want){talk(want.en);if(!await say(want.en))return;if(!await say(want.reply!,true))return;}
   audio.play('horn');busy=false;order();drive.go();$('halt').hidden=false;
 }
 function choose(go:Go){
   if(busy||!drive.waiting||$(go).hidden)return;const m=rides[r].moves[at],ok=m.kind==='go'&&m.go===go;choices(false);drive.choose(go,!ok);
-  if(ok){log.push(go+'+');audio.play(m.named?'right':'tap');if(m.named)cab.cheer();next();}else{slip(go+'-');audio.play('wrong');write('Oops!',true);cab.shake();}
+  if(ok){log.push(go+'+');audio.play(m.named?'right':'tap');if(m.named)cab.cheer();next();}else{slip(go+'-');audio.play('wrong');write('Oops!',true);cab.shake();if(save.teams)void yourTurn();}
 }
 async function halt(){
-  if(busy||drive.reversing)return;const g=game,m=rides[r].moves[at],spot=stopsOn(town,drive.from,drive.heading).find(s=>s.after===(drive.along<.5));
-  if(m.kind!=='stop'||!spot||spot.place!==m.stop.place||spot.after!==m.stop.after){slip('stop-');audio.play('wrong');cab.shake();tell();return;}
+  if(busy||drive.astray)return;if(drive.turning){early=true;audio.play('tap');return;}
+  const g=game,/** "Stop here, please.": yer adı yoktur, yolun her yerinde durulur */any=line===lines.plain.stop,m=rides[r].moves[at],spot=stopsOn(town,drive.from,drive.heading).find(s=>s.after===(drive.along<.5));
+  if(m.kind!=='stop'||!any&&(!spot||spot.place!==m.stop.place||spot.after!==m.stop.after)){slip('stop-');audio.play('wrong');cab.shake();if(!save.teams||await yourTurn()&&!busy&&!drive.astray)tell();return;}
   busy=true;drive.stop();choices(false);$('halt').hidden=true;log.push('stop+');audio.play('brake');const tip=misses===0?3:misses===1?2:1;
   write('Thank you for the ride!');await wait(500);if(g!==game)return;audio.play('ding');if(!await say('Thank you for the ride!'))return;
-  audio.play('door');await cab.leave();if(g!==game)return;tips[r]=tip;audio.play('coin');shout(tip===3?'Gold tip!':tip===2?'Silver tip!':'Bronze tip!');board();await wait(1100);if(g!==game)return;
+  audio.play('door');await cab.leave();if(g!==game)return;tips[r]=tip;owner[r]=team;audio.play('coin');shout(tip===3?'Gold tip!':tip===2?'Silver tip!':'Bronze tip!');board();await wait(1100);if(g!==game)return;
   r++;if(r<rides.length)await wipe(true);if(g===game)void begin();
 }
 const coin=(t:number)=>{const i=document.createElement('i');i.className='tip';i.dataset.t=String(t);return i;};
 function finish(){
   playing=false;busy=true;audio.idle();audio.play('win');$('arrows').hidden=true;board();
-  const box=$('rtips');box.replaceChildren();const sum=(k:number)=>tips.reduce((a,t,i)=>a+(i%2===k?t:0),0);
-  if(save.teams){for(const k of [0,1]){const d=document.createElement('div');d.className='team '+(k?'blue':'red');const b=document.createElement('b');b.textContent=(k?'Blue':'Red')+' '+sum(k);d.append(b,...tips.filter((_,i)=>i%2===k).map(coin));box.append(d);}}
+  const box=$('rtips');box.replaceChildren();const sum=(k:number)=>tips.reduce((a,t,i)=>a+(who(i)===k?t:0),0);
+  if(save.teams){for(const k of [0,1]){const d=document.createElement('div');d.className='team '+(k?'blue':'red');const b=document.createElement('b');b.textContent=(k?'Blue':'Red')+' '+sum(k);d.append(b,...tips.filter((_,i)=>who(i)===k).map(coin));box.append(d);}}
   else box.append(...tips.map(coin));
   $('rtitle').textContent=save.teams?sum(0)===sum(1)?"It's a draw!":sum(0)>sum(1)?'Red team wins!':'Blue team wins!':tips.every(t=>t===3)?'Perfect driving!':'Great driving!';
   $('rlist').replaceChildren(...rides.map(x=>{const l=x.orders.at(-1)!.line,li=document.createElement('li'),b=document.createElement('button');b.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15 9a4 4 0 0 1 0 6"/></svg>';b.append(l.en);b.onclick=()=>void voice.say(l.en);li.append(b);return li;}));
@@ -78,7 +83,7 @@ function finish(){
 }
 async function start(){
   const g=++game;audio.unlock();voice.unlock();audio.setLevel(save.sound);audio.play('tap');await wipe(true);
-  const p=plan(save.level,save.level===3?6:save.teams?8:6,lines);town=p.town;rides=p.rides;if(save.teams&&rides.length%2)rides.pop();r=0;tips.length=0;log.length=0;
+  const p=plan(save.level,save.teams?8:6,lines);town=p.town;rides=p.rides;if(save.teams&&rides.length%2)rides.pop();r=0;tips.length=owner.length=0;log.length=0;
   await city.show(town,rides);if(g!==game)return;$('title').hidden=true;$('result').hidden=true;for(const i of ['top','tips','arrows'])$(i).hidden=false;playing=true;void begin();
 }
 async function home(){game++;voice.stop();audio.idle();busy=true;await wipe(true);playing=false;for(const i of ['top','tips','arrows','result'])$(i).hidden=true;$('title').hidden=false;rides=[];delete $('ui').dataset.team;show();await wipe(false);}
@@ -88,10 +93,10 @@ function show(){drive.start({x:1,y:0},0);cab.seat(0);snap=true;}
 // ---- düğmeler
 $<HTMLAnchorElement>('out').href=homeUrl(location.search);
 for(const g of GOES)$(g).onclick=()=>choose(g);
-$('halt').onclick=()=>void halt();$('card').onclick=()=>{if(!busy)tell();};
-addEventListener('keydown',e=>{if(!playing||e.repeat)return;const k=({ArrowLeft:'left',ArrowUp:'straight',ArrowRight:'right'} as Record<string,Go>)[e.key];if(k)choose(k);else if(e.key===' '||e.key==='ArrowDown'){e.preventDefault();void halt();}else if(e.key==='Enter'&&!busy)tell();});
+$('halt').onclick=()=>{$('halt').blur();void halt();};$('card').onclick=()=>{if(!busy)tell();};
+addEventListener('keydown',e=>{if(!playing||e.repeat)return;const k=({ArrowLeft:'left',ArrowUp:'straight',ArrowRight:'right'} as Record<string,Go>)[e.key];if(k)choose(k);else if(e.key===' '||e.key==='Enter'||e.key==='ArrowDown'){if((e.target as HTMLElement).tagName==='BUTTON'&&e.key!=='ArrowDown')return;e.preventDefault();if(e.key!==' ')void halt();else if(!busy)tell();}});
 $('play').onclick=$('again').onclick=()=>void start();$('home').onclick=$('exit').onclick=()=>void home();
-$('sound').onclick=()=>{save.sound=((save.sound+2)%3) as 0|1|2;keep();sounds();};const sounds=()=>{$('sound').dataset.level=String(save.sound);audio.setLevel(save.sound);voice.mute(save.sound===0);};sounds();
+$('sound').onclick=()=>{save.sound=((save.sound+2)%3) as 0|1|2;keep();sounds();if(!save.sound&&$('line').textContent==='Listen…')write(spoken);};const sounds=()=>{$('sound').dataset.level=String(save.sound);audio.setLevel(save.sound);voice.mute(save.sound===0);};sounds();
 function radios(id:string,opts:[string,string?][],now:()=>number,set:(i:number)=>void){const box=$(id),draw=()=>[...box.children].forEach((b,i)=>{b.classList.toggle('on',i===now());b.setAttribute('aria-checked',String(i===now()));});
   box.replaceChildren(...opts.map(([t,s],i)=>{const b=document.createElement('button');b.setAttribute('role','radio');b.append(t);if(s){const m=document.createElement('small');m.textContent=s;b.append(m);}b.onclick=()=>{set(i);keep();draw();};return b;}));draw();}
 radios('players',[['1 player'],['2 teams']],()=>save.teams?1:0,i=>save.teams=i===1);
@@ -110,10 +115,11 @@ engine.runRenderLoop(()=>{
   const k=snap?1:1-Math.exp(-dt*7);V.LerpToRef(eye,e,k,eye);V.LerpToRef(aim,a,k,aim);cam.position.copyFrom(eye);cam.setTarget(aim);snap=false;
   if(playing&&rides[r]){
     const m=rides[r].moves[at],on=!busy&&!drive.reversing&&m?.kind==='stop'&&drive.from.x+(m.stop.after?0:DIRS[drive.heading].x)===m.stop.node.x&&drive.from.y+(m.stop.after?0:DIRS[drive.heading].y)===m.stop.node.y;
-    if(on&&m.kind==='stop'){
-      $('halt').classList.toggle('hint',here>1&&(m.stop.after?drive.along<.5:drive.along>.5));
+    if(early&&!drive.turning){early=false;void halt();}
+    else if(on&&m.kind==='stop'){
+      $('halt').classList.toggle('hint',here>1&&(line===lines.plain.stop||(m.stop.after?drive.along<.5:drive.along>.5)));
       // Durulacak yer geçildi: taksi geri gelir, cümle yeniden okunur.
-      if(m.stop.after&&drive.along>.55){slip('miss');audio.play('wrong');write('Oops!',true);choices(false);drive.rewind();}
+      if(m.stop.after&&line!==lines.plain.stop&&drive.along>.55){slip('miss');audio.play('wrong');write('Oops!',true);choices(false);drive.rewind();if(save.teams)void yourTurn();}
     }
     if(drive.waiting){const W=engine.getRenderWidth(),H=engine.getRenderHeight(),px=W/$('stage').clientWidth,b=.5*Math.min(Math.max(66,.13*Math.min(innerWidth,innerHeight)),150)+10;
       for(const g of GOES){const el=$(g);if(el.hidden)continue;const h=turn(drive.heading,g),n=drive.next,o=g==='straight'?9:8.5,v=V.Project(new V(n.x*S+DIRS[h].x*o,.6,n.y*S+DIRS[h].y*o),Matrix.IdentityReadOnly,scene.getTransformMatrix(),cam.viewport.toGlobal(W,H));el.style.left=Math.min(innerWidth-b,Math.max(b,v.x/px))+'px';el.style.top=Math.max(b*2.2,v.y/px)+'px';}}
@@ -130,7 +136,7 @@ void (async()=>{
     const [pool]=await Promise.all([loadLines(),document.fonts.load('700 92px Town').catch(()=>{}),city.sky(),cab.load()]);all=pool.lines;lines=linesFrom(all);
     radios('levels',[['Level 1',lines.plain.left.en],['Level 2',lines.turn[0].en],['Level 3',lines.route[0].en]],()=>save.level-1,i=>save.level=(i+1) as 1|2|3);
     const p=plan(2,1,lines);show();await city.show(p.town,p.rides);
-    const b=$<HTMLButtonElement>('play');b.textContent='Play';b.disabled=false;void preload(scene);void voice.prepare(['w-town','p-town']);
-    if(q.has('test'))Object.assign(window,{taxi:{get state(){return {r,at,busy,playing,waiting:drive.waiting,along:drive.along,move:rides[r]?.moves[at],line:line?.en,log,tips,rides:rides.length,misses,fps:engine.getFps()};},choose,halt,scene,engine,end(){rides.forEach((_,i)=>tips[i]??=3-i%3);r=rides.length;finish();}}});
+    const b=$<HTMLButtonElement>('play');b.textContent='Play';b.disabled=false;void preload(scene);void voice.prepare(['w-town','p-town','teams']);
+    if(q.has('test'))Object.assign(window,{taxi:{get state(){return {r,at,busy,playing,waiting:drive.waiting,along:drive.along,move:rides[r]?.moves[at],line:line?.en,log,tips,team,owner:tips.map((_,i)=>who(i)),turning:drive.turning,rides:rides.length,misses,fps:engine.getFps()};},choose,halt,scene,engine,end(){rides.forEach((_,i)=>tips[i]??=3-i%3);r=rides.length;finish();}}});
   }catch(e){console.error(e);$('play').hidden=true;$('note').hidden=false;$('note').textContent='The town could not be loaded. Please check your connection and open the page again.';}
 })();

@@ -109,6 +109,8 @@ body[data-screen=load] #tools{visibility:hidden}
 .float{position:fixed;left:0;top:0;font-size:2.4rem;line-height:1;color:#fff;paint-order:stroke;-webkit-text-stroke:.16em var(--ink);pointer-events:none;animation:float 1s ease-out both}
 .float.big{font-size:3.6rem;color:var(--sun)}.float.bad{color:#ff8a80}.float.small{font-size:1.5rem;animation-duration:.7s}
 @keyframes float{0%{translate:-50% 0;scale:.5;opacity:0}18%{scale:1.12;opacity:1}100%{translate:-50% -4.5rem;scale:1;opacity:0}}
+#tags b{position:fixed;left:0;top:0;width:max-content;max-width:8.6rem;padding:.05rem .5rem .15rem;border:.16rem solid;border-radius:.8rem;background:var(--paper);font:800 1.15rem/1.05 Sansita,Andika,sans-serif;text-align:center;pointer-events:none}
+#tags .pic{padding:0;border:0;background:none}#tags canvas{display:block;width:3.7rem;height:3.7rem;border-radius:50%}
 /* Sonuç, kutular */
 #result{display:grid;place-items:center;overflow:auto;z-index:10}
 #result .paper{width:min(36rem,100%);display:grid;gap:.6rem;justify-items:center;text-align:center;max-height:100%;overflow:auto}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sentence Train</title>
+<meta name="description" content="A toy railway game for learning English word order. Listen, couple the word wagons behind the engine in the right order and ride with the sentence through village, forest, mountains and city.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#14463b">
+<link rel="icon" href="./img/icon.webp">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="A toy railway. Arrow keys choose a word wagon, Enter couples it to the train or takes it off, Space repeats the sentence."></canvas>
+<div id="ui">
+  <section id="loading"><b>Sentence Train</b><div class="bar"><i id="bar"></i></div><p id="loadnote">Lighting the fire…</p></section>
+
+  <section id="title" hidden>
+    <img id="logo" alt="Sentence Train">
+    <div id="menu">
+      <div id="levels" role="radiogroup" aria-label="Level"></div>
+      <div class="row">
+        <div id="players" class="pair" role="radiogroup" aria-label="Players"></div>
+        <button id="play" class="big">Play</button>
+      </div>
+      <div class="row small">
+        <button id="mode" class="check" aria-pressed="false"><i></i>Listening only</button>
+        <button id="quality" class="check"></button>
+        <a id="site" class="check" href="../../index.php">All games</a>
+      </div>
+    </div>
+  </section>
+
+  <header id="top" hidden>
+    <button id="home" class="round" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z"/></svg></button>
+    <ol id="trip" aria-label="Passengers"></ol>
+    <div id="teams" hidden><div class="team red"><b>Red</b><i></i></div><span id="count"></span><div class="team blue"><b>Blue</b><i></i></div></div>
+    <button id="sound" class="round" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M17.4 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="m15 9.5 5 5m0-5-5 5"/></svg></button>
+  </header>
+
+  <section id="card" hidden aria-live="polite">
+    <button id="who" aria-label="Listen again"><img id="face" alt=""><span class="ear"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M17.4 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></span></button>
+    <div id="board"><div id="pics" role="img"></div><p id="line"></p><p id="note"></p></div>
+  </section>
+  <button id="go" hidden><svg viewBox="0 0 24 24"><path d="M3 9.2h9.4l5.8-4.4a.5.5 0 0 1 .8.4v5.2A6.2 6.2 0 1 1 7.6 12.6H3z"/><circle cx="12.9" cy="13.6" r="2.4" fill="#2f8a4d"/></svg>Go!</button>
+  <p id="where" class="sr" aria-live="assertive"></p>
+
+  <section id="end" hidden>
+    <h2 id="etitle"></h2><div id="keys"></div><p id="etip">Tap a passenger. Listen to the sentence!</p>
+    <div class="row"><button id="again" class="big">New trip</button><button id="exit" class="plain">Home</button></div>
+  </section>
+</div>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

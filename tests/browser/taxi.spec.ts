@@ -4,7 +4,7 @@ import {spawn,type ChildProcess} from 'node:child_process'
 test.use({launchOptions:{executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-angle=swiftshader','--autoplay-policy=no-user-gesture-required']}})
 const port=32000+Math.floor(Math.random()*8000),root=`http://127.0.0.1:${port}/`
 type Go='left'|'straight'|'right'
-interface State{r:number;at:number;busy:boolean;playing:boolean;waiting:boolean;reversing:boolean;along:number;misses:number;tips:number[];rides:number;line?:string;log:string[];move?:{kind:'go';go:Go}|{kind:'stop';stop:{after:boolean}}}
+interface State{r:number;at:number;busy:boolean;playing:boolean;waiting:boolean;reversing:boolean;along:number;misses:number;team:number;owner:number[];turning:boolean;tips:number[];rides:number;line?:string;log:string[];move?:{kind:'go';go:Go}|{kind:'stop';stop:{after:boolean}}}
 type Hook={taxi:{state:State;end():void}}
 let php:ChildProcess
 test.beforeAll(async()=>{php=spawn('php',['-S',`127.0.0.1:${port}`,'-t','dist'],{stdio:'ignore'});for(let i=0;;i++){try{await fetch(root);break}catch(e){if(i>60)throw e;await new Promise(r=>setTimeout(r,100))}}})
@@ -31,4 +31,16 @@ test('Taxi Town • two teams: every button is on the screen, result and home',a
  expect((await state(page)).rides%2).toBe(0);expect(await page.locator('#line').textContent()).toMatch(/^Go straight, turn /)
  const out=await page.evaluate(()=>[...document.querySelectorAll<HTMLElement>('#ui button')].filter(e=>e.offsetParent).map(e=>({id:e.id,b:e.getBoundingClientRect()})).filter(({b})=>b.left<0||b.top<0||b.right>innerWidth||b.bottom>innerHeight).map(x=>x.id));expect(out).toEqual([])
  await page.evaluate(()=>(window as unknown as Hook).taxi.end());await expect(page.locator('#rtips .team')).toHaveCount(2);await page.click('#exit');await expect(page.locator('#title')).toBeVisible();expect(errors).toEqual([])
+})
+test('Taxi Town • "Stop here" obeyed at once is right, a mistake passes the turn, the sentence is written after two',async({page})=>{
+ test.setTimeout(300000);await page.setViewportSize({width:520,height:340});await page.addInitScript(()=>localStorage.setItem('taxi-world',JSON.stringify({level:1,teams:true,quiet:true,sound:1})));const errors=await open(page);await page.click('#play');let wrong=0,early=false
+ await expect.poll(async()=>{
+  const s=await state(page);if(s.r>0||s.busy||!s.move)return s.r
+  if(s.move.kind==='go'&&s.waiting){
+   const go=s.move.go;await expect(page.locator('#line')).toHaveText(wrong<2?/Listen…|Oops!/:s.line!)
+   if(wrong<2){const other=await page.evaluate(g=>['left','straight','right'].find(x=>x!==g&&!document.getElementById(x)!.hidden)!,go);await page.evaluate(id=>document.getElementById(id)!.click(),other);wrong++;expect((await state(page)).team).toBe(wrong%2)}
+   else await page.evaluate(id=>document.getElementById(id)!.click(),go)
+  }else if(s.move.kind==='stop'&&!early){early=true;expect(s.turning).toBe(true);await page.keyboard.press('Enter')}
+  return (await state(page)).r},{timeout:270000,intervals:[100]}).toBe(1)
+ const s=await state(page);expect(s.misses===2||s.misses===0).toBe(true);expect(s.log.filter(x=>x==='stop-'||x==='miss')).toEqual([]);expect(s.tips).toEqual([1]);expect(s.owner).toEqual([0]);expect(errors).toEqual([])
 })

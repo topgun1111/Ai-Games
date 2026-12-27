@@ -2373,7 +2373,7 @@
     },
     {
      "id": "g5u2-s05",
-     "en": "Hang your coat and tidy up your desk.",
+     "en": "Hang up your coat and tidy up your desk.",
      "tr": "Montunu as ve sıranı topla.",
      "type": "instruction",
      "group": "Classroom rules and language",
@@ -2537,7 +2537,7 @@
     },
     {
      "id": "g5u2-s23",
-     "en": "Give me a hand for this homework, please!",
+     "en": "Give me a hand with this homework, please!",
      "tr": "Bu ödev için bana yardım et, lütfen!",
      "type": "instruction",
      "group": "Social language",
@@ -2555,7 +2555,7 @@
     },
     {
      "id": "g5u2-s25",
-     "en": "We have got an English lesson every Monday.",
+     "en": "We have an English lesson every Monday.",
      "tr": "Her pazartesi İngilizce dersimiz var.",
      "type": "statement",
      "group": "Timetables",
@@ -7320,7 +7320,7 @@
     },
     {
      "id": "g5u6-s09",
-     "en": "The jam is on the top of the tart.",
+     "en": "The jam is on top of the tart.",
      "tr": "Reçel tartın üstünde.",
      "type": "statement",
      "group": "Quantity and position",

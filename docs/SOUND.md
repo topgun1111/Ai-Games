@@ -47,3 +47,6 @@ Sesler gerçek bir kişinin kaydı değildir: Kokoro-82M (hexgrad, Apache-2.0) s
 
 ## Ses yüksekliği (2026-12-24)
 Kayıtlar yaklaşık -22 LUFS'tur ve telefonda kısık kalıyordu. `bank/voice.js` içindeki `loud()` çalarken sıkıştırıp yükseltir: yaklaşık -14 LUFS, tepe -1 dBFS. Dosyalar değişmedi; bütün oyunlar ve panel aynı yüksekliği alır. Kendi karıştırıcısı olan oyun `output` ile çıkışı verir (örnek: `games/wheel/audio.ts`).
+
+## Yeni oyunların sesi (2026-12-26)
+Öğretmen bundan sonraki kayıtlar için Supertonic 2, ses 5'i seçti; ilk kullanan Echo Cave (`games/echo/voice`, `scripts/voices/echo_record.py`). Ortak motorun kayıtları değişmedi. Bu sesi kullanan oyunda "Computer-made voice" yazısı bulunmalıdır (model lisansı).

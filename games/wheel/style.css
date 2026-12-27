@@ -24,7 +24,7 @@ h1,h2,.big,.plain,.name,output,.spin,#worth,#flash b,.step b,.step span{font-fam
 @media (hover:hover){.big:hover,.plain:hover,.option:not(:disabled):hover,.spin:not(:disabled):hover{filter:brightness(1.14)}}
 /* Üst düğmeler */
 #tools{position:fixed;z-index:70;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));display:flex;gap:.5rem;pointer-events:none}#tools span{flex:1}
-#tools button{pointer-events:auto;width:max(44px,2.7rem);height:max(44px,2.7rem);padding:.56rem;border-radius:50%;background:#2a0a10c9;color:var(--cream)}#tools button:hover{background:var(--wine)}
+#tools :is(button,a){pointer-events:auto;width:max(44px,2.7rem);height:max(44px,2.7rem);padding:.56rem;border-radius:50%;background:#2a0a10c9;color:var(--cream)}#tools :is(button,a):hover{background:var(--wine)}
 svg{display:block;width:100%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 #sound .x,#sound[data-level="1"] .w2,#sound[data-level="0"] :is(.w1,.w2){display:none}#sound[data-level="0"] .x{display:inline}
 /* Menü */
@@ -66,8 +66,8 @@ fieldset input:checked+span{background:#b5162a;box-shadow:inset 0 0 0 2.5px var(
 #tell{min-height:1.4em;font-weight:700;font-size:1.25rem;line-height:1.15;text-align:center;text-shadow:0 2px 4px #000c}
 /* İki SPIN düğmesi: çarkın sol ve sağ alt köşesinde */
 .spin{grid-area:1/1;align-self:end;z-index:2;margin:.8rem;width:clamp(6.6rem,20vh,11rem);aspect-ratio:1;background:url(./img/round_red.webp) center/106% no-repeat;border-radius:50%;color:#fff;font-size:clamp(1.5rem,4.3vh,2.5rem);text-shadow:0 3px 4px #4a0008}
-#spin-left{justify-self:start}#spin-right{justify-self:end}
-.spin:disabled{filter:grayscale(.7) brightness(.7)}.spin:active{transform:scale(.95)}[data-wait] .spin{animation:beat 1.3s infinite}@keyframes beat{50%{transform:scale(1.06)}}
+#spin-left{justify-self:start}#spin-right{justify-self:end}[data-teams="2"] #spin-right{background-image:url(./img/round_blue.webp);text-shadow:0 3px 4px #06184a}
+.spin:disabled{filter:grayscale(.7) brightness(.7)}.spin:active{transform:scale(.95)}[data-wait] .spin:not(:disabled){animation:beat 1.3s infinite}@keyframes beat{50%{transform:scale(1.06)}}
 [data-teams="4"] .team{min-height:4.5rem}[data-teams="4"] .team .kid{height:5.6rem;margin:-1.5rem 0 -.6rem}[data-teams="4"] .team output{font-size:1.9rem}
 /* Çarkın sonucu */
 #flash{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;text-align:center;background:radial-gradient(closest-side,#000c,#0007 70%,#0000);pointer-events:none;animation:in .25s both}
@@ -136,3 +136,4 @@ dialog{max-width:min(38rem,98vw);padding:0;margin:auto;background:none;color:var
 @media (prefers-reduced-motion:reduce){*,::before{animation-duration:.01s!important;animation-iteration-count:1!important}}
 /* İki kapı: engine/world.ts */
 html[data-world] [lang=tr],html:not([data-world]) .world{display:none!important}
+#site{display:block}#site[hidden]{display:none}

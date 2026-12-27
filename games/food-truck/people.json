@@ -1,0 +1,59 @@
+{
+ "pic": {
+  "w": 2.6,
+  "h": 3.24,
+  "foot": 0.16
+ },
+ "who": [
+  {
+   "id": "ada",
+   "female": true,
+   "head": 2.169
+  },
+  {
+   "id": "kofi",
+   "female": false,
+   "head": 2.205
+  },
+  {
+   "id": "rosa",
+   "female": true,
+   "head": 2.522
+  },
+  {
+   "id": "ben",
+   "female": false,
+   "head": 2.559
+  },
+  {
+   "id": "mei",
+   "female": true,
+   "head": 2.386
+  },
+  {
+   "id": "leo",
+   "female": false,
+   "head": 2.325
+  },
+  {
+   "id": "amina",
+   "female": true,
+   "head": 2.504
+  },
+  {
+   "id": "omar",
+   "female": false,
+   "head": 2.422
+  },
+  {
+   "id": "lily",
+   "female": true,
+   "head": 2.541
+  },
+  {
+   "id": "sam",
+   "female": false,
+   "head": 2.323
+  }
+ ]
+}

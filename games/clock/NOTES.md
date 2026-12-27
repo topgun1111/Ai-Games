@@ -42,3 +42,5 @@ python ../../voices/clock.py R/voice record; python ../../voices/clock.py R/voic
 
 ## Kaynak ve lisans
 Bütün sahne, kişiler, ezgi ve efektler bu oyun için kodla üretildi. Yazı tipleri: Corben ve Andika, OFL 1.1.
+
+Menüdeki ev düğmesi / "All games" bağlantısı (`#site`) gelinen sayfaya döner: oyun listesi ya da ünite (`homeUrl`, AG-054).

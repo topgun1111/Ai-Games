@@ -1,0 +1,71 @@
+@font-face{font-family:Corben;font-weight:700;src:url(./fonts/corben-latin-700-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Andika;font-weight:400;src:url(../../bank/fonts/andika-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Andika;font-weight:700;src:url(../../bank/fonts/andika-latin-700-normal.woff2) format('woff2');font-display:swap}
+:root{color-scheme:only light;--ink:#1b2f52;--cream:#fff6e4;--red:#d5433a;--deep:#a92f2a;--gold:#f3b433;--brass:#b97d1e;--u:min(1vw,1.78vh)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#1b2f52;color:var(--ink);font:400 17px/1.35 Andika,Verdana,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none;touch-action:none}
+[hidden]{display:none!important}
+#stage{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#ui{position:fixed;inset:0;pointer-events:none}
+#ui button,#result,.sheet{pointer-events:auto}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #2f86de;outline-offset:3px}
+svg{width:66%;height:66%;fill:currentColor;stroke:none}svg .wave,svg .off{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+/* yükleme */
+#loading{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;background:#1b2f52;color:var(--cream);transition:opacity .5s}
+#loading b{font:700 clamp(40px,11vw,76px)/1 Corben,Georgia,serif;color:#ffd24a}
+.bar{width:min(300px,70vw);height:16px;border-radius:9px;background:#0e1c36;padding:3px}.bar i{display:block;height:100%;width:4%;border-radius:6px;background:linear-gradient(#ffd97a,#e39a1c);transition:width .25s}
+/* giriş */
+#title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(10px,3vh,34px) 16px clamp(14px,3vh,30px)}
+#logo{width:min(560px,88vw,78vh);filter:drop-shadow(0 6px 10px rgba(10,18,48,.35))}
+#menu{width:min(600px,100%);background:var(--cream);border-radius:26px;padding:14px 14px 10px;display:grid;gap:11px;justify-items:center;box-shadow:0 0 0 4px var(--gold),0 0 0 7px var(--ink),0 18px 34px rgba(8,16,44,.45)}
+.pair{display:flex;padding:3px;border-radius:25px;background:#fff;box-shadow:inset 0 0 0 2px #cdbf9f}.pair button{min-height:42px;padding:2px 16px;border-radius:21px;font-weight:700}.pair button[aria-checked=true]{background:var(--ink);color:#fff}
+#levels{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#levels button{min-height:46px;padding:4px 15px;border-radius:23px;background:#fff;box-shadow:inset 0 0 0 2px #cdbf9f;font-weight:700}
+#levels button[aria-checked=true]{background:var(--ink);color:#fff;box-shadow:inset 0 0 0 2px var(--ink),0 0 0 3px var(--gold)}
+.tight{gap:8px 12px}.small{gap:4px 20px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+.big,.plain{min-height:56px;border-radius:29px;padding:6px 34px;font:700 23px/1 Corben,Georgia,serif;transition:transform .1s}
+.big{background:linear-gradient(#ea5b4f,var(--red) 55%,#c23a33);color:#fff;box-shadow:0 5px 0 var(--deep),0 9px 16px rgba(70,10,10,.3)}
+.plain{background:#fff;box-shadow:inset 0 0 0 3px var(--ink),0 5px 0 #c9bb99;padding-inline:22px;font-size:19px}
+.big:active,.plain:active{transform:translateY(4px);box-shadow:0 1px 0 var(--deep)}.plain:active{box-shadow:inset 0 0 0 3px var(--ink),0 1px 0 #c9bb99}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}.check i{width:26px;height:26px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 2.5px var(--ink);flex:none}.check[aria-pressed=true] i{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffd24a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/80% no-repeat}
+/* oyun */
+#top{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px}
+.round{width:var(--round,46px);height:var(--round,46px);border-radius:50%;display:grid;place-items:center;background:var(--cream);box-shadow:0 0 0 3px var(--gold),0 0 0 5px var(--ink),0 6px 10px rgba(8,16,44,.35);flex:none}
+#sound .off{display:none}#sound[data-level="0"] .wave{display:none}#sound[data-level="0"] .off{display:inline}#sound[data-level="1"]{color:#7d6a45}
+#prizes{margin-inline:auto;list-style:none;display:flex;padding:4px 9px;gap:2px;border-radius:24px;background:rgba(20,34,72,.78);align-items:center}
+#prizes li{width:clamp(24px,calc(var(--u)*2.6),90px);aspect-ratio:1;position:relative}#prizes li::before{content:"";position:absolute;inset:27%;border-radius:50%;background:rgba(255,246,228,.28)}
+#prizes li.now::before{background:#ffd24a;inset:20%;animation:beat 1.2s infinite}#prizes li img{position:absolute;inset:0;margin:auto;height:100%;display:block;animation:land .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes beat{50%{transform:scale(1.35)}}@keyframes land{from{transform:scale(2.6) rotate(-160deg);opacity:0}}
+#teams{margin-inline:auto;display:flex;align-items:center;gap:9px;padding:4px 7px;border-radius:26px;background:rgba(20,34,72,.78);color:#fff}#count{font-weight:700;font-size:16px;opacity:.9}
+.team{display:flex;align-items:center;gap:8px;padding:3px 5px 3px 13px;border-radius:21px;color:#fff;font-weight:700;opacity:.62;transition:opacity .2s,box-shadow .2s;font-size:clamp(16px,calc(var(--u)*1.9),58px)}.team i{font:700 1.15em/1.55 Corben,Georgia,serif;min-width:1.7em;padding:0 .35em;text-align:center;border-radius:1em;background:#fff}
+.team.red{background:#c9352d}.team.red i{color:#b32a23}.team.blue{background:#1d62ab}.team.blue i{color:#174f8c}.team.on{opacity:1;box-shadow:0 0 0 3px #ffd24a}.team.up i{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{40%{transform:scale(1.6)}}
+[data-team=red] #card{box-shadow:0 0 0 4px #e0483f,0 0 0 7px var(--ink),0 12px 22px rgba(8,16,44,.4)}[data-team=blue] #card{box-shadow:0 0 0 4px #2f86de,0 0 0 7px var(--ink),0 12px 22px rgba(8,16,44,.4)}
+#card{position:absolute;display:flex;align-items:center;gap:18px;background:var(--cream);border-radius:22px;padding:9px 16px 9px 10px;box-shadow:0 0 0 3px var(--gold),0 0 0 6px var(--ink),0 12px 22px rgba(8,16,44,.4);animation:drop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes drop{from{transform:translateY(-16px) scale(.96);opacity:0}}
+#card>div{flex:1;min-width:0}#card{transition:opacity .18s}#card.thin{opacity:.3;pointer-events:none}
+#who{position:relative;width:var(--face,66px);aspect-ratio:1;border-radius:50%;background:#bfe3f2;flex:none;box-shadow:inset 0 0 0 3px var(--ink)}#face{width:100%;height:100%;display:block;border-radius:50%}
+.ear{position:absolute;right:-7px;bottom:-5px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2.5px var(--cream)}
+#who.on .ear{animation:beat .7s infinite}
+#line{font-weight:700;font-size:var(--line,21px);line-height:1.22;text-wrap:balance}#line em{font-style:normal;color:#19704e;display:inline-block}#line em.bad{color:#b3261e;text-decoration:underline wavy 2px;text-underline-offset:.2em}
+#note{font-size:calc(var(--line,21px)*.76);margin-top:2px}#note.bad{color:#a3271f;font-weight:700}#note.good{color:#19704e;font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* konuşma balonunun ucu yolcuyu gösterir */
+#card::after{content:"";position:absolute;left:var(--tail,50%);bottom:-19px;width:26px;height:17px;margin-left:-13px;background:var(--cream);clip-path:polygon(0 0,100% 0,50% 100%);filter:none}#card::before{content:"";position:absolute;left:var(--tail,50%);bottom:-29px;width:42px;height:27px;margin-left:-21px;background:var(--ink);clip-path:polygon(0 0,100% 0,50% 100%)}#card.air::after,#card.air::before{display:none}
+/* son: uçak gökyüzünde; düğmeler altta */
+#end{position:absolute;left:50%;bottom:max(16px,3.4vh);transform:translateX(-50%);display:grid;justify-items:center;gap:8px;background:var(--cream);border-radius:26px;padding:12px 22px 17px;box-shadow:0 0 0 4px var(--gold),0 0 0 7px var(--ink),0 14px 28px rgba(8,16,44,.4);max-width:calc(100vw - 24px);width:max-content;animation:up .5s cubic-bezier(.2,1.4,.4,1);pointer-events:auto}
+@keyframes up{from{margin-bottom:-70px;opacity:0}}
+#end h2{font:700 clamp(23px,calc(var(--u)*2.4),30px)/1.1 Corben,Georgia,serif;text-align:center}#end h2.red{color:#c9352d}#end h2.blue{color:#1d62ab}#end p{font-size:17px;text-align:center;line-height:1.25}
+#tags{display:flex;justify-content:center;align-items:center;gap:3px;flex-wrap:wrap}#tags img{width:31px}#tags .team{opacity:1;font-size:21px;margin:0 6px}
+@media(orientation:landscape){#end{grid-template-columns:auto auto;gap:3px 30px;align-items:center;padding:9px 24px 12px}#end h2,#end p,#tags{grid-column:1}#end .row{grid-column:2;grid-row:1/4}}
+@media(min-width:900px) and (min-height:521px){#title{padding-top:8px;padding-bottom:16px}#logo{width:min(28vw,52vh)}#menu{width:max-content;max-width:97vw;padding:12px 22px;display:flex;align-items:center;gap:10px 24px}#menu .small{display:grid;gap:0;justify-items:start}#menu .check{min-height:27px;font-size:15px}#menu .check i{width:20px;height:20px;border-radius:6px}}
+@media(orientation:landscape) and (max-height:520px){#title{flex-direction:row;align-items:center;gap:14px;padding-block:8px}#logo{width:38vw;align-self:flex-start}#menu{width:54vw;padding:9px 10px 5px;gap:7px}.pair button{min-height:37px;padding-inline:12px}#levels button{min-height:44px;padding:2px 11px}.big,.plain{min-height:46px;font-size:18px;padding-inline:20px}#end{display:flex;padding:7px 14px 10px;gap:12px}#end h2{font-size:18px}#end p{display:none}#tags img{width:22px}#top{padding:7px 10px}#prizes li{width:21px}}
+@media(max-width:520px){#title{padding-inline:10px}#levels{gap:6px}#levels{flex-wrap:nowrap;width:100%}#levels button{flex:1;padding-inline:4px;min-height:58px;font-size:16px}#levels button small{font-size:12.5px}#menu{gap:10px;padding:13px 8px 7px}#menu .row{gap:8px 10px}.pair button{padding-inline:14px}.small .check{font-size:15px}#teams{gap:6px}.team{padding-left:10px;gap:6px}#end{padding:11px 12px 14px;width:calc(100vw - 24px)}#end .big,#end .plain{min-height:50px;padding-inline:15px;font-size:16px;white-space:nowrap}#end .row{gap:9px;flex-wrap:nowrap}}
+@media(orientation:landscape){#top{gap:14px;padding:12px 14px}#top #prizes,#top #teams{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#levels button small{display:block;font-weight:400;font-size:13.5px;line-height:1.1;opacity:.85}#levels button{line-height:1.2;padding-block:6px}#site{color:inherit;text-decoration:underline;text-underline-offset:3px;pointer-events:auto}
+/* Başlık, salonun tabelasını örten büyük bir tabelada durur. */
+#title{padding-top:0!important}#logo{box-sizing:border-box;margin-top:0;padding:clamp(12px,2.4vh,26px) 20px 12px;border-radius:0 0 22px 22px;background:linear-gradient(#22406f,#2c4d86);box-shadow:inset 0 0 0 4px #1b2f52,inset 0 0 0 6px rgba(255,210,74,.55),0 10px 18px rgba(10,18,48,.35);filter:none}
+@media(min-width:900px) and (min-height:521px){#logo{width:min(30vw,54vh)}}
+@media(orientation:landscape) and (max-height:520px){#logo{border-radius:0 0 18px 18px;padding:12px 16px 10px;width:36vw}}
+@media(min-width:900px) and (min-height:521px) and (max-aspect-ratio:3/2){#logo{width:min(37vw,54vh)}}

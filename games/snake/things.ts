@@ -7,11 +7,12 @@ import {DynamicTexture} from '@babylonjs/core/Materials/Textures/dynamicTexture'
 import {Texture} from '@babylonjs/core/Materials/Textures/texture';
 import {Color3} from '@babylonjs/core/Maths/math.color';
 import {Vector3 as V} from '@babylonjs/core/Maths/math.vector';
+import type {BankWord} from '../../engine/bank';
 import type {WordPictures} from '../../engine/pictures';
 import type {Models} from './assets';
 import type {Stage} from './scene';
-import {BADGE,drawLabel,LABEL_H,LABEL_W} from './label';
-import {BERRIES,FRUIT_R,FRUITS,WORMS,showsPicture,type Game,type Mode} from './rules';
+import {BADGE,drawLabel,drawSpare,LABEL_H,LABEL_W} from './label';
+import {BERRIES,FRUITS,WORMS,showsPicture,type Game,type Mode} from './rules';
 import type {SnakeView} from './snake';
 
 const FRUIT=['orange','apple','plum','peach','melon','lemon'];
@@ -41,11 +42,12 @@ class Swarm {
 
 interface Face {mesh:Mesh;tex:DynamicTexture;mat:PBRMaterial}
 /** faces: yazılı etiket ve resimli yuvarlak etiket */
-interface FruitNode {node:TransformNode;faces:[Face,Face];shown:number}
+interface FruitNode {node:TransformNode;faces:[Face,Face];shown:number;/** Son boyama; geç inen eski resim yenisinin üstüne yazmasın */ job:number;/** Etikette şu an yazan kelime */ word:BankWord|null;/** Etiketin çizildiği tuval; küçük ekranda aynısı büyük gösterilir */ canvas:HTMLCanvasElement|null}
 export class Things {
   private fruits:FruitNode[]=[];private berries:Swarm[]=[];private seg:Swarm;private heads:Swarm;private eyes:Swarm;
   private magnet:TransformNode;private moth:TransformNode;private wings:Mesh[]=[];
   readonly mothAt=new V(0,3,0);private mothOn=0;
+  private game:Game|null=null;
   pictures:WordPictures|null=null;mode:Mode='tr';
   constructor(private stage:Stage,models:Models,t:{fruits:Texture;fruits_n:Texture;leaf:Texture},plain:PBRMaterial){
     const s=stage.scene;
@@ -64,7 +66,7 @@ export class Things {
       };
       const faces:[Face,Face]=[face(st,LABEL_W,LABEL_H),face(models.mesh('badge_'+name,s),BADGE,BADGE)];
       stage.cast(f,stem);node.setEnabled(false);
-      this.fruits.push({node,faces,shown:-1});
+      this.fruits.push({node,faces,shown:-1,job:0,word:null,canvas:null});
     });
     const shiny=new PBRMaterial('tane',s);shiny.metallic=0;shiny.roughness=.24;shiny.albedoColor=new Color3(2.1,2.1,2.1);shiny.clearCoat.isEnabled=true;shiny.clearCoat.intensity=.5;shiny.clearCoat.roughness=.1;shiny.backFaceCulling=false;
     for(let i=0;i<4;i++){const m=models.mesh('berry_'+i,s);m.material=shiny;stage.cast(m);this.berries.push(new Swarm(m,BERRIES));}
@@ -82,37 +84,52 @@ export class Things {
   }
   setNight(on:boolean,sunset:boolean){const e=on?.55:sunset?.45:.40;for(const f of this.fruits)for(const x of f.faces)x.mat.emissiveColor=new Color3(e,e,e);}
   private paint(i:number,game:Game){
-    const f=this.fruits[i],w=game.fruits[i];f.shown=w.id;
-    const id=w.id,round=!!this.pictures&&showsPicture(w.word,this.mode),face=f.faces[round?1:0],c=document.createElement('canvas');c.width=round?BADGE:LABEL_W;c.height=round?BADGE:LABEL_H;
+    const f=this.fruits[i],w=game.fruits[i];f.shown=w.id;f.word=null;
+    const job=++f.job,round=!!this.pictures&&showsPicture(w.word,this.mode),face=f.faces[round?1:0],c=document.createElement('canvas');c.width=round?BADGE:LABEL_W;c.height=round?BADGE:LABEL_H;f.canvas=round?c:null;
     f.faces[0].mesh.setEnabled(false);f.faces[1].mesh.setEnabled(false);
-    void drawLabel(c.getContext('2d')!,w.word,this.mode,JUICE[w.kind],this.pictures).catch(()=>{}).then(()=>{if(f.shown!==id)return;const g=face.tex.getContext() as unknown as CanvasRenderingContext2D;g.drawImage(c,0,0);face.tex.update(false);face.mesh.setEnabled(true);});
+    const g=c.getContext('2d')!,put=()=>{if(f.job!==job)return;(face.tex.getContext() as unknown as CanvasRenderingContext2D).drawImage(c,0,0);face.tex.update(false);face.mesh.setEnabled(true);f.word=w.word;};
+    // Resim inmezse birkaç kez daha denenir; etiket boş kalmasın diye bu arada emojisi ya da yazısı durur.
+    const draw=async(left:number):Promise<void>=>{
+      try{await drawLabel(g,w.word,this.mode,JUICE[w.kind],this.pictures);put();}
+      catch{if(f.job!==job)return;drawSpare(g,w.word);put();if(left>0){await new Promise(r=>setTimeout(r,900));if(f.job===job)await draw(left-1);}}
+    };
+    void draw(3);
   }
   /** Oyun dışında (menü) her şeyi gizler. */
   hide(){for(const f of this.fruits){f.node.setEnabled(false);f.shown=-1;}for(const b of [...this.berries,this.seg,this.heads,this.eyes]){b.begin();b.end();}this.magnet.setEnabled(false);this.moth.setEnabled(false);this.mothOn=0;}
   screenOf(i:number){return this.fruits[i].node.position;}
+  /** Resimli etiketin tuvali; henüz çizilmediyse ya da etiket yazıysa null. */
+  badge(i:number){const f=this.fruits[i];return f.word?f.canvas:null;}
+  /** Küçük ekranda yazılar ekranda gösterilir; meyvenin üstündeki küçük etiket gizlenir. */
+  bare=false;
+  /** Meyvelerin etiketinde o an yazan kelimeler (test ve küçük ekran yazıları için). */
+  get words(){return this.fruits.map(f=>f.word);}
 
   update(game:Game,snake:SnakeView,time:number,dt:number){
+    // Yeni turda numaralar baştan başlar; önceki turun etiketi kalmasın diye hepsi yeniden çizilir.
+    if(this.game!==game){this.game=game;for(const f of this.fruits){f.shown=-1;f.word=null;}}
+    const R=game.fruitR;
     game.fruits.forEach((f,i)=>{
       const n=this.fruits[i],p=n.node;
       if(n.shown!==f.id)this.paint(i,game);
-      p.setEnabled(true);
-      const h=FRUIT_R*HALF[f.kind]*.96,sway=Math.sin(time*1.5+i*1.7);
+      p.setEnabled(true);for(const x of n.faces)x.mesh.isVisible=!this.bare;
+      const h=R*HALF[f.kind]*.96,sway=Math.sin(time*1.5+i*1.7);
       if(f.state==='eaten'){
         // Ağza doğru küçülerek uçar.
-        const t=f.gone,q=t*t,k=FRUIT_R*(1-q*.93);
+        const t=f.gone,q=t*t,k=R*(1-q*.93);
         p.position.set(f.x+(snake.mouth.x-f.x)*q,h*(1-q)+snake.mouth.y*q+Math.sin(t*Math.PI)*.6,f.z+(snake.mouth.z-f.z)*q);
         p.scaling.setAll(k);p.rotation.set(-t*1.2,0,t*2.2);
         if(t>=1)p.setEnabled(false);
         return;
       }
       if(f.state==='spat'){
-        const t=f.gone,k=FRUIT_R*(1-Math.max(0,(t-.72)/.28)**2);
-        p.position.set(f.x,h*Math.max(.1,k/FRUIT_R)+Math.abs(Math.sin(t*Math.PI*2.4))*2.2*(1-t),f.z);p.scaling.setAll(Math.max(.001,k));p.rotation.set(f.vz*t*.9,0,-f.vx*t*.9);
+        const t=f.gone,k=R*(1-Math.max(0,(t-.72)/.28)**2);
+        p.position.set(f.x,h*Math.max(.1,k/R)+Math.abs(Math.sin(t*Math.PI*2.4))*2.2*(1-t),f.z);p.scaling.setAll(Math.max(.001,k));p.rotation.set(f.vz*t*.9,0,-f.vx*t*.9);
         return;
       }
       const g=f.state==='grow'?bounce(f.grow):1,near=Math.max(0,1-Math.hypot(f.x-game.x,f.z-game.z)/6);
       const beat=game.guide&&f.word===game.target?.05*Math.sin(time*7):0;
-      const k=Math.max(.001,FRUIT_R*g*(1+beat)),squash=1+.018*sway+near*.03*Math.sin(time*14);
+      const k=Math.max(.001,R*g*(1+beat)),squash=1+.018*sway+near*.03*Math.sin(time*14);
       p.position.set(f.x,h*g*(1+beat)*squash,f.z);p.scaling.set(k*(2-squash),k*squash,k*(2-squash));p.rotation.set(.03*Math.sin(time*1.1+i),0,.035*sway);
     });
     for(let i=game.fruits.length;i<this.fruits.length;i++)this.fruits[i].node.setEnabled(false);
@@ -136,12 +153,12 @@ export class Things {
   }
   /** Kelebek: yılanın önünde uçar, doğru meyveye götürür ve üstünde bekler. */
   private fly(game:Game,time:number,dt:number){
-    const f=game.guide&&game.running?game.answer:undefined;
+    const R=game.fruitR,f=game.guide&&game.running?game.answer:undefined;
     this.mothOn+=((f?1:0)-this.mothOn)*Math.min(1,dt*4);
     if(this.mothOn<.02){this.moth.setEnabled(false);this.mothAt.set(game.x,2.4,game.z);return;}
     if(f){
       const dx=f.x-game.x,dz=f.z-game.z,d=Math.hypot(dx,dz)||1,lead=Math.min(d,5.5),near=d<8.5;
-      const goal=near?new V(f.x+Math.cos(time*1.6)*.7,FRUIT_R*2.05+.5+.2*Math.sin(time*3),f.z-.6+Math.sin(time*1.6)*.7):new V(game.x+dx/d*lead+Math.sin(time*2.1)*.7,2.7+.4*Math.sin(time*3.1),game.z+dz/d*lead+Math.cos(time*1.8)*.7);
+      const goal=near?new V(f.x+Math.cos(time*1.6)*.7,R*2.05+.5+.2*Math.sin(time*3),f.z-.6+Math.sin(time*1.6)*.7):new V(game.x+dx/d*lead+Math.sin(time*2.1)*.7,2.7+.4*Math.sin(time*3.1),game.z+dz/d*lead+Math.cos(time*1.8)*.7);
       const v=goal.subtract(this.mothAt),k=1-Math.exp(-dt*3.6);this.mothAt.addInPlace(v.scale(k));
       if(v.x*v.x+v.z*v.z>.05){const want=Math.atan2(v.x,v.z),r=this.moth.rotation.y;this.moth.rotation.y=r+Math.atan2(Math.sin(want-r),Math.cos(want-r))*Math.min(1,dt*7);}
     }

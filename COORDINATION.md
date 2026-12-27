@@ -504,3 +504,72 @@ AG-041 • Done • 2026-12-25 UTC. Taxi Town published with release game-deploy
 ChatGPT • Claimed 2026-12-25T17:34:28Z • chatgpt/AG-044-readme • base 5a222114359886daaa2f83cecddb4aac1b91a30d
 
 Scope limited to README.md. Explain the catalogue, content, build, tests and deployment for teachers and contributors.
+
+AG-044 • Review • 2026-12-25 UTC • chatgpt/AG-044-readme at 14645a5bcb739fe16dc391a4b4fcb77213598558 • [PR #42](https://github.com/topgun1111/Ai-Games/pull/42). README.md only. Verified committed text, links, anchors, JSON example and eight manifests. All five seed files and five packaging tests passed locally. [CI](https://github.com/topgun1111/Ai-Games/actions/runs/51823038523) passed unit tests, PHP catalogue checks and build. Browser suite in progress at handoff. Next step is owner review and merge approval after green CI. No runtime or deployment changes.
+
+## AG-045 to AG-051 • Six new world games
+Claude • Claimed 2026-12-25T10:39:22Z • base 7b1127e
+Owner asked (2026-12-25) for all the proposed games at once. Taxi (AG-041) is left to its own branch; the "Where's the Cat?" idea is dropped because Moving Day teaches the same prepositions. Working names and folders; the owner may rename them. World page only, artwork included.
+- AG-050 (first called AG-043 here; that number belongs to the steady tests) words, sentences and voices for all six (claude/AG-043-words): scripts/world/, bank/world/, bank/voices/, scripts/voices/extra.json, scripts/art/words/l_games.py, vite.config.ts (finds games by itself).
+- AG-051 (first called AG-044; that number belongs to the repository guide) Food Truck, 3D (games/food-truck). AG-045 Crane Master, 3D (games/crane). AG-046 Sentence Train (games/train). AG-047 Monster Lab (games/monster). AG-048 Little Detective (games/detective). AG-049 Lost Luggage (games/luggage). Branches claude/AG-0xx-<folder>; each only its games/ folder, scripts/art/<folder>/ and its own tests.
+
+AG-045 to AG-049 and AG-051 • Paused by the owner • 2026-12-25 UTC. The owner asked to stop the game design for now. Unfinished work is saved on the six branches; read docs/SIX_GAMES.md and each games/<folder>/NOTES.md first. 
+AG-045 to AG-049 and AG-051 • Continued • 2026-12-25 UTC. The owner said to go on.
+AG-050 • Ready, not merged. 7 words with pictures, 871 pattern sentences, 994 recordings; the voice size limit went from 60 to 80 MB. Single words "an" and "horses" need a human ear. Browser tests were not run.
+AG-051 • Ready • 2026-12-25 UTC • branch claude/AG-044-food-truck, together with AG-050. Whole day with the mouse, phone 360x640 with two teams and listening only, and 1920x1080 keyboard only tested in a browser with software drawing. Not tried on a real phone or smartboard. The other five games stay on their branches; one by one from now on.
+AG-050 and AG-051 • Done • 2026-12-25 UTC. PR #43 merged as 2a7b406 with the owner's approval; publish run 51848784257 passed. The owner reported on his phone that Food Truck stopped at the opening on the first visit; the second visit worked. See AG-053.
+AG-046 • Merged • 2026-12-26T01:30:18Z • PR #45 as 0dee61b; the owner confirmed publishing for all games. CI run 51874709731 passed. Its earlier failures were real: a large canvas used as a picture source made the browser fill several GB of memory at night. Use ready-made pictures, not repainted canvases, for big sheets.
+AG-045, AG-047, AG-048, AG-049 • Review • 2026-12-26T01:30:18Z • one branch claude/AG-049-four-games (replaces PR #46). Tested in browsers with software drawing (wide, phone and smartboard sizes). Not tried on a real phone or smartboard.
+
+## AG-053 • Food Truck on a real phone
+Claude • Claimed 2026-12-26T01:30:18Z • claude/AG-053-food-truck-phone • base main
+Owner's report (2026-12-26): no sound and no food on the first visit. Scope: games/food-truck/, bank/voice.js, their tests.
+AG-045, AG-047, AG-048, AG-049 • Merged • 2026-12-26T02:09:40Z • PR #47 as f67f411, CI run 51877791695 passed.
+AG-053 • Review • 2026-12-26T02:09:40Z • PR #48. The opening waited for speech; four waits in bank/voice.js (index, pack, range, decode) had no time limit. All are bounded now, for every game. Reproduced by simulation; which wait stalled on the owner's phone is not known. Not tried again on the real phone.
+
+## AG-052 • Word Snake: labels after "Play again" and the whole field in view
+Claude • Claimed 2026-12-25T21:34:18Z • claude/AG-052-snake-view • base 2a7b406
+Owner reported (2026-12-26) that the asked word is sometimes missing among the fruit, and wants the camera to show the whole field. Scope: games/snake/, tests/snake.test.ts, tests/browser/snake.spec.ts.
+
+AG-052 • Review • 2026-12-25T21:58:05Z • PR #44 at bdbaafd, CI run 51852172123 passed. Cause: fruit ids restart each round, so labels of the previous round stayed after "Play again". Not merged yet; next step is the owner's merge approval in chat, then the publish run on main. Not tried on a real phone or smartboard.
+
+AG-052 • Done • 2026-12-25T22:22:01Z • PR #44 merged as a555186 with the owner's approval; publish run 51854441224 passed, release game-deploy-a555186. Not tried on a real phone or smartboard.
+
+## AG-054 • Fixes from playing every game
+Claude • Claimed 2026-12-26T13:36:21Z • claude/AG-054-play-fixes • base f7ca0b8
+Owner asked (2026-12-26) to play every game, report errors and then fix them. Scope: games/taxi (stop, listening only, team turns, 8 rides, keys), games/crane (space bar), "Listening only" while muted (clock, crane, detective, food-truck, luggage, monster, moving, train, taxi, cowboy), a way back to the games list (clock, match, school-life, wheel), English slips in bank/seed and scripts/world/packs with new recordings, tests and notes of these. Word Wheel gets only the back button; its odds stay (owner's decision).
+
+## AG-055 • Achoo! (folder games/achoo)
+Claude • Claimed 2026-12-26T14:05:00Z • claude/AG-055-achoo • base 6a76614
+Owner asked (2026-12-26) for a new game for the Türkiye half: grade 2 unit 3 (Personal Life), parts of the body, putting them in their places; a wrong place gives a funny look; must work on the smartboard. A toy sneezes and loses its parts. Artwork included.
+Scope: games/achoo/, scripts/art/achoo/, scripts/voices/achoo.py, tests/achoo.test.ts, tests/browser/achoo.spec.ts. The game keeps its own recordings in games/achoo/voice, so bank/voices is not touched (AG-054 works there).
+
+AG-054 • Done • 2026-12-26T15:28:45Z • PR #49 merged as 1dd7973 with the owner's approval; publish run 51964119249 passed, release game-deploy-1dd7973. 293 unit tests and 85 browser tests passed. Word Wheel's odds unchanged (owner's decision). Records the teacher already approved in the panel keep their old text. Not tried on a real phone or smartboard; nine corrected recordings not checked by ear.
+
+AG-055 • Merged • 2026-12-26T15:49:21Z • PR #50. Three modes (listen, read, free play), face / body / all, two teams. Notes: games/achoo/NOTES.md. Not tried on a real smartboard; recordings not checked by ear; the sentences "Where is my...?" and "Touch my...!" wait for the teacher's approval.
+AG-056 • Merged • same PR • link previews (scripts/share-tags.mjs, scripts/art/share.py, index.php). Run share.py after adding a game or changing a preview.
+AG-057 • Merged • same PR • Little Detective: the owner was stuck on his phone when only matching guests were left; the next clue now comes by itself.
+
+## AG-058 • Achoo! is now called Body Detective
+Claude • Claimed 2026-12-26T17:42:00Z • claude/AG-058-body-detective • base 5ac58be
+Owner chose the name "Body Detective" (2026-12-26). New logo, title, preview and share picture. The folder stays games/achoo, so links that were already shared keep working. Scope: games/achoo/, scripts/art/achoo/, home/share.jpg, tests/achoo.test.ts.
+
+AG-058 • Review • 2026-12-26 UTC • claude/AG-058-body-detective. Name, logo, preview and share picture changed; unit tests, achoo.spec and home.spec passed locally. Merge when the PR's CI is green; do not push to main while the publish run is going (the release would stay a draft).
+
+AG-060 • Review • 2026-12-26 UTC • same branch and PR #51. Word Wheel, owner's request: with two teams the left SPIN button belongs to Red and the right one (now blue) to Blue; the other team's button does not spin. wheel.spec passed locally. Also checked the way back in all 15 games on a phone-sized screen (menu, in play, the phone's own back): all work, nothing changed.
+
+AG-061 • Review • same branch and PR #51. Monster Lab on a phone: the monster's right arm lies over the lever, and a tap on it always pulled the lever (it also made monster.spec fail by luck). The nearer of the two is taken now.
+
+## AG-059 • Five new world games
+Claude • Claimed 2026-12-26T18:49:22Z • branches claude/AG-059-<game> • base 054bcc8
+Owner asked (2026-12-26) for Echo Cave, Freeze!, Zoo Olympics, Weather Wizard and Time Machine Mess, one at a time (working names). Tiny Taxi is dropped: games/taxi already is that game. Plan, order and voice test: docs/FIVE_GAMES.md. First step is the owner's choice of a voice; no game code yet.
+AG-059 • Checkpoint • 2026-12-26T19:38:46Z. The owner chose voice B (Supertonic 2, voice 5). Echo Cave one-level demo on claude/AG-059-echo-cave at e9d55eb: 14 pairs, 8 rooms, own Blender art; 4 unit tests and scripted full rounds on five screen sizes passed. No game.json yet, so it is not on the front page. Recordings were checked by speech recognition only. Next: the owner tries the private test page. Read games/echo/NOTES.md.
+
+AG-059 • Echo Cave done • 2026-12-26T22:38:11Z. PR #53, merge 1105d32; published in release game-deploy-ced1ee3 (its own release stayed a draft because PR #54 reached main first). Not tried on a real smartboard; the new recordings were checked by speech recognition only. Notes: games/echo/NOTES.md. Next: Freeze! demo, once the owner says so.
+
+## AG-060 • Free Time Club (folder games/free-time)
+Claude • Claimed 2026-12-26T19:10:00Z • claude/AG-060-free-time • base 357039c
+Owner asked (2026-12-26) for a 2D smartboard game for grade 4 unit 4 (Free Time) with every free time activity of the unit and sentence building by ordering words ("I like fishing, but I don't like playing the piano"). Three modes, two sets of 16 activities, two teams. Working name. Scope: games/free-time/, scripts/art/free-time/, scripts/voices/free_time.py, tests; one line in games/achoo/stage.ts (`pole`), because the game borrows the children and effects of games/achoo.
+AG-060 • Merged with the owner's standing permission to publish • notes: games/free-time/NOTES.md. Not tried on a real smartboard; recordings not checked by ear.
+
+AG-062 • Free Time Club with the voice the owner chose (Supertonic 2, voice 5) for the boys and the narrator; the girls keep Kokoro. "Computer-made voice" is on the start screen (model licence).

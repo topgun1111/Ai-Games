@@ -73,7 +73,7 @@ timetable|day|week|weekend|weekday
 day|week|weekend|weekday
 school bag|bag|handbag|school material|pack
 bag|handbag|pack|suitcase
-bin|rubbish bin|rubbish|put the garbage out|environment club
+bin|rubbish bin|rubbish|put the garbage out|put the rubbish out|environment club
 computer|it|technology club|keyboard|video game|computer game|laptop
 video game|computer game|play games|board game
 clock|o'clock|half past|past|to|quarter|minute|watch

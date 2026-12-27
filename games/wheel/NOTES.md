@@ -10,7 +10,7 @@ Yeni bir sohbet önce bu dosyayı okusun. Öğretmenin eski "bilgi" çark oyunun
 - Tarayıcı testi: `tests/browser/wheel.spec.ts` (önce `npm run build`, PHP gerekir). `?test=1` testlere oyunun durumunu açar ve çarkı hızlandırır.
 
 ## Oyun
-- İki SPIN düğmesi vardır (`#spin-left`, `#spin-right`): çarkın sol ve sağ alt köşesinde, ikisi de aynı işi yapar. `main.ts` içindeki `layout()` çarkı düğmelere değmeyecek boyda tutar.
+- İki SPIN düğmesi vardır (`#spin-left`, `#spin-right`): çarkın sol ve sağ alt köşesinde. İki takımlı oyunda soldaki kırmızı, sağdaki mavi takımındır; sırası gelmeyenin düğmesi çalışmaz (öğretmen, 2026-12-26). Tek kişide ve 3-4 takımda ikisi de aynı işi yapar. `main.ts` içindeki `layout()` çarkı düğmelere değmeyecek boyda tutar.
 - Tek kişilik oyun ("1 player", AG-033): 3 can, en çok 20 çevirme (`rules.ts` içindeki `SOLO`). Yanlış cevap, süre bitmesi ve LOSE A TURN bir can götürür; BANKRUPT yalnız puanı siler. Rekor, oyun boyunca ulaşılan en yüksek puandır; ünite ve soru türü başına saklanır.
 - 2-4 takım, takım başına 4, 6 ya da 10 hak. Süre: yok, 20 ya da 40 saniye.
 - Puan dilimi: soru o puandadır. Doğruysa puan eklenir; doğru ya da yanlış, sıra geçer. Doğruda kendiliğinden ilerler, yanlışta "Next" beklenir.
@@ -37,3 +37,5 @@ python sounds.py ../../../games/wheel/sound
 - 36 ünitede üretilen sorularla 360x640, 844x390 ve 1366x768 ekranda taşma denetlendi.
 - Ekran kartsız 1920x1080 denemede High 37 kare/sn; dört kat yavaşlatılmış işlemcide High 10, Low 29 kare/sn. Gerçek telefon ve akıllı tahtada denenmedi; sesler kulakla değil ölçümle denetlendi.
 - Ses yüksekliği (2026-12-24, öğretmen kısık buldu): çalışan oyundan kaydedilip ölçüldü. Kelime sesi -23'ten yaklaşık -15'e, müzik -32'den -23 LUFS'a çıktı. Efekt düzeltmeleri `audio.ts` içindeki `TRIM` tablosundadır.
+
+Menüdeki ev düğmesi / "All games" bağlantısı (`#site`) gelinen sayfaya döner: oyun listesi ya da ünite (`homeUrl`, AG-054).
