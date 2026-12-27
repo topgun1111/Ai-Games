@@ -11,7 +11,7 @@ HALLS = {2: {'drawing': 'drawing', 'colouring': 'colouring books', 'comics': 're
          3: {'football': 'playing football', 'tabletennis': 'playing table tennis', 'volleyball': 'playing volleyball', 'swimming': 'swimming', 'cycling': 'riding a bike', 'skateboarding': 'skateboarding', 'karate': 'doing karate', 'skipping': 'skipping rope'},
          4: {'kite': 'flying a kite', 'fishing': 'fishing', 'camping': 'camping', 'origami': 'doing origami', 'hiding': 'playing hide and seek', 'music': 'listening to music', 'piano': 'playing the piano', 'guitar': 'playing the guitar'}}
 if sys.argv[2:] == ['salonlar']:
-    T = {'more/both': 'Two statues! Find them both!', 'more/one': 'One more!', 'more/done': 'Well done! This hall is safe.', 'more/hall1': 'This is the Main Hall.', 'more/hall2': 'This is the Toy Room.', 'more/hall3': 'This is the Sports Hall.', 'more/hall4': 'This is the Garden Hall.', 'more/champion': 'Amazing! You saved the museum!'}
+    T = {'more/both': 'Two statues! Find them both!', 'more/one': 'One more!', 'more/done': 'Well done! This hall is safe.', 'more/hall1': 'Welcome to the Main Hall!', 'more/hall2': 'Welcome to the Toy Room!', 'more/hall3': 'Welcome to the Sports Hall!', 'more/hall4': 'Welcome to the Garden Hall!', 'more/champion': 'Amazing! You saved the museum!'}
     T.update({f'more/two-{a}-{b}': f'Two statues {b} {a}.' for a in ACT for b in ('are', 'were')})
     for n, h in HALLS.items():
         T.update({f'hall{n}/{w}-{a}{x}': f'The {w} {b} {t}.' for a, t in h.items() for x, b in (('', 'is'), ('-not', "isn't"), ('-was', 'was')) for w in WHO}); T.update({f'hall{n}/two-{a}-{b}': f'Two statues {b} {t}.' for a, t in h.items() for b in ('are', 'were')})
