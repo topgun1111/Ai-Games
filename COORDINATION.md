@@ -575,6 +575,8 @@ AG-059 • Checkpoint • 2026-12-27T14:06:04Z. Freeze! demo on claude/AG-059-fr
 
 AG-059 • Freeze! done • 2026-12-27T16:27:53Z. PR #55, merge 6ad42f0, run 52129445844 passed, release game-deploy-6ad42f0 published. Not tried on a real phone or smartboard; the recordings were checked by speech recognition only. Notes: games/freeze/NOTES.md. Next: Zoo Olympics demo, once the owner says so.
 
+AG-059 • Checkpoint • 2026-12-27T21:17:30Z. Zoo Olympics demo on claude/AG-059-zoo at 8716a07: comparatives and superlatives, four contests, eight animals, own Blender art; 4 unit tests and scripted full rounds on five screen sizes passed. No game.json or share picture yet, so the two share-picture tests fail on this branch. The name needs changing before release ("Olympics" is a protected mark); asked the owner. Not tried on a real phone or smartboard; recordings checked by speech recognition only. Read games/zoo/NOTES.md.
+
 ## AG-060 • Free Time Club (folder games/free-time)
 Claude • Claimed 2026-12-26T19:10:00Z • claude/AG-060-free-time • base 357039c
 Owner asked (2026-12-26) for a 2D smartboard game for grade 4 unit 4 (Free Time) with every free time activity of the unit and sentence building by ordering words ("I like fishing, but I don't like playing the piano"). Three modes, two sets of 16 activities, two teams. Working name. Scope: games/free-time/, scripts/art/free-time/, scripts/voices/free_time.py, tests; one line in games/achoo/stage.ts (`pole`), because the game borrows the children and effects of games/achoo.
@@ -587,3 +589,7 @@ Claude • Claimed 2026-12-27T14:40:00Z • claude/AG-063-no-bin • base 16d953
 Owner's screenshots (2026-12-27): Word Snake ("Failed to fetch") and Cowboy Numbers do not open in Opera and Vivaldi; Chrome is fine. Blocking only `.bin` files gives exactly these two screens; the usual suspect is a download manager. Not confirmed on the owner's PC. Fix for all games: the build publishes `.bin` as `.glb` (docs/GAME_DEPLOYMENT.md). Scope: vite.config.ts, tests/asset-names.test.ts, docs/GAME_DEPLOYMENT.md.
 
 AG-063 • Done • 2026-12-27T20:30:00Z. Owner approved; PR #56 merged as 95ffd3d, run 52158430332 passed, release game-deploy-95ffd3d is live with 44 `.glb` and no `.bin` files. Not yet tried in the owner's Opera and Vivaldi. If a game opens there without sound, the same program may be taking the `.mp3` files too.
+
+## AG-064 • Freeze! four times longer
+Claude • Claimed 2026-12-27T19:50:00Z • claude/AG-064-freeze-halls • base 95ffd3d
+Owner asked (2026-12-27): the games are too short; start with the museum game, make it four times longer with words from grade 4 Free Time. Four halls, 24 new activities, new art and recordings. Scope: games/freeze/, scripts/art/freeze/, scripts/voices/freeze_*.py, scripts/world/packs/freeze.json, bank/world/words.json, tests.
