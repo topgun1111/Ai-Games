@@ -571,6 +571,8 @@ AG-059 • Checkpoint • 2026-12-26T19:38:46Z. The owner chose voice B (Superto
 
 AG-059 • Echo Cave done • 2026-12-26T22:38:11Z. PR #53, merge 1105d32; published in release game-deploy-ced1ee3 (its own release stayed a draft because PR #54 reached main first). Not tried on a real smartboard; the new recordings were checked by speech recognition only. Notes: games/echo/NOTES.md. Next: Freeze! demo, once the owner says so.
 
+AG-059 • Checkpoint • 2026-12-27T14:06:04Z. Freeze! demo on claude/AG-059-freeze at dbd1765: four statues, 24 sentences, own Blender art, a time limit; 2 unit tests and scripted full rounds on five screen sizes passed. No game.json yet, so it is not on the front page. Recordings were checked by speech recognition only; not tried on a real phone or smartboard. Next: the owner tries the private test page. Read games/freeze/NOTES.md.
+
 ## AG-060 • Free Time Club (folder games/free-time)
 Claude • Claimed 2026-12-26T19:10:00Z • claude/AG-060-free-time • base 357039c
 Owner asked (2026-12-26) for a 2D smartboard game for grade 4 unit 4 (Free Time) with every free time activity of the unit and sentence building by ordering words ("I like fishing, but I don't like playing the piano"). Three modes, two sets of 16 activities, two teams. Working name. Scope: games/free-time/, scripts/art/free-time/, scripts/voices/free_time.py, tests; one line in games/achoo/stage.ts (`pole`), because the game borrows the children and effects of games/achoo.
