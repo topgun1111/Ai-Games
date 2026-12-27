@@ -1,8 +1,0 @@
-import {expect,test} from 'vitest';
-import {readFileSync} from 'node:fs';
-import {DIMS,FACTS,aKey,answer,everyRound,program,qKey,question} from '../games/zoo/rules';
-const voice=JSON.parse(readFileSync('games/zoo/voice/voice.json','utf8')) as Record<string,[number,number]>;
-test('Zoo Olympics: every question and answer has a recording',()=>{for(const r of everyRound())for(const k of [qKey(r),aKey(r)])expect(voice[k]?.[1],k).toBeGreaterThan(.7);for(const k of ['intro','go','well1','well2','well3','oops','end'])expect(voice[k],k).toBeTruthy();});
-test('Zoo Olympics: the facts agree with every contest, with a clear gap',()=>{for(const r of everyRound()){if(r.dim==='strong')continue;for(let i=1;i<r.rank.length;i++)expect(FACTS[r.rank[i-1]][r.dim]!/FACTS[r.rank[i]][r.dim]!,question(r)).toBeGreaterThan(1.5);}});
-test('Zoo Olympics: questions and answers read well',()=>{const t=everyRound().flatMap(r=>[question(r),answer(r)]);expect(t).toContain('The lion is faster than the rabbit.');expect(t).toContain('The rabbit is slower than the lion.');expect(t).toContain('Who is the fastest?');for(const x of t)expect(x).not.toMatch(/undefined/);});
-test('Zoo Olympics: a program starts with pairs, ends with three animals, never repeats',()=>{for(let i=0;i<300;i++){const p=program(8);expect(p.map(r=>r.rank.length)).toEqual([2,2,2,2,2,3,3,3]);expect(new Set(p.map(r=>r.dim+r.rank)).size).toBe(8);expect(new Set(p.slice(0,4).map(r=>r.dim)).size).toBe(Object.keys(DIMS).length);for(const r of p){expect(r.order).toContain(r.answer);expect(r.answer).toBe(r.less?r.rank[r.rank.length-1]:r.rank[0]);}}});

@@ -1,9 +1,9 @@
 {
  "note": "Çiftler [birinci, sonuncu]: yalnız gerçek hayatta cevabı tartışmasız olanlar. Değerler yaklaşıktır ve oyunda gösterilir.",
  "dims": {
-  "fast": {"more": "faster", "less": "slower", "most": "fastest", "least": "slowest", "unit": "km/h", "pairs": [["lion", "rabbit"], ["rabbit", "elephant"], ["kangaroo", "penguin"], ["penguin", "turtle"], ["lion", "elephant"], ["giraffe", "frog"]], "trios": [["lion", "rabbit", "turtle"], ["kangaroo", "elephant", "penguin"], ["giraffe", "frog", "turtle"]]},
+  "fast": {"more": "faster", "less": "slower", "most": "fastest", "least": "slowest", "unit": "km/h", "pairs": [["lion", "rabbit"], ["rabbit", "elephant"], ["kangaroo", "penguin"], ["penguin", "turtle"], ["lion", "elephant"], ["giraffe", "frog"]], "trios": [["lion", "rabbit", "turtle"], ["kangaroo", "elephant", "penguin"], ["giraffe", "frog", "turtle"], ["lion", "elephant", "frog"], ["rabbit", "elephant", "turtle"]]},
   "heavy": {"more": "heavier", "less": "lighter", "unit": "kg", "pairs": [["elephant", "giraffe"], ["elephant", "lion"], ["giraffe", "kangaroo"], ["lion", "penguin"], ["kangaroo", "rabbit"], ["turtle", "frog"]]},
-  "tall": {"more": "taller", "less": "shorter", "most": "tallest", "least": "shortest", "unit": "cm", "pairs": [["giraffe", "elephant"], ["elephant", "lion"], ["giraffe", "rabbit"], ["kangaroo", "penguin"], ["penguin", "frog"], ["lion", "turtle"]], "trios": [["giraffe", "elephant", "rabbit"], ["elephant", "kangaroo", "frog"], ["lion", "penguin", "frog"]]},
+  "tall": {"more": "taller", "less": "shorter", "most": "tallest", "least": "shortest", "unit": "cm", "pairs": [["giraffe", "elephant"], ["elephant", "lion"], ["giraffe", "rabbit"], ["kangaroo", "penguin"], ["penguin", "frog"], ["lion", "turtle"]], "trios": [["giraffe", "elephant", "rabbit"], ["elephant", "kangaroo", "frog"], ["lion", "penguin", "frog"], ["giraffe", "kangaroo", "rabbit"], ["elephant", "lion", "turtle"]]},
   "strong": {"more": "stronger", "pairs": [["elephant", "lion"], ["lion", "kangaroo"], ["elephant", "rabbit"], ["kangaroo", "penguin"], ["lion", "frog"]]}
  },
  "facts": {

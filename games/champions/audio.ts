@@ -11,7 +11,7 @@ async function bytes(u:string):Promise<ArrayBuffer>{
   const r=await fetch(u);if(!r.ok)throw Error('HTTP '+r.status);return r.arrayBuffer();
 }
 /** Anlatıcının sesi (scripts/voices/echo.py), efektler ve ezgi. Ses hiç açılmasa da oyun durmaz. */
-export class ZooAudio{
+export class ChampionsAudio{
   /** 2: hepsi, 1: müziksiz, 0: sessiz */
   level:0|1|2=2;talking=false;private ctx?:AudioContext;private fx!:GainNode;private talk!:GainNode;private far!:BiquadFilterNode;private bed!:GainNode;private clips=new Map<string,AudioBuffer>();private voice?:AudioBuffer;private ready?:Promise<unknown>;private current?:AudioBufferSourceNode;private done?:()=>void;private asked=0;
   unlock(){

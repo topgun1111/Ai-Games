@@ -1,4 +1,4 @@
-"""Zoo Olympics: sporcu hayvanlar. Bütün modeller özgün ve koddandır.
+"""Animal Champions: sporcu hayvanlar. Bütün modeller özgün ve koddandır.
 python animals.py CIKTI [genişlik örnek ad,ad]   ad: lion-idle, lion-joy, lion-sad, lion-run-0..5"""
 import sys, os, math, random
 H_ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(H_, '..', 'words'), os.path.join(H_, '..', 'freeze')]

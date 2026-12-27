@@ -1,4 +1,4 @@
-"""Zoo Olympics: stadyum ve yarışma araçları. python stadium.py CIKTI wide|tall|props [genişlik örnek]"""
+"""Animal Champions: stadyum ve yarışma araçları. python stadium.py CIKTI wide|tall|props [genişlik örnek]"""
 import sys, os, math, random
 from animals import *
 from folk import gold

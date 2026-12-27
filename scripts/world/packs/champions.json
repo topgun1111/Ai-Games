@@ -1,0 +1,95 @@
+{
+ "game": "champions",
+ "topics": {
+  "animals": "Animals",
+  "describing": "Describing things",
+  "people": "People",
+  "science": "Science"
+ },
+ "words": [
+  {
+   "en": "lion",
+   "type": "noun",
+   "topic": "animals",
+   "level": 3
+  },
+  {
+   "en": "elephant",
+   "type": "noun",
+   "topic": "animals",
+   "level": 3
+  },
+  {
+   "en": "giraffe",
+   "type": "noun",
+   "topic": "animals",
+   "level": 3
+  },
+  {
+   "en": "kangaroo",
+   "type": "noun",
+   "topic": "animals",
+   "level": 3
+  },
+  {
+   "en": "rabbit",
+   "type": "noun",
+   "topic": "animals",
+   "level": 1
+  },
+  {
+   "en": "penguin",
+   "type": "noun",
+   "topic": "animals",
+   "level": 3
+  },
+  {
+   "en": "turtle",
+   "type": "noun",
+   "topic": "animals",
+   "level": 1
+  },
+  {
+   "en": "frog",
+   "type": "noun",
+   "topic": "animals",
+   "level": 2
+  },
+  {
+   "en": "fast",
+   "type": "adjective",
+   "topic": "describing",
+   "level": 3
+  },
+  {
+   "en": "slow",
+   "type": "adjective",
+   "topic": "describing",
+   "level": 3
+  },
+  {
+   "en": "heavy",
+   "type": "adjective",
+   "topic": "science",
+   "level": 2
+  },
+  {
+   "en": "tall",
+   "type": "adjective",
+   "topic": "people",
+   "level": 1
+  },
+  {
+   "en": "short",
+   "type": "adjective",
+   "topic": "people",
+   "level": 1
+  },
+  {
+   "en": "strong",
+   "type": "adjective",
+   "topic": "people",
+   "level": 2
+  }
+ ]
+}

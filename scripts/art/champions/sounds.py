@@ -1,4 +1,4 @@
-"""Zoo Olympics efektleri ve marşı (özgün, hepsi koddan): python sounds.py CIKTI. Yardımcılar Moving Day'in sounds.py dosyasından."""
+"""Animal Champions efektleri ve marşı (özgün, hepsi koddan): python sounds.py CIKTI. Yardımcılar Moving Day'in sounds.py dosyasından."""
 import os, json
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../moving/sounds.py'), encoding='utf8').read().split('\n# --- efektler')[0])
 def horn(f, d, v=1.): t = T(d); e = np.minimum(1, t / .03) * np.minimum(1, (d - t) / .06); return v * e * sum(np.sin(2 * np.pi * f * k * t + .3 * k) / k ** 1.25 for k in range(1, 8)) * .5
