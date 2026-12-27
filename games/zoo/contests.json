@@ -1,0 +1,13 @@
+{
+ "note": "Çiftler [birinci, sonuncu]: yalnız gerçek hayatta cevabı tartışmasız olanlar. Değerler yaklaşıktır ve oyunda gösterilir.",
+ "dims": {
+  "fast": {"more": "faster", "less": "slower", "most": "fastest", "least": "slowest", "unit": "km/h", "pairs": [["lion", "rabbit"], ["rabbit", "elephant"], ["kangaroo", "penguin"], ["penguin", "turtle"], ["lion", "elephant"], ["giraffe", "frog"]], "trios": [["lion", "rabbit", "turtle"], ["kangaroo", "elephant", "penguin"], ["giraffe", "frog", "turtle"]]},
+  "heavy": {"more": "heavier", "less": "lighter", "unit": "kg", "pairs": [["elephant", "giraffe"], ["elephant", "lion"], ["giraffe", "kangaroo"], ["lion", "penguin"], ["kangaroo", "rabbit"], ["turtle", "frog"]]},
+  "tall": {"more": "taller", "less": "shorter", "most": "tallest", "least": "shortest", "unit": "cm", "pairs": [["giraffe", "elephant"], ["elephant", "lion"], ["giraffe", "rabbit"], ["kangaroo", "penguin"], ["penguin", "frog"], ["lion", "turtle"]], "trios": [["giraffe", "elephant", "rabbit"], ["elephant", "kangaroo", "frog"], ["lion", "penguin", "frog"]]},
+  "strong": {"more": "stronger", "pairs": [["elephant", "lion"], ["lion", "kangaroo"], ["elephant", "rabbit"], ["kangaroo", "penguin"], ["lion", "frog"]]}
+ },
+ "facts": {
+  "elephant": {"fast": 25, "heavy": 5000, "tall": 300}, "giraffe": {"fast": 55, "heavy": 1000, "tall": 500}, "lion": {"fast": 80, "heavy": 180, "tall": 110}, "kangaroo": {"fast": 60, "heavy": 60, "tall": 150},
+  "rabbit": {"fast": 45, "heavy": 2, "tall": 30}, "penguin": {"fast": 3, "heavy": 15, "tall": 70}, "turtle": {"fast": 0.5, "heavy": 10, "tall": 20}, "frog": {"fast": 8, "heavy": 0.1, "tall": 6}
+ }
+}
