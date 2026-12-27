@@ -587,3 +587,7 @@ Claude • Claimed 2026-12-27T14:40:00Z • claude/AG-063-no-bin • base 16d953
 Owner's screenshots (2026-12-27): Word Snake ("Failed to fetch") and Cowboy Numbers do not open in Opera and Vivaldi; Chrome is fine. Blocking only `.bin` files gives exactly these two screens; the usual suspect is a download manager. Not confirmed on the owner's PC. Fix for all games: the build publishes `.bin` as `.glb` (docs/GAME_DEPLOYMENT.md). Scope: vite.config.ts, tests/asset-names.test.ts, docs/GAME_DEPLOYMENT.md.
 
 AG-063 • Done • 2026-12-27T20:30:00Z. Owner approved; PR #56 merged as 95ffd3d, run 52158430332 passed, release game-deploy-95ffd3d is live with 44 `.glb` and no `.bin` files. Not yet tried in the owner's Opera and Vivaldi. If a game opens there without sound, the same program may be taking the `.mp3` files too.
+
+## AG-064 • Freeze! four times longer
+Claude • Claimed 2026-12-27T19:50:00Z • claude/AG-064-freeze-halls • base 95ffd3d
+Owner asked (2026-12-27): the games are too short; start with the museum game, make it four times longer with words from grade 4 Free Time. Four halls, 24 new activities, new art and recordings. Scope: games/freeze/, scripts/art/freeze/, scripts/voices/freeze_*.py, scripts/world/packs/freeze.json, bank/world/words.json, tests.
