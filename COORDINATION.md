@@ -593,3 +593,5 @@ AG-063 • Done • 2026-12-27T20:30:00Z. Owner approved; PR #56 merged as 95ffd
 ## AG-064 • Freeze! four times longer
 Claude • Claimed 2026-12-27T19:50:00Z • claude/AG-064-freeze-halls • base 95ffd3d
 Owner asked (2026-12-27): the games are too short; start with the museum game, make it four times longer with words from grade 4 Free Time. Four halls, 24 new activities, new art and recordings. Scope: games/freeze/, scripts/art/freeze/, scripts/voices/freeze_*.py, scripts/world/packs/freeze.json, bank/world/words.json, tests.
+
+AG-064 • Review • 2026-12-27T22:15:00Z • [PR #57](https://github.com/topgun1111/Ai-Games/pull/57) at afe832e, CI run 52172311347 passed. Four halls (32 nights for one player, 40 for two teams), 24 new activities, own art and recordings. 357 unit tests and 4 browser tests of the game passed. Not tried on a real phone or smartboard; recordings checked by speech recognition only. Not merged yet. Notes: games/freeze/NOTES.md. Next: merge, then check the publish run (no ledger pushes while it runs).
