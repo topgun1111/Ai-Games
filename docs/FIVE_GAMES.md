@@ -30,4 +30,4 @@ Tiny Taxi listeden çıktı: aynı oyun zaten yayında (`games/taxi`).
 - Kurulum: Python 3.12 gerekir (3.13'te spacy kurulmuyor).
 
 ## Sırada
-1. Echo Cave tamamlandı (`games/echo/NOTES.md`). 2. Freeze! denemesi.
+1. Echo Cave tamamlandı (`games/echo/NOTES.md`). 2. Freeze! denemesi dal `claude/AG-059-freeze` üzerinde (`games/freeze/NOTES.md`), öğretmenin görüşünü bekliyor. 3. Zoo Olympics.
