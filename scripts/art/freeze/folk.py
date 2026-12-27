@@ -3,13 +3,16 @@ python folk.py CIKTI [genişlik örnek ad,ad]   ad: knight-dancing-0 ... ; knigh
 import sys, os, math, random
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'words'))
 from wk import *
+import free_time as ft
 ACTIONS = ('dancing', 'reading', 'eating', 'sleeping', 'jumping', 'singing', 'painting', 'cooking'); WHO = ('knight', 'queen', 'mummy', 'dinosaur', 'pirate', 'robot'); N = 6
 INK = '#2B2038'
 def limb(a, b, l1, l2, bend, r, m, m2=None, joint=None):
     """İki kemikli kol ya da bacak: a'dan b'ye, dirsek bend yönünde."""
     a, b = Vector(a), Vector(b); d = b - a; L = min(d.length, (l1 + l2) * .995); d = d.normalized(); b = a + d * L; x = (l1 * l1 - l2 * l2 + L * L) / (2 * L); h = math.sqrt(max(0, l1 * l1 - x * x)); n = Vector(bend); n = (n - d * n.dot(d)); n = n.normalized() if n.length > 1e-4 else Vector((0, 0, 1)); e = a + d * x + n * h
     P = [a, a.lerp(e, .5), e, e.lerp(b, .5), b]; line([tuple(p) for p in P[:3]], r, m); line([tuple(p) for p in P[2:]], r * .94, m2 or m); ball(tuple(e), r * (1.22 if joint else 1.0), joint or m, seg=20); ball(tuple(a), r * 1.04, m, seg=20); return b
+WEAR = {}
 def eyes(z, y, dx, mode, s=1., lid=INK):
+    WEAR.get('gog') and ft.goggles(z, y, dx)
     for q in (-1, 1):
         x = q * dx
         if mode == 'shut': line([(x + math.cos(t) * .1 * s, y - .055 + .02 * abs(math.cos(t)), z - math.sin(t) * .055 * s) for t in np.linspace(.1, pi - .1, 9)], .024 * s, M(lid, .4)); continue
@@ -60,10 +63,11 @@ def pose(act, t):
     elif act == 'painting': q = (.42 + .2 * c, -.72, 1.34 + .2 * s); p.update(hl=(-.46, -.6, 1.0), hr=q, head=-4 + 5 * c, mouth='smile', extra=lambda: (easel(q), palette((-.5, -.74, 1.04)), brush(q)))
     elif act == 'cooking': k = max(0, s); p.update(hl=(-.7, -.3, .98), hr=(.52, -.5, .98 + .07 * k), head=7 * k, mouth='big' if k > .5 else 'smile', eye='open', extra=lambda: pan((.98, -.56, 1.0 + .07 * k), k, t))
     elif act == 'walk': p.update(fl=(-.2, -.42 * s, .1 + .16 * max(0, c)), fr=(.2, .42 * s, .1 + .16 * max(0, -c)), hl=(-.62, .3 * s, .86), hr=(.62, -.5, 1.05), z=.03 * abs(c))
+    elif any(act in h for h in ft.HALLS.values()): p.update(ft.pose(act, t))
     elif act == 'caught': p.update(hl=(-.72, -.3, 1.85), hr=(.72, -.3, 1.85), eye='wide', mouth='o', fl=(-.32, 0, .1), fr=(.32, 0, .1))
     return p
 def figure(who, act, t=0.):
-    p = pose(act, t); z = p['z']; HZ = 1.98
+    p = pose(act, t); z = p['z']; WEAR['gog'] = p.get('gog')
     with G(0, 0, 0, p['turn'], 1, ry=p['tilt']):
         sh = [(-.43, 0, 1.38 + z), (.43, 0, 1.38 + z)]; hp = [(-.2, 0, .74 + z), (.2, 0, .74 + z)]
         def limbs(arm, leg, hand, foot, r=.105, rl=.13, joint=None, hs=.135):
@@ -141,9 +145,11 @@ def figure(who, act, t=0.):
             h = p['hr']; torus((h[0], h[1] - .02, h[2] - .1), .11, .022, dk, (90, 0, 0)); cyl((h[0], h[1] - .02, h[2] - .38), .15, .28, M('#FFE48A', .2, 0, False, 4), b=.02); [cyl((h[0], h[1] - .02, h[2] - k), .18, .05, dk, b=.015) for k in (.23, .54)]
         if p['extra']: 
             with G(0, 0, z, 0, 1): p['extra']()
+        if p.get('phones'):
+            with G(0, 0, 1.55 + z, 0, 1, ry=p['head']): ft.phones(-.36 if who == 'pirate' else 0)
 def names():
     r = []
-    for w in WHO: r += [f'{w}-stone', f'{w}-caught'] + [f'{w}-{a}-{i}' for a in ACTIONS for i in range(N)]
+    for w in WHO: r += [f'{w}-stone', f'{w}-caught'] + [f'{w}-{a}-{i}' for a in (*ACTIONS, *sum(ft.HALLS.values(), ())) for i in range(N)]
     return r + [f'guard-walk-{i}' for i in range(N)]
 W_, H_ = 2.96, 3.6   # karenin birim olarak eni ve boyu; ayak tabanı alttan .12
 if __name__ == '__main__':
