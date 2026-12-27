@@ -44,5 +44,5 @@ test('Freeze! • tablet: the guard comes back; sound off is readable; low graph
 test('Freeze! • all four halls in one game; the last hall ends it',async({page})=>{
  test.setTimeout(400000);await page.setViewportSize({width:1280,height:720});const errors=watch(page);await open(page,'&nights=2');await page.click('#play')
  for(let h=1;h<=4;h++){for(let i=0;i<2;i++){const s=await ready(page,i);expect(s.hall).toBe(h);if(!i)await shot(page,'freeze-hall'+h);await find(page,s)}await expect(page.locator('#end')).toBeVisible({timeout:60000});await fits(page);if(h<4)await page.click('#more')}
- await expect(page.locator('#etitle')).toHaveText('You saved the museum!');await expect(page.locator('#sum')).toHaveText('Gold stars so far: 8 of 8');await expect(page.locator('#more')).toHaveText('Play again');await shot(page,'freeze-end');await page.click('#more');expect((await ready(page,0)).hall).toBe(1);expect(errors).toEqual([])
+ await expect(page.locator('#etitle')).toHaveText('You saved the museum!');await expect(page.locator('#sum')).toHaveText('Gold stars: 8 of 8');await expect(page.locator('#more')).toHaveText('Play again');await shot(page,'freeze-end');await page.click('#more');expect((await ready(page,0)).hall).toBe(1);expect(errors).toEqual([])
 })
