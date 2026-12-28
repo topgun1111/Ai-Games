@@ -5,7 +5,7 @@ import {FreeCamera} from '@babylonjs/core/Cameras/freeCamera';
 import {Vector3 as V,Matrix} from '@babylonjs/core/Maths/math.vector';
 import {Color4} from '@babylonjs/core/Maths/math.color';
 import {SoundEngine} from '../../engine/sound';
-import {homeUrl,storeKey} from '../../engine/world';
+import {homeUrl,noGraphics,storeKey} from '../../engine/world';
 import {loadLines,type PoolLine} from '../../engine/world-bank';
 import {Drive,S} from './drive';
 import {City,SKY,preload} from './city';
@@ -21,7 +21,10 @@ const KEY=storeKey('taxi'),save:{level:1|2|3;teams:boolean;quiet:boolean;sound:0
 try{Object.assign(save,JSON.parse(localStorage.getItem(KEY)??'{}'));}catch{/* ilk açılış */}
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(save));}catch{/* saklanamıyor */}};
 // ---- sahne
-const engine=new Engine($<HTMLCanvasElement>('stage'),true,{audioEngine:false,powerPreference:'high-performance'}),scene=new Scene(engine);scene.clearColor=new Color4(SKY.r,SKY.g,SKY.b,1);scene.skipPointerMovePicking=true;
+$<HTMLAnchorElement>('out').href=homeUrl(location.search);
+/** 3D çizemeyen cihazda oyun kurulamaz: sebebi yazılır, listeye dönülebilir. */
+const engine=(()=>{try{return new Engine($<HTMLCanvasElement>('stage'),true,{audioEngine:false,powerPreference:'high-performance'});}catch(e){$('play').hidden=$('quiet').hidden=true;noGraphics($('note'));throw e;}})();
+const scene=new Scene(engine);scene.clearColor=new Color4(SKY.r,SKY.g,SKY.b,1);scene.skipPointerMovePicking=true;
 scene.fogMode=Scene.FOGMODE_LINEAR;scene.fogStart=55;scene.fogEnd=125;scene.fogColor=SKY;
 const cam=new FreeCamera('k',V.Zero(),scene);cam.minZ=.3;cam.maxZ=130;cam.fovMode=FreeCamera.FOVMODE_VERTICAL_FIXED;
 /** Ekran çözünürlüğü: cihaz yetişemezse adım adım düşer. */ let sharp=Math.min(2,devicePixelRatio||1);engine.setHardwareScalingLevel(1/sharp);
@@ -91,7 +94,6 @@ async function home(){game++;voice.stop();audio.idle();busy=true;await wipe(true
 function show(){drive.start({x:1,y:0},0);cab.seat(0);snap=true;}
 
 // ---- düğmeler
-$<HTMLAnchorElement>('out').href=homeUrl(location.search);
 for(const g of GOES)$(g).onclick=()=>choose(g);
 $('halt').onclick=()=>{$('halt').blur();void halt();};$('card').onclick=()=>{if(!busy)tell();};
 addEventListener('keydown',e=>{if(!playing||e.repeat)return;const k=({ArrowLeft:'left',ArrowUp:'straight',ArrowRight:'right'} as Record<string,Go>)[e.key];if(k)choose(k);else if(e.key===' '||e.key==='Enter'||e.key==='ArrowDown'){if((e.target as HTMLElement).tagName==='BUTTON'&&e.key!=='ArrowDown')return;e.preventDefault();if(e.key!==' ')void halt();else if(!busy)tell();}});

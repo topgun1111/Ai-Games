@@ -1,7 +1,7 @@
 /** Crane Master. Kurallar rules.ts, yerleşim ve kamera layout.ts, çizim stage.ts, vinç crane.ts, eşya ve araçlar fleet.ts, sesler audio.ts. */
 import {LEVELS,ALL,courseOf,enough,fits,points,present,roundLength,roundOf,type Course,type Job,type Level,type Mark,type Round,type Toy} from './rules';
 import {arrange,layoutFor,windowOf,type Win} from './layout';
-import {homeUrl,storeKey} from '../../engine/world';
+import {homeUrl,noGraphics,storeKey} from '../../engine/world';
 import {askLines,loadLines} from '../../engine/world-bank';
 import {Stage,type P3} from './stage';
 import {Crane} from './crane';
@@ -268,7 +268,7 @@ addEventListener('resize',layout);addEventListener('orientationchange',()=>setTi
 /* ---- açılış ---- */
 async function boot(){
   $('sound').dataset.level=String(store.sound);audio.set(store.sound);audio.onspeak=on=>{talking=on;};menu();const bad=(s:string)=>{$('loadnote').textContent=s;},bar=(k:number)=>{$('bar').style.width=4+k*96+'%';};
-  if(!stage)return bad('This browser cannot show the game.');let ok:Course;
+  if(!stage)return noGraphics($('loadnote'));let ok:Course;
   try{stage.low=store.quality==='low'||store.quality==='auto'&&store.found==='low';if(stage.low)stage.thrifty(true);const [pool]=await Promise.all([loadLines(),stage.load(models)]);bar(.45);ok=courseOf(askLines(pool,{pattern:ALL}));}
   catch(e){console.warn(e);return bad('The game could not load. Please try again.');}
   if(LEVELS.some(l=>!enough(ok,l.level)))return bad('The sentences for this game are not ready yet.');
