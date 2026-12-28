@@ -21,7 +21,7 @@ foreach (glob(__DIR__ . '/games/*/game.json') ?: [] as $file) {
     if (!is_array($data) || !preg_match('/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/D', $name)) {
         continue;
     }
-    $pages[] = "games/$name/" . (is_array($data['world'] ?? null) ? '?world=1' : '');
+    $pages[] = "games/$name/";
     foreach (is_array($data['units'] ?? null) ? $data['units'] : [] as $u) {
         if (is_int($u['grade'] ?? null) && is_int($u['unit'] ?? null)) {
             $grades[$u['grade']][$u['unit']] = true;

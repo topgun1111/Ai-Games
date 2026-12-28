@@ -25,7 +25,7 @@ async function english(page:Page){
 const dialogs=async(page:Page,ids:string[])=>{for(const id of ids){await page.evaluate(id=>(document.getElementById(id) as HTMLDialogElement).showModal(),id);await expect(page.locator('#'+id)).toBeVisible();await english(page);await page.evaluate(id=>(document.getElementById(id) as HTMLDialogElement).close(),id)}}
 
 test('World • Word Wheel asks for a level and stays in English',async({page})=>{
- await page.goto(root+'index.php');await page.locator('a[href="games/wheel/?world=1"]').click()
+ await page.goto(root+'index.php');await page.locator('a[href="games/wheel/"]').click()
  await expect(page.getByLabel('Level').locator('option')).toHaveText(['1','2','3']);await english(page);await dialogs(page,['settings','how'])
  await page.getByLabel('Level').selectOption('2');await page.locator('#start').click()
  await expect(page.locator('#play')).toBeVisible({timeout:20000});await english(page)

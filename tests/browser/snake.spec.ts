@@ -19,7 +19,7 @@ test.beforeAll(async()=>{
 test.afterAll(()=>{php?.kill();rmSync(dir,{recursive:true,force:true})})
 const watch=(page:Page)=>{const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});return errors}
 const boot=async(page:Page,query:string)=>{
- await page.goto(root+'games/snake/?test=1&quality=low&'+query)
+ await page.goto(root+'games/snake/?world=0&test=1&quality=low&'+query)
  await page.waitForFunction(()=>'__snake' in window,undefined,{timeout:120000})
  await page.evaluate(()=>(window as unknown as {__snake:Hook}).__snake.freeze(true))
 }

@@ -48,7 +48,7 @@ if (picker.ready) pack = wordQuestions(await picker.load(), {limit: 10, filter: 
 - `game.json` içinde `"picker": true` olan oyunun ana sayfadaki bağlantısı o üniteyi hazır açar.
 
 ### Dünya sayfası
-Ana sayfa bütün dünyaya açıktır ve oyunları `?world=1` ile açar. O kipte `createUnitPicker` tek bir **Level** listesi gösterir ve kelimeleri bu bankadan değil [dünya kelime havuzundan](WORLD_WORDS.md) alır (AG-037). Türkçe metin `lang="tr"`, İngilizcesi `class="world"` ile işaretlenir; ortak kod `engine/world.ts`, test `tests/browser/world.spec.ts`.
+Ana sayfa bütün dünyaya açıktır ve oyunları sınıf ve ünite yazmadan açar (`games/taxi/`; eski `?world=1` bağlantıları da çalışır). O kipte `createUnitPicker` tek bir **Level** listesi gösterir ve kelimeleri bu bankadan değil [dünya kelime havuzundan](WORLD_WORDS.md) alır (AG-037). Türkçe metin `lang="tr"`, İngilizcesi `class="world"` ile işaretlenir; ortak kod `engine/world.ts`, test `tests/browser/world.spec.ts`.
 
 ### Kelime resimleri
 ```ts

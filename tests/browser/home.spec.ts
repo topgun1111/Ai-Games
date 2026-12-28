@@ -26,7 +26,7 @@ for(const [name,width,height] of [['small phone',320,640],['phone',390,844],['sm
   await page.goto(root+'index.php')
   const open=readdirSync('games').filter(g=>JSON.parse(readFileSync(`games/${g}/game.json`,'utf8')).world)
   await expect(page.locator('.games img')).toHaveCount(open.length);await fits()
-  for(const g of open)await expect(page.locator(`a[href="games/${g}/?world=1"]`)).toBeVisible()
+  for(const g of open)await expect(page.locator(`a[href="games/${g}/"]`)).toBeVisible()
   await expect(page.locator('html')).toHaveAttribute('lang','en')
   expect(await page.locator('body').innerText()).not.toMatch(/Oyna|\bGrade\b|\bUnit\b/)
   await page.getByRole('link',{name:/Türkiye/}).click()
@@ -58,7 +58,15 @@ test('Home • information pages, icons and search files answer',async({page,req
   const manifest=await(await request.get(root+'home/manifest.json')).json()
   for(const i of manifest.icons)expect((await request.get(root+'home/'+i.src)).status()).toBe(200)
   const map=await(await request.get(root+'sitemap.php')).text(),urls=[...map.matchAll(/<loc>([^<]+)/g)].map(m=>m[1]!.replace(/&amp;/g,'&'))
+  const site=(JSON.parse(readFileSync('site.json','utf8')) as {url:string}).url,here=(u:string)=>root+u.slice(site.length+1)
+  expect(urls.every(u=>u.startsWith(site+'/')&&!u.includes('world='))).toBe(true)
   expect(urls.length).toBeGreaterThan(50)
-  for(const u of urls)expect((await request.get(u)).status(),u).toBe(200)
+  for(const u of urls)expect((await request.get(here(u))).status(),u).toBe(200)
+  // Asıl adres etiketi ve paylaşım resmi sitenin kendi adresini gösterir.
+  for(const [path,own] of [['index.php','/'],['index.php?sinif=2&unite=1','/index.php?sinif=2&unite=1'],['games/taxi/','/games/taxi/'],['games/taxi/?world=1','/games/taxi/'],['games/achoo/','/games/achoo/']] as const){
+   const html=(await(await request.get(root+path)).text()).replace(/&amp;/g,'&');expect(/<link rel="canonical" href="([^"]+)"/.exec(html)?.[1],path).toBe(site+own)
+   const image=/<meta property="og:image" content="([^"]+)"/.exec(html)![1]!;expect(image.startsWith(site+'/')).toBe(true);expect((await request.get(here(image))).status(),image).toBe(200)
+  }
+  expect(await(await request.get(root+'robots.txt')).text()).toContain(`Sitemap: ${site}/sitemap.php`)
   expect((await request.get(root+'404.php')).status()).toBe(404)
 })

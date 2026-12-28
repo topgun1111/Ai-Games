@@ -49,7 +49,7 @@ test('front page goes from grades to units to games with previews', async () => 
 
     // Ana sayfa: yalnız herkese açık oyunlar, İngilizce; sınıflar bir düğmenin arkasında.
     const front = (await get()).body;
-    assert.ok(front.includes('<html lang="en">') && front.includes('href="games/picks/?world=1"') && front.includes('For all'));
+    assert.ok(front.includes('<html lang="en">') && front.includes('href="games/picks/"') && front.includes('For all'));
     assert.ok(front.includes('href="?siniflar=1"') && !front.includes('?sinif=') && !front.includes('Oyna<') && !front.includes('>Türkçe<'));
     assert.ok(!front.includes('games/two/') && !front.includes('games/demo-game/') && !front.includes('bank/"'));
 
