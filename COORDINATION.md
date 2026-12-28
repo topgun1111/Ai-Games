@@ -622,6 +622,8 @@ Owner approved (2026-12-28): `url` in site.json is https://playtownenglish.com (
 
 AG-067 • Review • 2026-12-28T18:35:00Z • 369 unit tests, 7 node tests and 33 browser tests (home, world, match, snake, clock, back links) passed locally.
 
+AG-067 • Done • 2026-12-28T20:46:00Z • PR #61, merge 92b677b, run 52369510711 passed, release game-deploy-92b677b is live. Checked from outside: front page links (/games/taxi/), robots.txt and sitemap.php use https://playtownenglish.com. Next: Google Search Console (the owner gives the domain verification code, it goes into Cloudflare DNS as a TXT record), then send sitemap.php there. Not tried on a real phone or smartboard.
+
 ## AG-068 • Titles for search engines and topic pages
 Claude • Claimed 2026-12-28T19:15:00Z • claude/AG-068-search-pages • base 809455a (on top of AG-067, PR #61; merge only after it)
 Owner asked (2026-12-28): do the search work except adding the site to Google, without disturbing running work. Scope: home/search.json, home/topics.php, docs/SEARCH.md (new), home/site.php, scripts/share-tags.mjs, scripts/copy-php.mjs, sitemap.php, index.php (titles only), tests. No files under games/, no game rules or art. See docs/SEARCH.md.
