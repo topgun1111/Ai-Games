@@ -44,6 +44,19 @@ for(const [name,width,height] of [['small phone',320,640],['phone',390,844],['sm
   await expect(page.getByRole('heading',{level:1})).toHaveText('PlayTown English')
   expect(missing).toEqual([])
  })
+test('Home • topic pages open from the front page and lead to the games',async({page,request})=>{
+  await page.setViewportSize({width:320,height:640})
+  await page.goto(root+'index.php');await page.getByRole('link',{name:'Games by topic'}).click()
+  const {topics}=JSON.parse(readFileSync('home/search.json','utf8')) as {topics:{slug:string;title:string;name:string}[]}
+  for(const t of topics){
+   await page.goto(root+'topics/');await page.getByRole('link',{name:t.name,exact:true}).click()
+   await expect(page).toHaveURL(root+`topics/${t.slug}/`);await expect(page.locator('h1')).toHaveText(t.title)
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),t.slug).toBeLessThanOrEqual(0)
+   expect(await page.locator('link[rel=canonical]').getAttribute('href')).toMatch(new RegExp(`/topics/${t.slug}/$`))
+   for(const href of await page.locator('a[href]:not([href^=http])').evaluateAll(a=>[...new Set(a.map(x=>(x as HTMLAnchorElement).href))]))expect((await request.get(href)).status(),href).toBe(200)
+   for(const src of await page.locator('img').evaluateAll(i=>i.map(x=>(x as HTMLImageElement).src)))expect((await request.get(src)).status(),src).toBe(200)
+  }
+})
 test('Home • information pages, icons and search files answer',async({page,request})=>{
   await page.setViewportSize({width:320,height:640})
   await page.goto(root+'index.php')

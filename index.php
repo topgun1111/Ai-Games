@@ -195,10 +195,14 @@ $title = $world ? site()['name'] : ($grade === null ? 'İngilizce Oyunları'
     : $grade . '. Sınıf' . ($unit === null ? '' : ", Ünite $unit" . ($name === '' ? '' : ": $name")));
 $cover = static fn(int $g): int => ($g - 1) % 5 + 1;   // defter kabının rengi
 
-$tag = $title . ($world ? ': free ESL games for kids' : ($grade === null ? '' : ' | İngilizce oyunları'));
+// Arama sonuçlarındaki başlık: "4. Sınıf İngilizce 4. Ünite Oyunları: Free Time"
+$tag = $world ? $title . ': free ESL games for kids' : ($grade === null ? 'İngilizce Oyunları: Sınıflar ve Üniteler'
+    : "$grade. Sınıf İngilizce " . ($unit === null ? 'Oyunları' : "$unit. Ünite Oyunları" . ($name === '' ? '' : ": $name")));
 $about = $world ? 'Free games for learning English: words, listening, sentences and telling the time. Play in the browser, alone or in teams. No sign-up.'
     : ($grade === null ? 'Ünitelere göre İngilizce oyunları. Tarayıcıda, telefonda ve akıllı tahtada oynanır.'
-    : $title . ' için İngilizce oyunları. Tarayıcıda, telefonda ve akıllı tahtada oynanır.');
+    : $title . ($nameTr === '' ? '' : " ($nameTr)") . ' için ücretsiz İngilizce oyunları'
+    . ($unit === null || empty($tree[$grade][$unit]) ? '' : ': ' . implode(', ', array_column($tree[$grade][$unit], 'title')))
+    . '. Üyelik yok; tarayıcıda, telefonda ve akıllı tahtada oynanır.');
 $path = $world ? '' : 'index.php?' . ($grade === null ? 'siniflar=1' : "sinif=$grade" . ($unit === null ? '' : "&unite=$unit"));
 site_headers();
 ?>

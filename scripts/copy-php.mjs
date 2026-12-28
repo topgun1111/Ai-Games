@@ -2,7 +2,7 @@
 // Böylece index.php gibi ana sayfa dosyaları, derlenen oyunlarla birlikte yayına girer.
 import { copyFile, cp, lstat, mkdir, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { site, tags } from './share-tags.mjs';
+import { search, site, tags } from './share-tags.mjs';
 
 const copied = [];
 for (const name of (await readdir('.')).sort()) {
@@ -32,6 +32,12 @@ for (const name of await readdir('games')) {
 // Ana sayfanın yazı tipi ve ünite resimleri.
 await cp('home', 'dist/home', { recursive: true });
 await copyFile('site.json', 'dist/site.json');
+// Konu sayfaları: her biri kendi klasöründe, kısa adresle açılır (home/topics.php).
+for (const slug of ['', ...search.topics.map(t => t.slug)]) {
+  if (slug && !/^[a-z0-9-]+$/.test(slug)) throw Error('Konu adresi uygun değil: ' + slug);
+  await mkdir(join('dist/topics', slug), { recursive: true });
+  await writeFile(join('dist/topics', slug, 'index.php'), `<?php\ndeclare(strict_types=1);\nrequire __DIR__ . '/${slug ? '../../' : '../'}home/topics.php';\n${slug ? `topic_page('${slug}')` : 'topic_index()'};\n`);
+}
 // Telefonda "ana ekrana ekle" için ad ve simge.
 await writeFile('dist/home/manifest.json', JSON.stringify({ name: site.name, short_name: site.name, start_url: '../index.php', scope: '../', display: 'standalone',
   background_color: '#dfebf6', theme_color: '#dfebf6', icons: [192, 512].map(n => ({ src: `icons/icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })) }));

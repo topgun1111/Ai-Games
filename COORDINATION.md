@@ -621,3 +621,9 @@ Claude • Claimed 2026-12-28T18:20:00Z • claude/AG-067-addresses • base c1a
 Owner approved (2026-12-28): `url` in site.json is https://playtownenglish.com (canonical tags, share pictures, sitemap) and world games open without `?world=1`. Scope: engine/world.ts, scripts/share-tags.mjs, index.php, sitemap.php, site.json, tests, docs. No game rules or art. Class links (?grade=&unit=) and old ?world=1 links keep working; `?world=0` opens the class side.
 
 AG-067 • Review • 2026-12-28T18:35:00Z • 369 unit tests, 7 node tests and 33 browser tests (home, world, match, snake, clock, back links) passed locally.
+
+## AG-068 • Titles for search engines and topic pages
+Claude • Claimed 2026-12-28T19:15:00Z • claude/AG-068-search-pages • base 809455a (on top of AG-067, PR #61; merge only after it)
+Owner asked (2026-12-28): do the search work except adding the site to Google, without disturbing running work. Scope: home/search.json, home/topics.php, docs/SEARCH.md (new), home/site.php, scripts/share-tags.mjs, scripts/copy-php.mjs, sitemap.php, index.php (titles only), tests. No files under games/, no game rules or art. See docs/SEARCH.md.
+
+AG-068 • Review • 2026-12-28T19:12:00Z • 370 unit tests, 7 node tests and home.spec (5) passed locally; the topic pages were looked at in phone and desktop size. Not tried on a real phone. Next: PR #61 merges and its publish run ends, then merge this one (not before: a merge during that run leaves its release unpublished).

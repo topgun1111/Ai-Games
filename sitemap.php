@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /** Arama motorları için sayfa listesi. Adres site.json içindeki "url"den gelir; boşsa isteğin adresi kullanılır. */
-require __DIR__ . '/home/site.php';
+require __DIR__ . '/home/topics.php';
 $base = site()['url'];
 if ($base === '') {
     $host = (string) ($_SERVER['HTTP_HOST'] ?? '');
@@ -14,6 +14,12 @@ if ($base === '') {
     $base = ($https ? 'https://' : 'http://') . $host . rtrim(site_folder(), '/');
 }
 $pages = ['', 'about.php', 'privacy.php', 'privacy.php?lang=tr', 'credits.php', 'index.php?siniflar=1'];
+if (is_file(__DIR__ . '/topics/index.php')) {
+    $pages[] = 'topics/';
+    foreach (topics() as $t) {
+        $pages[] = "topics/{$t['slug']}/";
+    }
+}
 $grades = [];
 foreach (glob(__DIR__ . '/games/*/game.json') ?: [] as $file) {
     $name = basename(dirname($file));
