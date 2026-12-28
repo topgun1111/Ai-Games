@@ -8,7 +8,7 @@ Teker teker yapılır: önce tek bölümlük deneme, öğretmen telefonda ve tah
 |---|---|---|---|
 | 1 | Echo Cave (2D) | Yarasa bir kelime söyler, iki tünel yanar (ship / sheep); doğru tünele uçulur, yanlışta kafasını çarpar | benzer sesler |
 | 2 | Freeze! (3D) | Gece müzesinde heykeller canlanır; "The knight is dancing" duyulur, bekçi dönmeden doğru heykele fener tutulur | şimdiki zaman (-ing) |
-| 3 | Zoo Olympics (3D) | "Who is faster, the penguin or the turtle?" Tahmin, sonra yarış; Freeze! ile aynı karakter hareketleri | karşılaştırma, can / can't |
+| 3 | Animal Champions (3D) | "Who is faster, the penguin or the turtle?" Tahmin, sonra yarış; Freeze! ile aynı karakter hareketleri | karşılaştırma, en üstünlük |
 | 4 | Weather Wizard (2D) | Köyün isteğine göre hava yapılır, köylüler giydirilir; yanlışta komik sonuç | hava, giysi, mevsim |
 | 5 | Time Machine Mess (2D) | Şatoda telefon, mutfakta dinozor: sahne had / didn't have ile düzeltilir; Weather Wizard'ın motoru | geçmiş zaman |
 
@@ -30,4 +30,4 @@ Tiny Taxi listeden çıktı: aynı oyun zaten yayında (`games/taxi`).
 - Kurulum: Python 3.12 gerekir (3.13'te spacy kurulmuyor).
 
 ## Sırada
-1. Echo Cave (`games/echo/NOTES.md`) ve Freeze! (`games/freeze/NOTES.md`) tamamlandı. 2. Zoo Olympics denemesi: `scripts/art/freeze/folk.py` içindeki kol, bacak ve duruş işlevleri yeniden kullanılabilir.
+1. Echo Cave (`games/echo/NOTES.md`), Freeze! (`games/freeze/NOTES.md`) ve Animal Champions (`games/champions/NOTES.md`) tamamlandı. 2. Weather Wizard denemesi: öğretmen söyleyince.
