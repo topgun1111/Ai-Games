@@ -11,6 +11,15 @@ npm ci && npm run build && node scripts/host.mjs
 ```
 `dist/` içindekiler yüklenir (`.htaccess` dosyaları dahil). Sunucudaki `data/` klasörüne DOKUNULMAZ: öğretmenin onayları ve parolası oradadır.
 
+## Alastyr'a kendiliğinden yükleme (AG-074)
+Ana dalın testleri geçince `.github/workflows/hosting.yml` siteyi derler ve `scripts/ftp-deploy.py` ile yükler; Actions > Hosting > "Run workflow" ile elle de başlatılır. Yalnız değişen dosyalar gider. `data/`, `.well-known/` ve yükleyicinin koymadığı dosyalar silinmez, değiştirilmez.
+
+- GitHub'da üç gizli bilgi gerekir (Settings > Secrets and variables > Actions): `ALASTYR_FTP_HOST` (sunucu adı; IP değil, sertifika ada göre denetlenir), `ALASTYR_FTP_USER`, `ALASTYR_FTP_PASSWORD`. Yoklarsa iş hiçbir şey yüklemeden biter.
+- cPanel'de bunun için ayrı bir FTP hesabı açılır, klasörü tam olarak `public_html` olur. PHP sürümü cPanel'de "Select PHP Version" ile 8.2 ya da üstü seçilir.
+- Yüklemeden sonra site doğrudan barındırma sunucusundan denenir; alan adının oraya bakması gerekmez.
+- Alan adının DNS'i Cloudflare'dedir ve info@ postası oradan yönlenir. Taşırken nameserver DEĞİŞTİRİLMEZ; yalnız Cloudflare'deki site kaydı Alastyr sunucusuna çevrilir.
+- Yazarken durum: gerçek sunucuda henüz denenmedi, yerel bir FTPS sunucusunda denendi.
+
 ## Yeni sunucuda ilk açılış
 - `bank/` açılır; istenen kod sunucudaki `data/word-bank/kurulum-kodu.php` dosyasındadır. Hemen parola belirlenir.
 - Sınıf oyunları yalnız onaylı kelimeleri gösterir. 28.12.2026'daki kelimeler onaylı gelir (`bank/approved.json`); öğretmenin panelde yaptığı değişiklikler ise yeni sunucuya kendiliğinden geçmez. Eski sunucudaki panelden yedek indirilir, yeni panelde yüklenir. Dünya oyunları bundan etkilenmez.

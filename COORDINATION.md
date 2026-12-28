@@ -659,3 +659,7 @@ Claude • Claimed 2026-12-28T22:50:00Z • claude/AG-073-search-content • bas
 Owner approved (2026-12-29, Türkiye time) after a review of all 81 pages: a guide behind an "i" button on every start screen, different titles for topic pages, descriptions of at most 160 characters, texts for the front page pictures, schema.org data. Also browser tests on 5 machines (owner). Scope: home/games.json (new), home/search.json, home/topics.php, index.php, scripts/share-tags.mjs, scripts/test-part.*, engine.yml, tests, docs. No files under games/. See docs/SEARCH.md.
 
 AG-073 • Done • 2026-12-28T23:31:00Z • PR #67 merged as 194c23e, live with release game-deploy-194c23e. 374 unit tests and all browser tests passed (four needed a second try). With 5 machines the whole test run took 20 minutes (10 with 8). Not tried on a real phone or smartboard.
+
+## AG-074 • Upload to the Alastyr hosting
+Claude • Claimed 2026-12-28T23:42:00Z • claude/AG-074-alastyr • base d8696cf
+Owner bought a hosting plan (Alastyr Piko) and asked for the move of playtownenglish.com. Scope: .github/workflows/hosting.yml (new), scripts/ftp-deploy.py (new), docs/PUBLISHING.md. No game or site files. Tried against a local FTPS server only. Next: owner saves the three ALASTYR_FTP_* secrets, first upload, then the DNS record in Cloudflare (not the nameservers). Until then the site stays on the owner's PC.
