@@ -311,15 +311,15 @@ async function won(id:number,t:Task,way:Way,shownOnly=false){
 /** Kart dar kalırsa manzara yerinde kalsın diye yalnız kartın yeri ölçülür. */
 function layoutText(){const r=$('card').getBoundingClientRect();cardEnd=r.bottom+8;}
 async function depart(id:number,t:Task,way:Way){
-  const last=at+1>=total,to=at+1;void stage.need(stage.route[to]);const s=SEAM[stage.route[at]];if(s){void stage.need(s+'_f');void stage.need(s+'_b');}
+  const last=at+1>=total,to=at+1;/* Tren varınca bir sonraki durağın kenarı da görünür: o da şimdiden iner. */const ahead=stage.route.slice(to,to+2),land=()=>Promise.all(ahead.map(n=>stage.need(n))).catch(()=>{});void land();const s=SEAM[stage.route[at]];if(s){void stage.need(s+'_f');void stage.need(s+'_b');}
   if(!last){later=buildCars(tasks[to]);nextYard=yardFor(to,later);seat(later,nextYard);void picturesFor(tasks[to]);if(tasks[to+1])void picturesFor(tasks[to+1]);}else{later=[];nextYard=undefined;}
-  audio.play('whistle',.9);smoke(1.5,3);await sleep(650);if(id!==run)return;
+  audio.play('whistle',.9);smoke(1.5,3);await Promise.all([sleep(650),stage.need(stage.route[to]).catch(()=>{})]);if(id!==run)return;
   // Alt sıradaki vagonlar üst sıranın ardına zıplar; tren tek sıra olur.
   mode='ride';braking=0;lineS=1;ride={stop:last?-(total)*STEP-(portrait?1.6:4.4):nextYard!.engine,pace:0,done:()=>{}};yardsVersion++;rideView();target=slots();let n=0;
   for(const c of train)if(c.y<-.5){const w=n++*70;c.fly=1;void sleep(w).then(()=>leap(c,undefined,undefined,430,1.4)).then(()=>{audio.play('clank',.4,1.1);});}if(van.y<-.5){van.fly=1;void sleep(n*70).then(vanLeap);}
   await sleep(500+n*80);if(id!==run)return;const arrived=new Promise<void>(ok=>{ride.done=ok;});ride.pace=portrait?1.5:1.7;smoke(1.4,2);
   const said=way===t.ways[0]?t.text:pool.lines.find(l=>l.en===spell(way,t.end))?.en;eng.pose='idle';await Promise.all([readTrain(id,way,said),Promise.resolve()]);if(id!==run)return;
-  await stage.need(stage.route[to]).catch(()=>{});if(id!==run)return;ride.pace=7.4;eng.pose='happy';void say(last?'We are here!':at%2?'Off we go!':'Next stop!').then(()=>{if(id===run)eng.pose='idle';});rushable=true;await arrived;rushable=false;rush=1;if(id!==run)return;
+  await land();if(id!==run)return;ride.pace=7.4;eng.pose='happy';void say(last?'We are here!':at%2?'Off we go!':'Next stop!').then(()=>{if(id===run)eng.pose='idle';});rushable=true;await arrived;rushable=false;rush=1;if(id!==run)return;
   dust(eng.x,.1,8);audio.play('steam',.5);smoke(1,2);van.jolt=.8;/* Önceki durak da kalır: uzun cümle okunurken kamera sağa, geride kalan manzaraya kayar. */stage.keep([stage.route[to-1],stage.route[to],...stage.route[to+1]?[stage.route[to+1]]:[]]);if(last)return void finish(id);
   // Yeni durak: eski vagonlar çözülüp yan hatta iner ve gider.
   const old=train;train=[];at=to;yard=nextYard!;cars=[...later,...old];later=[];nextYard=undefined;yardsVersion++;eng.x=yard.engine;aim();lineS=1.5;for(const c of old)c.on=false;$('card').hidden=true;write(undefined);note('');

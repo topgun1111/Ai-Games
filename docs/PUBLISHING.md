@@ -1,0 +1,31 @@
+# Siteyi internette yayınlama
+
+## Bir kez yapılacaklar
+1. `site.json` doldurulur: `name` (sitenin adı), `url` (tam adres; alt klasördeyse klasörle birlikte, örnek `https://ornek.com/oyun`), `email` (herkese görünen iletişim adresi). `url` boşken arama motoru etiketleri, https yönlendirmesi ve hata sayfası ayarı yazılmaz; `email` boşken iletişim satırı görünmez.
+2. Barındırma: PHP 8.1 ya da üstü, Apache ya da LiteSpeed, en az 1 GB yer (site yaklaşık 330 MB, 1.300 dosya).
+3. https açılır. Sunucu https'i PHP'ye ve Apache'ye bildirmiyorsa (sonsuz yönlendirme görülürse) `.htaccess` içindeki `mod_rewrite` bölümü silinir ve yönlendirme barındırma panelinden yapılır.
+
+## Her yayında
+```
+npm ci && npm run build && node scripts/host.mjs
+```
+`dist/` içindekiler yüklenir (`.htaccess` dosyaları dahil). Sunucudaki `data/` klasörüne DOKUNULMAZ: öğretmenin onayları ve parolası oradadır.
+
+## Yeni sunucuda ilk açılış
+- `bank/` açılır; istenen kod sunucudaki `data/word-bank/kurulum-kodu.php` dosyasındadır. Hemen parola belirlenir.
+- **Sınıf oyunları yalnız onaylı kelimeleri gösterir ve yeni sunucuda hiçbir kelime onaylı değildir.** Eski sunucudaki panelden yedek indirilir, yeni panelde yüklenir. Dünya oyunları bundan etkilenmez.
+- Sitenin adresi Google Search Console'a eklenir, site haritası olarak `sitemap.php` verilir. `robots.txt` yalnız alan adının kökünde geçerlidir; site alt klasördeyse arama motorları onu okumaz, bu yüzden haritayı elle vermek gerekir.
+
+## Gizlilik sayfası
+`privacy.php` bugünkü durumu anlatır: hesap, reklam, sayaç ve dış istek yok. Reklam, sayaç, hesap ya da dışarıdan yüklenen bir şey eklenirse sayfa (İngilizce ve Türkçesi) ve `about.php` aynı değişiklikte güncellenir. Çocuk sitesinde reklam ve izleme için ayrı kurallar vardır (COPPA, GDPR, KVKK); metin bir hukukçuya gösterilmemiştir.
+
+## Lisanslar
+`credits.php` kullanılan başkasına ait işleri listeler. Yazı tipi lisansları derlemede `licenses/` klasörüne kopyalanır. Yeni bir kaynak eklenince sayfaya da yazılır.
+
+## Denendi
+Apache 2.4 ve PHP 8.3 ile `/oyun` alt klasöründe (2026-12-28): sayfalar, hata sayfası, `data` klasörünün kapalı olması, önbellek, sıkıştırma, parça parça ses indirme. Gerçek barındırmada denenmedi.
+
+## Bugünkü durum (2026-12-28)
+- Site https://playtownenglish.com adresinde, öğretmenin PC'sindeki Rust Web Server Advanced'den Cloudflare tüneliyle yayınlanır. PC kapalıysa site de kapalıdır.
+- İletişim adresi info@playtownenglish.com; Cloudflare öğretmenin kendi kutusuna yönlendirir. Öğretmenin adı, kişisel e-postası, telefonu ve adresi siteye ya da depoya YAZILMAZ (kendi isteği).
+- `site.json` içindeki `url` bilerek boştur: Rust uygulaması siteyi `/game/releases/<sürüm>/` altında açar, tam adresler (asıl adres etiketi, paylaşım resmi) orada bulunmaz. Sıradan barındırmaya geçilince doldurulur.

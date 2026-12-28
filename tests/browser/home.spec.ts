@@ -19,6 +19,8 @@ for(const [name,width,height] of [['small phone',320,640],['phone',390,844],['sm
   const fits=async()=>{
    await page.waitForLoadState('load')
    expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0)
+   // Aşağıdaki resimler kaydırınca iner.
+   await page.evaluate(async()=>{for(const i of document.images){i.scrollIntoView();await i.decode()}scrollTo(0,0)})
    expect(await page.evaluate(()=>[...document.images].every(i=>i.complete&&i.naturalWidth>0))).toBe(true)
   }
   await page.goto(root+'index.php')
@@ -39,6 +41,24 @@ for(const [name,width,height] of [['small phone',320,640],['phone',390,844],['sm
   await expect(page.locator('.units')).toBeVisible()
   await page.getByRole('link',{name:'Sınıflar',exact:true}).click()
   await page.getByRole('link',{name:'All games'}).click()
-  await expect(page.getByRole('heading',{level:1})).toHaveText('English Games')
+  await expect(page.getByRole('heading',{level:1})).toHaveText('PlayTown English')
   expect(missing).toEqual([])
  })
+test('Home • information pages, icons and search files answer',async({page,request})=>{
+  await page.setViewportSize({width:320,height:640})
+  await page.goto(root+'index.php')
+  for(const n of ['About','Privacy','Credits']){
+   await page.getByRole('link',{name:n,exact:true}).click()
+   await expect(page.locator('h1')).toHaveText(n)
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0)
+   for(const href of await page.locator('a[href]:not([href^=http]):not([href^=mailto])').evaluateAll(a=>a.map(x=>(x as HTMLAnchorElement).href)))expect((await request.get(href)).status(),href).toBe(200)
+   await page.getByRole('link',{name:'All games'}).click()
+  }
+  await page.goto(root+'privacy.php?lang=tr');await expect(page.locator('html')).toHaveAttribute('lang','tr')
+  const manifest=await(await request.get(root+'home/manifest.json')).json()
+  for(const i of manifest.icons)expect((await request.get(root+'home/'+i.src)).status()).toBe(200)
+  const map=await(await request.get(root+'sitemap.php')).text(),urls=[...map.matchAll(/<loc>([^<]+)/g)].map(m=>m[1]!.replace(/&amp;/g,'&'))
+  expect(urls.length).toBeGreaterThan(50)
+  for(const u of urls)expect((await request.get(u)).status(),u).toBe(200)
+  expect((await request.get(root+'404.php')).status()).toBe(404)
+})

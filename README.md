@@ -26,7 +26,7 @@ Open the home page for the English catalogue. Choose **Türkiye** to browse by g
 | [Little Detective](games/detective/) | Use clues about hair, eyes and clothes to find who ate the cake. | Yes | — |
 | [Lost Luggage](games/luggage/) | Find the described bag on an airport belt and return it. | Yes | — |
 | [Echo Cave](games/echo/) | Tell apart words that sound almost the same, such as ship and sheep. | Yes | — |
-| [Freeze!](games/freeze/) | Listen and catch the right museum statue: is, isn’t and was with -ing verbs. | Yes | — |
+| [Freeze!](games/freeze/) | Listen and catch the right museum statue: is, isn’t, was and are with -ing verbs. Four halls, 32 activities. | Yes | — |
 | [Animal Champions](games/champions/) | Guess who is faster, heavier, taller or stronger, then watch the animals compete. | Yes | — |
 | [Body Detective](games/achoo/) | Put a toy’s body parts back in place by listening or reading. | — | G2 U3 |
 | [Free Time Club](games/free-time/) | Practise free time activities, likes and dislikes, and put words in order. | — | G4 U4 |
@@ -142,6 +142,8 @@ The first command validates curriculum files. Vitest covers logic. Node tests ex
 - **Package.** [game-deployment.mjs](scripts/game-deployment.mjs) creates a release manifest and deduplicated packs of about 64 MiB. The release tag is `game-deploy-<full commit SHA>`. The manifest records paths, sizes, hashes and byte offsets so compatible clients can reuse unchanged files.
 - **Install on Rust Web Server Advanced.** Packed releases require version 0.2.20 or newer. The app verifies the files before switching to the complete release. On a managed installation, `game/releases/<sha>/` contains the site and `data/word-bank/` stays at the site root. Check the active version on each device after publishing.
 - **Install on ordinary PHP hosting.** Upload the contents of `dist/` to the site directory. Configure PHP and a persistent, writable `WORD_BANK_DIR` outside the public files. Preserve existing data when updating. Verify the home page, dashboard and one game in each mode before using it in class.
+
+Before the site gets a public address, follow [docs/PUBLISHING.md](docs/PUBLISHING.md): name, address and contact email in `site.json`, server settings from `scripts/host.mjs`, and the teacher's approvals.
 
 Publishing on GitHub and activating a release on a server are separate steps. See [deployment details](docs/GAME_DEPLOYMENT.md) for version selection and recovery.
 

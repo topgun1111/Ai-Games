@@ -17,19 +17,20 @@
   <section id="title" hidden>
     <h1>Freeze!</h1>
     <div id="menu"><p>At night the statues come alive. Listen, find the right one with your torch and tap it!</p>
+      <div id="halls" role="radiogroup" aria-label="Hall"></div>
       <div id="levels" role="radiogroup" aria-label="Level"></div>
       <div class="line"><div id="players" class="pick" role="radiogroup" aria-label="Players"></div><button id="play" class="big">Play</button></div>
-      <div class="line small"><button id="mode" class="check" aria-pressed="false"><i></i>Listening only</button><button id="quality" class="check"></button><a id="site" class="check" href="../../index.php">All games</a></div>
+      <div class="line small"><button id="mode" class="check" aria-pressed="false"><i></i>Listening only</button><button id="fresh" class="check" hidden>Start again</button><button id="quality" class="check"></button><a id="site" class="check" href="../../index.php">All games</a></div>
       <small>Computer-made voice</small></div>
   </section>
   <header id="top" hidden>
     <button id="home" class="round" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z"/></svg></button>
-    <div id="mid"><ol id="stars" aria-label="Stars"></ol><div id="teams" hidden><div class="team red"><b>Red</b><i></i></div><span id="count"></span><div class="team blue"><b>Blue</b><i></i></div></div><div id="clock" aria-hidden="true"><i id="cop"></i></div></div>
+    <div id="mid"><span id="where"></span><ol id="stars" aria-label="Stars"></ol><div id="teams" hidden><div class="team red"><b>Red</b><i></i></div><span id="count"></span><div class="team blue"><b>Blue</b><i></i></div></div><div id="clock" aria-hidden="true"><i id="cop"></i></div></div>
     <button id="sound" class="round" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M17.4 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="m15 9.5 5 5m0-5-5 5"/></svg></button>
   </header>
   <p id="note" hidden aria-live="polite"></p>
   <button id="again" hidden><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M17.4 6.6a7.6 7.6 0 0 1 0 10.8"/></svg><span id="say">Listen again</span></button>
-  <section id="end" hidden><h2 id="etitle"></h2><div id="row"></div><p id="etip"></p><div id="lines"></div><div class="btns"><button id="more" class="big">Play again</button><button id="exit" class="plain">Home</button></div></section>
+  <section id="end" hidden><h2 id="etitle"></h2><div id="row"></div><p id="sum" hidden></p><p id="etip"></p><div id="lines"></div><div class="btns"><button id="more" class="big">Play again</button><button id="exit" class="plain">Home</button></div></section>
 </div>
 <script type="module" src="./main.ts"></script>
 </body>

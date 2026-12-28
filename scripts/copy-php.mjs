@@ -1,8 +1,8 @@
 // Depo kökündeki *.php dosyalarını dist/ klasörüne kopyalar (alt klasörlere inmez).
 // Böylece index.php gibi ana sayfa dosyaları, derlenen oyunlarla birlikte yayına girer.
-import { copyFile, cp, lstat, readdir, writeFile } from 'node:fs/promises';
+import { copyFile, cp, lstat, mkdir, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { tags } from './share-tags.mjs';
+import { site, tags } from './share-tags.mjs';
 
 const copied = [];
 for (const name of (await readdir('.')).sort()) {
@@ -16,21 +16,39 @@ if (copied.includes('index.php')) {
   // index.html, index.php'ye yönlendirir.
   await writeFile(join('dist', 'index.html'),
     '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
-    '<meta http-equiv="refresh" content="0;url=index.php"><title>English Games</title>' +
-    tags({ title: 'English Games', text: 'Free games for learning English: words, listening and sentences. Play in the browser, alone or in teams.', image: 'home/share.jpg' }) + '</head>' +
-    '<body><a href="index.php">English Games</a></body></html>\n');
+    '<meta http-equiv="refresh" content="0;url=index.php"><title>' + site.name.replace(/[&<>]/g, '') + '</title>' +
+    tags({ title: site.name, text: 'Free games for learning English: words, listening and sentences. Play in the browser, alone or in teams.', image: 'home/share.jpg' }) + '</head>' +
+    '<body><a href="index.php">' + site.name.replace(/[&<>]/g, '') + '</a></body></html>\n');
 }
 console.log('PHP dosyaları dist/ içine kopyalandı: ' + (copied.join(', ') || '(yok)'));
 
 // Her oyunun ana sayfa bilgisi (game.json) ve önizleme resmi; yalnız derlenen oyunlar için.
 for (const name of await readdir('games')) {
-  for (const file of ['game.json', 'preview.webp', 'preview.png', 'preview.jpg', 'preview-world.webp']) {
+  for (const file of ['game.json', 'preview.webp', 'preview.png', 'preview.jpg', 'preview-world.webp', ...(site.url ? ['share.jpg'] : [])]) {
     await copyFile(join('games', name, file), join('dist', 'games', name, file)).catch(e => { if (e.code !== 'ENOENT') throw e; });
   }
 }
 
 // Ana sayfanın yazı tipi ve ünite resimleri.
-await cp('home', 'dist/home', { recursive: true, filter: f => !f.endsWith('share.jpg') });
+await cp('home', 'dist/home', { recursive: true });
+await copyFile('site.json', 'dist/site.json');
+// Telefonda "ana ekrana ekle" için ad ve simge.
+await writeFile('dist/home/manifest.json', JSON.stringify({ name: site.name, short_name: site.name, start_url: '../index.php', scope: '../', display: 'standalone',
+  background_color: '#dfebf6', theme_color: '#dfebf6', icons: [192, 512].map(n => ({ src: `icons/icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })) }));
+await writeFile('dist/robots.txt', 'User-agent: *\nAllow: /\n' + (site.url ? `Sitemap: ${site.url}/sitemap.php\n` : ''));
+
+// Lisanslar: yazı tipi ve yazılım lisansları yayınlanan sitede de bulunmalıdır; credits.php bunları listeler.
+await mkdir('dist/licenses', { recursive: true });
+await copyFile('node_modules/@babylonjs/core/license.md', 'dist/licenses/babylonjs.txt');
+const known = /^(?:andika|grandstander)/;
+for (const name of await readdir('games')) {
+  const fonts = await readdir(join('games', name, 'fonts')).catch(() => []);
+  const licence = fonts.find(f => /OFL\.txt$/.test(f));
+  for (const f of licence ? fonts : []) {
+    const family = /^(.+?)-(?:latin|\d{3})/.exec(f)?.[1];
+    if (family && !known.test(family)) await copyFile(join('games', name, 'fonts', licence), `dist/licenses/font-${family}.txt`);
+  }
+}
 
 // Kelime bankası: oyunların okuduğu api.php, panel ve müfredat dosyaları.
 await cp('bank','dist/bank',{recursive:true});

@@ -1,0 +1,45 @@
+<?php
+declare(strict_types=1);
+
+/** Arama motorları için sayfa listesi. Adres site.json içindeki "url"den gelir; boşsa isteğin adresi kullanılır. */
+require __DIR__ . '/home/site.php';
+$base = site()['url'];
+if ($base === '') {
+    $host = (string) ($_SERVER['HTTP_HOST'] ?? '');
+    if (!preg_match('/^[A-Za-z0-9.-]+(:\d{1,5})?$/D', $host)) {
+        http_response_code(400);
+        exit;
+    }
+    $https = ($_SERVER['HTTPS'] ?? 'off') !== 'off' && ($_SERVER['HTTPS'] ?? '') !== '' || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+    $base = ($https ? 'https://' : 'http://') . $host . rtrim(site_folder(), '/');
+}
+$pages = ['', 'about.php', 'privacy.php', 'privacy.php?lang=tr', 'credits.php', 'index.php?siniflar=1'];
+$grades = [];
+foreach (glob(__DIR__ . '/games/*/game.json') ?: [] as $file) {
+    $name = basename(dirname($file));
+    $data = json_decode((string) file_get_contents($file), true);
+    if (!is_array($data) || !preg_match('/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/D', $name)) {
+        continue;
+    }
+    $pages[] = "games/$name/" . (is_array($data['world'] ?? null) ? '?world=1' : '');
+    foreach (is_array($data['units'] ?? null) ? $data['units'] : [] as $u) {
+        if (is_int($u['grade'] ?? null) && is_int($u['unit'] ?? null)) {
+            $grades[$u['grade']][$u['unit']] = true;
+        }
+    }
+}
+ksort($grades);
+foreach ($grades as $g => $units) {
+    $pages[] = "index.php?sinif=$g";
+    ksort($units);
+    foreach ($units as $u => $_) {
+        $pages[] = "index.php?sinif=$g&unite=$u";
+    }
+}
+header('Content-Type: application/xml; charset=UTF-8');
+header('X-Content-Type-Options: nosniff');
+echo '<?xml version="1.0" encoding="UTF-8"?>', "\n", '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', "\n";
+foreach ($pages as $p) {
+    echo '<url><loc>', e("$base/$p"), "</loc></url>\n";
+}
+echo "</urlset>\n";

@@ -1,0 +1,132 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * Ana sayfa ile bilgi sayfalarının (about, privacy, credits, 404, sitemap) ortak kodu.
+ * Sitenin adı, adresi ve iletişim e-postası site.json dosyasındadır; bkz. docs/PUBLISHING.md
+ */
+
+if (!function_exists('e')) {
+    function e(string $s): string
+    {
+        return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    }
+}
+
+/** @return array{name:string,url:string,email:string} url sonunda / yoktur; ayarlanmadıysa boştur. */
+function site(): array
+{
+    static $site = null;
+    if ($site === null) {
+        $file = dirname(__DIR__) . '/site.json';
+        $data = is_file($file) ? json_decode((string) file_get_contents($file), true) : null;
+        $text = static fn(string $k): string => is_string($data[$k] ?? null) ? trim($data[$k]) : '';
+        $url = rtrim($text('url'), '/');
+        $site = [
+            'name' => $text('name') !== '' ? $text('name') : 'English Games',
+            'url' => preg_match('~^https?://[A-Za-z0-9.-]+(:\d{1,5})?(/[A-Za-z0-9._/-]*)?$~D', $url) ? $url : '',
+            'email' => filter_var($text('email'), FILTER_VALIDATE_EMAIL) ? $text('email') : '',
+        ];
+    }
+    return $site;
+}
+
+/** Bu isteğin geldiği klasör, sonunda / ile. 404 sayfası her adreste açıldığı için göreli bağlantı kullanamaz. */
+function site_folder(): string
+{
+    return rtrim(str_replace('\\', '/', dirname((string) ($_SERVER['SCRIPT_NAME'] ?? '/'))), '/') . '/';
+}
+
+/** Arama motorları ve sitenin simgesi için etiketler. $path: "about.php" gibi; ana sayfada boş. */
+function site_tags(string $path, string $root = ''): void
+{
+    if (site()['url'] !== '') {
+        echo '<link rel="canonical" href="', e(site()['url'] . '/' . $path), "\">\n";
+    }
+    echo '<link rel="icon" href="', e($root), "home/icons/icon-48.png\" sizes=\"48x48\">\n",
+        '<link rel="apple-touch-icon" href="', e($root), "home/icons/icon-180.png\">\n",
+        '<link rel="manifest" href="', e($root), "home/manifest.json\">\n<meta name=\"theme-color\" content=\"#dfebf6\">\n";
+}
+
+function site_headers(): void
+{
+    header('Content-Type: text/html; charset=UTF-8');
+    header('Cache-Control: no-cache');
+    header('X-Content-Type-Options: nosniff');
+    header('Referrer-Policy: no-referrer');
+    header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'");
+}
+
+/** Yazıdan oluşan bir sayfanın başı. Sonunda page_end() çağrılır. */
+function page_start(string $title, string $about, string $path, string $lang = 'en', string $root = '', bool $index = true, string $more = ''): void
+{
+    site_headers();
+    $name = site()['name'];
+    ?>
+<!doctype html>
+<html lang="<?= e($lang) ?>">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title><?= e("$title – $name") ?></title>
+<meta name="description" content="<?= e($about) ?>">
+<?= $index ? '' : "<meta name=\"robots\" content=\"noindex\">\n" ?>
+<?php if ($index) {
+    site_tags($path, $root);
+} ?>
+<?= $more ?>
+<style>
+@font-face{font-family:Grandstander;src:url(<?= e($root) ?>home/fonts/grandstander-latin-ext-800-normal.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20C0}
+@font-face{font-family:Grandstander;src:url(<?= e($root) ?>home/fonts/grandstander-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:Andika;src:url(<?= e($root) ?>bank/fonts/andika-latin-ext-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20C0}
+@font-face{font-family:Andika;src:url(<?= e($root) ?>bank/fonts/andika-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:Andika;src:url(<?= e($root) ?>bank/fonts/andika-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+*{box-sizing:border-box}
+body{margin:0;background:#dfebf6;color:#14213d;font:400 1.0625rem/1.55 Andika,system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:24px 16px 48px}
+h1,h2{font-family:Grandstander,Andika,system-ui,sans-serif;font-weight:800;line-height:1.15}
+h1{margin:14px 0 8px;font-size:clamp(1.9rem,1.4rem + 2.4vw,3rem)}
+h2{margin:28px 0 6px;font-size:1.4rem}
+p{margin:0 0 12px}
+ul{margin:0 0 12px;padding-left:1.3rem}
+li{margin:4px 0;overflow-wrap:anywhere}
+a{color:#1a55ab;text-underline-offset:3px}
+.back{display:inline-flex;align-items:center;min-height:48px;padding:6px 18px;border-radius:6px;background:#fff;color:inherit;font-weight:700;text-decoration:none}
+:focus-visible{outline:4px solid #14213d;outline-offset:3px}
+footer{margin-top:32px;padding-top:12px;border-top:2px solid #c4d9ec}
+footer a{display:inline-block;margin-right:18px;padding:10px 0;color:#4c5b76}
+@media(min-width:1700px){html{font-size:125%}}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="<?= e($root) ?>index.php<?= $lang === 'tr' ? '?siniflar=1' : '' ?>"><?= $lang === 'tr' ? 'Oyunlar' : 'All games' ?></a>
+<h1><?= e($title) ?></h1>
+<?php
+}
+
+function page_end(string $lang = 'en', string $root = ''): void
+{
+    echo "<footer>\n";
+    site_links($lang, $root);
+    echo "</footer>\n</main>\n</body>\n</html>\n";
+}
+
+function site_links(string $lang = 'en', string $root = ''): void
+{
+    $tr = $lang === 'tr';
+    foreach ([['about.php', 'About'], ['privacy.php' . ($tr ? '?lang=tr' : ''), $tr ? 'Gizlilik' : 'Privacy'], ['credits.php', 'Credits']] as [$href, $text]) {
+        if (!$tr || $text === 'Gizlilik') {
+            echo '<a href="', e($root . $href), '">', $text, "</a>\n";
+        }
+    }
+}
+
+/** İletişim satırı; e-posta ayarlanmadıysa hiçbir şey yazmaz. */
+function contact(string $before): void
+{
+    if (site()['email'] !== '') {
+        echo '<p>', e($before), ' <a href="mailto:', e(site()['email']), '">', e(site()['email']), "</a></p>\n";
+    }
+}

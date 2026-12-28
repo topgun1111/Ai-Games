@@ -1,0 +1,36 @@
+<?php
+declare(strict_types=1);
+require __DIR__ . '/home/site.php';
+page_start('Credits', 'Pictures, voices, fonts and software used on this site, with their licences.', 'credits.php');
+?>
+<p>The games, their scenes, characters, music and sound effects were made for this site. It also uses the work of others, with thanks:</p>
+<h2>Pictures</h2>
+<ul>
+<li>Fluent Emoji by Microsoft, <a href="bank/pictures/LICENSE.txt">MIT licence</a></li>
+<li>Some word pictures use models from KayKit Furniture Bits, Restaurant Bits and City Builder Bits by Kay Lousberg, CC0 1.0</li>
+</ul>
+<h2>Voices</h2>
+<p>All voices are made by a computer. No real person’s voice was recorded.</p>
+<ul>
+<li>Kokoro-82M by hexgrad, Apache 2.0</li>
+<li>Supertonic 2 by Supertone, OpenRAIL-M</li>
+</ul>
+<h2>Software</h2>
+<ul>
+<li>Babylon.js, <a href="licenses/babylonjs.txt">Apache 2.0</a>, for the 3D games</li>
+</ul>
+<h2>Fonts</h2>
+<p>All fonts are under the SIL Open Font License 1.1.</p>
+<ul>
+<li><a href="bank/fonts/OFL.txt">Andika</a>, <a href="home/fonts/OFL.txt">Grandstander</a></li>
+<?php
+// Derlemede her oyunun yazı tipi lisansı licenses/ klasörüne kopyalanır (scripts/copy-php.mjs).
+$fonts = [];
+foreach (glob(__DIR__ . '/licenses/font-*.txt') ?: [] as $file) {
+    $fonts[] = '<a href="licenses/' . e(rawurlencode(basename($file))) . '">' . e(ucwords(str_replace('-', ' ', substr(basename($file, '.txt'), 5)))) . '</a>';
+}
+echo $fonts ? '<li>' . implode(', ', $fonts) . "</li>\n" : '';
+?>
+</ul>
+<?php
+page_end();
