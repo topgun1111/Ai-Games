@@ -1,6 +1,6 @@
 import {JOBS,LEVELS,check,day,mod,options,part,phrase,points,reach,sentence,shown,step,visible as played,DAY,type Job,type Level,type Mark,type Task} from './time';
 import {PLACES,firstPlace,loadCourse,loadNames,type Course,type Place} from './course';
-import {homeUrl,world} from '../../engine/world';
+import {homeUrl,noGraphics,world} from '../../engine/world';
 import {loadHidden} from '../../engine/world-bank';
 import {Stage,type Meta,type Shown} from './stage';
 import {skyAt} from './light';
@@ -245,7 +245,7 @@ addEventListener('resize',layout);addEventListener('orientationchange',()=>setTi
 /* ---- açılış ---- */
 async function boot(){
   const f=firstPlace(places,location.search,store.unit);place=f.place;if(f.linked)store.level=place.level;$('sound').dataset.level=String(store.sound);audio.level=store.sound;menu();if(world){place=places[places.length-1];course={jobs:JOBS,approved:true};courseKey=`${place.grade}-${place.unit}`;void loadHidden().then(h=>{course={jobs:played(JOBS,h),approved:true};});$('unitbox').style.display='none';}else{unitList();void ready();void loadNames().then(n=>{places=n;place=n.find(p=>p.grade===place.grade&&p.unit===place.unit)??n[0];unitList();});}$<HTMLImageElement>('logo').src=files.title;$('bell').setAttribute('src',files.bell_up);
-  if(!stage){$('loadnote').textContent='This browser cannot draw the town (WebGL is off). Please try Chrome or Edge.';return;}
+  if(!stage){noGraphics($('loadnote'));return;}
   stage.meta=meta as unknown as Meta;if(store.quality==='low'||store.quality==='auto'&&(store.found==='low'||((navigator as unknown as {deviceMemory?:number}).deviceMemory??8)<=2))stage.quality='low';try{await stage.loadAll(k=>{$('bar').style.width=4+k*96+'%';});}catch{$('loadnote').textContent='The pictures did not load. Check the connection and reload the page.';return;}
   void document.fonts?.load('700 40px Corben').then(()=>stage.redrawText()).catch(()=>{});
   t=query.has('t')?+query.get('t')!:402;show('title');$('loading').style.opacity='0';setTimeout(()=>$('loading').hidden=true,500);requestAnimationFrame(frame);

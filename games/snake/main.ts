@@ -13,6 +13,7 @@ import {Jungle} from './jungle';
 import {ARENA,Deck,FRUIT_R,Game,showsPicture,stickerText,stars,type Event,type Mode} from './rules';
 import {LEVEL,Stage,type Quality,type Theme} from './scene';
 import {SKINS,SnakeView,type Skin} from './snake';
+import {Aim} from './steering';
 import {BERRY_COLORS,JUICE,Things,WORM_COLORS} from './things';
 
 const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
@@ -148,7 +149,7 @@ async function round(deck:Deck,me:number){
   if(mode==='listen'&&audio.level===0){audio.set(1);soundIcon();}
   things.mode=mode;things.pictures=pictures;
   game=new Game(deck,rocks(),seconds,{guideAfter:Number(pick('guide')),size:Math.max(1,Math.min(1.5,96/(2*FRUIT_R*overview().ppu)))});game.drain();
-  snake.reset();input.heading=null;input.dash=false;held.clear();
+  snake.reset();input.heading=null;input.dash=false;aim.reset();held.clear();
   paused=false;lastTick=11;intro=0;ask();hud(true);el('toast').hidden=true;show('play');el('dash').focus({preventScroll:true});(document.activeElement as HTMLElement)?.blur();
   for(const n of ['3','2','1']){
     if(me!==run)return;el('count').hidden=false;el('count').textContent=n;el('count').style.animation='none';void el('count').offsetWidth;el('count').style.animation='';audio.play('count');
@@ -240,28 +241,28 @@ el('quit').onclick=()=>{tap();resume();toMenu();};
 document.addEventListener('visibilitychange',()=>{audio.refresh();if(document.hidden)pause();});
 
 // ---- Kumanda ----
-const input={heading:null as number|null,dash:false};
+const input={heading:null as number|null,dash:false},aim=new Aim();
 const view=el<HTMLCanvasElement>('view'),held=new Set<string>();
-let point:[number,number]|null=null,stick:{id:number;x:number;y:number}|null=null,fingers=new Set<number>(),dashBtn=false,dashMouse=false;
+let point:[number,number]|null=null,stick:{id:number;x:number;y:number;/** Çubuğun itilişi (piksel, yukarı artı) */ dx:number;dy:number}|null=null,fingers=new Set<number>(),dashBtn=false,dashMouse=false;
 const byStick=()=>{const v=pick('steer');return v==='stick'||v!=='follow'&&Math.min(innerWidth,innerHeight)<640;};
 view.addEventListener('pointerdown',e=>{
   audio.unlock();if(screen!=='play')return;
   if(e.pointerType==='mouse'){point=[e.clientX,e.clientY];dashMouse=true;return;}
   fingers.add(e.pointerId);try{view.setPointerCapture(e.pointerId);}catch{/* eski tarayıcı */}
   if(stick||fingers.size>1){dashMouse=fingers.size>1;return;}
-  if(byStick()){stick={id:e.pointerId,x:e.clientX,y:e.clientY};const s=el('stick');s.hidden=false;s.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;(s.firstElementChild as HTMLElement).style.transform='';}
-  else{stick={id:e.pointerId,x:NaN,y:0};point=[e.clientX,e.clientY];}
+  if(byStick()){stick={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};const s=el('stick');s.hidden=false;s.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;(s.firstElementChild as HTMLElement).style.transform='';}
+  else{stick={id:e.pointerId,x:NaN,y:0,dx:0,dy:0};point=[e.clientX,e.clientY];}
 });
 view.addEventListener('pointermove',e=>{
   if(e.pointerType==='mouse'){point=[e.clientX,e.clientY];return;}
   if(!stick||stick.id!==e.pointerId)return;
   if(Number.isNaN(stick.x)){point=[e.clientX,e.clientY];return;}
   let dx=e.clientX-stick.x,dy=e.clientY-stick.y;const d=Math.hypot(dx,dy);
-  if(d>10)input.heading=Math.atan2(-dy,dx);
   if(d>70){stick.x+=dx*(1-70/d);stick.y+=dy*(1-70/d);el('stick').style.transform=`translate(${stick.x}px,${stick.y}px)`;dx*=70/d;dy*=70/d;}
+  stick.dx=dx;stick.dy=-dy;
   (el('stick').firstElementChild as HTMLElement).style.transform=`translate(${dx*.55}px,${dy*.55}px)`;
 });
-const lift=(e:PointerEvent)=>{fingers.delete(e.pointerId);if(e.pointerType==='mouse'||fingers.size<2)dashMouse=false;if(stick?.id===e.pointerId){stick=null;point=e.pointerType==='mouse'?point:null;el('stick').hidden=true;}};
+const lift=(e:PointerEvent)=>{fingers.delete(e.pointerId);if(e.pointerType==='mouse'||fingers.size<2)dashMouse=false;if(stick?.id===e.pointerId){/* Kısa bir fiske de tam sayılsın */if(screen==='play'&&!paused)steer(.15);stick=null;point=e.pointerType==='mouse'?point:null;el('stick').hidden=true;}};
 for(const n of ['pointerup','pointercancel','lostpointercapture'] as const)view.addEventListener(n,lift);
 view.addEventListener('contextmenu',e=>e.preventDefault());
 const dash=el('dash');dash.addEventListener('pointerdown',e=>{dashBtn=true;e.preventDefault();try{dash.setPointerCapture(e.pointerId);}catch{/* eski tarayıcı */}});
@@ -274,10 +275,11 @@ addEventListener('keydown',e=>{
   if(e.code in ARROWS||e.code==='Space'){held.add(e.code);point=null;e.preventDefault();audio.unlock();}
 });
 addEventListener('keyup',e=>held.delete(e.code));addEventListener('blur',()=>{held.clear();dashBtn=dashMouse=false;});
-function steer(){
+function steer(dt:number){
   let x=0,z=0;for(const k of held){const a=ARROWS[k];if(a){x+=a[0];z+=a[1];}}
-  if(x||z)input.heading=Math.atan2(z,x);
-  else if(point&&game){const p=ground(point[0],point[1]),dx=p.x-game.x,dz=p.z-game.z;if(Math.hypot(dx,dz)>1.1)input.heading=Math.atan2(dz,dx);}
+  if(x||z)input.heading=aim.heading=Math.atan2(z,x);
+  else if(stick&&!Number.isNaN(stick.x))input.heading=aim.stick(stick.dx,stick.dy,dt)??input.heading;
+  else if(point&&game){const p=ground(point[0],point[1]);input.heading=aim.point(p.x-game.x,p.z-game.z,dt)??input.heading;}
   input.dash=dashBtn||dashMouse||held.has('Space');
 }
 
@@ -352,9 +354,8 @@ function frame(dt:number,quiet=false){
   if(!paused)clock+=dt;
   if(game&&(screen==='play'||screen==='result')){
     if(!paused){
-      steer();
       // Yavaş cihazda da aynı hızda: küçük adımlarla ilerler.
-      let left=dt;while(left>1e-4){const s=Math.min(left,1/60);game.update(s,input);left-=s;}
+      let left=dt;while(left>1e-4){const s=Math.min(left,1/60);steer(s);game.update(s,input);left-=s;}
       for(const e of game.drain())handle(e);
       if(game.running&&game.time<=10&&Math.ceil(game.time)<lastTick){lastTick=Math.ceil(game.time);audio.play('tick',.7);}
     }

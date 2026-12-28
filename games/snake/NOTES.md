@@ -5,6 +5,7 @@ Yeni bir sohbet önce bu dosyayı okusun. Öğretmenin kendi 2D oyununun (golken
 ## Dosyalar
 - `rules.ts`: bütün kurallar (hareket, yeme, puan, kelime seçimi). Ekran ve ses bilmez; testi `tests/snake.test.ts`.
 - `main.ts`: ekranlar, kumanda, kamera, kare döngüsü. `scene.ts`: motor, ışık, gölge, kalite basamakları (`LEVEL`) ve dünyalar (`LOOK`).
+- `steering.ts`: fare, parmak ve çubuktaki el titremesini süzer (`Aim`).
 - `jungle.ts`: zemin, ot, bitkiler, taşlar, ateş. `snake.ts`: gövde ve baş. `things.ts`: meyve, böğürtlen, tırtıl, mıknatıs, kelebek. `fx.ts`: parçacıklar. `label.ts`: meyve etiketi. `assets.ts`: dosya okuma. `audio.ts`: ses.
 - `art/`, `sound/`: üretilmiş dosyalar; elle değiştirilmez. Kaynakları `scripts/art/snake/` (README orada).
 - Tarayıcı testi: `tests/browser/snake.spec.ts` (önce `npm run build`, PHP gerekir). `?test=1` testlere `window.__snake` açar; `?quality=`, `?theme=`, `?skin=` deneme içindir.
@@ -17,6 +18,7 @@ Yeni bir sohbet önce bu dosyayı okusun. Öğretmenin kendi 2D oyununun (golken
 - Mavi kelebek 5 sn sonra ya da yanlıştan hemen sonra doğru meyveye götürür (ayarlardan değişir).
 - Yılan duvara ve kayaya çarpınca ölmez, kenarından kayar; kendi üstünden geçerken tırmanır.
 - Kumanda: fare imleci (basılı tutunca hızlanır), telefonda parmakla çubuk, büyük dokunmatik ekranda parmağı izler, klavyede oklar ve boşluk.
+- Kumanda yumuşatıldı (2026-12-28, öğretmen "çok hassas" dedi). Ayar yerleri: `rules.ts` `TURN` (en hızlı dönüş), `EASE`, `SMOOTH`; `steering.ts` `NEAR`, `STICK_DEAD` ve süzme hızları. `TURN` düşürülürse yılan yanındaki meyvenin çevresinde dolanabilir; keskin dönüşte yavaşlaması bunun içindir.
 - Yalnız bu cihazda (`localStorage`, `word-snake`): ayarlar ve ünite başına en iyi puan. İsim sorulmaz; eski oyundaki isimli skor listesi bilerek yoktur (AGENTS.md: öğrenci bilgisi tutulmaz).
 
 ## Görüntü

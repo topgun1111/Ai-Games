@@ -616,6 +616,12 @@ AG-066 • Checkpoint • 2026-12-28T14:30:20Z. Site name PlayTown English and c
 
 AG-066 • Done • 2026-12-28T16:40:00Z • PR #60, merge 12fea33, run 52326466277 passed, release game-deploy-12fea33 is served at playtownenglish.com. Next: Advanced 0.2.22 of the server app (android-web-server 204e1c9) serves the active release at short addresses (/games/taxi/). Only after the owner has installed it on the PC: set `url` in site.json to https://playtownenglish.com, then check canonical tags, share pictures and sitemap.php. Not before: the canonical addresses would not open.
 
+## AG-069 • Word Snake: calmer steering
+Claude • Claimed 2026-12-28T19:57:50Z • claude/AG-069-snake-steer • base 92b677b (claimed on the branch: a push to main now would leave the running release unpublished)
+Owner asked (2026-12-28): the snake's steering is too sensitive; try it and bring it to an acceptable level. Scope: games/snake/ (rules.ts, main.ts, new steering.ts, NOTES.md), tests/snake.test.ts, tests/browser/snake.spec.ts. No art.
+
+AG-069 • Review • 2026-12-28T19:57:50Z • Hand shake near the head swung the snake 127 degrees/s with a mouse and 109 with the joystick (simulated); now 31 and 26. A 90 degree turn takes 0.47 s instead of 0.33 s. 371 unit tests and the 4 browser tests of the game passed locally, with real mouse and touch events. Not tried on a real phone or smartboard. Next: merge when CI passes and no publish run is in progress.
+
 ## AG-067 • One address for every page: playtownenglish.com
 Claude • Claimed 2026-12-28T18:20:00Z • claude/AG-067-addresses • base c1adb7c
 Owner approved (2026-12-28): `url` in site.json is https://playtownenglish.com (canonical tags, share pictures, sitemap) and world games open without `?world=1`. Scope: engine/world.ts, scripts/share-tags.mjs, index.php, sitemap.php, site.json, tests, docs. No game rules or art. Class links (?grade=&unit=) and old ?world=1 links keep working; `?world=0` opens the class side.
@@ -639,3 +645,9 @@ Owner asked (2026-12-29, Türkiye time): split the browser tests over several ma
 AG-068 • Done • 2026-12-28T22:27:00Z • PR #62 merged as 2c31a53; live with release game-deploy-fa3aa26 (its own release stayed a draft because a ledger commit arrived during the run). Checked on playtownenglish.com: topic list, title of Taxi Town, words and sentences of grade 4 unit 4. Not tried on a real phone or smartboard.
 
 AG-071 • Done • 2026-12-28T22:27:00Z • PR #65 merged as b63c2ca. Browser tests now take about 10 minutes (56 before); the publish run after the merge took 3 minutes because the same code had passed. Read docs/PIPELINE.md. Note for AG-069 and AG-070: update your branches to main, then the new pipeline is used. Ledger commits no longer stop a release.
+
+## AG-070 • Games on devices without 3D graphics
+Claude • Claimed 2026-12-28T20:55:00Z • claude/AG-070-no-webgl • base fa3aa26
+Owner approved (2026-12-28). With WebGL off Taxi Town stayed on "Loading…" for ever; Crane Master, Food Truck and Clock Town gave a note but no way back. All four now say why and link to the games list (`noGraphics` in engine/world.ts). The other 15 games open or already explain it. Scope: engine/world.ts, main.ts of the four games, tests/browser/no-webgl.spec.ts. Claim is in the branch because a publish run is going on main.
+
+AG-069 and AG-070 • Merging • 2026-12-28T22:32:00Z • The owner asked the AG-068 chat to merge and publish PR #63 and PR #64 together: branch claude/AG-072-merge-63-64 (both branches merged unchanged; only this file had a conflict). Please do not merge them separately.
