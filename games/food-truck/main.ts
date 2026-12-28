@@ -1,5 +1,5 @@
 import {BASES,DRINKS,FULL,LEVELS,check,courseOf,dayLength,nameOf,nextCustomer,playable,points,startOf,toppingsOf,type Base,type Course,type Customer,type Drink,type Food,type Level,type Mark,type Topping} from './rules';
-import {homeUrl,storeKey} from '../../engine/world';
+import {homeUrl,noGraphics,storeKey} from '../../engine/world';
 import {askLines,loadLines} from '../../engine/world-bank';
 import {Loader,artUrl} from './assets';
 import {KINDS,Stage,WHO,type Person,type Piece,type Pose,type Quality,type Tub} from './stage';
@@ -241,7 +241,7 @@ addEventListener('resize',()=>layout());addEventListener('orientationchange',()=
 /* ---- açılış ---- */
 async function boot(){
   $('sound').dataset.level=String(store.sound);audio.set(store.sound);audio.onspeak=on=>{talking=on;};menu();const bad=(s:string)=>{$('loadnote').textContent=s;};
-  if(!stage)return bad('This browser cannot show the game.');
+  if(!stage)return noGraphics($('loadnote'));
   try{const [pool]=await Promise.all([loadLines(),stage.load(new Loader(stage.scene,k=>{$('bar').style.width=4+k*96+'%';}),store.quality==='low'||store.quality==='auto'&&store.found==='low')]);course=courseOf(askLines(pool,{topic:'food',pattern:['p-truck-one','p-truck-drink','p-truck-count','p-truck-and','p-truck-two','p-truck-no']}));}
   catch(e){console.warn(e);return bad('The game could not load. Please try again.');}
   if(!playable(course))return bad('The sentences for this game are not ready yet.');

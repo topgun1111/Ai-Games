@@ -645,3 +645,9 @@ Owner asked (2026-12-29, Türkiye time): split the browser tests over several ma
 AG-068 • Done • 2026-12-28T22:27:00Z • PR #62 merged as 2c31a53; live with release game-deploy-fa3aa26 (its own release stayed a draft because a ledger commit arrived during the run). Checked on playtownenglish.com: topic list, title of Taxi Town, words and sentences of grade 4 unit 4. Not tried on a real phone or smartboard.
 
 AG-071 • Done • 2026-12-28T22:27:00Z • PR #65 merged as b63c2ca. Browser tests now take about 10 minutes (56 before); the publish run after the merge took 3 minutes because the same code had passed. Read docs/PIPELINE.md. Note for AG-069 and AG-070: update your branches to main, then the new pipeline is used. Ledger commits no longer stop a release.
+
+## AG-070 • Games on devices without 3D graphics
+Claude • Claimed 2026-12-28T20:55:00Z • claude/AG-070-no-webgl • base fa3aa26
+Owner approved (2026-12-28). With WebGL off Taxi Town stayed on "Loading…" for ever; Crane Master, Food Truck and Clock Town gave a note but no way back. All four now say why and link to the games list (`noGraphics` in engine/world.ts). The other 15 games open or already explain it. Scope: engine/world.ts, main.ts of the four games, tests/browser/no-webgl.spec.ts. Claim is in the branch because a publish run is going on main.
+
+AG-069 and AG-070 • Merging • 2026-12-28T22:32:00Z • The owner asked the AG-068 chat to merge and publish PR #63 and PR #64 together: branch claude/AG-072-merge-63-64 (both branches merged unchanged; only this file had a conflict). Please do not merge them separately.
