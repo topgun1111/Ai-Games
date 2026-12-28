@@ -659,3 +659,6 @@ Claude • Claimed 2026-12-28T22:50:00Z • claude/AG-073-search-content • bas
 Owner approved (2026-12-29, Türkiye time) after a review of all 81 pages: a guide behind an "i" button on every start screen, different titles for topic pages, descriptions of at most 160 characters, texts for the front page pictures, schema.org data. Also browser tests on 5 machines (owner). Scope: home/games.json (new), home/search.json, home/topics.php, index.php, scripts/share-tags.mjs, scripts/test-part.*, engine.yml, tests, docs. No files under games/. See docs/SEARCH.md.
 
 AG-073 • Done • 2026-12-28T23:31:00Z • PR #67 merged as 194c23e, live with release game-deploy-194c23e. 374 unit tests and all browser tests passed (four needed a second try). With 5 machines the whole test run took 20 minutes (10 with 8). Not tried on a real phone or smartboard.
+
+## AG-074 • Browser tests on 8 machines again
+Claude • Claimed 2026-12-28T23:36:00Z • claude/AG-074-eight-machines • base 194c23e. Owner approved: 5 machines took 20 minutes, 8 took 10. Scope: engine.yml, scripts/test-part.*, docs/PIPELINE.md.
