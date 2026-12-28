@@ -23,3 +23,6 @@ python3 sounds.py ../../../games/train/sound
 
 ## Kalanlar
 Gerçek telefon ve akıllı tahtada deneme; öğretmenin görüşü.
+
+## 2026-12-28
+Uzun cümle okunurken kamera sağa, geride kalan durağa kayar; bu yüzden `keep` önceki durağın manzarasını da tutar. Test durumu `bare`: gözle görülür boşluk bırakan kare sayısı, hep 0 olmalı.

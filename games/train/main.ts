@@ -320,7 +320,7 @@ async function depart(id:number,t:Task,way:Way){
   await sleep(500+n*80);if(id!==run)return;const arrived=new Promise<void>(ok=>{ride.done=ok;});ride.pace=portrait?1.5:1.7;smoke(1.4,2);
   const said=way===t.ways[0]?t.text:pool.lines.find(l=>l.en===spell(way,t.end))?.en;eng.pose='idle';await Promise.all([readTrain(id,way,said),Promise.resolve()]);if(id!==run)return;
   await stage.need(stage.route[to]).catch(()=>{});if(id!==run)return;ride.pace=7.4;eng.pose='happy';void say(last?'We are here!':at%2?'Off we go!':'Next stop!').then(()=>{if(id===run)eng.pose='idle';});rushable=true;await arrived;rushable=false;rush=1;if(id!==run)return;
-  dust(eng.x,.1,8);audio.play('steam',.5);smoke(1,2);van.jolt=.8;stage.keep([stage.route[to],...stage.route[to+1]?[stage.route[to+1]]:[]]);if(last)return void finish(id);
+  dust(eng.x,.1,8);audio.play('steam',.5);smoke(1,2);van.jolt=.8;/* Önceki durak da kalır: uzun cümle okunurken kamera sağa, geride kalan manzaraya kayar. */stage.keep([stage.route[to-1],stage.route[to],...stage.route[to+1]?[stage.route[to+1]]:[]]);if(last)return void finish(id);
   // Yeni durak: eski vagonlar çözülüp yan hatta iner ve gider.
   const old=train;train=[];at=to;yard=nextYard!;cars=[...later,...old];later=[];nextYard=undefined;yardsVersion++;eng.x=yard.engine;aim();lineS=1.5;for(const c of old)c.on=false;$('card').hidden=true;write(undefined);note('');
   audio.play('unhook',.8);audio.play('roll',.8,.8);const away=old.map(async(c,i)=>{c.fly=1;const x0=c.x,y0=c.y,y1=-1.35;await sleep((old.length-1-i)*45);await tween(900,k=>{c.x=x0+(k*k)*34;c.y=y0+(y1-y0)*Math.min(1,k*3.2);c.a=k>.86?Math.max(0,(1-k)/.14):1;},flat);});
@@ -419,7 +419,7 @@ function menu(){
   radios('levels',LEVELS.map(l=>['level-'+l.level,l.name,l.level===store.level]),i=>{store.level=LEVELS[i].level;});LEVELS.forEach((l,i)=>{const e=document.createElement('small');e.textContent=l.note;$('levels').children[i].append(e);});
   radios('players',[['one','1 player',!store.teams],['two','2 teams',store.teams]],i=>{store.teams=i===1;});$('quality').textContent=`Graphics: ${store.quality}`;$('mode').setAttribute('aria-pressed',String(store.listen));
 }
-async function quality(low:boolean){if(!stage||stage.low===low)return;faces.clear();await stage.load(low,[...new Set([stage.route[Math.min(at,stage.route.length-1)],stage.route[Math.min(at+1,stage.route.length-1)]])]).catch(()=>{});for(const c of [...cars,...later])c.key='';layout();}
+async function quality(low:boolean){if(!stage||stage.low===low)return;faces.clear();await stage.load(low,[...new Set([stage.route[Math.max(0,Math.min(at,stage.route.length-1)-1)],stage.route[Math.min(at,stage.route.length-1)],stage.route[Math.min(at+1,stage.route.length-1)]])]).catch(()=>{});for(const c of [...cars,...later])c.key='';layout();}
 $('quality').onclick=()=>{store.quality=store.quality==='auto'?'high':store.quality==='high'?'low':'auto';if(store.quality==='auto')store.found='high';slow=frames=0;keep();audio.unlock();audio.play('tap');void quality(store.quality==='low');menu();};
 $('play').onclick=()=>void begin();$('home').onclick=home;$('exit').onclick=home;$('again').onclick=()=>void begin();// Son vagona dokunan parmağın altında beliren düğme, o dokunuşla kendiliğinden basılmasın: basış düğmenin üstünde başlamalı (klavyede detail 0'dır).
 let goDown=false;$('go').addEventListener('pointerdown',()=>{goDown=true;});$('go').onclick=e=>{if(e.detail&&!goDown)return;goDown=false;void go();};$('who').onclick=()=>{audio.unlock();void speak();};$<HTMLAnchorElement>('site').href=homeUrl(location.search);
@@ -438,7 +438,7 @@ async function boot(){
   $<HTMLImageElement>('logo').src=files.logo;$<HTMLImageElement>('face').src=files.face;show('title');dress();layout();requestAnimationFrame(frame);const l=$('loading');l.style.opacity='0';setTimeout(()=>{l.hidden=true;},test?0:500);
 }
 if(test)(window as unknown as {train:unknown}).train={
-  get state(){const t=now(),order=train.map(c=>c.word);return{screen,busy,mode,at,total,tries,team,hint,score,low:stage.low,go:!$('go').hidden,text:t?.text,ways:t?.ways.map(w=>w.words)??[],end:t?.end,train:order,siding:cars.filter(c=>!c.on).map(c=>c.word),good:t?goodStart(t,order):0,riders:riders.length,waiting:waiting.length,flying:cars.some(c=>c.fly>0)||van.fly>0,unit:stage.cam.s,rows:yard?.rows,missing:[...audio.missing],still:mode==='yard'&&Math.abs(look.s-goal.s)<.5&&Math.abs(look.by-goal.by)<1,focus:keyed?list()[cur]?.word:undefined};},
+  get state(){const t=now(),order=train.map(c=>c.word);return{screen,busy,mode,at,total,tries,team,hint,score,low:stage.low,go:!$('go').hidden,text:t?.text,ways:t?.ways.map(w=>w.words)??[],end:t?.end,train:order,siding:cars.filter(c=>!c.on).map(c=>c.word),good:t?goodStart(t,order):0,riders:riders.length,waiting:waiting.length,flying:cars.some(c=>c.fly>0)||van.fly>0,unit:stage.cam.s,rows:yard?.rows,bare:stage.bare,missing:[...audio.missing],still:mode==='yard'&&Math.abs(look.s-goal.s)<.5&&Math.abs(look.by-goal.by)<1,focus:keyed?list()[cur]?.word:undefined};},
   /** Yan hattaki (ya da trendeki) bir kelimenin ekrandaki ortası */
   at(word:string,on=false){const c=(on?train:cars.filter(x=>!x.on)).find(x=>x.word===word);return c?{x:stage.sx(c.x+c.w/2+.2),y:stage.sy(c.y+.85)}:null;},
   /** Vagonun ekrandaki kutusu: taşma ve örtüşme denetimi */
