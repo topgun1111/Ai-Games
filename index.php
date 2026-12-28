@@ -23,15 +23,12 @@ declare(strict_types=1);
  * Veritabanı, oturum, çerez veya izleme kullanmaz. Hiçbir şey yazmaz.
  */
 
+require_once __DIR__ . '/home/site.php'; // e(), site(), site_tags()
+
 const GAMES_DIR = __DIR__ . '/games';
 // Bağlantı paylaşınca (WhatsApp vb.) görünen resim; tam adres olmalı. Bkz. scripts/share-tags.mjs
 const SHARE_IMAGE = 'https://raw.githubusercontent.com/topgun1111/Ai-Games/main/home/share.jpg';
 const MAX_JSON_BYTES = 16384;
-
-function e(string $s): string
-{
-    return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-}
 
 /** Düz ve kısa metin. mbstring eklentisi olmayan sunucularda da çalışır. */
 function plain(mixed $v, int $max): string
@@ -133,13 +130,14 @@ function find_games(): array
 function show_games(array $games, ?int $grade = null, ?int $unit = null, bool $world = false): void
 {
     echo "<ul class=\"games\">\n";
-    foreach ($games as $g) {
+    foreach ($games as $i => $g) {
+        $later = $i < 2 ? '' : ' loading="lazy"'; // ekranda görünmeyen resimler kaydırınca iner
         $src = preview($g['name'], $world);
         $sticker = $src === '' && $grade ? picture("home/units/g{$grade}u$unit.webp") : '';
         echo '<li><a href="games/', e(rawurlencode($g['name'])), '/', $world ? '?world=1' : ($g['picker'] && $grade ? "?grade=$grade&amp;unit=$unit" : ''), '">';
         echo '<span class="shot">';
         if ($src !== '') {
-            echo '<img src="', e($src), '" alt="" width="1280" height="720">';
+            echo '<img src="', e($src), '" alt="" width="1280" height="720"', $later, '>';
         } elseif ($sticker !== '') {
             echo '<img class="sticker" src="', e($sticker), '" alt="" width="192" height="192">';
         }
@@ -164,7 +162,8 @@ function chosen(string $key, array $list): ?int
     return is_string($v) && ctype_digit($v) && isset($list[(int) $v]) ? (int) $v : null;
 }
 
-$grades = load_units();
+$world = !array_intersect_key($_GET, ['siniflar' => 1, 'sinif' => 1, 'unite' => 1]);
+$grades = $world ? [] : load_units(); // herkese açık sayfada sınıf ve ünite yoktur
 $tree = [];    // [sınıf][ünite] => oyunlar
 $loose = [];   // üniteye bağlanmamış oyunlar
 $open = [];    // ana sayfadaki oyunlar: herkes için
@@ -191,17 +190,17 @@ $unit = $grade === null ? null : chosen('unite', $grades[$grade]);
 if ((isset($_GET['sinif']) && $grade === null) || (isset($_GET['unite']) && $unit === null)) {
     http_response_code(404);
 }
-$world = !array_intersect_key($_GET, ['siniflar' => 1, 'sinif' => 1, 'unite' => 1]);
 [$name, $nameTr] = $unit === null ? ['', ''] : $grades[$grade][$unit];
-$title = $world ? 'English Games' : ($grade === null ? 'İngilizce Oyunları'
+$title = $world ? site()['name'] : ($grade === null ? 'İngilizce Oyunları'
     : $grade . '. Sınıf' . ($unit === null ? '' : ", Ünite $unit" . ($name === '' ? '' : ": $name")));
 $cover = static fn(int $g): int => ($g - 1) % 5 + 1;   // defter kabının rengi
 
-header('Content-Type: text/html; charset=UTF-8');
-header('Cache-Control: no-cache');
-header('X-Content-Type-Options: nosniff');
-header('Referrer-Policy: no-referrer');
-header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'");
+$tag = $title . ($world ? ': free games for learning English' : ($grade === null ? '' : ' | İngilizce oyunları'));
+$about = $world ? 'Free games for learning English: words, listening, sentences and telling the time. Play in the browser, alone or in teams. No sign-up.'
+    : ($grade === null ? 'Ünitelere göre İngilizce oyunları. Tarayıcıda, telefonda ve akıllı tahtada oynanır.'
+    : $title . ' için İngilizce oyunları. Tarayıcıda, telefonda ve akıllı tahtada oynanır.');
+$path = $world ? '' : 'index.php?' . ($grade === null ? 'siniflar=1' : "sinif=$grade" . ($unit === null ? '' : "&unite=$unit"));
+site_headers();
 ?>
 <!doctype html>
 <html lang="<?= $world ? 'en' : 'tr' ?>">
@@ -209,17 +208,22 @@ header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="only light">
-<title><?= e($title) ?></title>
+<title><?= e($tag) ?></title>
+<meta name="description" content="<?= e($about) ?>">
+<?php site_tags($path); ?>
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="English Games">
+<meta property="og:site_name" content="<?= e(site()['name']) ?>">
 <meta property="og:title" content="<?= e($title) ?>">
-<meta property="og:description" content="<?= $world ? 'Free games for learning English: words, listening and sentences. Play in the browser, alone or in teams.' : 'Ünitelere göre İngilizce oyunları. Tarayıcıda, telefonda ve akıllı tahtada oynanır.' ?>">
-<meta property="og:image" content="<?= SHARE_IMAGE ?>">
+<meta property="og:description" content="<?= e($about) ?>">
+<meta property="og:image" content="<?= e(site()['url'] === '' ? SHARE_IMAGE : site()['url'] . '/home/share.jpg') ?>">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<?php if ($world): ?>
-<meta name="description" content="Free games for learning English: words, listening, sentences and telling the time. Play in the browser, alone or in teams. No sign-up.">
+<?php if ($world && site()['url'] !== ''): ?>
+<script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => site()['name'], 'url' => site()['url'] . '/',
+    'description' => $about, 'inLanguage' => 'en', 'isAccessibleForFree' => true, 'hasPart' => array_map(static fn($g) => ['@type' => ['VideoGame', 'LearningResource'],
+        'name' => $g['title'], 'description' => $g['world'], 'url' => site()['url'] . '/games/' . rawurlencode($g['name']) . '/?world=1'], $open)],
+    JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
 <?php endif; ?>
 <style>
 @font-face{font-family:Grandstander;src:url(home/fonts/grandstander-latin-ext-800-normal.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20C0}
@@ -336,7 +340,9 @@ img{display:block}
 @media(min-width:760px){.games{grid-template-columns:1fr 1fr;gap:40px 36px;padding-top:32px}}
 .trial{padding-top:40px}
 .empty{padding:32px 0;font-size:1.125rem}
-footer a{display:inline-block;margin-top:14px;padding:14px 0;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+footer.wrap{padding-bottom:16px}
+.home footer.wrap{padding-left:0}
+footer a{display:inline-block;margin-right:20px;margin-top:14px;padding:14px 0;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
 
 /* Akıllı tahta: uzaktan okunur, büyük dokunma alanı */
 @media(min-width:1700px){html{font-size:125%}.wrap{max-width:1640px}}
@@ -425,9 +431,12 @@ footer a{display:inline-block;margin-top:14px;padding:14px 0;color:var(--soft);t
 ?>
 </div>
 <?php endif; ?>
+<footer class="wrap">
+<?php site_links($world ? 'en' : 'tr'); ?>
 <?php if (!$world && $grade === null && is_file(__DIR__ . '/bank/index.php')): ?>
-<footer><a href="bank/">Öğretmen: kelime bankası</a></footer>
+<a href="bank/">Öğretmen: kelime bankası</a>
 <?php endif; ?>
+</footer>
 </main>
 </body>
 </html>

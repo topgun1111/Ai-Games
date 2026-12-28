@@ -37,3 +37,6 @@ Shared links show a title, a sentence and a picture. `scripts/share-tags.mjs` wr
 
 ## No `.bin` files on the site (AG-063)
 Download managers such as IDM may take a `.bin` file away from the page that asks for it; the game then says "Failed to fetch" and does not open (reported in Opera and Vivaldi while Chrome was fine, 2026-12-27). `assetName` in `vite.config.ts` publishes every imported `.bin` as `.glb`, a type the server knows (`model/gltf-binary`). The content is unchanged and is still our own format, not a real glTF file. Keep `.bin` in the source folders; do not put `.bin` files into `dist` by any other way.
+
+## Public address (AG-066)
+`site.json` holds the site's name, address and contact email. While `url` is empty, share pictures come from this repository as before; with an address, canonical tags, the sitemap and share pictures use it. See [PUBLISHING.md](PUBLISHING.md).

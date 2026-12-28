@@ -143,6 +143,8 @@ The first command validates curriculum files. Vitest covers logic. Node tests ex
 - **Install on Rust Web Server Advanced.** Packed releases require version 0.2.20 or newer. The app verifies the files before switching to the complete release. On a managed installation, `game/releases/<sha>/` contains the site and `data/word-bank/` stays at the site root. Check the active version on each device after publishing.
 - **Install on ordinary PHP hosting.** Upload the contents of `dist/` to the site directory. Configure PHP and a persistent, writable `WORD_BANK_DIR` outside the public files. Preserve existing data when updating. Verify the home page, dashboard and one game in each mode before using it in class.
 
+Before the site gets a public address, follow [docs/PUBLISHING.md](docs/PUBLISHING.md): name, address and contact email in `site.json`, server settings from `scripts/host.mjs`, and the teacher's approvals.
+
 Publishing on GitHub and activating a release on a server are separate steps. See [deployment details](docs/GAME_DEPLOYMENT.md) for version selection and recovery.
 
 ## Troubleshooting
