@@ -412,5 +412,14 @@
     "Try the sound and the game on your board before the lesson."
    ]
   }
- ]
+ ],
+ "class": {
+  "achoo": "Önce kendi yüzünüzde ve vücudunuzda gösterip söyletin, sonra parçaları tahtada yerine taktırın.",
+  "clock": "Saati anlatmak için önce serbest saati (Free clock) açın, sonra ünitenize uygun seviyeyle oynayın.",
+  "free-time": "Oyundan sonra her öğrenci kendisi için bir cümle kursun: I like …, but I don't like …",
+  "match": "Yeni kelimeler için iyi bir başlangıçtır. Önce resimle, sonra yalnız sesle eşleştirin.",
+  "school-life": "Beş bölümlük yarıştır. Akıllı tahtada iki takım birlikte oynayabilir.",
+  "snake": "Bir tur 60 saniyedir, kısa tekrar için uygundur. Bir öğrenci oynarken sınıf doğru kelimeyi söylesin.",
+  "wheel": "Ünite sonunda tekrar için uygundur. Sınıfı 2-4 takıma ayırın; resimli, dinleme ya da cümle sorularını seçin."
+ }
 }

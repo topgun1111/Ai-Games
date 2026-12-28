@@ -5,6 +5,7 @@ declare(strict_types=1);
  * Kelime ve cümle bankasının ortak kodu.
  *
  * seed/grade-N.json : müfredattan hazırlanan başlangıç içeriği. Sürümle gelir, panel bunu DEĞİŞTİRMEZ.
+ * approved.json     : öğretmenin toplu onayladığı müfredat kayıtları (kayıt kimliği => onaylanan metnin özeti).
  * data/word-bank/   : paneldeki bütün değişiklikler. Sitenin ana klasöründedir; yeni sürüm gelince silinmez.
  *   changes.json    : eklenen, düzenlenen, onaylanan ve silinen kayıtlar (kayıt kimliğine göre);
  *                     "world": dünya kelime havuzunda (world/) panelden gizlenen kayıtlar
@@ -96,6 +97,19 @@ function bank_seed_files(): array
     return $files;
 }
 
+/** Öğretmenin toplu onayı: [kimlik => özet]. Testler WORD_BANK_SEED_APPROVED=0 ile onaysız bankayı dener. */
+function bank_approved(): array
+{
+    $data = getenv('WORD_BANK_SEED_APPROVED') === '0' ? null : json_decode((string) @file_get_contents(__DIR__ . '/approved.json'), true);
+    return is_array($data['items'] ?? null) ? $data['items'] : [];
+}
+
+/** Metin değiştiyse eski onay geçmez. */
+function bank_text_hash(array $x): string
+{
+    return hash('crc32b', implode('|', [$x['en'], $x['tr'], $x['reply'] ?? '', $x['replyTr'] ?? '']));
+}
+
 function bank_changes(): array
 {
     $file = bank_dir() . '/changes.json';
@@ -117,6 +131,7 @@ function bank_changes(): array
 function bank_all(array $changes): array
 {
     $grades = $units = $items = [];
+    $approved = bank_approved();
     foreach (bank_seed_files() as $grade => $file) {
         $seed = json_decode((string) file_get_contents($file), true);
         if (!is_array($seed) || !is_array($seed['units'] ?? null)) {
@@ -130,7 +145,7 @@ function bank_all(array $changes): array
             ];
             foreach (['word' => $u['words'], 'sentence' => $u['sentences']] as $kind => $list) {
                 foreach ($list as $x) {
-                    $items[$x['id']] = $x + ['kind' => $kind, 'grade' => $grade, 'unit' => $u['unit'], 'approved' => false, 'deleted' => false, 'seed' => true];
+                    $items[$x['id']] = $x + ['kind' => $kind, 'grade' => $grade, 'unit' => $u['unit'], 'approved' => ($approved[$x['id']] ?? '') === bank_text_hash($x), 'deleted' => false, 'seed' => true];
                 }
             }
         }

@@ -45,7 +45,7 @@ function public_read(): never
     $list = ($_GET['list'] ?? '') === '1';
     $changes = bank_changes();
     $seedTimes = array_map('filemtime', bank_seed_files());
-    $etag = '"' . md5(bank_json([$changes['rev'], (int) @filemtime(bank_dir() . '/changes.json'), $seedTimes, $grade, $unit, $drafts, $list, 2])) . '"';
+    $etag = '"' . md5(bank_json([$changes['rev'], (int) @filemtime(bank_dir() . '/changes.json'), $seedTimes, (int) @filemtime(__DIR__ . '/approved.json'), $grade, $unit, $drafts, $list, 3])) . '"';
     header('Cache-Control: no-cache');
     header('ETag: ' . $etag);
     if (trim((string) ($_SERVER['HTTP_IF_NONE_MATCH'] ?? '')) === $etag) {
@@ -206,7 +206,7 @@ function admin(array $in): never
                 return ['ok' => true];
             }));
 
-        case 'reset': // Müfredat kaydını ilk hâline döndürür (onay da kalkar).
+        case 'reset': // Müfredat kaydını ilk hâline döndürür (onayı da müfredattaki hâline döner; bkz. approved.json).
             $ids = ids($in);
             out(bank_edit(static function (array &$changes) use ($ids): array {
                 $bank = bank_all($changes);

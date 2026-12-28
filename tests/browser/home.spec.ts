@@ -8,7 +8,7 @@ const port=41000+Math.floor(Math.random()*9000),root=`http://127.0.0.1:${port}/`
 let php:ChildProcess,dir=''
 test.beforeAll(async()=>{
  dir=mkdtempSync(join(tmpdir(),'home-'))
- php=spawn('php',['-S',`127.0.0.1:${port}`,'-t','dist'],{stdio:'ignore',env:{...process.env,WORD_BANK_DIR:dir}})
+ php=spawn('php',['-S',`127.0.0.1:${port}`,'-t','dist'],{stdio:'ignore',env:{...process.env,WORD_BANK_DIR:dir,WORD_BANK_SEED_APPROVED:''}})
  for(let i=0;;i++){try{await fetch(root);break}catch(e){if(i>60)throw e;await new Promise(r=>setTimeout(r,100))}}
 })
 test.afterAll(()=>{php?.kill();rmSync(dir,{recursive:true,force:true})})
@@ -44,6 +44,19 @@ for(const [name,width,height] of [['small phone',320,640],['phone',390,844],['sm
   await expect(page.getByRole('heading',{level:1})).toHaveText('PlayTown English')
   expect(missing).toEqual([])
  })
+test('Home • every unit page lists its approved words and sentences under the games',async({page,request})=>{
+  const list=(await(await request.get(root+'bank/api.php')).json()).units as {grade:number;unit:number;words:{en:string;tr:string}[];sentences:unknown[]}[]
+  expect(list).toHaveLength(36)
+  await page.setViewportSize({width:320,height:640})
+  for(const u of list){
+   await page.goto(root+`index.php?sinif=${u.grade}&unite=${u.unit}`)
+   await expect(page.locator('.wordlist li')).toHaveCount(u.words.length);expect(u.words.length).toBeGreaterThan(10)
+   await expect(page.locator('.wordlist li').first()).toHaveText(`${u.words[0]!.en} ${u.words[0]!.tr}`)
+   await expect(page.locator('.study .lines').first().locator('li')).toHaveCount(Math.min(12,u.sentences.length))
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),`${u.grade}-${u.unit}`).toBeLessThanOrEqual(0)
+   expect(await page.evaluate(()=>document.querySelector('.games')!.getBoundingClientRect().bottom<=document.querySelector('.study')!.getBoundingClientRect().top)).toBe(true)
+  }
+})
 test('Home • topic pages open from the front page and lead to the games',async({page,request})=>{
   await page.setViewportSize({width:320,height:640})
   await page.goto(root+'index.php');await page.getByRole('link',{name:'Games by topic'}).click()
