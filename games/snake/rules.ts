@@ -8,7 +8,7 @@ import {alike} from '../wheel/alike';
 export type Mode='tr'|'pic'|'en'|'listen';
 export type Rng=()=>number;
 export const ARENA=24.4,FRUIT_R=1.95,FRUITS=8,BERRIES=74,WORMS=9;
-const SPEED=8.4,DASH=1.65,TURN=4.4,STEP=.14,WRONG_FREEZE=2,MAGNET_TIME=7,MAGNET_R=7.5,GUIDE_AFTER=5;
+const SPEED=8.4,DASH=1.65,/** En hızlı dönüş (radyan/sn), hedefe yaklaşınca yavaşlama ve dönüşe giriş yumuşaklığı. */ TURN=3.7,EASE=8,SMOOTH=18,STEP=.14,WRONG_FREEZE=2,MAGNET_TIME=7,MAGNET_R=7.5,GUIDE_AFTER=5;
 const TAU=Math.PI*2;
 
 export interface Spot {x:number;z:number}
@@ -77,7 +77,7 @@ export class Game {
   /** Kılavuz kelebek görünsün mü? */ guide=false;
   running=false;over=false;
   readonly size:number;
-  private ids=1;private bumped=0;
+  private ids=1;private bumped=0;/** Şu anki dönüş hızı (radyan/sn) */ private spin=0;
   readonly events:Event[]=[];
   constructor(readonly deck:Deck,readonly rocks:readonly Rock[],seconds=60,readonly o:{guideAfter?:number;/** Küçük ekranda meyve ve hayvanlar büyür (1..1.6); alan aynı kalır. */ size?:number}={},private random:Rng=Math.random){
     this.time=seconds;this.size=o.size??1;
@@ -155,12 +155,12 @@ export class Game {
   private move(dt:number,input:Input){
     this.dashing=input.dash&&this.energy>0&&this.freeze<=0;
     this.energy=Math.max(0,Math.min(1,this.energy+(this.dashing?-dt/1.6:dt/4)));
-    const want=this.freeze>0?0:SPEED*(this.dashing?DASH:1);
+    const want=this.freeze>0?0:SPEED*(this.dashing?DASH:1)*(1-.22*Math.min(1,Math.abs(this.spin)/TURN));
     this.speed+=(want-this.speed)*Math.min(1,dt*(want<this.speed?7:4));
-    if(input.heading!==null&&this.freeze<=0){
-      const d=Math.atan2(Math.sin(input.heading-this.heading),Math.cos(input.heading-this.heading)),most=TURN*dt*(this.dashing?.85:1);
-      this.heading+=Math.max(-most,Math.min(most,d));
-    }
+    // Dönüş birden başlayıp birden bitmez; keskin dönüşte yılan biraz yavaşlar, böylece yanındaki meyvenin çevresinde dolanıp durmaz.
+    let to=0;
+    if(input.heading!==null&&this.freeze<=0){const d=Math.atan2(Math.sin(input.heading-this.heading),Math.cos(input.heading-this.heading));to=Math.max(-TURN,Math.min(TURN,d*EASE));}
+    this.spin=this.freeze>0?0:this.spin+(to-this.spin)*Math.min(1,dt*SMOOTH);this.heading+=this.spin*dt;
     let left=this.speed*dt;
     while(left>0){
       const s=Math.min(left,.1);left-=s;

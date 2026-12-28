@@ -616,6 +616,12 @@ AG-066 • Checkpoint • 2026-12-28T14:30:20Z. Site name PlayTown English and c
 
 AG-066 • Done • 2026-12-28T16:40:00Z • PR #60, merge 12fea33, run 52326466277 passed, release game-deploy-12fea33 is served at playtownenglish.com. Next: Advanced 0.2.22 of the server app (android-web-server 204e1c9) serves the active release at short addresses (/games/taxi/). Only after the owner has installed it on the PC: set `url` in site.json to https://playtownenglish.com, then check canonical tags, share pictures and sitemap.php. Not before: the canonical addresses would not open.
 
+## AG-069 • Word Snake: calmer steering
+Claude • Claimed 2026-12-28T19:57:50Z • claude/AG-069-snake-steer • base 92b677b (claimed on the branch: a push to main now would leave the running release unpublished)
+Owner asked (2026-12-28): the snake's steering is too sensitive; try it and bring it to an acceptable level. Scope: games/snake/ (rules.ts, main.ts, new steering.ts, NOTES.md), tests/snake.test.ts, tests/browser/snake.spec.ts. No art.
+
+AG-069 • Review • 2026-12-28T19:57:50Z • Hand shake near the head swung the snake 127 degrees/s with a mouse and 109 with the joystick (simulated); now 31 and 26. A 90 degree turn takes 0.47 s instead of 0.33 s. 371 unit tests and the 4 browser tests of the game passed locally, with real mouse and touch events. Not tried on a real phone or smartboard. Next: merge when CI passes and no publish run is in progress.
+
 ## AG-067 • One address for every page: playtownenglish.com
 Claude • Claimed 2026-12-28T18:20:00Z • claude/AG-067-addresses • base c1adb7c
 Owner approved (2026-12-28): `url` in site.json is https://playtownenglish.com (canonical tags, share pictures, sitemap) and world games open without `?world=1`. Scope: engine/world.ts, scripts/share-tags.mjs, index.php, sitemap.php, site.json, tests, docs. No game rules or art. Class links (?grade=&unit=) and old ?world=1 links keep working; `?world=0` opens the class side.

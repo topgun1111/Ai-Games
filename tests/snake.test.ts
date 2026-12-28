@@ -1,6 +1,7 @@
 import {describe,expect,it} from 'vitest';
 import {existsSync,readFileSync} from 'node:fs';
 import {ARENA,Deck,FRUITS,FRUIT_R,Game,fits,showsPicture,stars,stickerText,together,type Mode} from '../games/snake/rules';
+import {Aim,NEAR,STICK_DEAD} from '../games/snake/steering';
 import type {BankWord} from '../engine/bank';
 
 const word=(id:string,en:string,tr:string,emoji?:string):BankWord=>({id,en,tr,type:'noun',group:'x',approved:true,...emoji?{emoji}:{}});
@@ -55,6 +56,19 @@ describe('Word Snake kuralları',()=>{
         if(g.freeze<=0&&Math.hypot(g.x-x,g.z-z)<.004)still++;else still=0;expect(still).toBeLessThan(45);
       }
     }
+  });
+  it('el titremesi yılanı sallamaz, bilerek dönüş gecikmez',()=>{
+    for(const kind of ['point','stick'] as const){
+      const g=make(3),aim=new Aim(),r=rng(9),far=kind==='point'?3:25,shake=kind==='point'?1.8:14;let nx=0,nz=0,sum=0;
+      g.fruits=[];g.heading=0;
+      for(let i=0;i<600;i++){g.x=g.z=0;if(i%8===0){nx=(r()-.5)*shake;nz=(r()-.5)*shake;}const was=g.heading;g.update(1/60,{heading:aim[kind](far+nx,nz,1/60),dash:false});sum+=Math.abs(g.heading-was);}
+      expect(sum/10,kind).toBeLessThan(.7); // radyan/sn; süzülmeden önce 1,5'ten çoktu
+      g.x=g.z=0;for(let i=0;i<36;i++)g.update(1/60,{heading:aim[kind](0,far*2,1/60),dash:false});
+      expect(Math.abs(g.heading-Math.PI/2),kind).toBeLessThan(.15);
+    }
+  });
+  it('başın dibindeki imleç ve az itilen çubuk yönü değiştirmez',()=>{
+    const a=new Aim();expect(a.point(NEAR*.9,0,1/60)).toBeNull();a.point(5,0,1/60);expect(a.point(0,NEAR*.9,1/60)).toBe(0);expect(a.stick(0,STICK_DEAD*.9,1/60)).toBe(0);
   });
   it('süre bitince oyun biter',()=>{const g=make(2,WORDS,'tr',1);for(let i=0;i<80;i++)g.update(1/60,{heading:null,dash:false});expect(g.over).toBe(true);expect(g.drain().filter(e=>e.kind==='over')).toHaveLength(1);});
   it('mıknatıs böğürtlenleri çeker',()=>{

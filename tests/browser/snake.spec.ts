@@ -94,6 +94,27 @@ test('Word Snake • board: listening mode hides the word, keyboard steers, unap
  expect(errors).toEqual([])
 })
 
+test('Word Snake • steering is calm: a shaky mouse or finger does not swing the snake, a flick still turns it',async({browser})=>{
+ test.setTimeout(240000)
+ for(const touch of [false,true]){
+  const page=await browser.newPage({hasTouch:touch,viewport:touch?{width:390,height:844}:{width:1280,height:720}}),errors=watch(page)
+  await boot(page,'grade=2&unit=2');await page.click('#start');await running(page)
+  const out=await page.evaluate(touch=>{
+   const S=(window as unknown as {__snake:Hook}).__snake,g=S.game!,view=document.getElementById('view')!,V=(S.stage as unknown as {camera:{position:{constructor:new(x:number,y:number,z:number)=>unknown}}}).camera.position.constructor
+   const send=(type:string,x:number,y:number)=>view.dispatchEvent(new PointerEvent(type,{pointerId:touch?7:1,pointerType:touch?'touch':'mouse',clientX:x,clientY:y,bubbles:true}))
+   g.fruits.length=0;g.heading=0;const [ox,oy]=touch?[200,600]:[0,0];if(touch)send('pointerdown',ox,oy)
+   let sum=0;for(let i=0;i<240;i++){g.x=g.z=0;const w=[-6,5,-3,6,-5,2][Math.floor(i/6)%6]
+    if(touch)send('pointermove',ox+26,oy+w);else{const [x,y]=S.project(new V(4,0,0))!;send('pointermove',x,y+w)}
+    const was=g.heading;S.step(1/60,1,false);sum+=Math.abs(g.heading-was)}
+   const swing=sum/4;let up=0
+   if(touch){send('pointermove',ox,oy-40);send('pointerup',ox,oy-40)}else{const [x,y]=S.project(new V(0,0,8))!;send('pointermove',x,y)}
+   for(;up<90&&Math.abs(g.heading-Math.PI/2)>.25;up++){g.x=g.z=0;S.step(1/60,1,false)}
+   return {swing,up}
+  },touch)
+  expect(out.swing).toBeLessThan(.7);expect(out.up).toBeLessThan(45);expect(errors).toEqual([]);await page.close()
+ }
+})
+
 test('Word Snake • without approved words it explains and offers the preview',async({page})=>{
  test.setTimeout(120000)
  await page.route('**/bank/api.php?list=1',r=>r.fulfill({json:{schema:1,units:[{grade:2,unit:1,name:'School Life',nameTr:'Okul',words:0,sentences:0}]}}))
