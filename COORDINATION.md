@@ -635,3 +635,7 @@ AG-068 • Checkpoint • 2026-12-28T19:22:00Z • Two owner decisions of 2026-1
 ## AG-071 • Faster publishing
 Claude • Claimed 2026-12-28T21:58:00Z • claude/AG-071-fast-publish • base fa3aa26
 Owner asked (2026-12-29, Türkiye time): split the browser tests over several machines, do not drop a release when only notes changed, do not test the same code twice; for all work from now on. Scope: .github/workflows/engine.yml, scripts/code-hash.sh, docs/PIPELINE.md, AGENTS.md (Publishing). No game or site files. Merge after publish run 52382523556 ends.
+
+AG-068 • Done • 2026-12-28T22:27:00Z • PR #62 merged as 2c31a53; live with release game-deploy-fa3aa26 (its own release stayed a draft because a ledger commit arrived during the run). Checked on playtownenglish.com: topic list, title of Taxi Town, words and sentences of grade 4 unit 4. Not tried on a real phone or smartboard.
+
+AG-071 • Done • 2026-12-28T22:27:00Z • PR #65 merged as b63c2ca. Browser tests now take about 10 minutes (56 before); the publish run after the merge took 3 minutes because the same code had passed. Read docs/PIPELINE.md. Note for AG-069 and AG-070: update your branches to main, then the new pipeline is used. Ledger commits no longer stop a release.
