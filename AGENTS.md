@@ -41,7 +41,7 @@ Create an attractive, original ESL browser game site for learners all over the w
 The owner wants changes on the site quickly (2026-12-29). Merging to main publishes; see [docs/PIPELINE.md](docs/PIPELINE.md). Update a pull request to the current main before its last test run, then merge soon: the same code is not tested twice. Ledger-only commits do not disturb a release.
 
 ## Adding a game
-A new game also needs its place in `home/search.json` ([docs/SEARCH.md](docs/SEARCH.md)), in the same pull request: a search title under `games`, and, if it is a world game, a line in every topic it teaches (or a new topic); a class game gets a line under `class`. The front page and the sitemap pick the game up by themselves. Write only what the game really does.
+A new game also needs its place in `home/search.json` ([docs/SEARCH.md](docs/SEARCH.md)), in the same pull request: a search title under `games`, and, if it is a world game, a line in every topic it teaches (or a new topic); a class game gets a line under `class`. Every game also needs its guide in `home/games.json`. The front page and the sitemap pick the game up by themselves. Write only what the game really does.
 
 ## Definition of done
 Requested behavior implemented; relevant tests/builds actually run and results recorded; browser/mobile/smartboard compatibility checked where possible; curriculum approval and asset licensing recorded when applicable; task ledger updated; branch/PR/commit linked. Distinguish compilation, automated tests and real-device verification. No release or deployment without owner authorization.

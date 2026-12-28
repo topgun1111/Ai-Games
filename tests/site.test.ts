@@ -1,7 +1,7 @@
-import {readFileSync,readdirSync} from 'node:fs';
+import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import {expect,it} from 'vitest';
 import {rules} from '../scripts/host.mjs';
-import {search,shareTags,site} from '../scripts/share-tags.mjs';
+import {gameData,guide,guides,search,shareTags,site} from '../scripts/share-tags.mjs';
 it('site.json: ad vardır, adres boş ya da tamdır',()=>{
   expect(site.name).not.toBe('');expect(site.url).toMatch(/^$|^https?:\/\/[^\s?#]+[^/]$/);
 });
@@ -25,4 +25,16 @@ it('arama başlıkları ve konu sayfaları: hepsi farklı, uzunluğu uygun, oyun
   for(const t of search.topics){expect(t.slug).toMatch(/^[a-z0-9-]+$/);expect(t.about.length,t.slug).toBeLessThanOrEqual(160);expect(Object.keys(t.games).filter(g=>games.includes(g)),t.slug).not.toHaveLength(0);}
   const html=shareTags().transformIndexHtml(readFileSync('games/taxi/index.html','utf8'),{filename:'/x/games/taxi/index.html'});
   expect(html).toContain('<title>Giving Directions Game for ESL Kids | Taxi Town</title>');
+});
+it('her oyunun tanıtımı var: açıklama kısa ve farklı, düğme ana başlığı ikiye çıkarmaz, veri okunur',()=>{
+  const games=readdirSync('games').filter(g=>existsSync(`games/${g}/game.json`)),abouts=games.map(g=>guides[g]?.about);
+  expect(Object.keys(guides).sort()).toEqual(games.sort());expect(new Set(abouts).size).toBe(games.length);
+  for(const g of games){
+    const html=shareTags().transformIndexHtml(readFileSync(`games/${g}/index.html`,'utf8'),{filename:`/x/games/${g}/index.html`});
+    expect(guides[g]!.about.length,g).toBeLessThanOrEqual(160);expect(html.match(/<meta name="description"/g),g).toHaveLength(1);
+    expect(html).toContain('id="about-game"');expect(html.indexOf('id="about-game"')).toBeLessThan(html.lastIndexOf('</body>'));
+    expect(guide(g,'<h1>x</h1>')).not.toContain('<h1>');expect(guide(g,'')).toContain('<h1>');
+    const data=JSON.parse(gameData(g).replace(/<\/?script[^>]*>/g,''));expect(data.url).toBe(`${site.url}/games/${g}/`);expect(data.teaches).toBeTruthy();
+    if(search.topics.some(t=>t.games[g]))expect(guide(g,'')).toContain('../../topics/');
+  }
 });

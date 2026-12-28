@@ -77,8 +77,16 @@ function topic_page(string $slug): void
         }
     }
     $first = array_key_first($games);
+    $url = site()['url'];
+    $crumb = static fn(int $n, string $name, string $path): array => ['@type' => 'ListItem', 'position' => $n, 'name' => $name, 'item' => "$url/$path"];
+    $data = $url === '' ? '' : '<script type="application/ld+json">' . json_encode(['@context' => 'https://schema.org', '@graph' => [
+        ['@type' => 'BreadcrumbList', 'itemListElement' => [$crumb(1, site()['name'], ''), $crumb(2, 'Games by topic', 'topics/'), $crumb(3, $t['name'], "topics/$slug/")]],
+        ['@type' => 'LearningResource', 'name' => $t['title'], 'description' => $t['about'], 'url' => "$url/topics/$slug/", 'inLanguage' => 'en', 'isAccessibleForFree' => true,
+            'teaches' => $t['name'], 'learningResourceType' => 'Lesson ideas and games', 'audience' => ['@type' => 'EducationalAudience', 'educationalRole' => 'teacher'],
+            'hasPart' => array_map(static fn($g, $n) => ['@type' => 'VideoGame', 'name' => $g[0], 'url' => "$url/games/$n/"], $games, array_keys($games))],
+    ]], JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "</script>\n";
     page_start($t['title'], $t['about'], "topics/$slug/", 'en', $root, true,
-        topic_share($t['title'], $t['about'], $first === null ? 'home/share.jpg' : "games/$first/share.jpg") . TOPIC_STYLE);
+        topic_share($t['title'], $t['about'], $first === null ? 'home/share.jpg' : "games/$first/share.jpg") . $data . TOPIC_STYLE);
     foreach ($t['intro'] as $p) {
         echo '<p>', e($p), "</p>\n";
     }

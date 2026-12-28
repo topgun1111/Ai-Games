@@ -6,7 +6,7 @@
   "cowboy": "Numbers 1 to 100 Game for ESL Kids",
   "crane": "Colours and Sizes Listening Game",
   "detective": "Describing People Game: Hair, Eyes and Clothes",
-  "echo": "Minimal Pairs Game: Ship or Sheep?",
+  "echo": "Minimal Pairs Game for ESL Kids",
   "food-truck": "Ordering Food Game for ESL Kids",
   "free-time": "Free Time Oyunu: 4. Sınıf İngilizce",
   "freeze": "Present Continuous Game for ESL Kids",
@@ -24,8 +24,8 @@
   {
    "slug": "telling-the-time",
    "name": "Telling the time",
-   "title": "Telling the Time Games for ESL Kids",
-   "about": "Free online games for telling the time in English: o'clock, half past, quarter past and quarter to. Turn the clock hands yourself. No sign-up.",
+   "title": "Telling the Time: Lesson Ideas and Games",
+   "about": "Teach o'clock, half past, quarter past and quarter to: a clear order of steps, example sentences, lesson ideas and a free clock game.",
    "intro": [
     "Reading a clock in English means learning two things together: where the hands go, and the words past and to. It helps when children move the hands themselves instead of only choosing from a list."
    ],
@@ -53,8 +53,8 @@
   {
    "slug": "numbers-1-to-100",
    "name": "Numbers 1 to 100",
-   "title": "Numbers 1 to 100 Games in English",
-   "about": "Free English numbers game for kids: listen, read and hit the right number from 1 to 20, 50 or 100. Practise thirteen and thirty. No sign-up.",
+   "title": "English Numbers 1 to 100: Lesson Ideas and Games",
+   "about": "Thirteen or thirty? Levels, example questions and lesson ideas for English numbers 1 to 100, with a free game for one player or two teams.",
    "intro": [
     "Most children can count to twenty in English quite soon. The trouble starts when they hear one number on its own, and thirteen sounds just like thirty. These games practise numbers out of order."
    ],
@@ -80,8 +80,8 @@
   {
    "slug": "giving-directions",
    "name": "Giving directions",
-   "title": "Giving Directions Games for ESL Kids",
-   "about": "Free game for directions in English: turn left, turn right, go straight, next to the bank. Drive a taxi and follow the passenger. No sign-up.",
+   "title": "Directions in English: Lesson Ideas and Games",
+   "about": "Turn left, go straight, next to the bank: example sentences, places in town and lesson ideas for directions, with two free games.",
    "intro": [
     "Directions are easier to understand from behind the wheel. If you turn left when the passenger said right, you see it at once, and the passenger tells you again."
    ],
@@ -109,8 +109,8 @@
   {
    "slug": "prepositions-of-place",
    "name": "Prepositions of place",
-   "title": "Prepositions of Place Games for ESL Kids",
-   "about": "Free game for in, on, under, behind, next to, in front of, near and between. Listen and put each thing in its place in the room. No sign-up.",
+   "title": "Prepositions of Place: Lesson Ideas and Games",
+   "about": "In, on, under, behind, next to, in front of and between: what to teach first, example sentences and lesson ideas, with three free games.",
    "intro": [
     "In, on and under are short words that are easy to miss in a sentence. Here they decide where the lamp goes, so children learn to listen for them."
    ],
@@ -139,8 +139,8 @@
   {
    "slug": "comparatives-and-superlatives",
    "name": "Comparatives and superlatives",
-   "title": "Comparatives and Superlatives Games for Kids",
-   "about": "Free game for faster than, heavier than, the tallest and the fastest. Guess which animal wins, then watch the contest. No sign-up.",
+   "title": "Comparatives, Superlatives: Lesson Ideas and Games",
+   "about": "Faster than, the tallest, the fastest: example sentences, spelling tips and lesson ideas for -er and -est, with a free animal game.",
    "intro": [
     "Is a rabbit faster than an elephant? Comparing animals gives children a real reason to use the -er and -est forms, because they want to know who wins."
    ],
@@ -166,8 +166,8 @@
   {
    "slug": "food-and-ordering",
    "name": "Food and ordering",
-   "title": "Food and Ordering Games for ESL Kids",
-   "about": "Free restaurant game in English: I'd like a hamburger with cheese, please. Listen to the order and make the food. No sign-up.",
+   "title": "Food and Ordering: Lesson Ideas and Games",
+   "about": "I'd like a hamburger with cheese, please: example orders, levels and lesson ideas for food words, with a free restaurant game.",
    "intro": [
     "I'd like… please is one of the first useful sentences in English. Children hear it again and again when they run a food truck, each time with different food."
    ],
@@ -193,8 +193,8 @@
   {
    "slug": "body-parts",
    "name": "Parts of the body",
-   "title": "Parts of the Body Games for ESL Kids",
-   "about": "Free body parts game in English: eyes, ears, arms, legs and tails with has got. Listen and build a funny monster. No sign-up.",
+   "title": "Body Parts in English: Lesson Ideas and Games",
+   "about": "Eyes, ears, arms and legs with has got: example sentences, one foot and two feet, and lesson ideas for body parts, with two free games.",
    "intro": [
     "A monster can have three eyes, four arms and a long tail. That makes it good for practising body words together with numbers, colours and has got."
    ],
@@ -221,8 +221,8 @@
   {
    "slug": "describing-people",
    "name": "Describing people",
-   "title": "Describing People Games: Hair, Eyes and Clothes",
-   "about": "Free game for describing people in English: she's got long hair, he's wearing a green scarf. Find who ate the cake. No sign-up.",
+   "title": "Describing People: Lesson Ideas and Games",
+   "about": "She's got long hair, he's wearing a hat: when to use has got and is wearing, example clues and lesson ideas, with two free games.",
    "intro": [
     "Two sentences do most of the work when we describe someone: She's got… for hair and eyes, and She's wearing… for clothes. A guessing game needs both."
    ],
@@ -250,8 +250,8 @@
   {
    "slug": "colours-and-sizes",
    "name": "Colours, sizes and patterns",
-   "title": "Colours, Sizes and Patterns Games in English",
-   "about": "Free English listening games with colours, big and small, spots, stripes, stars and hearts. Find the big red ball. No sign-up.",
+   "title": "Colours, Sizes, Patterns: Lesson Ideas and Games",
+   "about": "A big red ball, not a red big ball: word order, example sentences and lesson ideas for colours, sizes and patterns, with two free games.",
    "intro": [
     "Find the big red ball sounds easy until there is a small red ball and a big blue one next to it. Children have to listen to every word, not only the last one."
    ],
@@ -279,8 +279,8 @@
   {
    "slug": "present-continuous",
    "name": "Present continuous",
-   "title": "Present Continuous Games for ESL Kids",
-   "about": "Free present continuous game: is dancing, isn't sleeping, are fishing. Find the right statue in the night museum. No sign-up.",
+   "title": "Present Continuous: Lesson Ideas and Games",
+   "about": "Is dancing, isn't sleeping, are fishing: example sentences and lesson ideas for the present continuous, with a free museum game.",
    "intro": [
     "We use the present continuous for what is happening right now. In this museum the statues only move while the guard is away, so right now really matters."
    ],
@@ -307,8 +307,8 @@
   {
    "slug": "minimal-pairs",
    "name": "Sounds and minimal pairs",
-   "title": "Minimal Pairs Games: Ship or Sheep?",
-   "about": "Free minimal pairs game for English sounds: ship and sheep, hat and cat, car and card. Listen and choose the word. No sign-up.",
+   "title": "Ship or Sheep? Sounds: Lesson Ideas and Games",
+   "about": "Ship and sheep, hat and cat, car and card: word pairs, listening tips and lesson ideas for English sounds, with a free listening game.",
    "intro": [
     "Ship and sheep differ in one sound. If your own language does not use that difference, the two words can sound the same. Short, regular listening helps more than one long lesson."
    ],
@@ -335,8 +335,8 @@
   {
    "slug": "word-order",
    "name": "Sentences and word order",
-   "title": "Sentence Building and Word Order Games",
-   "about": "Free word order game in English: listen, put the word wagons in the right order and the train leaves with your sentence. No sign-up.",
+   "title": "English Word Order: Lesson Ideas and Games",
+   "about": "Why the order of words matters, example sentences and lesson ideas for building sentences in class, with two free games.",
    "intro": [
     "Children often know every word in a sentence but not where each word goes. Moving words around like wagons makes the order something they can see."
    ],
@@ -363,8 +363,8 @@
   {
    "slug": "vocabulary",
    "name": "English vocabulary",
-   "title": "English Vocabulary Games for ESL Kids",
-   "about": "Free English vocabulary games for kids with pictures and sound: matching pairs, a word snake and a quiz wheel. No sign-up.",
+   "title": "Learning New Words: Lesson Ideas and Games",
+   "about": "How to bring new English words back again and again without boring anyone: lesson ideas and three free games with the same words.",
    "intro": [
     "A new word needs to come back many times before it stays. These three games use the same words in different ways, so practice does not get boring."
    ],
@@ -387,8 +387,8 @@
   {
    "slug": "classroom-team-games",
    "name": "Team games for the classroom",
-   "title": "ESL Classroom Games for Two Teams and Smartboards",
-   "about": "Free ESL games for the classroom board: two teams, listening, words and sentences. They open in the browser. No sign-up.",
+   "title": "ESL Team Games for the Smartboard",
+   "about": "Five free ESL games for two teams on the classroom board: which one to use when, useful sentences and tips. Nothing to install.",
    "intro": [
     "All the games on this page have a two-team mode and open in a normal browser, so you need one board and no student accounts. The teams take turns, and in most of the games a wrong answer gives the other team a chance."
    ],

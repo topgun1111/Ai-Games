@@ -3,7 +3,7 @@
 One workflow, `.github/workflows/engine.yml`:
 
 1. **check**: unit tests, build, packaging. Also computes the "code hash" (`scripts/code-hash.sh`): all files except `COORDINATION.md`, `README.md` and `docs/`.
-2. **browser**: the browser tests, split over 8 machines (`scripts/test-part.mjs` shares the files out by measured time). Inside one machine the games still run one after another, because there is no graphics card.
+2. **browser**: the browser tests, split over 5 machines (owner decision, 2026-12-29; it was 8 for one day) (`scripts/test-part.mjs` shares the files out by measured time). Inside one machine the games still run one after another, because there is no graphics card.
 3. **tested**: when every part passed, an artifact `tested-<code hash>` is kept for 14 days.
 4. **publish** (main only): builds, uploads the release and publishes it.
 
@@ -16,4 +16,4 @@ If newer code reaches main during a publish run, the older release stays a draft
 
 If a game's tests get long, split its spec file: a file always stays on one machine. The longest file (Sentence Train, 7.5 minutes) sets the total. New files count as 200 seconds until their time is added to `scripts/test-part.mjs`.
 
-Measured on 2026-12-29: 56 minutes before, 15 minutes with 8 unbalanced parts.
+Measured on 2026-12-29: 56 minutes before, about 10 minutes with 8 balanced parts.

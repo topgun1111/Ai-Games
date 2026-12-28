@@ -1,4 +1,4 @@
-// Tarayıcı testlerini makinelere eşit paylaştırır: `node scripts/test-part.mjs 1 8` birinci parçanın dosyalarını yazar.
+// Tarayıcı testlerini makinelere eşit paylaştırır: `node scripts/test-part.mjs 1 5` birinci parçanın dosyalarını yazar.
 // Süreler GitHub'da ölçüldü (saniye, 29.12.2026). Listede olmayan yeni test 200 sn sayılır; hiçbir dosya dışarıda kalmaz.
 import { readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';

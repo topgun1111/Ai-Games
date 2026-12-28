@@ -176,15 +176,17 @@ function find_games(): array
 
 function show_games(array $games, ?int $grade = null, ?int $unit = null, bool $world = false): void
 {
+    $names = json_decode((string) @file_get_contents(__DIR__ . '/home/search.json'), true)['games'] ?? [];
     echo "<ul class=\"games\">\n";
     foreach ($games as $i => $g) {
+        $alt = $world ? ($names[$g['name']] ?? 'Game for learning English') : $g['title'] . ' oyunu';
         $later = $i < 2 ? '' : ' loading="lazy"'; // ekranda görünmeyen resimler kaydırınca iner
         $src = preview($g['name'], $world);
         $sticker = $src === '' && $grade ? picture("home/units/g{$grade}u$unit.webp") : '';
         echo '<li><a href="games/', e(rawurlencode($g['name'])), '/', !$world && $g['picker'] && $grade ? "?grade=$grade&amp;unit=$unit" : '', '">';
         echo '<span class="shot">';
         if ($src !== '') {
-            echo '<img src="', e($src), '" alt="" width="1280" height="720"', $later, '>';
+            echo '<img src="', e($src), '" alt="', e($alt), '" width="1280" height="720"', $later, '>';
         } elseif ($sticker !== '') {
             echo '<img class="sticker" src="', e($sticker), '" alt="" width="192" height="192">';
         }
@@ -248,9 +250,8 @@ $tag = $world ? $title . ': free ESL games for kids' : ($grade === null ? 'İngi
     : "$grade. Sınıf İngilizce " . ($unit === null ? 'Oyunları' : "$unit. Ünite " . ($items['word'] ? 'Kelimeleri ve Oyunları' : 'Oyunları') . ($name === '' ? '' : ": $name")));
 $about = $world ? 'Free games for learning English: words, listening, sentences and telling the time. Play in the browser, alone or in teams. No sign-up.'
     : ($grade === null ? 'Ünitelere göre İngilizce oyunları. Tarayıcıda, telefonda ve akıllı tahtada oynanır.'
-    : $title . ($nameTr === '' ? '' : " ($nameTr)") . ($items['word'] ? ': kelimeler ve Türkçeleri, örnek cümleler ve ücretsiz oyunlar' : ' için ücretsiz İngilizce oyunları')
-    . ($unit === null || empty($tree[$grade][$unit]) ? '' : ' (' . implode(', ', array_column($tree[$grade][$unit], 'title')) . ')')
-    . '. Üyelik yok; tarayıcıda, telefonda ve akıllı tahtada oynanır.');
+    : ($items['word'] ? "$grade. sınıf İngilizce $unit. ünite" . ($name === '' ? '' : " $name") . ': ' . count($items['word']) . ' kelime ve Türkçesi, örnek cümleler, ücretsiz oyunlar.'
+        : $title . ' için ücretsiz İngilizce oyunları. Üyelik yok.') . ' Telefonda ve akıllı tahtada oynanır.');
 $path = $world ? '' : 'index.php?' . ($grade === null ? 'siniflar=1' : "sinif=$grade" . ($unit === null ? '' : "&unite=$unit"));
 site_headers();
 ?>

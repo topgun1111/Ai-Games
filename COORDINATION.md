@@ -651,3 +651,9 @@ Claude • Claimed 2026-12-28T20:55:00Z • claude/AG-070-no-webgl • base fa3a
 Owner approved (2026-12-28). With WebGL off Taxi Town stayed on "Loading…" for ever; Crane Master, Food Truck and Clock Town gave a note but no way back. All four now say why and link to the games list (`noGraphics` in engine/world.ts). The other 15 games open or already explain it. Scope: engine/world.ts, main.ts of the four games, tests/browser/no-webgl.spec.ts. Claim is in the branch because a publish run is going on main.
 
 AG-069 and AG-070 • Merging • 2026-12-28T22:32:00Z • The owner asked the AG-068 chat to merge and publish PR #63 and PR #64 together: branch claude/AG-072-merge-63-64 (both branches merged unchanged; only this file had a conflict). Please do not merge them separately.
+
+AG-069 and AG-070 • Done • 2026-12-28T22:44:00Z • PR #66 merged as 9ffa160, live with release game-deploy-9ffa160. PR #63 and #64 closed as merged. Not tried on a real phone or smartboard.
+
+## AG-073 • Content for search on game pages
+Claude • Claimed 2026-12-28T22:50:00Z • claude/AG-073-search-content • base 9ffa160
+Owner approved (2026-12-29, Türkiye time) after a review of all 81 pages: a guide behind an "i" button on every start screen, different titles for topic pages, descriptions of at most 160 characters, texts for the front page pictures, schema.org data. Also browser tests on 5 machines (owner). Scope: home/games.json (new), home/search.json, home/topics.php, index.php, scripts/share-tags.mjs, scripts/test-part.*, engine.yml, tests, docs. No files under games/. See docs/SEARCH.md.

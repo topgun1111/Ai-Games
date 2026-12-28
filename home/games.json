@@ -1,0 +1,292 @@
+{
+ "champions": {
+  "about": "Free comparatives game: who is faster, heavier or taller? Guess, then watch the animals race. Faster than, the tallest and riddles.",
+  "teaches": "Comparatives and superlatives",
+  "intro": "Which animal wins? Animal Champions practises -er and -est words with races between real animals, from the turtle to the elephant.",
+  "play": [
+   "Listen to the question: Who is faster? Who is heavier?",
+   "Tap the animal that you think will win.",
+   "Watch the contest: a race, a seesaw, a measuring post or a tug-of-war.",
+   "Listen to the answer in a full sentence."
+  ],
+  "good": [
+   "One player gets 8 questions, two teams get 10.",
+   "Both teams guess before every contest, so nobody waits.",
+   "At the end you can hear the sentences again."
+  ]
+ },
+ "clock": {
+  "about": "Free telling the time game: turn the hands of a big clock and wake up a toy town. O'clock, half past, quarter past and quarter to.",
+  "teaches": "Telling the time",
+  "intro": "In Clock Town the whole day moves with the clock. Turn the hands, and the sun, the lamps and the people of the town follow.",
+  "play": [
+   "Listen to a sentence and set the clock to that time.",
+   "Find out when something happens: turn the clock until you see it in the town.",
+   "Read the clock and choose the right time from three answers."
+  ],
+  "good": [
+   "Start with o'clock, then half past, quarter past and quarter to, and minutes past and to.",
+   "The free clock has no questions. Teachers can use it to explain the time on the board.",
+   "At the end the whole day plays again."
+  ]
+ },
+ "cowboy": {
+  "about": "Free numbers game in English: listen to the sheriff and hit the right wooden target. Numbers 1 to 20, 50 or 100, with thirteen and thirty.",
+  "teaches": "Numbers from 1 to 100",
+  "intro": "Cowboy Numbers is a toy shooting gallery. The sheriff asks, three wooden targets come up, and one of them has the right number.",
+  "play": [
+   "Listen to the sheriff and read the question.",
+   "Hit the target with the right number. On a keyboard, press 1, 2 or 3.",
+   "Use Listen again when you are not sure."
+  ],
+  "good": [
+   "Questions include the number before or after, small sums, odd and even, and how many things you see.",
+   "The wrong targets are numbers that are easy to mix up, such as 13 and 30.",
+   "At the end, tap the numbers that you missed to hear them."
+  ]
+ },
+ "crane": {
+  "about": "Free listening game with colours, sizes and toys: pick up the big red ball with a crane and load it on the blue truck. No sign-up.",
+  "teaches": "Colours, sizes, patterns, toys and vehicles",
+  "intro": "Crane Master is a toy harbour with a crane that you drive. Every load has a sentence, and every word in it matters.",
+  "play": [
+   "Listen: Pick up the big red ball.",
+   "Move the crane to the right toy and lift it.",
+   "Put it in the right place: on the blue truck, for example."
+  ],
+  "good": [
+   "Level 1 has colours, level 2 has big and small, and level 3 has striped and spotted toys.",
+   "One player loads 8 toys, two teams load 10.",
+   "When the work is done, the ship and the train leave with their loads."
+  ]
+ },
+ "detective": {
+  "about": "Free game for describing people: hair, eyes and clothes. Listen to the clues, send guests away and find out who ate the cake.",
+  "teaches": "Describing people: hair, eyes and clothes",
+  "intro": "Somebody ate the cake at the village party! In Little Detective you listen to clues such as She's wearing a green scarf until only one guest is left.",
+  "play": [
+   "Listen to the clue.",
+   "Send away every guest who does not match it.",
+   "Hold a guest to look at the face with your magnifying glass.",
+   "Show who ate the cake."
+  ],
+  "good": [
+   "Level 1 has hair and clothes, level 2 adds eyes and freckles, level 3 has two things together and not.",
+   "One player solves 5 cases, two teams solve 6.",
+   "Nobody gets into trouble. The cake eater laughs and says sorry, and everybody dances."
+  ]
+ },
+ "echo": {
+  "about": "Free minimal pairs game: ship or sheep, hat or cat? Listen to the bat and fly into the right tunnel. 42 word pairs in three levels.",
+  "teaches": "English sounds and minimal pairs",
+  "intro": "Echo Cave trains the ear. A little bat says one of two words that sound almost the same, and the cave repeats it.",
+  "play": [
+   "Listen to the word and its echo.",
+   "Fly into the tunnel with that word: tap it, or use the left and right arrow keys.",
+   "After a mistake, listen to both words and try again."
+  ],
+  "good": [
+   "There are 14 word pairs in every level.",
+   "Easy has first sounds, medium has last sounds, and hard has vowels such as ship and sheep.",
+   "The words that you missed are listed at the end. Tap them to listen."
+  ]
+ },
+ "food-truck": {
+  "about": "Free restaurant game in English: I'd like a hamburger with cheese, please. Listen to the customers, make the food and ring the bell.",
+  "teaches": "Food words and ordering food",
+  "intro": "In Food Truck you stand inside the truck and look out at a sunny park. Customers come and tell you what they would like.",
+  "play": [
+   "Listen to the order.",
+   "Choose a hamburger, a sandwich or pancakes and add what the customer asked for.",
+   "Ring the bell. If something is wrong, the customer says the order again."
+  ],
+  "good": [
+   "Level 1 has one thing, level 2 has numbers and two things, and level 3 has longer orders with but no onions.",
+   "ABC labels write the names on the food trays.",
+   "One player serves 8 customers, two teams serve 10."
+  ]
+ },
+ "freeze": {
+  "about": "Free present continuous game: is dancing, isn't sleeping, was painting. Find the statue with your torch before the guard comes back.",
+  "teaches": "Present continuous and past continuous",
+  "intro": "It is night in the museum. The guard leaves, the lights go out, and the statues start to dance, sing and fly kites.",
+  "play": [
+   "Listen to the sentence: The knight is dancing.",
+   "Move your torch and look for the right statue.",
+   "Tap it to freeze it before the guard comes back."
+  ],
+  "good": [
+   "There are four halls and 32 activities. You can start in any hall.",
+   "Easy uses is, medium also uses isn't, and hard uses was.",
+   "On the last night of a hall you look for two statues: Two statues are fishing."
+  ]
+ },
+ "luggage": {
+  "about": "Free listening game at the airport: find the big red suitcase or the small bag with white stars. Colours, sizes and patterns.",
+  "teaches": "Describing things: colour, size and pattern",
+  "intro": "Travellers have lost their bags. In Lost Luggage they tell you what the bag looks like, and you take it from the moving belt.",
+  "play": [
+   "Listen to the traveller: My suitcase is big and green.",
+   "Watch the belt and tap the right bag.",
+   "If you miss it, wait. It always comes round again."
+  ],
+  "good": [
+   "Level 1 has colours, level 2 has big and small, and level 3 has stars, hearts, flowers and It isn't red.",
+   "There is no time limit, so slow readers can play too.",
+   "At the end the travellers wave from the plane."
+  ]
+ },
+ "match": {
+  "about": "Free English vocabulary matching game: open the clams and find the word and its picture or sound. One player, two teams or against Octo.",
+  "teaches": "English vocabulary",
+  "intro": "Word Match is a memory game under the sea. Every pair of clams hides an English word and its picture or its sound.",
+  "play": [
+   "Open two clams.",
+   "If they match, you take the pearl and play again.",
+   "At the end, put the words of a sentence in order to open the treasure chest."
+  ],
+  "good": [
+   "Choose pictures, listening or both, and 8 to 24 clams.",
+   "Octo the octopus sometimes moves the clams. You can turn that off.",
+   "Dive again brings new words first."
+  ]
+ },
+ "monster": {
+  "about": "Free body parts game: it's got three eyes and a long tail. Listen, build the monster and pull the lever to wake it up.",
+  "teaches": "Body parts, numbers, colours and has got",
+  "intro": "Monster Lab is a toy laboratory. A young scientist describes a monster, and you build it from eyes, arms, horns and tails.",
+  "play": [
+   "Listen: It's got three eyes and a long tail.",
+   "Take the parts from the trays and put them on the monster.",
+   "Pull the lever. If the monster is right, it wakes up and dances."
+  ],
+  "good": [
+   "If something is wrong, the machine coughs, the wrong parts shake and you hear the sentence again.",
+   "Level 3 also has parts that the monster hasn't got.",
+   "At the end all your monsters dance together."
+  ]
+ },
+ "moving": {
+  "about": "Free prepositions of place game: put the lamp on the table, behind the sofa or between two chairs. In, on, under, next to and more.",
+  "teaches": "Prepositions of place",
+  "intro": "It is moving day. Boxes are open, the room is empty, and the new owner tells you where everything goes.",
+  "play": [
+   "Listen: Put the lamp behind the sofa, please.",
+   "Drag the thing from the box to its place in the room.",
+   "If the place is wrong, listen to where it is now and try again."
+  ],
+  "good": [
+   "Level 1 has in, on and under. Level 2 has behind, next to, in front of and near. Level 3 adds between.",
+   "The white dots show every place that you can use. They do not show the answer.",
+   "Tap a thing in the room to hear where it is."
+  ]
+ },
+ "snake": {
+  "about": "Free English vocabulary game in 3D: steer a snake through the jungle and eat the fruit with the right word, picture or sound.",
+  "teaches": "English vocabulary",
+  "intro": "Word Snake is a fast game for words that you already know a little. The word is at the top, and the answers are on the fruit.",
+  "play": [
+   "Listen to the word and read it.",
+   "Steer the snake to the fruit with the right picture or word.",
+   "Eat as many right fruits as you can before the time is up."
+  ],
+  "good": [
+   "Choose 60, 90 or 120 seconds.",
+   "The snake does not die when it touches a wall. It slides along it.",
+   "A blue butterfly shows the way when you need help.",
+   "Words that you got wrong are listed at the end for more practice."
+  ]
+ },
+ "taxi": {
+  "about": "Free game for giving directions: turn left, go straight, stop next to the park. Drive a taxi and follow the passenger. No sign-up.",
+  "teaches": "Directions and places in town",
+  "intro": "In Taxi Town the passenger knows the way and you have the wheel. The taxi drives by itself, so you only have to listen and decide.",
+  "play": [
+   "Listen to the passenger: Turn right at the bakery.",
+   "Choose left, straight on or right at the crossroads.",
+   "Stop in front of the right place."
+  ],
+  "good": [
+   "A wrong turn is not an accident. The taxi goes back and the passenger says the sentence again.",
+   "Level 1 has turn left and turn right, level 2 adds places, and level 3 has long directions.",
+   "One player drives 6 passengers, two teams drive 8."
+  ]
+ },
+ "train": {
+  "about": "Free sentence building game: listen, put the word wagons in the right order and the train leaves with your sentence. No sign-up.",
+  "teaches": "Word order and sentences",
+  "intro": "In Sentence Train every word is a wagon. When the order is right, the steam engine pulls your sentence through villages, forests and mountains.",
+  "play": [
+   "Listen to the sentence.",
+   "Put the word wagons behind the engine in the right order.",
+   "If there is a mistake, the wagons after it come back and you try again."
+  ],
+  "good": [
+   "In level 3 there is one extra wagon that does not belong.",
+   "If a sentence has two right orders, the game accepts both.",
+   "One player builds 8 trains, two teams build 10."
+  ]
+ },
+ "wheel": {
+  "about": "Free English quiz game with a big wheel: pictures, listening and sentences. One player or 2 to 4 teams. Good for the smartboard.",
+  "teaches": "English vocabulary and sentences",
+  "intro": "Word Wheel is a quiz for a whole class. The wheel decides how many points a question is worth, and luck changes the game.",
+  "play": [
+   "Press SPIN.",
+   "Answer the question for the points on the wheel.",
+   "The next team plays. The team with the most points wins."
+  ],
+  "good": [
+   "BONUS doubles your points, BANKRUPT takes them away and LOSE A TURN takes a turn.",
+   "Choose picture, listening or sentence questions, or a mix.",
+   "Give the teams no time limit, 20 seconds or 40 seconds.",
+   "With one player you have three lives."
+  ]
+ },
+ "achoo": {
+  "about": "2. sınıf İngilizce vücudun bölümleri oyunu: oyuncak hapşırdı, parçaları dağıldı! Dinle ya da oku, parçayı yerine tak. Ücretsiz.",
+  "teaches": "Vücudun bölümleri (Parts of the body)",
+  "intro": "Oyuncak çocuk hapşırınca burnu, kulakları ve kolları dağılır. Body Detective, 2. sınıfın Personal Life ünitesindeki vücut kelimelerini çalıştırır.",
+  "play": [
+   "Dinle: Where is my nose?",
+   "Doğru parçayı minderden al ve yerine tak.",
+   "Yanlış yere takarsan oyuncak Oops! der ve hapşırıp parçayı geri atar."
+  ],
+  "good": [
+   "Read bölümünde parçanın resmi değil, yazılı kelimesi vardır.",
+   "Free play bölümünde her parça her yere takılır, puan yoktur.",
+   "Tek kişi ya da iki takım oynanır. Akıllı tahtada da çalışır."
+  ]
+ },
+ "free-time": {
+  "about": "4. sınıf İngilizce Free Time oyunu: 32 boş zaman etkinliği, I like ve I don't like ile cümle kurma. Ücretsiz, üyelik yok.",
+  "teaches": "Boş zaman etkinlikleri (Free Time)",
+  "intro": "Free Time Club, 4. sınıfın Free Time ünitesindeki etkinlikleri çalıştırır: önce kelimeler, sonra dinleme, en son cümle kurma.",
+  "play": [
+   "Words: duyduğun etkinliğin balonunu patlat.",
+   "Listen: çocuğun sevdiklerini ve sevmediklerini ayır.",
+   "Sentences: kelimeleri sırala ve cümleyi kur: I like fishing, but I don't like playing the piano."
+  ],
+  "good": [
+   "32 etkinlik iki sete ayrılmıştır; istersen hepsini birden seç.",
+   "Cümle bölümünde Easy ve Hard seçenekleri vardır.",
+   "Tek kişi ya da iki takım oynanır."
+  ]
+ },
+ "school-life": {
+  "about": "1-5. sınıf İngilizce kelime oyunu: üniteni seç, doğru kapıyı kır, engellerden zıpla ve Rocky ile yarış. Ücretsiz, üyelik yok.",
+  "teaches": "Ünite kelimeleri ve cümleleri",
+  "intro": "Schoolyard Express, seçtiğin ünitenin kelimeleriyle oynanan bir yarıştır. Sorular okulda işlenen üniteye göre değişir.",
+  "play": [
+   "Haritanın üstünden sınıfını ve üniteni seç.",
+   "Soruyu oku ve doğru cevabın kapısından geç.",
+   "Engellerden zıpla, yıldızları topla, sonunda Rocky ile yarış."
+  ],
+  "good": [
+   "Sorularda süre sınırı yoktur; yavaş okuyan ceza almaz.",
+   "Yanlış yapılan soru biraz sonra yeniden gelir.",
+   "Hız olarak Easy, Fast ya da Turbo seçilir; Quiz only yalnız soruları sorar.",
+   "Akıllı tahtada iki takım yarışabilir."
+  ]
+ }
+}
