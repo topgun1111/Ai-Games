@@ -601,3 +601,7 @@ AG-064 • Review • 2026-12-27T22:15:00Z • [PR #57](https://github.com/topgu
 ## AG-065 • Sentence Train: empty landscape during long sentences
 Claude • Review 2026-12-28T10:02:50Z • claude/AG-065-train-view • base c61ad22
 Found while filming a demo: the camera pans right while a long sentence is read, but the previous landscape had been dropped from memory. It is kept now; a browser test counts empty frames. Scope: games/train/, tests/browser/train.spec.ts.
+
+## AG-066 • Getting the site ready for a public address
+Claude • Claimed 2026-12-28T12:50:03Z • claude/AG-066-launch • base e63eaa4
+Owner asked (2026-12-28): inspect the whole site before it goes public and fix what is missing. Scope: index.php, new root pages (about, privacy, credits, sitemap, 404), site.json, home/, scripts/copy-php.mjs, scripts/share-tags.mjs, scripts/host.mjs, preview pictures, tests, docs/PUBLISHING.md. No game rules or game art.
