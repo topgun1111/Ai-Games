@@ -26,7 +26,7 @@ export class Stage{
   }
   /** Tren parçaları ve ilk manzara; ötekiler yolda iner (need). */
   async load(low:boolean,first:readonly string[],step:(k:number)=>void=()=>{}){
-    this.low=low;this.img.clear();this.asked.clear();this.key='';let n=0;const all=1+first.length;
+    this.low=low;this.keep(first);this.asked.clear();this.key='';let n=0;const all=1+first.length;
     const parts=async()=>{const a=await this.fetchImage(this.file('parts'));this.atlas=a;this.q=low&&this.files['parts-low']?.5:1;this.night=undefined;this.nightFor=undefined;setTimeout(()=>this.nightParts(),1500);step(++n/all);};
     await Promise.all([parts(),...first.map(async f=>{await this.need(f);step(++n/all);})]);
   }
@@ -86,11 +86,13 @@ export class Stage{
     if(this.key!==key){if(this.back.width!==this.c.width||this.back.height!==this.c.height){this.back.width=this.c.width;this.back.height=this.c.height;}this.bg.setTransform(1,0,0,1,0,0);this.bg.clearRect(0,0,this.back.width,this.back.height);this.paint(this.bg);extra(this.bg);this.key=key;}
     this.g.setTransform(1,0,0,1,0,0);this.g.drawImage(this.back,0,0);
   }
+  /** Ekranda gözle görülür (genişliğin %5'inden çok) boşluk bırakan kare sayısı (testler bakar) */
+  bare=0;
   private paint(g:CanvasRenderingContext2D){
     const p=this.meta.plate,s=this.cam.s*this.dpr,half=p.w/2,lo=this.cam.x-this.W/2/this.cam.s,hi=this.cam.x+this.W/2/this.cam.s;g.setTransform(1,0,0,1,0,0);g.imageSmoothingQuality='high';
     const from=Math.max(-1,Math.floor((-hi-half)/STEP)),to=Math.ceil((-lo+half)/STEP),deep=p.h-p.y1;
     for(let i=from;i<=to;i++){
-      const n=this.route[Math.max(0,Math.min(this.route.length-1,i))],im=this.img.get(n);if(!im)continue;const x0=-i*STEP-half,X=Math.round(((x0-this.cam.x)*this.cam.s+this.W/2)*this.dpr),Y=Math.round((this.cam.by-p.y1*this.cam.s)*this.dpr),w=Math.ceil(p.w*s),h=Math.round(p.h*s);if(X>this.c.width||X+w<0)continue;
+      const n=this.route[Math.max(0,Math.min(this.route.length-1,i))],im=this.img.get(n);const x0=-i*STEP-half,X=Math.round(((x0-this.cam.x)*this.cam.s+this.W/2)*this.dpr),Y=Math.round((this.cam.by-p.y1*this.cam.s)*this.dpr),w=Math.ceil(p.w*s),h=Math.round(p.h*s);if(X>this.c.width||X+w<0)continue;if(!im){if(Math.min(X+w,this.c.width)-Math.max(X,0)>this.c.width*.05)this.bare++;continue;}
       g.drawImage(im,X,Y,w,h);
       // Alt zemin: resmin rayın önündeki parçası, sırayla aynalanarak sürer.
       const q=im.naturalHeight/p.h,sh=(deep-.15)*q,sy=(p.y1+.15)*q,dh=(deep-.15)*s;let y=Y+h-1;for(let k=0;y<this.c.height&&k<9;k++){g.save();if(k%2===0){g.translate(0,y+dh);g.scale(1,-1);g.drawImage(im,0,sy,im.naturalWidth,sh,X,0,w,dh);}else g.drawImage(im,0,sy,im.naturalWidth,sh,X,y,w,dh);g.restore();y+=dh-1;}

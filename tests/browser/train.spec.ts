@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 // Derlenmiş site gerçek PHP ile açılır; trenler gerçek sürükleme, dokunma ve klavye ile kurulur.
 const port=32000+Math.floor(Math.random()*8000),root=`http://127.0.0.1:${port}/`
-interface State{screen:string;busy:boolean;mode:string;at:number;total:number;tries:number;team:number;hint:boolean;score:{team:number;gold:boolean}[];low:boolean;go:boolean;text:string;ways:string[][];end:string;train:string[];siding:string[];good:number;riders:number;flying:boolean;missing:string[];still:boolean;focus?:string;rows:number}
+interface State{screen:string;busy:boolean;mode:string;at:number;total:number;tries:number;team:number;hint:boolean;score:{team:number;gold:boolean}[];low:boolean;go:boolean;text:string;ways:string[][];end:string;train:string[];siding:string[];good:number;riders:number;flying:boolean;missing:string[];bare:number;still:boolean;focus?:string;rows:number}
 interface Box{word:string;x:number;y:number;r:number;b:number;on:boolean}
 type Hook={train:{state:State;at(w:string,on?:boolean):{x:number;y:number}|null;boxes():Box[];van():{x:number;y:number;r:number};rider(i:number):{x:number;y:number}|null}}
 const shot=async(page:Page,name:string)=>{if(process.env.SHOTS)await page.screenshot({path:join(process.env.SHOTS,name+'.png')})}
@@ -41,7 +41,7 @@ test('Sentence Train • laptop: a whole journey with the mouse, wrong order, hi
  const last=s.train[s.train.length-1],p=await place(page,last,true);await page.mouse.click(p.x,p.y);await expect.poll(async()=>(await state(page)).train.length).toBe(s.train.length-1);await ready(page,0,1)
  await build(page,bad.slice((await state(page)).train.length));await page.click('#go',{force:true});s=await ready(page,0,2);expect(s.hint).toBe(true);await expect(page.locator('#line')).toHaveText(s.text);await fits(page);await shot(page,'train-3-hint');await solve(page)
  for(let i=1;i<8;i++){s=await ready(page,i);expect(s.riders).toBe(i);expect(s.train).toEqual([]);await fits(page);await solve(page)}
- await expect(page.locator('#end')).toBeVisible({timeout:60000});await expect(page.locator('#etitle')).toHaveText('We are here!');s=await state(page);expect(s.score.map(m=>m.gold)).toEqual([false,...Array(7).fill(true)]);expect(s.missing).toEqual([]);await fits(page);await page.waitForTimeout(900);await shot(page,'train-4-end')
+ await expect(page.locator('#end')).toBeVisible({timeout:60000});expect((await state(page)).bare,'manzarasız boşluk').toBe(0);await expect(page.locator('#etitle')).toHaveText('We are here!');s=await state(page);expect(s.score.map(m=>m.gold)).toEqual([false,...Array(7).fill(true)]);expect(s.missing).toEqual([]);await fits(page);await page.waitForTimeout(900);await shot(page,'train-4-end')
  // Yolcuya dokununca onun cümlesi okunur.
  const r=await page.evaluate(()=>(window as unknown as Hook).train.rider(3));await page.mouse.click(r!.x,r!.y);await expect(page.locator('#line')).not.toBeEmpty()
  await page.click('#again');await ready(page,0);await page.click('#home');await expect(page.locator('#title')).toBeVisible();expect(errors).toEqual([])
@@ -54,7 +54,7 @@ test('Sentence Train • phone: two teams, stealing a turn, nobody knows, one wa
  // Fazla vagon: cümle kurulmaz; iki takım da bilemezse tren cümleyi gösterip puansız gider.
  const odd=s.siding.find(w=>!s.ways[0].includes(w))!;for(let k=0;k<2;k++){const now=await state(page),l=[...s.ways[0]];l[l.length-1]=odd;await build(page,l.slice(now.train.length));await page.click('#go',{force:true});if(!k){await expect(page.locator('#note')).toContainText('does not belong');await ready(page,1,1)}}
  s=await ready(page,2);expect(s.score[1]).toEqual({team:-1,gold:false});await fits(page);await solve(page)
- await expect(page.locator('#end')).toBeVisible({timeout:60000});await expect(page.locator('#etitle')).toHaveText(/wins!|draw/);await fits(page);await page.waitForTimeout(900);await shot(page,'train-7-phone-end')
+ await expect(page.locator('#end')).toBeVisible({timeout:60000});expect((await state(page)).bare,'manzarasız boşluk').toBe(0);await expect(page.locator('#etitle')).toHaveText(/wins!|draw/);await fits(page);await page.waitForTimeout(900);await shot(page,'train-7-phone-end')
  expect(Object.keys(JSON.parse(await page.evaluate(()=>localStorage.getItem('sentence-train-world')!))).sort()).toEqual(['best','found','level','listen','quality','sound','teams']);expect((await state(page)).missing).toEqual([]);expect(errors).toEqual([]);await page.close()
 })
 
@@ -65,5 +65,12 @@ test('Sentence Train • smartboard: keyboard only, level 2, low graphics',async
   for(const w of s.ways[0]){await page.keyboard.press('ArrowDown');for(let k=0;k<14&&(await state(page)).focus!==w;k++)await page.keyboard.press('ArrowRight');expect((await state(page)).focus).toBe(w);if(!i&&w===s.ways[0][2])await shot(page,'train-8-board');const n=(await state(page)).train.length;await page.keyboard.press('Enter');await expect.poll(async()=>{const q=await state(page);return q.train.length===n+1&&!q.flying},{timeout:15000}).toBe(true)}
   await expect(page.locator('#go')).toBeFocused();await page.keyboard.press('Enter')
  }
- await expect(page.locator('#end')).toBeVisible({timeout:60000});expect((await state(page)).score.every(m=>m.gold)).toBe(true);await fits(page);await page.waitForTimeout(900);await shot(page,'train-9-board-end');expect(errors).toEqual([])
+ await expect(page.locator('#end')).toBeVisible({timeout:60000});expect((await state(page)).bare,'manzarasız boşluk').toBe(0);expect((await state(page)).score.every(m=>m.gold)).toBe(true);await fits(page);await page.waitForTimeout(900);await shot(page,'train-9-board-end');expect(errors).toEqual([])
+})
+
+// 2026-12-28: uzun cümle okunurken kamera sağa kayıyor, geride kalan manzara ise silinmiş oluyordu.
+test('Sentence Train • no empty landscape while a long sentence is read',async({page})=>{
+ test.setTimeout(300000);await page.setViewportSize({width:1280,height:720});const errors=watch(page);await open(page,'&jobs=4');await page.click('#level-3');await page.click('#play')
+ for(let i=0;i<4;i++){await ready(page,i);await solve(page)}
+ await expect(page.locator('#end')).toBeVisible({timeout:60000});expect((await state(page)).bare).toBe(0);expect(errors).toEqual([])
 })
