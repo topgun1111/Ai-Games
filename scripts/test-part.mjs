@@ -1,11 +1,9 @@
-// Tarayıcı testlerini makinelere eşit paylaştırır: `node scripts/test-part.mjs 1 5` birinci parçanın dosyalarını yazar.
+// Tarayıcı testlerini makinelere eşit paylaştırır: `node scripts/test-part.mjs 1 8` birinci parçanın dosyalarını yazar.
 // Süreler GitHub'da ölçüldü (saniye, 29.12.2026). Listede olmayan yeni test 200 sn sayılır; hiçbir dosya dışarıda kalmaz.
 import { readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-const SECONDS = { train: 452, monster: 272, freeze: 268, 'food-truck': 251, 'school-life': 216, champions: 208, crane: 200, taxi: 185, echo: 157,
-  detective: 152, achoo: 143, 'free-time': 137, fixes: 130, luggage: 124, moving: 115, clock: 70, wheel: 70, cowboy: 52, match: 47, world: 26,
-  home: 25, bank: 20, snake: 18, 'school-life-dark': 7 };
+const SECONDS = { train: 642, 'food-truck': 611, freeze: 300, monster: 238, taxi: 229, 'school-life': 227, crane: 209, champions: 202, detective: 153, fixes: 140, luggage: 130, echo: 129, 'free-time': 119, moving: 117, achoo: 113, wheel: 74, clock: 71, cowboy: 53, world: 51, about: 49, match: 48, snake: 32, home: 28, bank: 20, 'school-life-dark': 9, 'no-webgl': 6 };
 
 export function parts(files, total) {
   const time = f => SECONDS[f.replace('.spec.ts', '')] ?? 200;
