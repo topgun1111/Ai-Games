@@ -41,7 +41,7 @@ for(const [name,width,height] of [['small phone',320,640],['phone',390,844],['sm
   await expect(page.locator('.units')).toBeVisible()
   await page.getByRole('link',{name:'Sınıflar',exact:true}).click()
   await page.getByRole('link',{name:'All games'}).click()
-  await expect(page.getByRole('heading',{level:1})).toHaveText('English Games')
+  await expect(page.getByRole('heading',{level:1})).toHaveText('PlayTown English')
   expect(missing).toEqual([])
  })
 test('Home • information pages, icons and search files answer',async({page,request})=>{

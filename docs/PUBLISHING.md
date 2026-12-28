@@ -24,3 +24,8 @@ npm ci && npm run build && node scripts/host.mjs
 
 ## Denendi
 Apache 2.4 ve PHP 8.3 ile `/oyun` alt klasöründe (2026-12-28): sayfalar, hata sayfası, `data` klasörünün kapalı olması, önbellek, sıkıştırma, parça parça ses indirme. Gerçek barındırmada denenmedi.
+
+## Bugünkü durum (2026-12-28)
+- Site https://playtownenglish.com adresinde, öğretmenin PC'sindeki Rust Web Server Advanced'den Cloudflare tüneliyle yayınlanır. PC kapalıysa site de kapalıdır.
+- İletişim adresi info@playtownenglish.com; Cloudflare öğretmenin kendi kutusuna yönlendirir. Öğretmenin adı, kişisel e-postası, telefonu ve adresi siteye ya da depoya YAZILMAZ (kendi isteği).
+- `site.json` içindeki `url` bilerek boştur: Rust uygulaması siteyi `/game/releases/<sürüm>/` altında açar, tam adresler (asıl adres etiketi, paylaşım resmi) orada bulunmaz. Sıradan barındırmaya geçilince doldurulur.

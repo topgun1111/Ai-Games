@@ -18,7 +18,7 @@ if (copied.includes('index.php')) {
     '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
     '<meta http-equiv="refresh" content="0;url=index.php"><title>' + site.name.replace(/[&<>]/g, '') + '</title>' +
     tags({ title: site.name, text: 'Free games for learning English: words, listening and sentences. Play in the browser, alone or in teams.', image: 'home/share.jpg' }) + '</head>' +
-    '<body><a href="index.php">English Games</a></body></html>\n');
+    '<body><a href="index.php">' + site.name.replace(/[&<>]/g, '') + '</a></body></html>\n');
 }
 console.log('PHP dosyaları dist/ içine kopyalandı: ' + (copied.join(', ') || '(yok)'));
 

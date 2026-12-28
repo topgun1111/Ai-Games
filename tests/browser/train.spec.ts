@@ -74,3 +74,12 @@ test('Sentence Train • no empty landscape while a long sentence is read',async
  for(let i=0;i<4;i++){await ready(page,i);await solve(page)}
  await expect(page.locator('#end')).toBeVisible({timeout:60000});expect((await state(page)).bare).toBe(0);expect(errors).toEqual([])
 })
+
+// 2026-12-28: sonraki durağın manzarası tren durunca istenirse yavaş internette boş görünüyordu.
+test('Sentence Train • no empty landscape when pictures arrive slowly',async({page})=>{
+ test.setTimeout(300000);await page.setViewportSize({width:1280,height:720});const errors=watch(page)
+ await page.route(/\/(autumn|city|farm|finale|forest|mountains|river|seaside)(-low)?[-.][^/]*webp/,async r=>{await new Promise(ok=>setTimeout(ok,2500));await r.continue()})
+ await open(page,'&jobs=3');await page.click('#level-3');await page.click('#play')
+ for(let i=0;i<3;i++){await ready(page,i);await solve(page)}
+ await expect(page.locator('#end')).toBeVisible({timeout:60000});expect((await state(page)).bare).toBe(0);expect(errors).toEqual([])
+})

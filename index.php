@@ -195,7 +195,7 @@ $title = $world ? site()['name'] : ($grade === null ? 'İngilizce Oyunları'
     : $grade . '. Sınıf' . ($unit === null ? '' : ", Ünite $unit" . ($name === '' ? '' : ": $name")));
 $cover = static fn(int $g): int => ($g - 1) % 5 + 1;   // defter kabının rengi
 
-$tag = $title . ($world ? ': free games for learning English' : ($grade === null ? '' : ' | İngilizce oyunları'));
+$tag = $title . ($world ? ': free ESL games for kids' : ($grade === null ? '' : ' | İngilizce oyunları'));
 $about = $world ? 'Free games for learning English: words, listening, sentences and telling the time. Play in the browser, alone or in teams. No sign-up.'
     : ($grade === null ? 'Ünitelere göre İngilizce oyunları. Tarayıcıda, telefonda ve akıllı tahtada oynanır.'
     : $title . ' için İngilizce oyunları. Tarayıcıda, telefonda ve akıllı tahtada oynanır.');
