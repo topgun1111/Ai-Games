@@ -600,6 +600,8 @@ AG-064 • Review • 2026-12-27T22:15:00Z • [PR #57](https://github.com/topgu
 
 AG-064 • 2026-12-28 • main merged into the branch (README conflict only). 366 unit tests, freeze.spec and home.spec passed locally. The owner said to publish it; merge when CI passes.
 
+AG-064 • Done • 2026-12-28T16:40:00Z • Published with AG-066: merge 12fea33, run 52326466277 passed, release game-deploy-12fea33. Not tried on a real phone or smartboard.
+
 ## AG-065 • Sentence Train: empty landscape during long sentences
 Claude • Review 2026-12-28T10:02:50Z • claude/AG-065-train-view • base c61ad22
 Found while filming a demo: the camera pans right while a long sentence is read, but the previous landscape had been dropped from memory. It is kept now; a browser test counts empty frames. Scope: games/train/, tests/browser/train.spec.ts.
@@ -611,3 +613,5 @@ Owner asked (2026-12-28): inspect the whole site before it goes public and fix w
 AG-066 • Review • 2026-12-28T13:06:28Z • claude/AG-066-launch. Added: about, privacy (English and Turkish), credits, 404 and sitemap pages; site.json (name, address, email); icons and manifest; search tags, a no-JavaScript note; font and Babylon.js licences in the build; scripts/host.mjs (.htaccess for Apache hosting). Front page pictures load when scrolled to; Word Wheel preview 871 KB to about 130 KB. All 19 games opened without errors on a phone-size screen. 368 unit tests, 7 node tests and home.spec passed locally; hosting rules tried on local Apache in /oyun. Not tried on real hosting. Waiting for the owner: site name, address, contact email. Note: a new server starts with no approved class words (docs/PUBLISHING.md). PR #57 (AG-064) is still open and conflicts with main; not touched.
 
 AG-066 • Checkpoint • 2026-12-28T14:30:20Z. Site name PlayTown English and contact address in site.json (owner's choice). Sentence Train: the landscapes of the next two stops load at departure; the run of PR #60 and of PR #57 had failed on empty frames (a new test with slow pictures showed 22, now 0). AG-064 is merged into this branch, so one publish run covers both.
+
+AG-066 • Done • 2026-12-28T16:40:00Z • PR #60, merge 12fea33, run 52326466277 passed, release game-deploy-12fea33 is served at playtownenglish.com. Next: Advanced 0.2.22 of the server app (android-web-server 204e1c9) serves the active release at short addresses (/games/taxi/). Only after the owner has installed it on the PC: set `url` in site.json to https://playtownenglish.com, then check canonical tags, share pictures and sitemap.php. Not before: the canonical addresses would not open.
