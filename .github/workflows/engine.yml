@@ -47,7 +47,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: node --test scripts/game-deployment.test.mjs scripts/games-index.test.mjs
+      - run: node --test scripts/game-deployment.test.mjs scripts/games-index.test.mjs scripts/test-part.test.mjs
       - run: npm run build
       - run: node scripts/game-deployment.mjs dist "$RUNNER_TEMP/game-release" "$GITHUB_SHA"
   browser:
@@ -67,7 +67,12 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test --reporter=list --shard=${{ matrix.part }}/8
+      - name: Browser tests of this part
+        shell: bash
+        run: |
+          set -euo pipefail
+          files="$(node scripts/test-part.mjs ${{ matrix.part }} 8)"
+          npx playwright test --reporter=list $files
   # Bütün parçalar geçince bu kod "test edildi" diye işaretlenir.
   tested:
     needs: [check, browser]
