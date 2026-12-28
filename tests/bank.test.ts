@@ -1,6 +1,6 @@
 // Kelime bankası: müfredat dosyaları, gerçek PHP ile api.php ve oyunların kullandığı engine/bank.ts.
 import {afterAll,beforeAll,describe,expect,it} from 'vitest';
-import {spawn,type ChildProcess} from 'node:child_process';
+import {execFileSync,spawn,type ChildProcess} from 'node:child_process';
 import {cpSync,existsSync,mkdtempSync,readFileSync,readdirSync,rmSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -27,6 +27,21 @@ describe('starter content',()=>{
 });
 
 type Item={id:string;kind:string;grade:number;unit:number;en:string;tr:string;approved:boolean;deleted:boolean;seed:boolean;edited?:boolean;origin:string};
+describe('the approval of 28.12.2026 (bank/approved.json)',()=>{
+  const pending=(dir:string)=>JSON.parse(execFileSync('php',['-r',`require '${dir}/lib.php';$b=bank_all(bank_changes())['items'];echo json_encode(array_keys(array_filter($b,fn($x)=>!$x['approved'])));`],
+    {encoding:'utf8',maxBuffer:1e7,env:{...process.env,WORD_BANK_SEED_APPROVED:'',WORD_BANK_DIR:join(dir,'none')}})) as string[];
+  it('covers only what the teacher saw: changed or new records wait again',()=>{
+    const dir=mkdtempSync(join(tmpdir(),'approved-'));
+    try{
+      cpSync('bank/lib.php',join(dir,'lib.php'));cpSync('bank/approved.json',join(dir,'approved.json'));cpSync('bank/seed',join(dir,'seed'),{recursive:true});
+      const ids=Object.keys(JSON.parse(readFileSync('bank/approved.json','utf8')).items),waiting=pending(dir);
+      expect(ids.length).toBe(3269);expect(waiting.filter(id=>id==='g2u1-w01')).toEqual([]);
+      const d=seed('grade-2.json');d.units[0].words[0].tr+=' (yeni)';d.units[0].words.push({...d.units[0].words[1],id:'g2u1-w99'});
+      writeFileSync(join(dir,'seed/grade-2.json'),JSON.stringify(d));
+      expect(pending(dir).sort()).toEqual([...waiting,'g2u1-w01','g2u1-w99'].sort());
+    }finally{rmSync(dir,{recursive:true,force:true});}
+  });
+});
 describe('bank API with real PHP',()=>{
   const site=mkdtempSync(join(tmpdir(),'word-bank-'));
   // Eşitleyicinin kurduğu klasör düzeni: <site>/game/releases/<sürüm>/bank
@@ -44,7 +59,7 @@ describe('bank API with real PHP',()=>{
   const word={kind:'word',grade:2,unit:1,en:'bell',tr:'zil',type:'noun',group:'Places at school',approved:true};
   beforeAll(async()=>{
     for(const r of [release,'b'.repeat(40)])cpSync('bank',join(site,'game/releases',r,'bank'),{recursive:true});
-    php=spawn('php',['-d','display_errors=1','-d','error_reporting=-1','-S',`127.0.0.1:${port}`,'-t',site],{stdio:'ignore'});
+    php=spawn('php',['-d','display_errors=1','-d','error_reporting=-1','-S',`127.0.0.1:${port}`,'-t',site],{stdio:'ignore',env:{...process.env,WORD_BANK_SEED_APPROVED:'0'}});
     for(let i=0;;i++){try{await fetch(url());break;}catch(e){if(i>60)throw e;await new Promise(r=>setTimeout(r,100));}}
   },15000);
   afterAll(()=>{php?.kill();rmSync(site,{recursive:true,force:true});});

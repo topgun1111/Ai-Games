@@ -5,6 +5,8 @@ import {existsSync, readFileSync} from 'node:fs';
 /** Sitenin adı ve adresi (site.json). Adres boşsa resim herkese açık depodan gösterilir. */
 export const site = JSON.parse(readFileSync('site.json', 'utf8'));
 site.url = site.url.replace(/\/+$/, '');
+/** Arama sonuçlarında görünen başlıklar ve konu sayfaları (docs/SEARCH.md). */
+export const search = JSON.parse(readFileSync('home/search.json', 'utf8'));
 export const IMAGES = site.url ? site.url + '/' : 'https://raw.githubusercontent.com/topgun1111/Ai-Games/main/';
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 export function tags({title, text, image, locale = 'en_US'}) {
@@ -29,6 +31,6 @@ const NOSCRIPT = '<noscript><p style="position:fixed;z-index:9999;inset:0 0 auto
 export const shareTags = () => ({name: 'share-tags', transformIndexHtml(html, ctx) {
   const name = /games\/([A-Za-z0-9_-]+)\/index\.html$/.exec(ctx.filename.replace(/\\/g, '/'))?.[1];
   if (!name || !existsSync(`games/${name}/game.json`)) return html;
-  return html.replace(/<title>([^<]*)<\/title>/i, (_, t) => `<title>${t} | Game for learning English</title>\n` + gameTags(name) + '\n' + searchTags(name, html))
+  return html.replace(/<title>([^<]*)<\/title>/i, (_, t) => `<title>${esc(search.games[name] ?? 'Game for learning English')} | ${t}</title>\n` + gameTags(name) + '\n' + searchTags(name, html))
     .replace(/<body[^>]*>/i, b => b + NOSCRIPT);
 }});

@@ -1,7 +1,7 @@
 import {readFileSync,readdirSync} from 'node:fs';
 import {expect,it} from 'vitest';
 import {rules} from '../scripts/host.mjs';
-import {shareTags,site} from '../scripts/share-tags.mjs';
+import {search,shareTags,site} from '../scripts/share-tags.mjs';
 it('site.json: ad vardır, adres boş ya da tamdır',()=>{
   expect(site.name).not.toBe('');expect(site.url).toMatch(/^$|^https?:\/\/[^\s?#]+[^/]$/);
 });
@@ -17,4 +17,12 @@ it('her oyunda tek açıklama, tek başlık ve JavaScript uyarısı vardır',()=
     expect(html.match(/<meta name="description" content="[^"]+"/g),g).toHaveLength(1);expect(html.match(/<title>/g),g).toHaveLength(1);
     expect(html,g).toContain('<noscript>');expect(html,g).not.toContain('claude:search');
   }
+});
+it('arama başlıkları ve konu sayfaları: hepsi farklı, uzunluğu uygun, oyunları sitede',()=>{
+  const games=readdirSync('games'),titles=[...Object.values(search.games) as string[],...search.topics.map((t:{title:string})=>t.title)];
+  expect(new Set(titles).size).toBe(titles.length);for(const t of titles)expect(t.length,t).toBeLessThanOrEqual(60);
+  expect(new Set(search.topics.map((t:{slug:string})=>t.slug)).size).toBe(search.topics.length);
+  for(const t of search.topics){expect(t.slug).toMatch(/^[a-z0-9-]+$/);expect(t.about.length,t.slug).toBeLessThanOrEqual(160);expect(Object.keys(t.games).filter(g=>games.includes(g)),t.slug).not.toHaveLength(0);}
+  const html=shareTags().transformIndexHtml(readFileSync('games/taxi/index.html','utf8'),{filename:'/x/games/taxi/index.html'});
+  expect(html).toContain('<title>Giving Directions Game for ESL Kids | Taxi Town</title>');
 });

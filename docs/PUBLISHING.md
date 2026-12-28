@@ -13,7 +13,7 @@ npm ci && npm run build && node scripts/host.mjs
 
 ## Yeni sunucuda ilk açılış
 - `bank/` açılır; istenen kod sunucudaki `data/word-bank/kurulum-kodu.php` dosyasındadır. Hemen parola belirlenir.
-- **Sınıf oyunları yalnız onaylı kelimeleri gösterir ve yeni sunucuda hiçbir kelime onaylı değildir.** Eski sunucudaki panelden yedek indirilir, yeni panelde yüklenir. Dünya oyunları bundan etkilenmez.
+- Sınıf oyunları yalnız onaylı kelimeleri gösterir. 28.12.2026'daki kelimeler onaylı gelir (`bank/approved.json`); öğretmenin panelde yaptığı değişiklikler ise yeni sunucuya kendiliğinden geçmez. Eski sunucudaki panelden yedek indirilir, yeni panelde yüklenir. Dünya oyunları bundan etkilenmez.
 - Sitenin adresi Google Search Console'a eklenir, site haritası olarak `sitemap.php` verilir. `robots.txt` yalnız alan adının kökünde geçerlidir; site alt klasördeyse arama motorları onu okumaz, bu yüzden haritayı elle vermek gerekir.
 
 ## Gizlilik sayfası

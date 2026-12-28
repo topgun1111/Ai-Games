@@ -366,7 +366,7 @@ $('editor-delete').addEventListener('click', guard('editor-error', async () => {
   $('editor').close();
 }));
 $('editor-reset').addEventListener('click', guard('editor-error', async () => {
-  await change('reset', { ids: [editing.id] }, 'İlk hâline döndü; onay bekliyor.');
+  await change('reset', { ids: [editing.id] }, 'İlk hâline döndü.');
   $('editor').close();
 }));
 

@@ -18,7 +18,7 @@ Gösterilen banka = seed + changes. Panelde dokunulan (onaylanan dahil) kayıt c
 Telefon ve PC ayrı kayıt tutar. Ayarlar > Yedek indir / Yedek yükle ile birleştirilir; aynı kayıt iki yerde varsa son düzenlenen kalır.
 
 ## Onay
-Seed kayıtlarının hepsi "bekliyor" durumunda başlar. Oyunlar yalnız öğretmenin onayladığı kayıtları alır. Kodla ya da sürümle toplu onay verilmez.
+Oyunlar yalnız öğretmenin onayladığı kayıtları alır. Öğretmen 28.12.2026 tarihinde o günkü bütün kelime ve cümleleri onayladı (AG-068); bu onay `bank/approved.json` dosyasındadır ve yeni kurulan sunucularda da geçerlidir. Onay kaydın metnine bağlıdır: seed'e eklenen ya da metni değişen kayıt yine "bekliyor" başlar. Öğretmen açıkça istemeden bu dosyaya kayıt eklenmez, özet yenilenmez. Panelde yapılan değişiklik her zaman üstündür; onay oradan kaldırılabilir.
 
 ## Parola
 İlk parola, sunucunun çalıştığı cihazda `http://localhost:<port>/...` adresiyle açılan panelden belirlenir. Başka bir cihazdan ya da barındırma hizmetinde `data/word-bank/kurulum-kodu.php` içindeki kod istenir. Parola unutulursa `data/word-bank/auth.php` silinir; kelimeler etkilenmez.

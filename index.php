@@ -61,6 +61,53 @@ function load_units(): array
     return $out;
 }
 
+/** Ünitenin onaylı kelime ve cümleleri: ['word' => [...], 'sentence' => [...]]. */
+function unit_items(int $grade, int $unit): array
+{
+    $out = ['word' => [], 'sentence' => []];
+    try {
+        foreach (function_exists('bank_all') ? bank_all(bank_changes())['items'] : [] as $x) {
+            if ($x['grade'] === $grade && $x['unit'] === $unit && $x['approved'] && !$x['deleted']) {
+                $out[$x['kind']][] = $x;
+            }
+        }
+    } catch (Throwable) {
+        return ['word' => [], 'sentence' => []]; // Bozuk kayıt: bölüm görünmez, oyunlar açılır.
+    }
+    return $out;
+}
+
+/** Oyunların altındaki bölüm: kelimeler, örnek cümleler, sınıfta kullanım. Onaylı kelime yoksa çıkmaz. */
+function show_unit(int $grade, int $unit, array $items, array $games): void
+{
+    if (!$items['word']) {
+        return;
+    }
+    echo '<section class="study"><h2>', $grade, '. Sınıf ', $unit, ". Ünite kelimeleri</h2>\n<ul class=\"wordlist\">\n";
+    foreach ($items['word'] as $x) {
+        echo '<li><b lang="en">', e($x['en']), '</b> ', e($x['tr']), "</li>\n";
+    }
+    echo "</ul>\n";
+    if ($items['sentence']) {
+        echo "<h2>Örnek cümleler</h2>\n<ul class=\"lines\">\n";
+        foreach (array_slice($items['sentence'], 0, 12) as $x) {
+            $reply = isset($x['reply']);
+            echo '<li><b lang="en">', e($x['en'] . ($reply ? ' – ' . $x['reply'] : '')), '</b><br>', e($x['tr'] . ($reply ? ' – ' . $x['replyTr'] : '')), "</li>\n";
+        }
+        echo "</ul>\n";
+    }
+    $notes = json_decode((string) @file_get_contents(__DIR__ . '/home/search.json'), true)['class'] ?? [];
+    $games = array_filter($games, static fn($g) => isset($notes[$g['name']]));
+    if ($games) {
+        echo "<h2>Oyunları sınıfta kullanma</h2>\n<ul class=\"lines\">\n";
+        foreach ($games as $g) {
+            echo '<li><b>', e($g['title']), ':</b> ', e($notes[$g['name']]), "</li>\n";
+        }
+        echo "</ul>\n";
+    }
+    echo "</section>\n";
+}
+
 /** Sitedeki bir resmin adresi. Dosya değişince adres de değişir; tarayıcı eskisini göstermez. */
 function picture(string $path): string
 {
@@ -193,12 +240,17 @@ if ((isset($_GET['sinif']) && $grade === null) || (isset($_GET['unite']) && $uni
 [$name, $nameTr] = $unit === null ? ['', ''] : $grades[$grade][$unit];
 $title = $world ? site()['name'] : ($grade === null ? 'İngilizce Oyunları'
     : $grade . '. Sınıf' . ($unit === null ? '' : ", Ünite $unit" . ($name === '' ? '' : ": $name")));
+$items = $unit === null ? ['word' => [], 'sentence' => []] : unit_items($grade, $unit);
 $cover = static fn(int $g): int => ($g - 1) % 5 + 1;   // defter kabının rengi
 
-$tag = $title . ($world ? ': free ESL games for kids' : ($grade === null ? '' : ' | İngilizce oyunları'));
+// Arama sonuçlarındaki başlık: "4. Sınıf İngilizce 4. Ünite Kelimeleri ve Oyunları: Free Time"
+$tag = $world ? $title . ': free ESL games for kids' : ($grade === null ? 'İngilizce Oyunları: Sınıflar ve Üniteler'
+    : "$grade. Sınıf İngilizce " . ($unit === null ? 'Oyunları' : "$unit. Ünite " . ($items['word'] ? 'Kelimeleri ve Oyunları' : 'Oyunları') . ($name === '' ? '' : ": $name")));
 $about = $world ? 'Free games for learning English: words, listening, sentences and telling the time. Play in the browser, alone or in teams. No sign-up.'
     : ($grade === null ? 'Ünitelere göre İngilizce oyunları. Tarayıcıda, telefonda ve akıllı tahtada oynanır.'
-    : $title . ' için İngilizce oyunları. Tarayıcıda, telefonda ve akıllı tahtada oynanır.');
+    : $title . ($nameTr === '' ? '' : " ($nameTr)") . ($items['word'] ? ': kelimeler ve Türkçeleri, örnek cümleler ve ücretsiz oyunlar' : ' için ücretsiz İngilizce oyunları')
+    . ($unit === null || empty($tree[$grade][$unit]) ? '' : ' (' . implode(', ', array_column($tree[$grade][$unit], 'title')) . ')')
+    . '. Üyelik yok; tarayıcıda, telefonda ve akıllı tahtada oynanır.');
 $path = $world ? '' : 'index.php?' . ($grade === null ? 'siniflar=1' : "sinif=$grade" . ($unit === null ? '' : "&unite=$unit"));
 site_headers();
 ?>
@@ -339,6 +391,12 @@ img{display:block}
 .games a:focus-visible{outline-offset:8px;border-radius:6px}
 @media(min-width:760px){.games{grid-template-columns:1fr 1fr;gap:40px 36px;padding-top:32px}}
 .trial{padding-top:40px}
+.study{margin-top:24px;padding:20px 0 8px;border-top:2px solid var(--rule)}
+.study h2{font-size:1.6rem;margin:18px 0 10px;color:var(--deep)}
+.wordlist{columns:15rem;column-gap:36px}
+.wordlist li{padding:4px 0;break-inside:avoid;overflow-wrap:break-word}
+.wordlist b{margin-right:6px}
+.lines li{max-width:46rem;padding:6px 0}
 .empty{padding:32px 0;font-size:1.125rem}
 footer.wrap{padding-bottom:16px}
 .home footer.wrap{padding-left:0}
@@ -428,6 +486,7 @@ footer a{display:inline-block;margin-right:20px;margin-top:14px;padding:14px 0;c
     } else {
         echo "<p class=\"empty\">Bu ünitenin oyunları yakında eklenecek.</p>\n";
     }
+    show_unit($grade, $unit, $items, $tree[$grade][$unit] ?? []);
 ?>
 </div>
 <?php endif; ?>
