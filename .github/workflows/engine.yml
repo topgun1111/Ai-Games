@@ -11,11 +11,36 @@ on:
 permissions:
   contents: read
 jobs:
-  test:
-    if: github.event_name == 'pull_request'
+  # Hızlı denetimler ve "bu kodun tarayıcı testleri daha önce geçti mi" sorusu. Bkz. docs/PIPELINE.md
+  check:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      code: ${{ steps.code.outputs.code }}
+      tested: ${{ steps.code.outputs.tested }}
     steps:
       - uses: actions/checkout@v4
+      - name: Was this code tested before?
+        id: code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          code="$(bash scripts/code-hash.sh)"; tested=false
+          if [[ "$GITHUB_REF" == refs/heads/main && "$GITHUB_EVENT_NAME" == push ]]; then
+            # Yalnız bu deponun kendi dallarından gelen ve başarıyla biten çalışmaların kaydı sayılır.
+            runs="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=tested-$code&per_page=20" \
+              --jq '.artifacts[] | select(.expired | not) | .workflow_run | select(.head_repository_id == .repository_id) | .id' || true)"
+            for run in $runs; do
+              if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq '[.conclusion, .path] | join(" ")' | grep -q '^success \.github/workflows/engine\.yml'; then
+                tested=true; echo "Browser tests of this code passed in run $run."; break
+              fi
+            done
+          fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"; echo "tested=$tested" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -24,11 +49,43 @@ jobs:
       - run: npm test
       - run: node --test scripts/game-deployment.test.mjs scripts/games-index.test.mjs
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:browser
       - run: node scripts/game-deployment.mjs dist "$RUNNER_TEMP/game-release" "$GITHUB_SHA"
+  browser:
+    needs: check
+    if: needs.check.outputs.tested != 'true'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --reporter=list --shard=${{ matrix.part }}/8
+  # Bütün parçalar geçince bu kod "test edildi" diye işaretlenir.
+  tested:
+    needs: [check, browser]
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "${{ needs.check.outputs.code }}" > tested.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tested-${{ needs.check.outputs.code }}
+          path: tested.txt
+          retention-days: 14
+          overwrite: true
   publish:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [check, browser]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' &&
+      needs.check.result == 'success' &&
+      (needs.browser.result == 'success' || (needs.browser.result == 'skipped' && needs.check.outputs.tested == 'true'))
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -42,11 +99,7 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npm test
-      - run: node --test scripts/game-deployment.test.mjs scripts/games-index.test.mjs
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:browser
       - run: node scripts/game-deployment.mjs dist "$RUNNER_TEMP/game-release" "$GITHUB_SHA"
       - name: Publish immutable verified build
         env:
@@ -82,9 +135,15 @@ jobs:
           JS
           # A newer commit may have arrived while this one was building. Do not publish older content out of order.
           current="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          # Yalnız not dosyaları değiştiyse site aynıdır, yayın sürer.
           if [[ "$current" != "$GITHUB_SHA" ]]; then
-            echo "Main changed during build; leaving this draft unpublished."
-            exit 0
+            cd "$GITHUB_WORKSPACE"
+            git fetch -q --depth=1 origin "$current"
+            if [[ "$(bash scripts/code-hash.sh "$current")" != "$(bash scripts/code-hash.sh "$GITHUB_SHA")" ]]; then
+              echo "::notice::Main has newer code; its own run publishes it. This draft stays unpublished."
+              exit 0
+            fi
+            echo "Only notes changed on main; publishing."
           fi
           # The apps ask GitHub for the latest release; its list does not sort releases of one day by time.
           gh release edit "$tag" --draft=false --latest
