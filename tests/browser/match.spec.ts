@@ -83,7 +83,7 @@ test('Match • smartboard: Octo takes its turn, everything stays on the screen'
  test.setTimeout(90000)
  await page.setViewportSize({width:1920,height:1080})
  const errors=watch(page)
- await page.goto(root+'games/match/?test=1')
+ await page.goto(root+'games/match/?world=0&test=1')
  await choose(page,'players','octo');await choose(page,'mode','pic');await choose(page,'size','24')
  await page.click('#dive');await ready(page)
  for(const box of await page.locator('.clam').evaluateAll(list=>list.map(n=>{const r=n.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]}))){
@@ -132,7 +132,7 @@ test('Match • a unit without approved words says so; the front page opens the 
 })
 
 test('Match • without PHP it explains, and plays starter words only when asked',async({page})=>{
- await page.goto('/games/match/')
+ await page.goto('/games/match/?world=0')
  await expect(page.locator('#closed')).toBeVisible()
  await page.click('#try-drafts')
  await expect(page.locator('#note')).toContainText('not approved')

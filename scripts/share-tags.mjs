@@ -21,7 +21,8 @@ export function gameTags(name) {
 export function searchTags(name, html) {
   const m = JSON.parse(readFileSync(`games/${name}/game.json`, 'utf8'));
   return [/<meta name="description"/i.test(html) ? '' : `<meta name="description" content="${esc(m.world?.description ?? m.description)}">`,
-    site.url && `<link rel="canonical" href="${esc(site.url)}/games/${name}/${m.world ? '?world=1' : ''}">`].filter(Boolean).join('\n');
+    m.world && '<meta name="game-door" content="world">', // engine/world.ts
+    site.url && `<link rel="canonical" href="${esc(site.url)}/games/${name}/">`].filter(Boolean).join('\n');
 }
 const NOSCRIPT = '<noscript><p style="position:fixed;z-index:9999;inset:0 0 auto;margin:0;padding:16px;background:#fff;color:#14213d;font:18px sans-serif">This game needs JavaScript. Please turn it on in your browser.</p></noscript>';
 /** Vite: her oyunun index.html dosyasına etiketleri ekler. */

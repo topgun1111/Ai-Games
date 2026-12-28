@@ -197,6 +197,8 @@ describe('game helpers',()=>{
     const at=(grade:number,n:number,words:number):UnitInfo=>({grade,unit:n,name:'',nameTr:'',words,sentences:0});
     expect(levelsOf([at(5,1,9),at(2,1,3),at(2,2,9),at(3,1,0)])).toEqual([2,5]);
     expect(isWorld('?world=1')).toBe(true);expect(isWorld('?grade=2&unit=1')).toBe(false);
+    // Kısa adres (games/taxi/) dünya sürümüdür; dünya sürümü olmayan oyun hep sınıf sayfasına aittir.
+    expect(isWorld('',true)).toBe(true);expect(isWorld('?test=1',true)).toBe(true);expect(isWorld('?grade=2&unit=1',true)).toBe(false);expect(isWorld('?world=0',true)).toBe(false);expect(isWorld('',false)).toBe(false);
     expect(homeUrl('?world=1')).toBe('../../index.php');expect(homeUrl('')).toBe('../../index.php?siniflar=1');
     expect(homeUrl('?grade=2&unit=1')).toBe('../../index.php?sinif=2&unite=1');expect(homeUrl('?grade=<b>&unit=1')).toBe('../../index.php?siniflar=1');
   });

@@ -13,7 +13,7 @@ declare(strict_types=1);
  * games/<oyun-adi>/          : her oyunun kendi klasörü (index.html veya index.php)
  * games/<oyun-adi>/game.json : başlık, açıklama ve oyunun ait olduğu üniteler. Örnek:
  *   { "title": "Oyun adı", "units": [ { "grade": 2, "unit": 1 }, { "grade": 3, "unit": 4 } ] }
- *   "world": { "description": "..." } -> oyun ana sayfada da görünür (games/<oyun-adi>/?world=1). O kipte
+ *   "world": { "description": "..." } -> oyun ana sayfada da görünür (games/<oyun-adi>/). O kipte
  *   Türkçe göstermemeli, ünite sormamalıdır; bkz. engine/world.ts. Olmayan oyun yalnız ünitelerde görünür.
  *   "picker": true -> oyunda ünite seçilebilir; ünite sayfasındaki bağlantı o üniteyi hazır açar.
  * games/<oyun-adi>/preview.webp (ya da .png, .jpg) : 1280x720 önizleme. Yoksa ünitenin resmi görünür.
@@ -134,7 +134,7 @@ function show_games(array $games, ?int $grade = null, ?int $unit = null, bool $w
         $later = $i < 2 ? '' : ' loading="lazy"'; // ekranda görünmeyen resimler kaydırınca iner
         $src = preview($g['name'], $world);
         $sticker = $src === '' && $grade ? picture("home/units/g{$grade}u$unit.webp") : '';
-        echo '<li><a href="games/', e(rawurlencode($g['name'])), '/', $world ? '?world=1' : ($g['picker'] && $grade ? "?grade=$grade&amp;unit=$unit" : ''), '">';
+        echo '<li><a href="games/', e(rawurlencode($g['name'])), '/', !$world && $g['picker'] && $grade ? "?grade=$grade&amp;unit=$unit" : '', '">';
         echo '<span class="shot">';
         if ($src !== '') {
             echo '<img src="', e($src), '" alt="" width="1280" height="720"', $later, '>';
@@ -222,7 +222,7 @@ site_headers();
 <?php if ($world && site()['url'] !== ''): ?>
 <script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => site()['name'], 'url' => site()['url'] . '/',
     'description' => $about, 'inLanguage' => 'en', 'isAccessibleForFree' => true, 'hasPart' => array_map(static fn($g) => ['@type' => ['VideoGame', 'LearningResource'],
-        'name' => $g['title'], 'description' => $g['world'], 'url' => site()['url'] . '/games/' . rawurlencode($g['name']) . '/?world=1'], $open)],
+        'name' => $g['title'], 'description' => $g['world'], 'url' => site()['url'] . '/games/' . rawurlencode($g['name']) . '/'], $open)],
     JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
 <?php endif; ?>
 <style>

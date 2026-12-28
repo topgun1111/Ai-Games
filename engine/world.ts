@@ -1,10 +1,13 @@
 /**
- * The site has two doors. The public front page opens games with ?world=1: for players anywhere, so no Turkish and no
- * grade or unit; they choose a level. The grade and unit pages open the same games for classes in Türkiye.
+ * The site has two doors. The public front page opens games without a grade or unit (games/taxi/): for players anywhere,
+ * so no Turkish; they choose a level. The grade and unit pages open the same games for classes in Türkiye (?grade=2&unit=1).
+ * Old links with ?world=1 still work; ?world=0 opens the class side without a grade. The build marks the games that have
+ * "world" in game.json with <meta name="game-door"> (scripts/share-tags.mjs); the others always open for classes.
  * A game that supports this has "world" in its game.json and this line in its CSS:
  *   html[data-world] [lang=tr],html:not([data-world]) .world{display:none!important}
  */
-export const isWorld=(search:string)=>new URLSearchParams(search).get('world')==='1';
+const marked=typeof document!=='undefined'&&!!document.querySelector('meta[name=game-door][content=world]');
+export const isWorld=(search:string,open=marked)=>{const q=new URLSearchParams(search),w=q.get('world');return w===null?open&&!q.has('grade')&&!q.has('unit'):w==='1';};
 export const world=typeof location!=='undefined'&&isWorld(location.search);
 if(world)document.documentElement.dataset.world='1';
 /** Settings are kept apart, so a choice made in one door never appears in the other. */

@@ -28,4 +28,4 @@ Apache 2.4 ve PHP 8.3 ile `/oyun` alt klasöründe (2026-12-28): sayfalar, hata 
 ## Bugünkü durum (2026-12-28)
 - Site https://playtownenglish.com adresinde, öğretmenin PC'sindeki Rust Web Server Advanced'den Cloudflare tüneliyle yayınlanır. PC kapalıysa site de kapalıdır.
 - İletişim adresi info@playtownenglish.com; Cloudflare öğretmenin kendi kutusuna yönlendirir. Öğretmenin adı, kişisel e-postası, telefonu ve adresi siteye ya da depoya YAZILMAZ (kendi isteği).
-- `site.json` içindeki `url` bilerek boştur: Rust uygulaması siteyi `/game/releases/<sürüm>/` altında açar, tam adresler (asıl adres etiketi, paylaşım resmi) orada bulunmaz. Sıradan barındırmaya geçilince doldurulur.
+- `site.json` içindeki `url` https://playtownenglish.com (AG-067). Rust uygulaması 0.2.22'den beri siteyi kısa adreslerden sunar (`/games/taxi/`); daha eski uygulamada bu adresler açılmaz. ufukvatan.com.tr aynı klasörü gösterir, asıl adres etiketi arama motorlarını playtownenglish.com'a yollar.

@@ -20,7 +20,7 @@ test.beforeAll(async()=>{
 test.afterAll(()=>{php?.kill();rmSync(dir,{recursive:true,force:true})})
 const watch=(page:Page)=>{const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});return errors}
 const state=(page:Page)=>page.evaluate(()=>(window as unknown as Hook).clock.state)
-const open=async(page:Page,query:string)=>{await page.goto(root+'games/clock/?test=1'+query);await expect(page.locator('#title')).toBeVisible({timeout:60000})}
+const open=async(page:Page,query:string)=>{await page.goto(root+'games/clock/?world=0&test=1'+query);await expect(page.locator('#title')).toBeVisible({timeout:60000})}
 const ready=(page:Page,i:number)=>expect.poll(async()=>{const s=await state(page);return s.screen==='play'&&s.at===i&&!s.busy},{timeout:40000}).toBe(true)
 /** Görünen bütün düğmeler ve kart ekranın içinde mi, kart ile kadran üst üste biniyor mu? */
 const fits=(page:Page,portrait:boolean)=>expect(async()=>{const r=await page.evaluate(()=>{const s=(window as unknown as Hook).clock.state,out:string[]=[];for(const e of document.querySelectorAll<HTMLElement>('#card,#ding,#options button,#top>*,.team')){if(!e.offsetParent&&getComputedStyle(e).position!=='absolute')continue;const b=e.getBoundingClientRect();if(!b.width)continue;if(b.left<-1||b.top<-1||b.right>innerWidth+1||b.bottom>innerHeight+1||e.scrollWidth>e.clientWidth+2)out.push(e.id||e.className||e.textContent!)}return {out,card:document.querySelector('#card')!.getBoundingClientRect().bottom,dial:s.dial.y-s.dial.r}})

@@ -1,6 +1,6 @@
 # Dünya kelime havuzu
 
-Bütün dünyaya açık oyunların (`?world=1`, ana sayfa) ortak kelime kaynağı. Öğretmenin kararı (24.12.2026): site ikiye ayrıldı.
+Bütün dünyaya açık oyunların (ana sayfa; adreste sınıf ve ünite yok) ortak kelime kaynağı. Öğretmenin kararı (24.12.2026): site ikiye ayrıldı.
 
 | | Kelime kaynağı | Düzen |
 |---|---|---|
