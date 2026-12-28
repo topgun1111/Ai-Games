@@ -37,6 +37,9 @@ Create an attractive, original ESL browser game site for learners all over the w
 - Use GitHub Issues/PR comments for discussion if needed; reference them in the coordination ledger. Do not erase another contributor's notes or modify their in-progress files without agreement.
 - On handoff, leave sufficient detail for the other agent to continue without copying chat history. Update the task owner when transfer is accepted. Review another agent's implementation objectively, preserve useful work and avoid duplicating effort.
 
+## Publishing
+The owner wants changes on the site quickly (2026-12-29). Merging to main publishes; see [docs/PIPELINE.md](docs/PIPELINE.md). Update a pull request to the current main before its last test run, then merge soon: the same code is not tested twice. Ledger-only commits do not disturb a release.
+
 ## Adding a game
 A new game also needs its place in `home/search.json` ([docs/SEARCH.md](docs/SEARCH.md)), in the same pull request: a search title under `games`, and, if it is a world game, a line in every topic it teaches (or a new topic); a class game gets a line under `class`. The front page and the sitemap pick the game up by themselves. Write only what the game really does.
 
