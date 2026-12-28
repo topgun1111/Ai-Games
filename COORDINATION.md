@@ -598,6 +598,8 @@ Owner asked (2026-12-27): the games are too short; start with the museum game, m
 
 AG-064 • Review • 2026-12-27T22:15:00Z • [PR #57](https://github.com/topgun1111/Ai-Games/pull/57) at afe832e, CI run 52172311347 passed. Four halls (32 nights for one player, 40 for two teams), 24 new activities, own art and recordings. 357 unit tests and 4 browser tests of the game passed. Not tried on a real phone or smartboard; recordings checked by speech recognition only. Not merged yet. Notes: games/freeze/NOTES.md. Next: merge, then check the publish run (no ledger pushes while it runs).
 
+AG-064 • 2026-12-28 • main merged into the branch (README conflict only). 366 unit tests, freeze.spec and home.spec passed locally. The owner said to publish it; merge when CI passes.
+
 ## AG-065 • Sentence Train: empty landscape during long sentences
 Claude • Review 2026-12-28T10:02:50Z • claude/AG-065-train-view • base c61ad22
 Found while filming a demo: the camera pans right while a long sentence is read, but the previous landscape had been dropped from memory. It is kept now; a browser test counts empty frames. Scope: games/train/, tests/browser/train.spec.ts.

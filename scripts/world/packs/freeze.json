@@ -90,6 +90,150 @@
    "type": "verb",
    "topic": "routines",
    "level": 2
+  },
+  {
+   "en": "draw",
+   "type": "verb",
+   "topic": "actions",
+   "level": 1
+  },
+  {
+   "en": "colouring book",
+   "type": "noun",
+   "topic": "hobbies",
+   "level": 2
+  },
+  {
+   "en": "read comics",
+   "type": "verb",
+   "topic": "hobbies",
+   "level": 2
+  },
+  {
+   "en": "watch cartoons",
+   "type": "verb",
+   "topic": "hobbies",
+   "level": 2
+  },
+  {
+   "en": "learn English",
+   "type": "verb",
+   "topic": "hobbies",
+   "level": 2
+  },
+  {
+   "en": "play chess",
+   "type": "verb",
+   "topic": "hobbies",
+   "level": 2
+  },
+  {
+   "en": "play with marbles",
+   "type": "verb",
+   "topic": "hobbies",
+   "level": 2
+  },
+  {
+   "en": "puzzle",
+   "type": "noun",
+   "topic": "hobbies",
+   "level": 2
+  },
+  {
+   "en": "play football",
+   "type": "verb",
+   "topic": "hobbies",
+   "level": 2
+  },
+  {
+   "en": "play table tennis",
+   "type": "verb",
+   "topic": "hobbies",
+   "level": 2
+  },
+  {
+   "en": "play volleyball",
+   "type": "verb",
+   "topic": "hobbies",
+   "level": 2
+  },
+  {
+   "en": "swim",
+   "type": "verb",
+   "topic": "hobbies",
+   "level": 2
+  },
+  {
+   "en": "ride a bike",
+   "type": "verb",
+   "topic": "hobbies",
+   "level": 2
+  },
+  {
+   "en": "skateboard",
+   "type": "noun",
+   "topic": "hobbies",
+   "level": 2
+  },
+  {
+   "en": "karate",
+   "type": "noun",
+   "topic": "hobbies",
+   "level": 2
+  },
+  {
+   "en": "skip rope",
+   "type": "verb",
+   "topic": "hobbies",
+   "level": 2
+  },
+  {
+   "en": "fly a kite",
+   "type": "verb",
+   "topic": "hobbies",
+   "level": 2
+  },
+  {
+   "en": "go fishing",
+   "type": "verb",
+   "topic": "hobbies",
+   "level": 2
+  },
+  {
+   "en": "go camping",
+   "type": "verb",
+   "topic": "hobbies",
+   "level": 2
+  },
+  {
+   "en": "origami",
+   "type": "noun",
+   "topic": "hobbies",
+   "level": 2
+  },
+  {
+   "en": "play hide and seek",
+   "type": "verb",
+   "topic": "hobbies",
+   "level": 2
+  },
+  {
+   "en": "listen to music",
+   "type": "verb",
+   "topic": "hobbies",
+   "level": 2
+  },
+  {
+   "en": "play the piano",
+   "type": "verb",
+   "topic": "hobbies",
+   "level": 2
+  },
+  {
+   "en": "play the guitar",
+   "type": "verb",
+   "topic": "actions",
+   "level": 2
   }
  ]
 }

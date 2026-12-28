@@ -26,7 +26,7 @@ Open the home page for the English catalogue. Choose **Türkiye** to browse by g
 | [Little Detective](games/detective/) | Use clues about hair, eyes and clothes to find who ate the cake. | Yes | — |
 | [Lost Luggage](games/luggage/) | Find the described bag on an airport belt and return it. | Yes | — |
 | [Echo Cave](games/echo/) | Tell apart words that sound almost the same, such as ship and sheep. | Yes | — |
-| [Freeze!](games/freeze/) | Listen and catch the right museum statue: is, isn’t and was with -ing verbs. | Yes | — |
+| [Freeze!](games/freeze/) | Listen and catch the right museum statue: is, isn’t, was and are with -ing verbs. Four halls, 32 activities. | Yes | — |
 | [Animal Champions](games/champions/) | Guess who is faster, heavier, taller or stronger, then watch the animals compete. | Yes | — |
 | [Body Detective](games/achoo/) | Put a toy’s body parts back in place by listening or reading. | — | G2 U3 |
 | [Free Time Club](games/free-time/) | Practise free time activities, likes and dislikes, and put words in order. | — | G4 U4 |
