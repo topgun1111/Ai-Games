@@ -664,3 +664,7 @@ AG-073 • Done • 2026-12-28T23:31:00Z • PR #67 merged as 194c23e, live with
 Claude • Claimed 2026-12-28T23:36:00Z • claude/AG-074-eight-machines • base 194c23e. Owner approved: 5 machines took 20 minutes, 8 took 10. Scope: engine.yml, scripts/test-part.*, docs/PIPELINE.md.
 
 AG-074 • Done • 2026-12-28T23:55:00Z • PR #68 merged as 5290b27, live with release game-deploy-5290b27. The whole test run took 15.5 minutes: seven machines were ready in 8 to 12 minutes, Sentence Train alone needed 14.5. Next, with any other change: split tests/browser/train.spec.ts into two files and update scripts/test-part.mjs.
+
+## AG-075 • The site on the Alastyr hosting
+Claude • Claimed 2026-12-28T23:42:00Z • claude/AG-074-alastyr • base d8696cf (the branch keeps its first number; PR #69)
+Owner bought a hosting plan (Alastyr Piko) and asked for the move of playtownenglish.com. A cron job on the hosting runs hosting/update.php, which installs the newest published release (same packs as the Rust app). Scope: hosting/ (new), scripts/host.mjs (one option), tests/hosting.test.ts, docs/PUBLISHING.md. No game or site files. Sending by FTP from GitHub was tried and dropped: the hosting does not answer some GitHub machines. Next: owner adds the cron job, check the log, then the DNS record in Cloudflare after the owner's approval (not the nameservers). Until then the site stays on the owner's PC.

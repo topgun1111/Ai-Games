@@ -11,6 +11,22 @@ npm ci && npm run build && node scripts/host.mjs
 ```
 `dist/` içindekiler yüklenir (`.htaccess` dosyaları dahil). Sunucudaki `data/` klasörüne DOKUNULMAZ: öğretmenin onayları ve parolası oradadır.
 
+## Alastyr kendini günceller (AG-075)
+Alastyr'daki zamanlanmış görev (cPanel > Cron Jobs) 10 dakikada bir `hosting/update.php` dosyasını GitHub'dan alıp çalıştırır. Yayınlanan son sürümü (`game-deploy-...`) indirir, özetleri doğrular, yalnız değişen dosyaları `public_html` içine koyar. Görevin komutu:
+
+```
+curl -fsSL https://raw.githubusercontent.com/topgun1111/Ai-Games/main/hosting/update.php -o ~/playtown-update.php && php ~/playtown-update.php
+```
+
+- Sonuç sunucuda `~/.playtown/log.txt` dosyasındadır. Şifre ya da FTP gerekmez.
+- `data/` klasörüne ve güncelleyicinin koymadığı dosyalara dokunulmaz. `.htaccess` içinde yalnız "BEGIN PlayTown" bölümü yazılır; cPanel'in satırları kalır.
+- `site.json` ya da `scripts/host.mjs` değişince `node scripts/host.mjs --texts` çalıştırılır; güncelleyici sunucu kurallarını `hosting/*.txt` dosyalarından okur (testi: `tests/hosting.test.ts`).
+- Ana dala giren `hosting/update.php` 10 dakika içinde sunucuda çalışır: değiştirirken önce yerelde denenir (`PLAYTOWN_HOME`, `PLAYTOWN_RAW`).
+- Neden GitHub'dan FTP ile gönderilmiyor: Alastyr'ın güvenlik duvarı GitHub makinelerinin bir kısmına hiç cevap vermiyor (denendi, 2026-12-29).
+- Sitenin sunucudaki IP adresi `demeter.alastyr.com` adresininkinden farklıdır; `ns1.alastyr.com` doğru olanı söyler.
+- Alan adının DNS'i Cloudflare'dedir ve info@ postası oradan yönlenir. Taşırken nameserver DEĞİŞTİRİLMEZ; yalnız Cloudflare'deki site kaydı çevrilir.
+- Yazarken durum: gerçek yayınla yerelde denendi (kurma, güncelleme, silme, hata); Alastyr'da henüz çalışmadı.
+
 ## Yeni sunucuda ilk açılış
 - `bank/` açılır; istenen kod sunucudaki `data/word-bank/kurulum-kodu.php` dosyasındadır. Hemen parola belirlenir.
 - Sınıf oyunları yalnız onaylı kelimeleri gösterir. 28.12.2026'daki kelimeler onaylı gelir (`bank/approved.json`); öğretmenin panelde yaptığı değişiklikler ise yeni sunucuya kendiliğinden geçmez. Eski sunucudaki panelden yedek indirilir, yeni panelde yüklenir. Dünya oyunları bundan etkilenmez.
