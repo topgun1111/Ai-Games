@@ -16,12 +16,13 @@ page_start('Gizlilik', 'Sitenin hangi bilgileri sakladığı ve saklamadığı.'
 <p>Oyuncular için çerez kullanılmaz. Yalnız kelime bankası paneline giriş yapan öğretmende, girişin açık kalması için bir çerez bulunur; süresi 30 gündür.</p>
 <h2>Sunucu kayıtları</h2>
 <p>Her sitede olduğu gibi, siteyi barındıran sunucu ziyaretin IP adresini, saatini ve açılan sayfayı güvenlik için kayda geçirebilir. Biz bu kayıtları oyuncuları tanımak ya da izlemek için kullanmayız.</p>
+<p>Arama motorlarının otomatik programlarının (botların) ziyaretlerini sayarız. Bu sayım insanları kapsamaz.</p>
 <h2>Sesler</h2>
 <p>Sesler bu siteden gelir. Kaydı olmayan bir kelime cihazın kendi İngilizce sesiyle okunur; bazı tarayıcılar bunun için kelimeyi kendi üreticisinin hizmetine gönderebilir. Mikrofon ve kamera hiç kullanılmaz.</p>
 <?php
 contact('Sorularınız için:');
 ?>
-<p>Son değişiklik: 28 Aralık 2026</p>
+<p>Son değişiklik: 29 Aralık 2026</p>
 <?php
 page_end('tr');
 else:
@@ -35,12 +36,13 @@ page_start('Privacy', 'What this site stores and what it does not. No accounts, 
 <p>Players get no cookies. Only a teacher who signs in to the word bank gets one, so that they stay signed in. It lasts 30 days.</p>
 <h2>Server records</h2>
 <p>As on any website, the server that hosts the site may record the IP address, the time and the page of a visit for security. We do not use these records to identify or follow players.</p>
+<p>We count the visits of automatic programs such as search engine robots. People are not part of this count.</p>
 <h2>Voices</h2>
 <p>The recordings come from this site. A word without a recording is read by the device’s own English voice, and some browsers may send that word to their maker’s service to do so. The microphone and camera are never used.</p>
 <?php
 contact('Questions:');
 ?>
-<p>Last changed: 28 December 2026</p>
+<p>Last changed: 29 December 2026</p>
 <?php
 page_end();
 endif;

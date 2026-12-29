@@ -37,10 +37,12 @@ test('Taxi Town • "Stop here" obeyed at once is right, a mistake passes the tu
  await expect.poll(async()=>{
   const s=await state(page);if(s.r>0||s.busy||!s.move)return s.r
   if(s.move.kind==='go'&&s.waiting){
-   const go=s.move.go;await expect(page.locator('#line')).toHaveText(wrong<2?/Listen…|Oops!/:s.line!)
-   if(wrong<2){const other=await page.evaluate(g=>['left','straight','right'].find(x=>x!==g&&!document.getElementById(x)!.hidden)!,go);await page.evaluate(id=>document.getElementById(id)!.click(),other);wrong++;expect((await state(page)).team).toBe(wrong%2)}
+   // Kasabanın köşesinde tek yol vardır: orada yanlış seçim yapılamaz, yolculuk hatasız biter.
+   const go=s.move.go,shown=await page.evaluate(()=>['left','straight','right'].filter(x=>!document.getElementById(x)!.hidden));expect(shown).toContain(go)
+   await expect(page.locator('#line')).toHaveText(wrong<2?/Listen…|Oops!/:s.line!)
+   const other=shown.find(x=>x!==go);if(wrong<2&&other){await page.evaluate(id=>document.getElementById(id)!.click(),other);wrong++;expect((await state(page)).team).toBe(wrong%2)}
    else await page.evaluate(id=>document.getElementById(id)!.click(),go)
   }else if(s.move.kind==='stop'&&!early){early=true;expect(s.turning).toBe(true);await page.keyboard.press('Enter')}
   return (await state(page)).r},{timeout:270000,intervals:[100]}).toBe(1)
- const s=await state(page);expect(s.misses===2||s.misses===0).toBe(true);expect(s.log.filter(x=>x==='stop-'||x==='miss')).toEqual([]);expect(s.tips).toEqual([1]);expect(s.owner).toEqual([0]);expect(errors).toEqual([])
+ const s=await state(page);expect(s.misses===2||s.misses===0).toBe(true);expect(s.log.filter(x=>x==='stop-'||x==='miss')).toEqual([]);expect(s.tips).toEqual([wrong?1:3]);expect(s.owner).toEqual([0]);expect(errors).toEqual([])
 })

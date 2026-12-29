@@ -48,6 +48,9 @@ function site_tags(string $path, string $root = ''): void
         '<link rel="manifest" href="', e($root), "home/manifest.json\">\n<meta name=\"theme-color\" content=\"#dfebf6\">\n";
 }
 
+require_once __DIR__ . '/bots.php';
+bot_watch(preg_replace('~topics/([a-z0-9-]+/)?$~', '', site_folder())); // yalnız botları yazar
+
 function site_headers(): void
 {
     header('Content-Type: text/html; charset=UTF-8');

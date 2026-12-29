@@ -1,9 +1,11 @@
 // Sıradan (Apache / LiteSpeed) barındırma için sunucu ayarlarını derlenmiş siteye ekler:  npm run build && node scripts/host.mjs
 // Rust sunucusunun paketine konmaz: paketleyici noktayla başlayan dosyaları kabul etmez, o sunucunun da buna ihtiyacı yoktur.
+import {readFileSync} from 'node:fs';
 import {mkdir, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {site} from './share-tags.mjs';
 
+const BOTS = JSON.parse(readFileSync('home/bots.json', 'utf8')).pattern;
 export function rules({url}) {
   const host = url ? new URL(url).hostname : '', dots = host.replace(/\./g, '\\.');
   const path = url ? new URL(url).pathname.replace(/\/+$/, '') : '', https = url.startsWith('https:');
@@ -34,6 +36,10 @@ RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteCond %{REQUEST_URI} !/\\.well-known/
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+# Yalnız botlar: aynı dosyayı home/serve.php gönderir ve ziyareti yazar (bots.php sayfası).
+RewriteCond %{HTTP_USER_AGENT} "${BOTS.replace(/\\/g, '\\')}" [NC]
+RewriteCond %{DOCUMENT_ROOT}${path}/home/serve.php -f
+RewriteRule ^(robots\\.txt|games/[A-Za-z0-9_-]+/)$ home/serve.php [L]
 </IfModule>
 ` : ''}
 <IfModule mod_deflate.c>
