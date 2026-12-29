@@ -660,6 +660,12 @@ Owner approved (2026-12-29, Türkiye time) after a review of all 81 pages: a gui
 
 AG-073 • Done • 2026-12-28T23:31:00Z • PR #67 merged as 194c23e, live with release game-deploy-194c23e. 374 unit tests and all browser tests passed (four needed a second try). With 5 machines the whole test run took 20 minutes (10 with 8). Not tried on a real phone or smartboard.
 
-## AG-074 • Upload to the Alastyr hosting
+## AG-074 • Browser tests on 8 machines again
+Claude • Claimed 2026-12-28T23:36:00Z • claude/AG-074-eight-machines • base 194c23e. Owner approved: 5 machines took 20 minutes, 8 took 10. Scope: engine.yml, scripts/test-part.*, docs/PIPELINE.md.
+
+AG-074 • Done • 2026-12-28T23:55:00Z • PR #68 merged as 5290b27, live with release game-deploy-5290b27. The whole test run took 15.5 minutes: seven machines were ready in 8 to 12 minutes, Sentence Train alone needed 14.5. Next, with any other change: split tests/browser/train.spec.ts into two files and update scripts/test-part.mjs.
+
+## AG-075 • Upload to the Alastyr hosting
 Claude • Claimed 2026-12-28T23:42:00Z • claude/AG-074-alastyr • base d8696cf
 Owner bought a hosting plan (Alastyr Piko) and asked for the move of playtownenglish.com. Scope: .github/workflows/hosting.yml (new), scripts/ftp-deploy.py (new), docs/PUBLISHING.md. No game or site files. Tried against a local FTPS server only. Next: owner saves the three ALASTYR_FTP_* secrets, first upload, then the DNS record in Cloudflare (not the nameservers). Until then the site stays on the owner's PC.
+(Was AG-074 for a short time; that number belongs to the test machines. The branch keeps its old name. PR #69.)

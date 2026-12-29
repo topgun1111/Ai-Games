@@ -11,7 +11,7 @@ npm ci && npm run build && node scripts/host.mjs
 ```
 `dist/` içindekiler yüklenir (`.htaccess` dosyaları dahil). Sunucudaki `data/` klasörüne DOKUNULMAZ: öğretmenin onayları ve parolası oradadır.
 
-## Alastyr'a kendiliğinden yükleme (AG-074)
+## Alastyr'a kendiliğinden yükleme (AG-075)
 Ana dalın testleri geçince `.github/workflows/hosting.yml` siteyi derler ve `scripts/ftp-deploy.py` ile yükler; Actions > Hosting > "Run workflow" ile elle de başlatılır. Yalnız değişen dosyalar gider. `data/`, `.well-known/` ve yükleyicinin koymadığı dosyalar silinmez, değiştirilmez.
 
 - GitHub'da üç gizli bilgi gerekir (Settings > Secrets and variables > Actions): `ALASTYR_FTP_HOST` (sunucu adı; IP değil, sertifika ada göre denetlenir), `ALASTYR_FTP_USER`, `ALASTYR_FTP_PASSWORD`. Yoklarsa iş hiçbir şey yüklemeden biter.
