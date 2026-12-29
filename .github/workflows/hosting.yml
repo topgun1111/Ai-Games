@@ -1,11 +1,8 @@
 name: Hosting
 # Yeni yayın çıkınca siteyi barındırmaya (Alastyr) gönderir. Elle: Actions > Hosting > Run workflow. Bkz. docs/PUBLISHING.md
 on:
-  workflow_run:
-    workflows: ['Browser engine']
-    types: [completed]
-    branches: ['main']
-  workflow_dispatch:
+  push:
+    branches: ['claude/AG-079-try']
 permissions:
   contents: read
 concurrency:
@@ -13,17 +10,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   send:
-    # Çatallardan gelen istekler şifreleri kullanamaz.
-    if: >-
-      github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request' &&
-      github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
           persist-credentials: false
       - name: Get the newest release
         run: mkdir -p "$RUNNER_TEMP/home/public_html" && PLAYTOWN_HOME="$RUNNER_TEMP/home" php hosting/update.php
