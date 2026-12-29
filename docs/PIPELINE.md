@@ -14,6 +14,6 @@ Two rules save time:
 
 If newer code reaches main during a publish run, the older release stays a draft and the newer run publishes everything. Starting the workflow by hand on main always runs all tests.
 
-If a game's tests get long, split its spec file: a file always stays on one machine. The longest file (Sentence Train, 7.5 minutes) sets the total. New files count as 200 seconds until their time is added to `scripts/test-part.mjs`.
+A file stays on one machine, except the long ones in `SPLIT` (`scripts/test-part.mjs`: Sentence Train and Food Truck): their tests are shared out one by one (`train.spec.ts:35`). If another file gets long, add it there; its tests must start at the beginning of a line. New files count as 200 seconds until their time is added to `scripts/test-part.mjs`.
 
 Measured on 2026-12-29: 56 minutes before, about 10 minutes with 8 balanced parts.
