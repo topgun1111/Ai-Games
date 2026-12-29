@@ -2,7 +2,7 @@ import {QUICK,STOPS,Score,THINGS,ask,perStop,round,spots,word,type Ask,type Kind
 import {Loader,artUrl} from './assets';
 import {Stage,type Box} from './stage';
 import {CowboyAudio,type Clip} from './audio';
-import {homeUrl} from '../../engine/world';
+import {has3D,homeUrl,noGraphics} from '../../engine/world';
 import info from './art/info.json';
 
 const $=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
@@ -173,4 +173,4 @@ async function boot(){
       return {out:[...new Set(out)],size:stage.targets[0].k};
     }};
 }
-boot().catch(e=>{console.error(e);for(const id of ['load','menu','play','result'])$(id).hidden=true;$('sorry').hidden=false;});
+boot().catch(e=>{console.error(e);for(const id of ['load','menu','play','result'])$(id).hidden=true;$('sorry').hidden=false;if(!has3D())noGraphics(document.querySelector<HTMLElement>('#sorry p')!);});

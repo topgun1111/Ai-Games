@@ -5,6 +5,7 @@ import {join} from 'node:path';
 import {site} from './share-tags.mjs';
 
 export function rules({url}) {
+  const host = url ? new URL(url).hostname : '', dots = host.replace(/\./g, '\\.');
   const path = url ? new URL(url).pathname.replace(/\/+$/, '') : '', https = url.startsWith('https:');
   return `# scripts/host.mjs yazar; elle değiştirmeyin.
 Options -Indexes
@@ -25,6 +26,10 @@ AddType application/json .json
 ${https ? `
 <IfModule mod_rewrite.c>
 RewriteEngine On
+# www ile gelen, asıl adrese gider: arama motorları siteyi iki kez görmesin.
+RewriteCond %{HTTP_HOST} ^www\\.${dots}(:[0-9]+)?$ [NC]
+RewriteCond %{REQUEST_URI} !/\\.well-known/
+RewriteRule ^ ${new URL(url).origin}%{REQUEST_URI} [R=301,L]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteCond %{REQUEST_URI} !/\\.well-known/

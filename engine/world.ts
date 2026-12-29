@@ -24,9 +24,14 @@ export function closedNote(box:HTMLElement){
   box.querySelector('p')!.textContent='The words for this game are not ready yet. Please try another game.';
   for(const x of box.querySelectorAll<HTMLElement>('a,button'))x.style.display='none';
 }
+/** For games whose own error screen covers every failure: is it the missing 3D? */
+export const has3D=()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')??c.getContext('webgl'));}catch{return false;}};
 /** The device cannot draw 3D (WebGL is off): say so, and give a way back instead of an endless "Loading". */
 export function noGraphics(note:HTMLElement){
   const back=document.createElement('a');back.id='other-games';back.href=homeUrl(location.search);back.textContent='Choose another game';back.style.cssText='display:inline-block;margin-top:.6em;padding:.6em 1em;color:inherit;font-weight:700';
   note.hidden=false;note.style.cssText+=';max-width:34em;margin-inline:auto;padding:0 16px;text-align:center';
   note.replaceChildren('This game needs 3D graphics, and this browser cannot draw them. Please try a new version of Chrome or Edge.',document.createElement('br'),back);
+  // The game's guide (scripts/share-tags.mjs) opens under the note: the visitor, and a search robot without 3D, still reads what the game is.
+  const about=document.querySelector<HTMLDetailsElement>('#about-game'),panel=about?.querySelector('div');
+  if(about&&panel){document.documentElement.dataset.no3d='1';about.open=true;note.style.margin='0 auto 28px';panel.prepend(note);panel.scrollTop=0;}
 }
