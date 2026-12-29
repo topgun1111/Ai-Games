@@ -11,20 +11,15 @@ npm ci && npm run build && node scripts/host.mjs
 ```
 `dist/` içindekiler yüklenir (`.htaccess` dosyaları dahil). Sunucudaki `data/` klasörüne DOKUNULMAZ: öğretmenin onayları ve parolası oradadır.
 
-## Alastyr kendini günceller (AG-075)
-Alastyr'daki zamanlanmış görev (cPanel > Cron Jobs) 10 dakikada bir `hosting/update.php` dosyasını GitHub'dan alıp çalıştırır. Yayınlanan son sürümü (`game-deploy-...`) indirir, özetleri doğrular, yalnız değişen dosyaları `public_html` içine koyar. Görevin komutu:
+## Alastyr'a gönderme (AG-079)
+Yeni yayın çıkınca `.github/workflows/hosting.yml` son yayını hazırlar ve `scripts/ftp-deploy.py` ile Alastyr'a gönderir; yalnız değişen dosyalar gider, sonunda sunucudaki dosyalar sayılır. Elle: Actions > Hosting > "Run workflow".
 
-```
-curl -fsSL https://raw.githubusercontent.com/topgun1111/Ai-Games/main/hosting/update.php -o ~/playtown-update.php && php ~/playtown-update.php
-```
-
-- Son durum sunucuda ana klasördeki `playtown-durum.txt` dosyasında, geçmişi `~/.playtown/log.txt` içindedir. Şifre ya da FTP gerekmez. Yarıda kesilirse sonraki çalışma kaldığı yerden sürer (AG-076).
-- `data/` klasörüne ve güncelleyicinin koymadığı dosyalara dokunulmaz. `.htaccess` içinde yalnız "BEGIN PlayTown" bölümü yazılır; cPanel'in satırları kalır.
-- `site.json` ya da `scripts/host.mjs` değişince `node scripts/host.mjs --texts` çalıştırılır; güncelleyici sunucu kurallarını `hosting/*.txt` dosyalarından okur (testi: `tests/hosting.test.ts`).
-- Ana dala giren `hosting/update.php` 10 dakika içinde sunucuda çalışır: değiştirirken önce yerelde denenir (`PLAYTOWN_HOME`, `PLAYTOWN_RAW`).
-- Neden GitHub'dan FTP ile gönderilmiyor: Alastyr'ın güvenlik duvarı GitHub makinelerinin bir kısmına hiç cevap vermiyor (denendi, 2026-12-29).
-- Sitenin sunucudaki IP adresi `demeter.alastyr.com` adresininkinden farklıdır; `ns1.alastyr.com` doğru olanı söyler.
-- Alan adının DNS'i Cloudflare'dedir ve info@ postası oradan yönlenir. Taşırken nameserver DEĞİŞTİRİLMEZ; yalnız Cloudflare'deki site kaydı çevrilir.
+- GitHub gizli bilgileri: `ALASTYR_FTP_HOST` (sunucu adı; sertifika ada göre denetlenir), `ALASTYR_FTP_USER`, `ALASTYR_FTP_PASSWORD`. FTP hesabının klasörü `public_html`.
+- `data/` klasörüne ve cPanel'in dosyalarına dokunulmaz; `.htaccess` içinde yalnız "BEGIN PlayTown" bölümü yenilenir. `site.json` ya da `scripts/host.mjs` değişince `node scripts/host.mjs --texts` çalıştırılır (testi: `tests/hosting.test.ts`).
+- Alastyr'ın güvenlik duvarı GitHub makinelerinin bir kısmına hiç cevap vermez. İş "Sunucuya bağlanılamadı" derse yeniden çalıştırılır; başka bir makineden gider.
+- `hosting/update.php` sunucuda zamanlanmış görev olarak da çalışabilecek biçimde yazıldı (AG-075, AG-076), ama Alastyr'daki cron 29.12.2026'da yeni yayını getirmedi. Nedeni bilinmiyor; cPanel'deki görev silinebilir.
+- Sitenin sunucudaki IP adresi 5.2.85.141, FTP ve cPanel adresi `demeter.alastyr.com` (`ftp.playtownenglish.com` diye bir kayıt yoktur).
+- Alan adının DNS'i Cloudflare'dedir ve info@ postası oradan yönlenir: nameserver DEĞİŞTİRİLMEZ.
 
 ## Yeni sunucuda ilk açılış
 - `bank/` açılır; istenen kod sunucudaki `data/word-bank/kurulum-kodu.php` dosyasındadır. Hemen parola belirlenir.
@@ -43,6 +38,5 @@ Apache 2.4 ve PHP 8.3 ile `/oyun` alt klasöründe (2026-12-28): sayfalar, hata 
 ## Bugünkü durum (2026-12-29)
 - https://playtownenglish.com Alastyr'dan yayınlanır (PC'nin açık olması gerekmez). Cloudflare'de `playtownenglish.com` ve `www` kayıtları A 5.2.85.141, vekil (proxy) açık, SSL "full". Eski hâline dönmek için ikisi de CNAME `7bbc203a-bbaf-46a5-81db-7217aa7f498b.cfargotunnel.com` yapılır.
 - ufukvatan.com.tr öğretmenin PC'sindeki Rust Web Server Advanced'den Cloudflare tüneliyle çalışmaya devam eder (kendi isteği); PC kapalıysa o adres de kapalıdır.
-- İlk dosyalar GitHub'dan FTP ile gönderildi (geçici dal claude/AG-075-ftp-test). Alastyr'daki cron görevinin çalışıp çalışmadığı henüz bilinmiyor; yeni sürümün siteye geldiği her yayından sonra elle denetlenir.
 - İletişim adresi info@playtownenglish.com; Cloudflare öğretmenin kendi kutusuna yönlendirir. Öğretmenin adı, kişisel e-postası, telefonu ve adresi siteye ya da depoya YAZILMAZ (kendi isteği).
 - ufukvatan.com.tr aynı oyunları gösterir, asıl adres etiketi arama motorlarını playtownenglish.com'a yollar.
