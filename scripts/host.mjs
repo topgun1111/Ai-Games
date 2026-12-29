@@ -59,7 +59,13 @@ export async function prepare(dir = 'dist') {
   await writeFile(join(dir, '.htaccess'), rules(site));
   for (const d of ['assets', 'bank/voices']) { await mkdir(join(dir, d), {recursive: true}); await writeFile(join(dir, d, '.htaccess'), FOREVER); }
 }
+// hosting/update.php sunucuda bu dosyaları okur (AG-075); testi: scripts/hosting.test.mjs
+export async function writeTexts(dir = 'hosting') {
+  await writeFile(join(dir, 'htaccess.txt'), rules(site));
+  await writeFile(join(dir, 'htaccess-forever.txt'), FOREVER);
+}
 if (import.meta.url === new URL(process.argv[1] ?? '', 'file://' + process.cwd() + '/').href) {
+  if (process.argv[2] === '--texts') { await writeTexts(); process.exit(); }
   await prepare(process.argv[2]);
   console.log('Barındırma ayarları yazıldı.' + (site.url ? ' Adres: ' + site.url : ' UYARI: site.json içinde "url" boş; hata sayfası, https yönlendirmesi ve asıl adres etiketleri kapalı.'));
 }

@@ -11,14 +11,21 @@ npm ci && npm run build && node scripts/host.mjs
 ```
 `dist/` içindekiler yüklenir (`.htaccess` dosyaları dahil). Sunucudaki `data/` klasörüne DOKUNULMAZ: öğretmenin onayları ve parolası oradadır.
 
-## Alastyr'a kendiliğinden yükleme (AG-075)
-Ana dalın testleri geçince `.github/workflows/hosting.yml` siteyi derler ve `scripts/ftp-deploy.py` ile yükler; Actions > Hosting > "Run workflow" ile elle de başlatılır. Yalnız değişen dosyalar gider. `data/`, `.well-known/` ve yükleyicinin koymadığı dosyalar silinmez, değiştirilmez.
+## Alastyr kendini günceller (AG-075)
+Alastyr'daki zamanlanmış görev (cPanel > Cron Jobs) 10 dakikada bir `hosting/update.php` dosyasını GitHub'dan alıp çalıştırır. Yayınlanan son sürümü (`game-deploy-...`) indirir, özetleri doğrular, yalnız değişen dosyaları `public_html` içine koyar. Görevin komutu:
 
-- GitHub'da üç gizli bilgi gerekir (Settings > Secrets and variables > Actions): `ALASTYR_FTP_HOST` (sunucu adı; IP değil, sertifika ada göre denetlenir), `ALASTYR_FTP_USER`, `ALASTYR_FTP_PASSWORD`. Yoklarsa iş hiçbir şey yüklemeden biter.
-- cPanel'de bunun için ayrı bir FTP hesabı açılır, klasörü tam olarak `public_html` olur. PHP sürümü cPanel'de "Select PHP Version" ile 8.2 ya da üstü seçilir.
-- Yüklemeden sonra site doğrudan barındırma sunucusundan denenir; alan adının oraya bakması gerekmez.
-- Alan adının DNS'i Cloudflare'dedir ve info@ postası oradan yönlenir. Taşırken nameserver DEĞİŞTİRİLMEZ; yalnız Cloudflare'deki site kaydı Alastyr sunucusuna çevrilir.
-- Yazarken durum: gerçek sunucuda henüz denenmedi, yerel bir FTPS sunucusunda denendi.
+```
+curl -fsSL https://raw.githubusercontent.com/topgun1111/Ai-Games/main/hosting/update.php -o ~/playtown-update.php && php ~/playtown-update.php
+```
+
+- Sonuç sunucuda `~/.playtown/log.txt` dosyasındadır. Şifre ya da FTP gerekmez.
+- `data/` klasörüne ve güncelleyicinin koymadığı dosyalara dokunulmaz. `.htaccess` içinde yalnız "BEGIN PlayTown" bölümü yazılır; cPanel'in satırları kalır.
+- `site.json` ya da `scripts/host.mjs` değişince `node scripts/host.mjs --texts` çalıştırılır; güncelleyici sunucu kurallarını `hosting/*.txt` dosyalarından okur (testi: `tests/hosting.test.ts`).
+- Ana dala giren `hosting/update.php` 10 dakika içinde sunucuda çalışır: değiştirirken önce yerelde denenir (`PLAYTOWN_HOME`, `PLAYTOWN_RAW`).
+- Neden GitHub'dan FTP ile gönderilmiyor: Alastyr'ın güvenlik duvarı GitHub makinelerinin bir kısmına hiç cevap vermiyor (denendi, 2026-12-29).
+- Sitenin sunucudaki IP adresi `demeter.alastyr.com` adresininkinden farklıdır; `ns1.alastyr.com` doğru olanı söyler.
+- Alan adının DNS'i Cloudflare'dedir ve info@ postası oradan yönlenir. Taşırken nameserver DEĞİŞTİRİLMEZ; yalnız Cloudflare'deki site kaydı çevrilir.
+- Yazarken durum: gerçek yayınla yerelde denendi (kurma, güncelleme, silme, hata); Alastyr'da henüz çalışmadı.
 
 ## Yeni sunucuda ilk açılış
 - `bank/` açılır; istenen kod sunucudaki `data/word-bank/kurulum-kodu.php` dosyasındadır. Hemen parola belirlenir.
