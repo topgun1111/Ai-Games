@@ -673,3 +673,5 @@ AG-075 • Checkpoint • 2026-12-29T00:37:13Z • PR #69 merged as ddd3d2f; 375
 
 ## AG-076 • The hosting install goes on where it stopped
 Claude • Claimed 2026-12-29T01:15:00Z • claude/AG-076-faster-install • base a4e022f. The cron job runs on Alastyr and downloaded the release (seen 2026-12-29 00:54Z), but the owner reports that placing the files stopped after `assets/` and `bank/`; the log has not been seen yet, a slow disk limit is only a guess. The updater now moves files instead of copying them, saves its progress and writes `playtown-durum.txt`. Scope: hosting/update.php, docs/PUBLISHING.md. Tried locally with the real release, also stopped halfway.
+
+AG-076 • Merged • 2026-12-29T01:19:39Z • PR #70 merged as 03f91d6 before its browser tests ended, on the owner's word (only hosting/update.php and notes changed; tried locally with the real release). The tests run again on main. Next: read playtown-durum.txt on the hosting.
