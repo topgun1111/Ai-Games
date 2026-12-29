@@ -120,7 +120,7 @@ const guard = (errorBox, work) => async event => {
 let gateState = 'login', resetToken = '';
 function gate(state, error) {
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
-  if (resetToken) state = 'new-password';
+  if (resetToken) { state = 'new-password'; $('gate-sent').hidden = true; }
   gateState = state;
   $('app').hidden = true;
   $('gate').hidden = false;

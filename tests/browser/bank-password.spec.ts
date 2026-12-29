@@ -25,7 +25,7 @@ test('Word bank • first and forgotten password by e-mail',async({page})=>{
  await page.click('#gate-forgot');await expect(page.locator('#gate-sent')).toContainText('info@example.com')
  await shot('p2-sent')
  // The link opens in the same tab here; the key leaves the address bar.
- const first=link();await page.goto(first);await expect(page.locator('#gate-label')).toContainText('Yeni şifre');expect(page.url()).toBe(url)
+ const first=link();await page.goto(first);await expect(page.locator('#gate-label')).toContainText('Yeni şifre');await expect(page.locator('#gate-sent')).toBeHidden();expect(page.url()).toBe(url)
  await shot('p3-new')
  await page.fill('#gate-password','teacher-123');await page.click('#gate-button');await expect(page.locator('#app')).toBeVisible()
  // Afterwards only the password is asked.
