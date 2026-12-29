@@ -24,6 +24,20 @@ function say(string $text): void
     echo $line;
     $log = "$work/log.txt";
     @file_put_contents($log, substr((string)@file_get_contents($log), -20000) . $line);
+    status($text);
+}
+
+/** Son durum, ana klasörde gizli olmayan bir dosyada: Dosya Yöneticisi'nde hemen görünür, web'den açılmaz. */
+function status(string $text): void
+{
+    global $home;
+    @file_put_contents("$home/playtown-durum.txt", date('d.m.Y H:i:s') . "  $text\n");
+}
+
+function save_state(string $id, array $files): void
+{
+    global $work;
+    put("$work/durum.json", json_encode(['releaseId' => $id, 'files' => $files], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES));
 }
 
 /** Adresi dosyaya indirir. $range: "0-99" gibi. */
@@ -94,6 +108,10 @@ function rank(string $path): int
 }
 
 if (!is_dir($work) && !mkdir($work, 0700, true)) { fwrite(STDERR, "Çalışma klasörü açılamadı: $work\n"); exit(1); }
+register_shutdown_function(function (): void {
+    $e = error_get_last();
+    if ($e && in_array($e['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true)) say('HATA: ' . $e['message']);
+});
 $lock = fopen("$work/kilit", 'c');
 if (!flock($lock, LOCK_EX | LOCK_NB)) exit(0); // önceki güncelleme sürüyor
 try {
@@ -123,12 +141,20 @@ try {
         $changed[] = $f['path'];
         // Yarıda kalmış güncellemede inen dosyalar yeniden indirilmez.
         if (is_file("$stage/{$f['sha256']}") && hash_file('sha256', "$stage/{$f['sha256']}") === $f['sha256']) continue;
+        // Yerine konmuş ama kaydı yazılamamış dosya
+        if (is_file($target) && filesize($target) === $f['size'] && hash_file('sha256', $target) === $f['sha256']) {
+            array_pop($changed);
+            $state['files'][$f['path']] = $f['sha256'];
+            continue;
+        }
         $packs[$f['asset']][$f['sha256']] = $f;
         $bytes += $f['size'];
     }
     if ($changed) say(count($changed) . ' dosya değişecek, ' . round($bytes / 1048576, 1) . ' MB inecek.');
 
+    $n = 0;
     foreach ($packs as $asset => $items) {
+        status('İndiriliyor: ' . ++$n . '/' . count($packs) . ' paket');
         $url = "$releases/download/game-deploy-$id/$asset";
         $pack = "$work/paket";
         $whole = count($items) > 15; // az dosya için paketin yalnız gereken yerleri iner
@@ -155,16 +181,26 @@ try {
     $rulesChanged = put_rules("$site/.htaccess", $rules);
     foreach (['assets', 'bank/voices'] as $d) $rulesChanged = put_rules("$site/$d/.htaccess", $forever) || $rulesChanged;
     usort($changed, fn($a, $b) => rank($a) <=> rank($b));
-    foreach ($changed as $path) {
-        $target = "$site/$path";
+    $uses = array_count_values(array_map(fn($path) => $files[$path], $changed));
+    $done = $state['files'];
+    foreach ($changed as $i => $path) {
+        $target = "$site/$path"; $sha = $files[$path]; $from = "$stage/$sha";
         if (!is_dir(dirname($target)) && !mkdir(dirname($target), 0755, true)) throw new RuntimeException('Klasör açılamadı: ' . dirname($path));
-        // Aynı içerik iki yerde kullanılabilir; bu yüzden taşımak yerine kopyalanır.
-        if (!copy("$stage/{$files[$path]}", "$target.yeni") || !rename("$target.yeni", $target)) throw new RuntimeException("Yazılamadı: $path");
+        // Taşımak diski yormaz. Aynı içerik birkaç yerde gerekiyorsa sonuncusuna kadar kopyalanır.
+        if (--$uses[$sha] > 0) $ok = copy($from, "$target.yeni") && rename("$target.yeni", $target);
+        else {
+            $ok = rename($from, $target);
+            if (is_file("$target.yeni")) unlink("$target.yeni"); // yarıda kesilmiş eski kopya
+        }
+        if (!$ok) throw new RuntimeException("Yazılamadı: $path");
         chmod($target, 0644);
+        $done[$path] = $sha;
+        // Yarıda kesilirse kaldığı yerden sürer. Sürüm kimliği en sona kadar eski kalır.
+        if ($i % 100 === 99) { save_state($state['releaseId'], $done); status('Yerleştiriliyor: ' . ($i + 1) . '/' . count($changed) . ' dosya'); }
     }
     $gone = 0;
     foreach ($state['files'] as $path => $_) if (!isset($files[$path]) && safe_path((string)$path) && is_file("$site/$path") && unlink("$site/$path")) $gone++;
-    put("$work/durum.json", json_encode(['releaseId' => $id, 'files' => $files], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES));
+    save_state($id, $files);
     clear($stage);
     if ($changed || $gone || $rulesChanged || $state['releaseId'] !== $id) say('Site güncel: ' . substr($id, 0, 7) . ' (' . count($changed) . " dosya yazıldı, $gone silindi, PHP " . PHP_VERSION . ').');
 } catch (Throwable $e) {
