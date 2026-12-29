@@ -702,3 +702,7 @@ AG-078 • Done • 2026-12-29T09:03:00Z • PR #72 merged as 3774a35, on the ho
 AG-078 • Google Search Console • 2026-12-29T09:09:00Z • The owner signed in; playtownenglish.com is verified as a domain property (TXT record google-site-verification in Cloudflare: do NOT delete it) and sitemap.php was sent: status Success, 81 pages found. New games enter the sitemap by themselves. Next: look at the Pages report in about two weeks. Bing is not done.
 
 AG-078 • Bing Webmaster Tools • 2026-12-29T09:13:00Z • The owner signed in; playtownenglish.com is verified (CNAME f6bffe9e15f078b32134b2472b66112d to verify.bing.com in Cloudflare, not proxied: do NOT delete it) and sitemap.php was sent there too. This closes AG-078.
+
+## AG-080 • A page that lists the search bots
+Claude • Claimed 2026-12-29T09:26:00Z • claude/AG-080-bots • base ee497d8
+Owner asked for a page with the active and the past bots. bots.php (Turkish, noindex, linked under "Türkiye") reads data/word-bank/bots.json, which home/bots.php writes when a known bot opens a page; people are never recorded. Game pages and robots.txt are static, so the hosting rules send only bots through home/serve.php, which answers with the same file. Scope: bots.php, home/bots.json, home/bots.php, home/serve.php, home/site.php, index.php (one link), privacy.php, scripts/host.mjs, hosting/htaccess.txt, tests, docs. No bank/ files.
