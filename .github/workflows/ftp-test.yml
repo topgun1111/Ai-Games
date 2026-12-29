@@ -1,4 +1,4 @@
-name: FTP test
+name: FTP upload (temporary)
 on:
   push:
     branches: ['claude/AG-075-ftp-test']
@@ -7,7 +7,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 40
     env:
       FTP_HOST: ${{ secrets.ALASTYR_FTP_HOST }}
       FTP_USER: ${{ secrets.ALASTYR_FTP_USER }}
