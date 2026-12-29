@@ -25,7 +25,6 @@ curl -fsSL https://raw.githubusercontent.com/topgun1111/Ai-Games/main/hosting/up
 - Neden GitHub'dan FTP ile gönderilmiyor: Alastyr'ın güvenlik duvarı GitHub makinelerinin bir kısmına hiç cevap vermiyor (denendi, 2026-12-29).
 - Sitenin sunucudaki IP adresi `demeter.alastyr.com` adresininkinden farklıdır; `ns1.alastyr.com` doğru olanı söyler.
 - Alan adının DNS'i Cloudflare'dedir ve info@ postası oradan yönlenir. Taşırken nameserver DEĞİŞTİRİLMEZ; yalnız Cloudflare'deki site kaydı çevrilir.
-- Yazarken durum: gerçek yayınla yerelde denendi (kurma, güncelleme, silme, hata); Alastyr'da henüz çalışmadı.
 
 ## Yeni sunucuda ilk açılış
 - `bank/` açılır; istenen kod sunucudaki `data/word-bank/kurulum-kodu.php` dosyasındadır. Hemen parola belirlenir.
@@ -41,7 +40,9 @@ curl -fsSL https://raw.githubusercontent.com/topgun1111/Ai-Games/main/hosting/up
 ## Denendi
 Apache 2.4 ve PHP 8.3 ile `/oyun` alt klasöründe (2026-12-28): sayfalar, hata sayfası, `data` klasörünün kapalı olması, önbellek, sıkıştırma, parça parça ses indirme. Gerçek barındırmada denenmedi.
 
-## Bugünkü durum (2026-12-28)
-- Site https://playtownenglish.com adresinde, öğretmenin PC'sindeki Rust Web Server Advanced'den Cloudflare tüneliyle yayınlanır. PC kapalıysa site de kapalıdır.
+## Bugünkü durum (2026-12-29)
+- https://playtownenglish.com Alastyr'dan yayınlanır (PC'nin açık olması gerekmez). Cloudflare'de `playtownenglish.com` ve `www` kayıtları A 5.2.85.141, vekil (proxy) açık, SSL "full". Eski hâline dönmek için ikisi de CNAME `7bbc203a-bbaf-46a5-81db-7217aa7f498b.cfargotunnel.com` yapılır.
+- ufukvatan.com.tr öğretmenin PC'sindeki Rust Web Server Advanced'den Cloudflare tüneliyle çalışmaya devam eder (kendi isteği); PC kapalıysa o adres de kapalıdır.
+- İlk dosyalar GitHub'dan FTP ile gönderildi (geçici dal claude/AG-075-ftp-test). Alastyr'daki cron görevinin çalışıp çalışmadığı henüz bilinmiyor; yeni sürümün siteye geldiği her yayından sonra elle denetlenir.
 - İletişim adresi info@playtownenglish.com; Cloudflare öğretmenin kendi kutusuna yönlendirir. Öğretmenin adı, kişisel e-postası, telefonu ve adresi siteye ya da depoya YAZILMAZ (kendi isteği).
-- `site.json` içindeki `url` https://playtownenglish.com (AG-067). Rust uygulaması 0.2.22'den beri siteyi kısa adreslerden sunar (`/games/taxi/`); daha eski uygulamada bu adresler açılmaz. ufukvatan.com.tr aynı klasörü gösterir, asıl adres etiketi arama motorlarını playtownenglish.com'a yollar.
+- ufukvatan.com.tr aynı oyunları gösterir, asıl adres etiketi arama motorlarını playtownenglish.com'a yollar.
