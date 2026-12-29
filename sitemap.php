@@ -20,6 +20,12 @@ if (is_file(__DIR__ . '/topics/index.php')) {
         $pages[] = "topics/{$t['slug']}/";
     }
 }
+/** Dosyaların en yenisinin günü. Sunucuda yalnız içeriği değişen dosya yeniden yazılır (hosting/update.php), bu yüzden gün gerçektir. */
+$day = static function (string ...$files): string {
+    $times = array_filter(array_map(static fn($f) => is_file(__DIR__ . "/$f") ? filemtime(__DIR__ . "/$f") : 0, $files));
+    return $times ? gmdate('Y-m-d', max($times)) : '';
+};
+$metas = [];
 $grades = [];
 foreach (glob(__DIR__ . '/games/*/game.json') ?: [] as $file) {
     $name = basename(dirname($file));
@@ -28,6 +34,7 @@ foreach (glob(__DIR__ . '/games/*/game.json') ?: [] as $file) {
         continue;
     }
     $pages[] = "games/$name/";
+    $metas[] = "games/$name/game.json";
     foreach (is_array($data['units'] ?? null) ? $data['units'] : [] as $u) {
         if (is_int($u['grade'] ?? null) && is_int($u['unit'] ?? null)) {
             $grades[$u['grade']][$u['unit']] = true;
@@ -46,6 +53,13 @@ header('Content-Type: application/xml; charset=UTF-8');
 header('X-Content-Type-Options: nosniff');
 echo '<?xml version="1.0" encoding="UTF-8"?>', "\n", '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', "\n";
 foreach ($pages as $p) {
-    echo '<url><loc>', e("$base/$p"), "</loc></url>\n";
+    $date = match (true) {
+        $p === '' => $day('index.php', ...$metas),
+        str_starts_with($p, 'games/') => $day("{$p}index.html", "{$p}index.php", "{$p}game.json"),
+        str_starts_with($p, 'topics/') => $day('home/topics.php', 'home/search.json'),
+        str_starts_with($p, 'index.php') => $day('index.php', 'home/search.json', 'bank/approved.json', ...$metas),
+        default => $day(strtok($p, '?')),
+    };
+    echo '<url><loc>', e("$base/$p"), '</loc>', $date === '' ? '' : "<lastmod>$date</lastmod>", "</url>\n";
 }
 echo "</urlset>\n";

@@ -55,6 +55,9 @@ export function guide(name, html) {
   return `<style>${id},${id} :not(svg,svg *){all:revert;box-sizing:border-box}
 ${id}{display:none}
 body:has(:is(section#title,main#menu,main#home):not([hidden])) ${id}{display:block}
+html[data-no3d] ${id}{display:block}
+html[data-no3d] ${id}>summary{display:none!important}
+html[data-no3d] ${id}>div{padding-top:28px}
 ${id}>summary{position:fixed;z-index:9001;left:max(6px,env(safe-area-inset-left));top:calc(${top}px + env(safe-area-inset-top));width:44px;height:44px;display:grid;place-items:center;list-style:none;cursor:pointer;border-radius:50%;touch-action:manipulation}
 ${id}>summary::-webkit-details-marker{display:none}
 ${id}>summary svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}

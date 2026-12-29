@@ -5,7 +5,7 @@ import type {Texture} from '@babylonjs/core/Materials/Textures/texture';
 import {listUnits,type BankUnit} from '../../engine/bank';
 import {loadPictures,pictureOf,type WordPictures} from '../../engine/pictures';
 import {createUnitPicker,type UnitPicker} from '../../engine/unit-picker';
-import {closedNote,homeUrl,storeKey,world} from '../../engine/world';
+import {closedNote,has3D,homeUrl,noGraphics,storeKey,world} from '../../engine/world';
 import {artUrl,Loader,type Models} from './assets';
 import {SnakeAudio,type Level} from './audio';
 import {Fx} from './fx';
@@ -408,5 +408,5 @@ function blobs(g:Game){
   for(const b of g.berries)fx.mark(b.x+.06,.03,b.z+.05,b.size*1.35*b.grow,c,'shade');
   for(const w of g.worms)for(const j of [0,12,24])fx.mark(w.trail[j].x,.03,w.trail[j].z,w.size*1.6*w.grow,c,'shade');
 }
-function sorry(e:unknown){console.error(e);el('load').hidden=true;el('sorry').hidden=false;el('sorry-text').textContent=(world?'The browser could not start 3D graphics (WebGL), or the files did not load. Check the connection and update the browser. (':'Tarayıcı 3B çizimi (WebGL) açamadı ya da dosyalar inmedi. Bağlantıyı denetleyin, tarayıcıyı güncelleyin ve “donanım hızlandırma” ayarının açık olduğuna bakın. (')+String((e as Error)?.message??e).slice(0,160)+')';}
+function sorry(e:unknown){console.error(e);el('load').hidden=true;el('sorry').hidden=false;el('sorry-text').textContent=(world?'The browser could not start 3D graphics (WebGL), or the files did not load. Check the connection and update the browser. (':'Tarayıcı 3B çizimi (WebGL) açamadı ya da dosyalar inmedi. Bağlantıyı denetleyin, tarayıcıyı güncelleyin ve “donanım hızlandırma” ayarının açık olduğuna bakın. (')+String((e as Error)?.message??e).slice(0,160)+')';if(world&&!has3D())noGraphics(el('sorry-text'));}
 void boot().catch(sorry);

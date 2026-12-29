@@ -41,7 +41,7 @@ for(const [name,width,height] of [['small phone',320,640],['phone',390,844],['sm
   await expect(page.locator('.units')).toBeVisible()
   await page.getByRole('link',{name:'Sınıflar',exact:true}).click()
   await page.getByRole('link',{name:'All games'}).click()
-  await expect(page.getByRole('heading',{level:1})).toHaveText('PlayTown English')
+  await expect(page.getByRole('heading',{level:1})).toHaveText('PlayTown English Free English games for kids')
   expect(missing).toEqual([])
  })
 test('Home • every unit page lists its approved words and sentences under the games',async({page,request})=>{
@@ -86,7 +86,7 @@ test('Home • information pages, icons and search files answer',async({page,req
   const map=await(await request.get(root+'sitemap.php')).text(),urls=[...map.matchAll(/<loc>([^<]+)/g)].map(m=>m[1]!.replace(/&amp;/g,'&'))
   const site=(JSON.parse(readFileSync('site.json','utf8')) as {url:string}).url,here=(u:string)=>root+u.slice(site.length+1)
   expect(urls.every(u=>u.startsWith(site+'/')&&!u.includes('world='))).toBe(true)
-  expect(urls.length).toBeGreaterThan(50)
+  expect(urls.length).toBeGreaterThan(50);expect(map.match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g)).toHaveLength(urls.length)
   for(const u of urls)expect((await request.get(here(u))).status(),u).toBe(200)
   // Asıl adres etiketi ve paylaşım resmi sitenin kendi adresini gösterir.
   for(const [path,own] of [['index.php','/'],['index.php?sinif=2&unite=1','/index.php?sinif=2&unite=1'],['games/taxi/','/games/taxi/'],['games/taxi/?world=1','/games/taxi/'],['games/achoo/','/games/achoo/']] as const){

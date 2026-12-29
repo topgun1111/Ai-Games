@@ -18,6 +18,10 @@ AddType application/json .json
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
+# www ile gelen, asıl adrese gider: arama motorları siteyi iki kez görmesin.
+RewriteCond %{HTTP_HOST} ^www\.playtownenglish\.com(:[0-9]+)?$ [NC]
+RewriteCond %{REQUEST_URI} !/\.well-known/
+RewriteRule ^ https://playtownenglish.com%{REQUEST_URI} [R=301,L]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteCond %{REQUEST_URI} !/\.well-known/

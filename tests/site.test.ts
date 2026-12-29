@@ -9,13 +9,14 @@ it('barındırma ayarları alt klasörü ve https\'i tanır',()=>{
   const sub=rules({url:'https://example.com/oyun'});
   expect(sub).toContain('ErrorDocument 404 /oyun/404.php');expect(sub).toContain('RewriteEngine On');expect(sub).toContain('word-bank');
   expect(rules({url:'https://example.com'})).toContain('ErrorDocument 404 /404.php');
+  expect(sub).toContain('RewriteCond %{HTTP_HOST} ^www\\.example\\.com(:[0-9]+)?$ [NC]');expect(sub).toContain('RewriteRule ^ https://example.com%{REQUEST_URI} [R=301,L]');
   expect(rules({url:''})).not.toMatch(/ErrorDocument|RewriteEngine/);
 });
 it('her oyunda tek açıklama, tek başlık ve JavaScript uyarısı vardır',()=>{
   for(const g of readdirSync('games')){
     const html=shareTags().transformIndexHtml(readFileSync(`games/${g}/index.html`,'utf8'),{filename:`/x/games/${g}/index.html`});
     expect(html.match(/<meta name="description" content="[^"]+"/g),g).toHaveLength(1);expect(html.match(/<title>/g),g).toHaveLength(1);
-    expect(html,g).toContain('<noscript>');expect(html,g).not.toContain('claude:search');
+    expect(html,g).toContain('<noscript>');expect(html,g).not.toContain('claude:search');expect(html.match(/<h1\b/g),g).toHaveLength(1);
   }
 });
 it('arama başlıkları ve konu sayfaları: hepsi farklı, uzunluğu uygun, oyunları sitede',()=>{

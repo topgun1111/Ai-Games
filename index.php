@@ -341,6 +341,9 @@ img{display:block}
 .door{display:inline-flex;align-items:center;min-height:48px;padding:6px 18px;border-radius:6px;background:#fff;font-weight:700}
 .door:hover{text-decoration:underline;text-underline-offset:3px}
 .top h1{flex:0 1 auto}
+h1 small{display:block;font-size:.5em;line-height:1.3}
+.home h1 small{color:var(--soft)}
+.doors{display:flex;flex-wrap:wrap;gap:10px}
 @media(max-width:759px){.door span{display:none}}
 .home .back{margin-bottom:10px;--deep:var(--ink)}
 .home .top+p{margin:4px 0 0}
@@ -413,8 +416,8 @@ footer a{display:inline-block;margin-right:20px;margin-top:14px;padding:14px 0;c
 <?php if ($world): ?>
 <body>
 <main class="wrap home">
-<div class="top"><h1><?= e($title) ?></h1><a class="door" href="?siniflar=1" lang="tr">Türkiye<span>: Sınıflar ve üniteler</span></a></div>
-<p>Pick a game and play. Free, no sign-up.</p>
+<div class="top"><h1><?= e($title) ?> <small>Free English games for kids</small></h1><nav class="doors"><?php if (is_file(__DIR__ . '/topics/index.php')): ?><a class="door" href="topics/">Games by topic</a><?php endif; ?><a class="door" href="?siniflar=1" lang="tr">Türkiye<span>: Sınıflar ve üniteler</span></a></nav></div>
+<p>Pick a game and play. No sign-up.</p>
 <?php
     if ($open) {
         show_games($open, null, null, true);
@@ -454,7 +457,7 @@ footer a{display:inline-block;margin-right:20px;margin-top:14px;padding:14px 0;c
 <body class="c<?= $cover($grade) ?>">
 <header class="band" style="view-transition-name:kap<?= $grade ?>"><div class="wrap">
 <a class="back" href="?siniflar=1">Sınıflar</a>
-<h1><?= $grade ?>. Sınıf</h1>
+<h1><?= $grade ?>. Sınıf <small>İngilizce oyunları</small></h1>
 <p>Üniteni seç.</p>
 </div></header>
 <main class="inside"><div class="wrap">
@@ -477,7 +480,7 @@ footer a{display:inline-block;margin-right:20px;margin-top:14px;padding:14px 0;c
 <body class="c<?= $cover($grade) ?>">
 <header class="band" style="view-transition-name:kap<?= $grade ?>"><div class="wrap">
 <a class="back" href="?sinif=<?= $grade ?>"><?= $grade ?>. Sınıf</a>
-<h1><?= $name === '' ? "Ünite $unit" : $unit . '. ' . e($name) ?></h1>
+<h1><small><?= $grade ?>. Sınıf İngilizce<?= $name === '' ? '' : ", $unit. Ünite" ?></small> <?= $name === '' ? "Ünite $unit" : e($name) ?></h1>
 <?php if ($nameTr !== ''): ?><p><?= e($nameTr) ?></p><?php endif; ?>
 </div></header>
 <main class="inside"><div class="wrap">
@@ -492,7 +495,7 @@ footer a{display:inline-block;margin-right:20px;margin-top:14px;padding:14px 0;c
 </div>
 <?php endif; ?>
 <footer class="wrap">
-<?php site_links($world ? 'en' : 'tr'); ?>
+<?php site_links($world ? 'en' : 'tr', '', !$world); ?>
 <?php if (!$world && $grade === null && is_file(__DIR__ . '/bank/index.php')): ?>
 <a href="bank/">Öğretmen: kelime bankası</a>
 <?php endif; ?>

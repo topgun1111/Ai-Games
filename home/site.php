@@ -113,10 +113,11 @@ function page_end(string $lang = 'en', string $root = ''): void
     echo "</footer>\n</main>\n</body>\n</html>\n";
 }
 
-function site_links(string $lang = 'en', string $root = ''): void
+/** $topics: konu listesine bağlantı; ana sayfada yukarıda durduğu için altta yazılmaz. */
+function site_links(string $lang = 'en', string $root = '', bool $topics = true): void
 {
     $tr = $lang === 'tr';
-    if (!$tr && is_file(dirname(__DIR__) . '/topics/index.php')) { // derleme yazar; bkz. home/topics.php
+    if ($topics && !$tr && is_file(dirname(__DIR__) . '/topics/index.php')) { // derleme yazar; bkz. home/topics.php
         echo '<a href="', e($root), "topics/\">Games by topic</a>\n";
     }
     foreach ([['about.php', 'About'], ['privacy.php' . ($tr ? '?lang=tr' : ''), $tr ? 'Gizlilik' : 'Privacy'], ['credits.php', 'Credits']] as [$href, $text]) {
