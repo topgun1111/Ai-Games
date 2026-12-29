@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test'
 import {spawn,type ChildProcess} from 'node:child_process'
-import {mkdtempSync,rmSync,readdirSync,readFileSync} from 'node:fs'
+import {mkdtempSync,rmSync,writeFileSync,readdirSync,readFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 // Derlenmiş ana sayfa gerçek PHP ile: herkes için oyunlar; Türkiye düğmesi -> sınıf -> ünite -> oyun.
@@ -69,6 +69,23 @@ test('Home • topic pages open from the front page and lead to the games',async
    for(const href of await page.locator('a[href]:not([href^=http])').evaluateAll(a=>[...new Set(a.map(x=>(x as HTMLAnchorElement).href))]))expect((await request.get(href)).status(),href).toBe(200)
    for(const src of await page.locator('img').evaluateAll(i=>i.map(x=>(x as HTMLImageElement).src)))expect((await request.get(src)).status(),src).toBe(200)
   }
+})
+test('Home • bots page: a bot is listed with its page, a person is not',async({page,request})=>{
+  await page.setViewportSize({width:320,height:640})
+  const google='Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
+  const visit=(path:string,agent:string)=>request.get(root+path,{headers:{'User-Agent':agent}})
+  await visit('index.php?sinif=4&unite=4&x=kaba',google);await visit('topics/telling-the-time/','Mozilla/5.0 (compatible; bingbot/2.0)');await visit('about.php','Mozilla/5.0 (Linux; Android 9; CUBOT X19) Chrome/120');await visit('about.php/kaba','<b>evilbot/1')
+  // Sunucu kuralının yaptığı: oyunun kendi dosyası olduğu gibi gelir (yalnız Apache yollar; burada adres elle verilir).
+  expect((await visit('home/serve.php',google)).status()).toBe(404)
+  await expect.poll(async()=>{await page.goto(root+'bots.php');return page.locator('.bots>li').count()}).toBe(3)
+  const text=await page.locator('main').innerText();expect(text).toContain('Aktif botlar (3)');expect(text).toContain('Geçmiş botlar (0)');expect(text).not.toMatch(/evil|kaba|CUBOT/)
+  await page.locator('.bots>li',{hasText:'Googlebot'}).locator('summary').click();await expect(page.getByText('/index.php?sinif=4&unite=4')).toBeVisible()
+  await page.locator('.bots>li',{hasText:'Bingbot'}).locator('summary').click();await expect(page.getByText('/topics/telling-the-time/')).toBeVisible()
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content','noindex')
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0)
+  // İki gün önce gelen bot geçmişe geçer.
+  const file=join(dir,'bots.json'),log=JSON.parse(readFileSync(file,'utf8'));log.bots.Bingbot.last-=2*86400;writeFileSync(file,JSON.stringify(log))
+  await page.reload();await expect(page.getByRole('heading',{name:'Geçmiş botlar (1)'})).toBeVisible();await expect(page.getByRole('heading',{name:'Aktif botlar (2)'})).toBeVisible()
 })
 test('Home • information pages, icons and search files answer',async({page,request})=>{
   await page.setViewportSize({width:320,height:640})
