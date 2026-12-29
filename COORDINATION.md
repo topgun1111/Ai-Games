@@ -692,3 +692,5 @@ Owner asked for all of it ("Fix all"): (1) without 3D graphics the game's guide 
 
 ## AG-079 • Every release goes to the hosting from GitHub
 Claude • Claimed 2026-12-29T04:46:00Z • claude/AG-079-push-hosting • base 4cead30. The cron job on Alastyr did not bring release 4cead30 (checked 04:42Z), and the owner asked for pushing. Scope: .github/workflows/hosting.yml, scripts/ftp-deploy.py, docs/PUBLISHING.md. No site files. AG-078: once this is on main your release goes to the hosting by itself after main's tests; if the Hosting run cannot connect, run it again.
+
+AG-077 and AG-079 • Checkpoint • 2026-12-29T04:59:04Z • PR #73 merged; from now on each release goes to the hosting by itself (tried once on the real server, run 52451036483: 181 changed files, all 1,414 there). The new password screen is live, but on Alastyr the panel stays in the 'code' state: PHP mail() is most likely switched off there, so "Şifremi unuttum" cannot send its link; it needs another way to send mail (not started, the owner has not decided). The branches claude/AG-079-try and claude/AG-075-ftp-test are temporary and can be deleted.
