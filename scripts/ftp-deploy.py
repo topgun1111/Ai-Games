@@ -5,7 +5,7 @@ Kullanım: FTP_HOST=... FTP_USER=... FTP_PASSWORD=... python3 scripts/ftp-deploy
 Sunucudaki .deploy-manifest.json son yüklemenin listesidir. Yalnız o listede olup artık sitede
 olmayan dosyalar silinir; bu yüzden data/ ve barındırmanın kendi dosyalarına dokunulmaz.
 """
-import ftplib, hashlib, io, json, os, ssl, sys, threading
+import ftplib, hashlib, io, json, os, ssl, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -23,8 +23,18 @@ class FTPS(ftplib.FTP_TLS):
 
 
 def connect():
-    ftp = FTPS(context=ssl.create_default_context(), timeout=60)
-    ftp.connect(os.environ['FTP_HOST'], int(os.environ.get('FTP_PORT') or 21))
+    for attempt in range(6):  # sunucu ilk bağlantıya bazen hiç cevap vermiyor
+        ftp = FTPS(context=ssl.create_default_context(), timeout=20)
+        try:
+            ftp.connect(os.environ['FTP_HOST'], int(os.environ.get('FTP_PORT') or 21))
+            break
+        except (OSError, EOFError) as e:
+            if attempt == 5:
+                raise
+            print(f'Bağlanılamadı ({type(e).__name__}), yeniden deneniyor.', flush=True)
+            time.sleep(10)
+    ftp.sock.settimeout(60)
+    ftp.timeout = 60
     ftp.login(os.environ['FTP_USER'], os.environ['FTP_PASSWORD'])
     ftp.prot_p()
     try:  # Ana hesapta site public_html içindedir; ayrı FTP hesabı doğrudan oraya açılır.
