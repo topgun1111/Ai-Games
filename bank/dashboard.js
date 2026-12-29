@@ -115,27 +115,49 @@ const guard = (errorBox, work) => async event => {
 };
 
 // ---- Giriş ----
-let gateState = 'login';
+// login: şifre sorar. setup: ilk şifre ('mail': bağlantı e-postayla, 'code': dosyadaki kodla, boş: sunucunun kendi cihazı).
+// new-password: e-postadaki bağlantıyla gelindi.
+let gateState = 'login', resetToken = '';
 function gate(state, error) {
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  if (resetToken) state = 'new-password';
   gateState = state;
   $('app').hidden = true;
   $('gate').hidden = false;
-  const setup = state === 'setup', code = setup && error === 'code';
+  const login = state === 'login', code = state === 'setup' && error === 'code', mail = state === 'setup' && error === 'mail';
   $('gate-code-row').hidden = !code;
   $('gate-code').required = code;
-  $('gate-text').textContent = !setup ? 'Düzenlemek için parolanızı yazın.'
+  $('gate-password-row').hidden = $('gate-button').hidden = mail;
+  $('gate-password').required = !mail;
+  $('gate-text').textContent = login ? 'Düzenlemek için şifrenizi yazın.'
+    : mail ? 'İlk kurulum. Şifrenizi belirlemeniz için sitenin e-posta adresine bir bağlantı gönderelim.'
     : code ? 'İlk kurulum. Kurulum kodu, sitenin ana klasöründeki data/word-bank/kurulum-kodu.php dosyasındadır. Sunucu bu telefonda ya da bilgisayarda çalışıyorsa koda gerek yok: paneli o cihazda localhost adresiyle açın.'
-    : 'İlk kurulum. Bu panel için bir parola belirleyin.';
-  $('gate-label').textContent = setup ? 'Yeni parola (en az 8 karakter)' : 'Parola';
-  $('gate-password').autocomplete = setup ? 'new-password' : 'current-password';
-  $('gate-password').minLength = setup ? 8 : 0;
-  $('gate-button').textContent = setup ? 'Parolayı kaydet' : 'Giriş yap';
+    : state === 'setup' ? 'İlk kurulum. Bu panel için bir şifre belirleyin.' : 'Yeni şifrenizi yazın.';
+  $('gate-label').textContent = login ? 'Şifre' : 'Yeni şifre (en az 8 karakter)';
+  $('gate-password').autocomplete = login ? 'current-password' : 'new-password';
+  $('gate-password').minLength = login ? 0 : 8;
+  $('gate-button').textContent = login ? 'Giriş yap' : 'Şifreyi kaydet';
+  $('gate-forgot').hidden = !login && !mail;
+  $('gate-forgot').textContent = mail ? 'E-postama bağlantı gönder' : 'Şifremi unuttum';
+  $('gate-forgot').className = mail ? 'primary' : 'plain';
 }
 $('gate-form').addEventListener('submit', guard('gate-error', async () => {
-  await api(gateState, { password: $('gate-password').value, code: $('gate-code').value });
+  if ($('gate-button').hidden) return;
+  try { await api(gateState, { password: $('gate-password').value, code: $('gate-code').value, token: resetToken }); }
+  catch (e) {
+    // Bağlantı artık geçmiyor: olağan girişe dön, yenisi oradan istenir.
+    if (resetToken && /bağlantı/i.test(e.message)) { resetToken = ''; await load().catch(() => {}); }
+    throw e;
+  }
+  resetToken = '';
   $('gate-password').value = '';
+  $('gate-sent').hidden = true;
   await load();
+}));
+$('gate-forgot').addEventListener('click', guard('gate-error', async () => {
+  const { email } = await api('forgot');
+  $('gate-sent').textContent = `${email} adresine bir bağlantı gönderildi. E-postayı açıp bağlantıya dokunun, yeni şifrenizi yazın. Gelmediyse istenmeyen kutusuna bakın.`;
+  $('gate-sent').hidden = false;
 }));
 
 // ---- Yardımcılar ----
@@ -451,9 +473,19 @@ $('password-form').addEventListener('submit', guard('menu-error', async () => {
   await api('password', { old: $('p-old').value, password: $('p-new').value });
   $('password-form').reset();
   $('menu').close();
-  toast('Parola değişti. Diğer cihazlarda yeniden giriş gerekir.');
+  toast('Şifre değişti. Diğer cihazlarda yeniden giriş gerekir.');
 }));
 $('menu-logout').addEventListener('click', guard('menu-error', async () => { await api('logout'); gate('login'); }));
 document.querySelectorAll('[data-close]').forEach(b => { b.onclick = () => b.closest('dialog').close(); });
 
-guard('gate-error', async () => { try { await load(); } catch (e) { if (!e.gate) gate('login'); throw e; } })();
+// Bağlantıdaki anahtar adres satırında ve geçmişte kalmasın.
+function readLink() {
+  const token = location.hash.match(/^#sifre=([0-9a-f]{64})$/)?.[1];
+  if (!token) return false;
+  resetToken = token;
+  history.replaceState(null, '', location.pathname + location.search);
+  gate('new-password');
+  return true;
+}
+addEventListener('hashchange', readLink);
+if (!readLink()) guard('gate-error', async () => { try { await load(); } catch (e) { if (!e.gate) gate('login'); throw e; } })();

@@ -29,9 +29,11 @@ $v = static fn(string $f): string => $f . '?v=' . (int) @filemtime(__DIR__ . '/'
     <p id="gate-text"></p>
     <label id="gate-code-row" hidden>Kurulum kodu
       <input id="gate-code" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
-    <label><span id="gate-label">Parola</span>
+    <label id="gate-password-row"><span id="gate-label">Şifre</span>
       <input id="gate-password" type="password" required maxlength="72" autocomplete="current-password"></label>
     <button class="primary" id="gate-button">Giriş yap</button>
+    <button type="button" class="plain" id="gate-forgot">Şifremi unuttum</button>
+    <p id="gate-sent" role="status" hidden></p>
     <p class="error" id="gate-error" role="alert"></p>
   </form>
 </main>
@@ -154,12 +156,12 @@ $v = static fn(string $f): string => $f . '?v=' . (int) @filemtime(__DIR__ . '/'
   <p class="muted">Telefon ve bilgisayar ayrı kayıt tutar. Birinden yedek indirip diğerinde yükleyin; aynı kayıt iki yerde varsa son düzenlenen kalır.</p>
   <div class="actions"><button id="menu-export">Yedek indir</button><button id="menu-import">Yedek yükle</button></div>
   <input type="file" id="import-file" accept=".json,application/json" hidden>
-  <h3>Parola</h3>
+  <h3>Şifre</h3>
   <form id="password-form">
     <input type="text" autocomplete="username" value="ogretmen" hidden>
-    <label>Şimdiki parola <input id="p-old" type="password" autocomplete="current-password" required maxlength="72"></label>
-    <label>Yeni parola (en az 8 karakter) <input id="p-new" type="password" autocomplete="new-password" required minlength="8" maxlength="72"></label>
-    <div class="actions"><button>Parolayı değiştir</button></div>
+    <label>Şimdiki şifre <input id="p-old" type="password" autocomplete="current-password" required maxlength="72"></label>
+    <label>Yeni şifre (en az 8 karakter) <input id="p-new" type="password" autocomplete="new-password" required minlength="8" maxlength="72"></label>
+    <div class="actions"><button>Şifreyi değiştir</button></div>
   </form>
   <p class="error" id="menu-error" role="alert"></p>
   <div class="actions"><button type="button" data-close>Kapat</button><button id="menu-logout">Çıkış yap</button></div>

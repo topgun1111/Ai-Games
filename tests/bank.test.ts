@@ -179,6 +179,52 @@ describe('bank API with real PHP',()=>{
   },30000);
 });
 
+describe('password by e-mail (first password and forgotten password)',()=>{
+  const site=mkdtempSync(join(tmpdir(),'word-bank-mail-')),port=20000+Math.floor(Math.random()*20000),box=join(site,'mail.txt'),secret=join(site,'data/word-bank/sifirlama.php');
+  let php:ChildProcess;
+  // Uzaktan gelen istek: Cloudflare başlığı vardır
+  const post=async(action:string,body:object={},host='127.0.0.1')=>{
+    const r=await fetch(`http://127.0.0.1:${port}/bank/api.php`,{method:'POST',headers:{'content-type':'application/json','x-word-bank':'1','cf-ray':'1','x-test-host':host},body:JSON.stringify({action,...body})});
+    return {code:r.status,body:await r.json()};
+  };
+  const token=()=>readFileSync(box,'utf8').match(/#sifre=([0-9a-f]{64})/)![1];
+  const change=(f:(d:Record<string,unknown>)=>void)=>{const [guard,json]=readFileSync(secret,'utf8').split('\n'),d=JSON.parse(json);f(d);writeFileSync(secret,guard+'\n'+JSON.stringify(d));};
+  beforeAll(async()=>{
+    cpSync('bank',join(site,'bank'),{recursive:true});writeFileSync(join(site,'site.json'),JSON.stringify({name:'Test',url:'https://127.0.0.1',email:'info@example.com'}));
+    // Başka adresten açılan panel: fetch Host başlığını değiştiremez, bunu bu küçük dosya yapar.
+    writeFileSync(join(site,'host.php'),"<?php $_SERVER['HTTP_HOST']=$_SERVER['HTTP_X_TEST_HOST']??$_SERVER['HTTP_HOST'];");
+    php=spawn('php',['-d',`sendmail_path=tee ${box} --`,'-d',`auto_prepend_file=${join(site,'host.php')}`,'-S',`127.0.0.1:${port}`,'-t',site],{stdio:'ignore'});
+    for(let i=0;;i++){try{await fetch(`http://127.0.0.1:${port}/bank/api.php?list=1`);break;}catch(e){if(i>60)throw e;await new Promise(r=>setTimeout(r,100));}}
+  },15000);
+  afterAll(()=>{php?.kill();rmSync(site,{recursive:true,force:true});});
+  it('sends the first password link to the address in site.json only',async()=>{
+    expect(await post('all')).toEqual({code:401,body:{error:'mail',state:'setup'}});
+    expect((await post('setup',{password:'secret-123'})).code).toBe(403);
+    expect((await post('all',{},'evil.example')).body).toEqual({error:'code',state:'setup'});
+    expect((await post('forgot',{},'evil.example')).code).toBe(409);expect(existsSync(box)).toBe(false);
+    expect(await post('forgot',{email:'evil@example.com'},'www.127.0.0.1')).toEqual({code:200,body:{ok:true,email:'info@example.com'}});
+    const mail=readFileSync(box,'utf8');expect(mail).toMatch(/^To: info@example\.com$/m);expect(mail).toContain('https://127.0.0.1/bank/#sifre=');expect(mail).not.toContain('evil');
+    expect(readFileSync(secret,'utf8')).not.toContain(token());
+    expect((await post('forgot')).code).toBe(429);
+  });
+  it('takes the link once and only for an hour',async()=>{
+    const first=token();
+    expect((await post('new-password',{token:'0'.repeat(64),password:'secret-123'})).code).toBe(403);
+    expect((await post('new-password',{password:'secret-123'})).code).toBe(403);
+    expect((await post('new-password',{token:first,password:'short'})).code).toBe(400);
+    expect((await post('new-password',{token:first,password:'secret-123'})).code).toBe(200);
+    expect((await post('new-password',{token:first,password:'secret-456'})).code).toBe(403);
+    expect((await post('login',{password:'secret-123'})).code).toBe(200);
+    // Unutulan şifre: eski şifre bağlantı kullanılana kadar geçer
+    expect((await post('forgot')).code).toBe(200);const second=token();expect(second).not.toBe(first);
+    expect((await post('login',{password:'secret-123'})).code).toBe(200);
+    change(d=>{d.until=1;});expect((await post('new-password',{token:second,password:'secret-456'})).code).toBe(403);
+    change(d=>{d.sent=1;});expect((await post('forgot')).code).toBe(200);
+    expect((await post('new-password',{token:token(),password:'secret-456'})).code).toBe(200);
+    expect((await post('login',{password:'secret-123'})).code).toBe(403);expect((await post('login',{password:'secret-456'})).code).toBe(200);
+  });
+});
+
 describe('game helpers',()=>{
   const w=(id:string,en:string,tr:string,group='A',more:Partial<BankWord>={}):BankWord=>({id,en,tr,group,type:'noun',approved:true,...more});
   const words=[w('1','rubber','silgi','A',{alt:['eraser']}),w('2','eraser','silgi (tahta)'),w('3','pen','kalem'),w('4','desk','sıra','B'),w('5','book','kitap')];

@@ -148,7 +148,7 @@ test('Word bank • settings, new unit, backup, sign out, wide screen',async({pa
  await page.goto(url)
  await page.fill('#gate-password','wrong-pass')
  await page.click('#gate-button')
- await expect(page.locator('#gate-error')).toHaveText('Parola ya da kod yanlış.')
+ await expect(page.locator('#gate-error')).toHaveText('Şifre yanlış.')
  await page.fill('#gate-password','teacher-123')
  await page.click('#gate-button')
  await expect(page.locator('#title')).toHaveText('School Life')
@@ -217,7 +217,7 @@ test('Word bank • says why when the server does not send the sound files',asyn
 
 test('World pool • the teacher listens, hides a word and brings it back',async({page})=>{
  test.setTimeout(60000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message))
- await page.goto(url+'world.php');await expect(page.locator('#gate-text')).toContainText('parolasıyla')
+ await page.goto(url+'world.php');await expect(page.locator('#gate-text')).toContainText('şifresiyle')
  await page.goto(url);await page.fill('#gate-password','teacher-123');await page.click('#gate-button');await expect(page.locator('#title')).toBeVisible()
  await page.click('#menu-button');await page.getByRole('link',{name:'Dünya kelime havuzunu aç'}).click()
  await expect(page.locator('#topics button')).toHaveCount(26);await shot(page,'world-1')

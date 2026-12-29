@@ -19,7 +19,7 @@ async function json(path, options) {
   return body;
 }
 const api = (action, data = {}) => json('api.php', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Word-Bank': '1' }, body: JSON.stringify({ action, ...data }) });
-function gate(text = 'Bu sayfa da kelime bankasının parolasıyla açılır. Önce oradan giriş yapın, sonra bu sayfaya dönün.') {
+function gate(text = 'Bu sayfa da kelime bankasının şifresiyle açılır. Önce oradan giriş yapın, sonra bu sayfaya dönün.') {
   $('app').hidden = true; $('gate').hidden = false; $('gate-text').textContent = text;
 }
 let toastTimer;
