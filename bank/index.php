@@ -34,6 +34,7 @@ $v = static fn(string $f): string => $f . '?v=' . (int) @filemtime(__DIR__ . '/'
     <button class="primary" id="gate-button">Giriş yap</button>
     <button type="button" class="plain" id="gate-forgot">Şifremi unuttum</button>
     <p id="gate-sent" role="status" hidden></p>
+    <button type="button" class="plain" id="gate-by-code" hidden>E-posta gelmediyse kodla belirle</button>
     <p class="error" id="gate-error" role="alert"></p>
   </form>
 </main>

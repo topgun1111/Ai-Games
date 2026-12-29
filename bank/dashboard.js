@@ -140,6 +140,7 @@ function gate(state, error) {
   $('gate-forgot').hidden = !login && !mail;
   $('gate-forgot').textContent = mail ? 'E-postama bağlantı gönder' : 'Şifremi unuttum';
   $('gate-forgot').className = mail ? 'primary' : 'plain';
+  $('gate-by-code').hidden = !mail;
 }
 $('gate-form').addEventListener('submit', guard('gate-error', async () => {
   if ($('gate-button').hidden) return;
@@ -154,6 +155,7 @@ $('gate-form').addEventListener('submit', guard('gate-error', async () => {
   $('gate-sent').hidden = true;
   await load();
 }));
+$('gate-by-code').addEventListener('click', () => { $('gate-error').textContent = ''; $('gate-sent').hidden = true; gate('setup', 'code'); });
 $('gate-forgot').addEventListener('click', guard('gate-error', async () => {
   const { email } = await api('forgot');
   $('gate-sent').textContent = `${email} adresine bir bağlantı gönderildi. E-postayı açıp bağlantıya dokunun, yeni şifrenizi yazın. Gelmediyse istenmeyen kutusuna bakın.`;

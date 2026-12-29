@@ -24,6 +24,10 @@ test('Word bank • first and forgotten password by e-mail',async({page})=>{
  await shot('p1-first')
  await page.click('#gate-forgot');await expect(page.locator('#gate-sent')).toContainText('info@example.com')
  await shot('p2-sent')
+ // If the mail does not come, the code from the file still works.
+ await page.click('#gate-by-code');await expect(page.locator('#gate-code')).toBeVisible();await expect(page.locator('#gate-password')).toBeVisible();await expect(page.locator('#gate-by-code')).toBeHidden()
+ await page.fill('#gate-code','WRONG');await page.fill('#gate-password','teacher-123');await page.click('#gate-button');await expect(page.locator('#gate-error')).toHaveText('Kurulum kodu yanlış.')
+ await shot('p2b-code')
  // The link opens in the same tab here; the key leaves the address bar.
  const first=link();await page.goto(first);await expect(page.locator('#gate-label')).toContainText('Yeni şifre');await expect(page.locator('#gate-sent')).toBeHidden();expect(page.url()).toBe(url)
  await shot('p3-new')
