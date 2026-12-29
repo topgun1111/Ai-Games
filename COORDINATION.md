@@ -689,3 +689,6 @@ AG-077 • Released from hold • 2026-12-29T04:14:21Z • The owner asked to pu
 ## AG-078 • Search: what the review of 2026-12-29 found
 Claude • Claimed 2026-12-29T04:25:00Z • claude/AG-078-seo-fixes • base 6f22be8
 Owner asked for all of it ("Fix all"): (1) without 3D graphics the game's guide is shown with the note, not only an error text (search robots usually cannot draw 3D); (2) www goes to the main address with a 301; (3) headings of the front, grade and unit pages say what the page is; (4) dates in sitemap.php; (5) one h1 in Word Snake; (6) "Games by topic" at the top of the front page. Scope: engine/world.ts, scripts/share-tags.mjs, scripts/host.mjs, hosting/*.txt, index.php, home/site.php, sitemap.php, games/snake/index.html, tests, docs. No bank/ files (AG-077).
+
+## AG-079 • Every release goes to the hosting from GitHub
+Claude • Claimed 2026-12-29T04:46:00Z • claude/AG-079-push-hosting • base 4cead30. The cron job on Alastyr did not bring release 4cead30 (checked 04:42Z), and the owner asked for pushing. Scope: .github/workflows/hosting.yml, scripts/ftp-deploy.py, docs/PUBLISHING.md. No site files. AG-078: once this is on main your release goes to the hosting by itself after main's tests; if the Hosting run cannot connect, run it again.
