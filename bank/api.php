@@ -9,7 +9,7 @@ declare(strict_types=1);
  *   ...&drafts=1             -> onay bekleyenler de gelir (deneme için)
  *   api.php?world=1          -> dünya kelime havuzunda gizlenen kayıtlar (havuzun kendisi: world/words.json)
  *
- * PANEL İÇİN: POST, JSON gövde {"action": "..."} ve "X-Word-Bank: 1" başlığı. Parola ister.
+ * PANEL İÇİN: POST, JSON gövde {"action": "..."} ve "X-Word-Bank: 1" başlığı. Şifre ister.
  */
 
 require __DIR__ . '/lib.php';
@@ -116,13 +116,23 @@ function admin(array $in): never
     $action = $in['action'] ?? '';
     $auth = bank_secret_read('auth.php');
 
+    if ($action === 'forgot') { // Hem ilk şifre hem unutulan şifre için
+        $site = bank_mail_site($_SERVER) ?? throw new BankError('Bu adresten e-posta gönderilemiyor. Sunucudaki data/word-bank/auth.php dosyasını silin, panel yeni şifre ister; kelimeler etkilenmez.', 409);
+        bank_reset_send($site);
+        out(['ok' => true, 'email' => $site['email']]);
+    }
+    if ($action === 'new-password') {
+        bank_reset_use($in['token'] ?? null, $in['password'] ?? null);
+        bank_cookie(true);
+        out(['ok' => true]);
+    }
     if ($action === 'setup') {
         if ($auth) {
-            throw new BankError('Parola zaten belirlenmiş.', 409);
+            throw new BankError('Şifre zaten belirlenmiş.', 409);
         }
         if (!bank_is_local($_SERVER)) {
             $code = strtoupper(trim(is_string($in['code'] ?? null) ? $in['code'] : ''));
-            bank_guess(static fn() => hash_equals(bank_setup_code(), $code));
+            bank_guess(static fn() => hash_equals(bank_setup_code(), $code), 'Kurulum kodu yanlış.');
         }
         bank_set_password($in['password'] ?? null);
         @unlink(bank_dir() . '/kurulum-kodu.php');
@@ -134,7 +144,7 @@ function admin(array $in): never
         if (!$local) {
             bank_locked('bank_setup_code');
         }
-        throw new BankError($local ? '' : 'code', 401, 'setup');
+        throw new BankError($local ? '' : (bank_mail_site($_SERVER) ? 'mail' : 'code'), 401, 'setup');
     }
     if ($action === 'login') {
         bank_guess(static fn() => is_string($in['password'] ?? null) && password_verify($in['password'], $auth['hash']));

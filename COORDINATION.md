@@ -680,7 +680,11 @@ AG-075 and AG-076 • Checkpoint • 2026-12-29T01:36:48Z • On the owner's req
 
 AG-075 • Live • 2026-12-29T01:42:07Z • With the owner's approval playtownenglish.com and www now point to the Alastyr hosting (5.2.85.141, proxied). Checked in a browser: front page, unit page, Free Time Club start screen, sitemap, word bank panel, the data folder is closed. 3D games were not tried (no graphics card there). Mail records unchanged. Open: does the cron job bring new releases; word bank panel on the hosting needs its first password; public_html/deneme.html can be deleted. How to go back: docs/PUBLISHING.md.
 
+## AG-077 • Word bank panel: only a password, and "Şifremi unuttum"
+Claude • Claimed 2026-12-29T01:55:00Z • claude/AG-077-bank-password • base d108c28. Owner asked. The first and the forgotten password are set with a link sent to the e-mail address in site.json; the code from the file is asked only where the site cannot send mail (the copy on the PC). Scope: bank/ (lib, api, index, dashboard js and css, one text in world.js), docs/WORD_BANK.md, tests/bank.test.ts, tests/browser/bank*.spec.ts. Next: does mail from the hosting arrive (SPF in Cloudflare and mail routing in cPanel are not set up for it yet).
 AG-077 • On hold • 2026-12-29T01:56:50Z • PR #71 (word bank panel: only a password, "Şifremi unuttum" by e-mail) is ready but must NOT be merged yet: the owner put off the mail settings ("sonra"), and until mail from the hosting arrives the new first-password screen would lock the owner out. Before merging: (1) owner sets Email Routing to Remote Mail Exchanger in cPanel, (2) with the owner's approval ip4:5.2.85.140 and ip4:5.2.85.141 go into the SPF record in Cloudflare, (3) after publishing try a real mail. If the browser tests of the PR are old by then, update the branch first. After publishing check that the release reached the hosting (cron not confirmed).
+
+AG-077 • Released from hold • 2026-12-29T04:14:21Z • The owner asked to publish. The first-password screen now also offers the file code, so nobody is locked out while the mail settings are missing. SPF and cPanel mail routing are still open.
 
 ## AG-078 • Search: what the review of 2026-12-29 found
 Claude • Claimed 2026-12-29T04:25:00Z • claude/AG-078-seo-fixes • base 6f22be8

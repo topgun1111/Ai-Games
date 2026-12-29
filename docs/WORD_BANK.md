@@ -20,8 +20,11 @@ Telefon ve PC ayrı kayıt tutar. Ayarlar > Yedek indir / Yedek yükle ile birle
 ## Onay
 Oyunlar yalnız öğretmenin onayladığı kayıtları alır. Öğretmen 28.12.2026 tarihinde o günkü bütün kelime ve cümleleri onayladı (AG-068); bu onay `bank/approved.json` dosyasındadır ve yeni kurulan sunucularda da geçerlidir. Onay kaydın metnine bağlıdır: seed'e eklenen ya da metni değişen kayıt yine "bekliyor" başlar. Öğretmen açıkça istemeden bu dosyaya kayıt eklenmez, özet yenilenmez. Panelde yapılan değişiklik her zaman üstündür; onay oradan kaldırılabilir.
 
-## Parola
-İlk parola, sunucunun çalıştığı cihazda `http://localhost:<port>/...` adresiyle açılan panelden belirlenir. Başka bir cihazdan ya da barındırma hizmetinde `data/word-bank/kurulum-kodu.php` içindeki kod istenir. Parola unutulursa `data/word-bank/auth.php` silinir; kelimeler etkilenmez.
+## Şifre
+- Panel yalnız şifre sorar. Sunucunun çalıştığı cihazda (`http://localhost:<port>/...`) ilk şifre doğrudan belirlenir.
+- `site.json` içindeki adresten (playtownenglish.com) açılan panelde ilk şifre de unutulan şifre de e-postayla gelen bağlantıyla belirlenir (AG-077). Bağlantı her zaman `site.json` içindeki `email` adresine gider, 1 saat geçerlidir, bir kez kullanılır, 5 dakikada bir istenebilir. İlk kurulumda e-posta gelmezse aynı ekrandan dosyadaki kodla da belirlenebilir. Sunucunun PHP `mail()` ile posta gönderebilmesi ve alan adının SPF kaydının o sunucuya izin vermesi gerekir.
+- Başka bir adresten (ör. PC'deki kopya) açılınca ilk şifre için `data/word-bank/kurulum-kodu.php` içindeki kod istenir; şifre unutulursa `data/word-bank/auth.php` silinir. Kelimeler etkilenmez.
+- Şifresiz ya da kodsuz ilk kurulum yapılmaz: site herkese açıktır, paneli ilk açan ele geçirirdi.
 
 ## Oyunda kullanmak
 ```ts

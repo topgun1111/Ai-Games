@@ -9,7 +9,8 @@ declare(strict_types=1);
  * data/word-bank/   : paneldeki bütün değişiklikler. Sitenin ana klasöründedir; yeni sürüm gelince silinmez.
  *   changes.json    : eklenen, düzenlenen, onaylanan ve silinen kayıtlar (kayıt kimliğine göre);
  *                     "world": dünya kelime havuzunda (world/) panelden gizlenen kayıtlar
- *   auth.php        : parola özeti (parolanın kendisi saklanmaz)
+ *   auth.php        : şifrenin özeti (şifrenin kendisi saklanmaz)
+ *   sifirlama.php   : e-postayla gönderilen şifre bağlantısının özeti ve süresi
  *   backup-*.json   : otomatik yedekler
  *
  * Gösterilen banka = seed + changes. mbstring gerektirmez.
@@ -274,7 +275,7 @@ function bank_edit(callable $edit): mixed
     });
 }
 
-// ---- Parola ----
+// ---- Şifre ----
 
 function bank_secret_read(string $name): ?array
 {
@@ -297,7 +298,7 @@ function bank_secret_write(string $name, array $data): void
 function bank_set_password(mixed $password): void
 {
     if (!is_string($password) || strlen($password) < 8 || strlen($password) > 72) {
-        throw new BankError('Parola en az 8, en çok 72 karakter olmalı.');
+        throw new BankError('Şifre en az 8, en çok 72 karakter olmalı.');
     }
     // Yeni anahtar, başka cihazlardaki eski girişleri de kapatır.
     bank_secret_write('auth.php', ['hash' => password_hash($password, PASSWORD_DEFAULT), 'key' => bin2hex(random_bytes(32))]);
@@ -319,7 +320,7 @@ function bank_is_local(array $server): bool
         && preg_match('/^(?:localhost|127\.0\.0\.1|\[::1\])(?::\d{1,5})?$/i', $server['HTTP_HOST'] ?? '') === 1;
 }
 
-/** Barındırma hizmetinde ilk parola için: dosyayı yalnız sitenin sahibi (FTP / dosya yöneticisi) okuyabilir. */
+/** Barındırma hizmetinde ilk şifre için: dosyayı yalnız sitenin sahibi (FTP / dosya yöneticisi) okuyabilir. */
 function bank_setup_code(): string
 {
     $data = bank_secret_read('kurulum-kodu.php');
@@ -330,10 +331,65 @@ function bank_setup_code(): string
     return $data['kod'];
 }
 
-/** Yanlış denemeleri sayar: 10 dakikada 20 yanlıştan sonra bekletir. */
-function bank_guess(callable $check): void
+/**
+ * Şifre bağlantısı bu sunucudan gönderilebilir mi? Bağlantı her zaman site.json içindeki adrese ve e-postaya gider,
+ * isteğin söylediği adrese değil; bu yüzden panel o adresten açılmış olmalı (PC'deki kopya bağlantı gönderemez).
+ */
+function bank_mail_site(array $server): ?array
 {
-    bank_locked(static function () use ($check) {
+    $site = json_decode((string) @file_get_contents(dirname(__DIR__) . '/site.json'), true);
+    $url = rtrim(is_string($site['url'] ?? null) ? $site['url'] : '', '/');
+    $email = $site['email'] ?? '';
+    $bare = static fn(string $h): string => preg_replace('/^www\.|:\d+$/', '', strtolower($h)) ?? '';
+    $host = (string) parse_url($url, PHP_URL_HOST);
+    return $host !== '' && $bare($host) === $bare((string) ($server['HTTP_HOST'] ?? '')) && is_string($email)
+        && filter_var($email, FILTER_VALIDATE_EMAIL) && function_exists('mail')
+        ? ['url' => $url, 'email' => $email, 'name' => preg_replace('/[^\w .-]/u', '', (string) ($site['name'] ?? '')) ?: 'Site'] : null;
+}
+
+/** Yeni şifre bağlantısını e-postayla gönderir. Kutuyu doldurmak için kullanılamasın diye 5 dakikada bir. */
+function bank_reset_send(array $site): void
+{
+    bank_locked(static function () use ($site) {
+        if ((bank_secret_read('sifirlama.php')['sent'] ?? 0) > time() - 300) {
+            throw new BankError('Az önce bir bağlantı gönderildi. E-postanıza (istenmeyen kutusuna da) bakın; gelmediyse 5 dakika sonra yeniden isteyin.', 429);
+        }
+        $token = bin2hex(random_bytes(32));
+        bank_secret_write('sifirlama.php', ['hash' => hash('sha256', $token), 'until' => time() + 3600, 'sent' => time()]);
+        $text = "Merhaba,\r\n\r\nKelime Bankası için yeni şifre belirleme bağlantısı istendi:\r\n\r\n{$site['url']}/bank/#sifre=$token\r\n\r\n"
+            . "Bağlantı 1 saat geçerlidir ve bir kez kullanılır. Bunu siz istemediyseniz bir şey yapmanız gerekmez; şifreniz değişmez.\r\n";
+        $sent = @mail($site['email'], '=?UTF-8?B?' . base64_encode('Kelime Bankası: yeni şifre') . '?=', $text, [
+            'From' => "{$site['name']} <{$site['email']}>", 'MIME-Version' => '1.0',
+            'Content-Type' => 'text/plain; charset=UTF-8', 'Content-Transfer-Encoding' => '8bit',
+        ], '-f' . $site['email']);
+        if (!$sent) {
+            @unlink(bank_dir() . '/sifirlama.php');
+            throw new BankError('E-posta gönderilemedi. Sunucunun posta ayarına bakın.', 500);
+        }
+    });
+}
+
+/** Bağlantıdaki anahtar doğruysa şifreyi değiştirir. Anahtar yalnız bir kez geçer. */
+function bank_reset_use(mixed $token, mixed $password): void
+{
+    bank_guess(static function () use ($token, $password): bool {
+        $reset = bank_secret_read('sifirlama.php');
+        if (!is_string($token) || !is_string($reset['hash'] ?? null) || ($reset['until'] ?? 0) < time()
+            || !hash_equals($reset['hash'], hash('sha256', $token))) {
+            return false;
+        }
+        bank_set_password($password); // şifre kısaysa hata verir, bağlantı geçerli kalır
+        foreach (['sifirlama.php', 'kurulum-kodu.php'] as $f) {
+            @unlink(bank_dir() . '/' . $f);
+        }
+        return true;
+    }, 'Bu bağlantının süresi dolmuş ya da daha önce kullanılmış. "Şifremi unuttum" ile yenisini isteyin.');
+}
+
+/** Yanlış denemeleri sayar: 10 dakikada 20 yanlıştan sonra bekletir. */
+function bank_guess(callable $check, string $wrong = 'Şifre yanlış.'): void
+{
+    bank_locked(static function () use ($check, $wrong) {
         $file = bank_dir() . '/guesses.json';
         $recent = array_values(array_filter(
             (array) json_decode(is_file($file) ? (string) file_get_contents($file) : '[]', true),
@@ -344,7 +400,7 @@ function bank_guess(callable $check): void
         }
         if (!$check()) {
             bank_write($file, bank_json([...$recent, time()]));
-            throw new BankError('Parola ya da kod yanlış.', 403);
+            throw new BankError($wrong, 403);
         }
         @unlink($file);
     });
