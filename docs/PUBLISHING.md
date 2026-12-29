@@ -18,7 +18,7 @@ Alastyr'daki zamanlanmış görev (cPanel > Cron Jobs) 10 dakikada bir `hosting/
 curl -fsSL https://raw.githubusercontent.com/topgun1111/Ai-Games/main/hosting/update.php -o ~/playtown-update.php && php ~/playtown-update.php
 ```
 
-- Sonuç sunucuda `~/.playtown/log.txt` dosyasındadır. Şifre ya da FTP gerekmez.
+- Son durum sunucuda ana klasördeki `playtown-durum.txt` dosyasında, geçmişi `~/.playtown/log.txt` içindedir. Şifre ya da FTP gerekmez. Yarıda kesilirse sonraki çalışma kaldığı yerden sürer (AG-076).
 - `data/` klasörüne ve güncelleyicinin koymadığı dosyalara dokunulmaz. `.htaccess` içinde yalnız "BEGIN PlayTown" bölümü yazılır; cPanel'in satırları kalır.
 - `site.json` ya da `scripts/host.mjs` değişince `node scripts/host.mjs --texts` çalıştırılır; güncelleyici sunucu kurallarını `hosting/*.txt` dosyalarından okur (testi: `tests/hosting.test.ts`).
 - Ana dala giren `hosting/update.php` 10 dakika içinde sunucuda çalışır: değiştirirken önce yerelde denenir (`PLAYTOWN_HOME`, `PLAYTOWN_RAW`).
