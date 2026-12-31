@@ -90,7 +90,10 @@ async function api(action, data = {}) {
   if (!r.ok) throw Error(body.error);
   return body;
 }
+// Panelin başka sayfasından girişe gelindiyse oraya dönülür (dashboard/page.php).
+const NEXT = { visits: '../dashboard/', bots: '../dashboard/bots.php' }[new URLSearchParams(location.search).get('next')];
 async function load() {
+  if (NEXT) { await api('world'); location.replace(NEXT); return; }
   [bank] = await Promise.all([api('all'), pictures.words ? null : loadPictureLists()]);
   $('gate').hidden = true;
   $('app').hidden = false;

@@ -84,6 +84,8 @@ ${list('ul', g.good)}
 <ul>${links.join('')}</ul>
 </div></details><script>for(const t of['keydown','keyup'])document.getElementById('about-game').addEventListener(t,e=>e.stopPropagation())</script>`; // Enter ve boşluk oyuna gitmesin
 }
+// Ziyaretçi sayacı (home/visits.php): sayfa açıldıktan sonra çalışır.
+const VISIT = `<script data-root="../../">${readFileSync('home/visit.js', 'utf8')}</script>`;
 const NOSCRIPT = '<noscript><p style="position:fixed;z-index:9999;inset:0 0 auto;margin:0;padding:16px;background:#fff;color:#14213d;font:18px sans-serif">This game needs JavaScript. Please turn it on in your browser.</p></noscript>';
 /** Vite: her oyunun index.html dosyasına etiketleri ekler. */
 export const shareTags = () => ({name: 'share-tags', transformIndexHtml(html, ctx) {
@@ -93,5 +95,5 @@ export const shareTags = () => ({name: 'share-tags', transformIndexHtml(html, ct
   if (guides[name]) html = html.replace(/<meta name="description" content="[^"]*">/i, () => `<meta name="description" content="${esc(guides[name].about)}">`);
   const about = guide(name, html);
   return html.replace(/<title>([^<]*)<\/title>/i, (_, t) => `<title>${esc(search.games[name] ?? 'Game for learning English')} | ${t}</title>\n` + gameTags(name) + '\n' + searchTags(name, html) + '\n' + gameData(name))
-    .replace(/<body[^>]*>/i, b => b + NOSCRIPT).replace(/<\/body>(?![\s\S]*<\/body>)/i, () => about + '\n</body>');
+    .replace(/<body[^>]*>/i, b => b + NOSCRIPT).replace(/<\/body>(?![\s\S]*<\/body>)/i, () => about + '\n' + VISIT + '\n</body>');
 }});

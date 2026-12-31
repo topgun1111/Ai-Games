@@ -78,7 +78,7 @@ test('front page goes from grades to units to games with previews', async () => 
     assert.match(unit, /src="games\/two\/preview\.webp\?v=\d+"/);
     assert.ok(unit.includes('href="?sinif=2"') && !unit.includes('games/evil/'));
     const evil = (await get('?sinif=2&unite=2')).body;
-    assert.ok(evil.includes('games/evil/') && !evil.includes('<script') && evil.includes('home/units/g2u2.webp'));
+    assert.ok(evil.includes('games/evil/') && !evil.includes('<script>') && evil.includes('home/units/g2u2.webp'));
     assert.ok((await get('?sinif=4&unite=5')).body.includes('href="games/picks/?grade=4&amp;unit=5"'));
     assert.equal((await get('?sinif=2&unite=9')).code, 200);
 

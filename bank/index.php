@@ -8,7 +8,8 @@ header('Cache-Control: no-cache');
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: no-referrer');
-header("Content-Security-Policy: default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
+header("Content-Security-Policy: default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'");
+require __DIR__ . '/menu.php';
 $v = static fn(string $f): string => $f . '?v=' . (int) @filemtime(__DIR__ . '/' . $f);
 ?>
 <!doctype html>
@@ -25,7 +26,7 @@ $v = static fn(string $f): string => $f . '?v=' . (int) @filemtime(__DIR__ . '/'
 
 <main id="gate" hidden>
   <form id="gate-form" class="gate">
-    <h1>Kelime Bankası</h1>
+    <h1>Yönetim Paneli</h1>
     <p id="gate-text"></p>
     <label id="gate-code-row" hidden>Kurulum kodu
       <input id="gate-code" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
@@ -40,6 +41,7 @@ $v = static fn(string $f): string => $f . '?v=' . (int) @filemtime(__DIR__ . '/'
 </main>
 
 <div id="app" hidden>
+<?php panel_menu('bank'); ?>
   <header class="top">
     <h1>Kelime Bankası</h1>
     <input id="search" type="search" placeholder="Kelime ya da cümle ara" aria-label="Bütün bankada ara">

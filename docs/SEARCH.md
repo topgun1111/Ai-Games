@@ -15,6 +15,6 @@ Everything that is written for search engines is in one file, `home/search.json`
 - Titles of the class pages (grade and unit) are made in `index.php` (`$tag`, `$about`).
 
 ## Bots page (AG-080)
-`bots.php` lists the bots of the last 24 hours and the earlier ones. `home/bots.php` writes a visit to `data/word-bank/bots.json` when the browser name fits `pattern` in `home/bots.json`; people are never written, and no IP address. Google, Bing and others with `hosts` are checked by reverse DNS, so imitations are counted apart. The page is public but `noindex`; nothing that a visitor can choose (unknown names, unknown addresses) is shown. After a change of `pattern` run `node scripts/host.mjs --texts`. The rule for game pages works only on the hosting, not on the Rust server.
+`dashboard/bots.php` lists the bots of the last 24 hours and the earlier ones. `home/bots.php` writes a visit to `data/word-bank/bots.json` when the browser name fits `pattern` in `home/bots.json`; people are not written there (visits of people: [DASHBOARD.md](DASHBOARD.md)), and no IP address. Google, Bing and others with `hosts` are checked by reverse DNS, so imitations are counted apart. The page needs the teacher password (AG-081); nothing that a visitor can choose (unknown names, unknown addresses) is shown. After a change of `pattern` run `node scripts/host.mjs --texts`. The rule for game pages works only on the hosting, not on the Rust server.
 
 Not done here: adding the site to Google Search Console and Bing (needs the owner's account), links from other sites.

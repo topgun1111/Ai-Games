@@ -27,7 +27,7 @@ Yeni yayın çıkınca `.github/workflows/hosting.yml` son yayını hazırlar ve
 - Sitenin adresi Google Search Console'a eklenir, site haritası olarak `sitemap.php` verilir. `robots.txt` yalnız alan adının kökünde geçerlidir; site alt klasördeyse arama motorları onu okumaz, bu yüzden haritayı elle vermek gerekir.
 
 ## Gizlilik sayfası
-`privacy.php` bugünkü durumu anlatır: hesap, reklam, sayaç ve dış istek yok. Reklam, sayaç, hesap ya da dışarıdan yüklenen bir şey eklenirse sayfa (İngilizce ve Türkçesi) ve `about.php` aynı değişiklikte güncellenir. Çocuk sitesinde reklam ve izleme için ayrı kurallar vardır (COPPA, GDPR, KVKK); metin bir hukukçuya gösterilmemiştir.
+`privacy.php` bugünkü durumu anlatır: hesap, reklam ve dış istek yok; ziyaretler adsız sayılır (docs/DASHBOARD.md). Reklam, sayaç, hesap ya da dışarıdan yüklenen bir şey eklenirse sayfa (İngilizce ve Türkçesi) ve `about.php` aynı değişiklikte güncellenir. Çocuk sitesinde reklam ve izleme için ayrı kurallar vardır (COPPA, GDPR, KVKK); metin bir hukukçuya gösterilmemiştir.
 
 ## Lisanslar
 `credits.php` kullanılan başkasına ait işleri listeler. Yazı tipi lisansları derlemede `licenses/` klasörüne kopyalanır. Yeni bir kaynak eklenince sayfaya da yazılır.

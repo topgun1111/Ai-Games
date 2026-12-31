@@ -45,11 +45,19 @@ function site_tags(string $path, string $root = ''): void
     }
     echo '<link rel="icon" href="', e($root), "home/icons/icon-48.png\" sizes=\"48x48\">\n",
         '<link rel="apple-touch-icon" href="', e($root), "home/icons/icon-180.png\">\n",
-        '<link rel="manifest" href="', e($root), "home/manifest.json\">\n<meta name=\"theme-color\" content=\"#dfebf6\">\n";
+        '<link rel="manifest" href="', e($root), "home/manifest.json\">\n<meta name=\"theme-color\" content=\"#dfebf6\">\n",
+        '<script data-root="', e($root), '">', visit_js(), "</script>\n";
 }
 
 require_once __DIR__ . '/bots.php';
 bot_watch(preg_replace('~topics/([a-z0-9-]+/)?$~', '', site_folder())); // yalnız botları yazar
+
+/** Ziyaretçi sayacının kodu (home/visits.php); sayfanın içindedir, ayrı bir dosya indirilmez. */
+function visit_js(): string
+{
+    static $code = null;
+    return $code ??= (string) @file_get_contents(__DIR__ . '/visit.js');
+}
 
 function site_headers(): void
 {
@@ -57,7 +65,7 @@ function site_headers(): void
     header('Cache-Control: no-cache');
     header('X-Content-Type-Options: nosniff');
     header('Referrer-Policy: no-referrer');
-    header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'");
+    header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'self'; script-src 'sha256-" . base64_encode(hash('sha256', visit_js(), true)) . "'; base-uri 'none'; form-action 'none'");
 }
 
 /** Yazıdan oluşan bir sayfanın başı. Sonunda page_end() çağrılır. */

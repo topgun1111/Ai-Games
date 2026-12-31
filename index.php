@@ -20,7 +20,7 @@ declare(strict_types=1);
  * games/<oyun-adi>/preview-world.webp : asıl önizlemede Türkçe görünüyorsa ana sayfa için İngilizcesi.
  * home/units/g2u1.webp       : ünite resmi (scripts/art/unit_pictures.py). Yoksa yalnız numara görünür.
  *
- * Veritabanı, oturum, çerez veya izleme kullanmaz. Hiçbir şey yazmaz.
+ * Veritabanı, oturum ve çerez kullanmaz. Ziyaretler adsız sayılır: home/visits.php
  */
 
 require_once __DIR__ . '/home/site.php'; // e(), site(), site_tags()
@@ -496,9 +496,8 @@ footer a{display:inline-block;margin-right:20px;margin-top:14px;padding:14px 0;c
 <?php endif; ?>
 <footer class="wrap">
 <?php site_links($world ? 'en' : 'tr', '', !$world); ?>
-<?php if (!$world && $grade === null && is_file(__DIR__ . '/bank/index.php')): ?>
-<a href="bank/">Öğretmen: kelime bankası</a>
-<a href="bots.php" rel="nofollow">Öğretmen: botlar</a>
+<?php if (!$world && $grade === null && is_file(__DIR__ . '/dashboard/index.php')): ?>
+<a href="dashboard/" rel="nofollow">Öğretmen: yönetim paneli</a>
 <?php endif; ?>
 </footer>
 </main>

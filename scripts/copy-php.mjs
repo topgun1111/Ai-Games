@@ -58,3 +58,5 @@ for (const name of await readdir('games')) {
 
 // Kelime bankası: oyunların okuduğu api.php, panel ve müfredat dosyaları.
 await cp('bank','dist/bank',{recursive:true});
+// Yönetim paneli: ziyaretçiler ve botlar (docs/DASHBOARD.md).
+await cp('dashboard','dist/dashboard',{recursive:true});
