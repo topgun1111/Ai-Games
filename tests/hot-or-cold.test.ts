@@ -12,8 +12,8 @@ describe('Hot or Cold?',()=>{
   });
   // Bu test Crazy Weather'ın çizimi değişince uyarır: oyun çocuğu onun koduyla çizer.
   it('Crazy Weather çiziminin kullanılan parçaları yerindedir',()=>{
-    const s=readFileSync('games/crazy-weather/stage.ts','utf8');for(const x of ['private kid(g:G,k:Kid,t:number)','private spr(g:G,sheet:string,n:string)','export const newKid','trial:string'])expect(s,x).toContain(x);
-    expect(now.length).toBeGreaterThanOrEqual(11);for(const n of ['bankrupt'])expect(existsSync(`games/wheel/sound/${n}.mp3`)).toBe(true);for(const n of ['music','wind','teeth','freeze','crack'])expect(existsSync(`games/crazy-weather/sound/${n}.mp3`),n).toBe(true);
+    const s=readFileSync('games/crazy-weather/stage.ts','utf8');for(const x of ['private kid(g:G,k:Kid,t:number)','private spr(g:G,sheet:string,n:string)','export const newKid','on:Outfit'])expect(s,x).toContain(x);
+    expect(now.length).toBe(CLOTHES.length);for(const n of ['bankrupt'])expect(existsSync(`games/wheel/sound/${n}.mp3`)).toBe(true);for(const n of ['music','wind','teeth','freeze','crack'])expect(existsSync(`games/crazy-weather/sound/${n}.mp3`),n).toBe(true);
     for(const n of ['autumn','snow'])for(const v of ['wide','tall'])expect(existsSync(`games/crazy-weather/img/${n}-${v}.webp`)).toBe(true);
   });
   for(const [name,list] of [['bugünkü',now],['bütün',CLOTHES]] as const)it(`${name} kıyafetlerle tur: tek doğru cevap, art arda aynı tür hava yok`,()=>{

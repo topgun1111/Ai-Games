@@ -1,5 +1,6 @@
 /* Hot or Cold?: hangi kıyafet hangi havada giyilir, sorular ve seçenekler. Kelimeler 3. sınıf bankasındandır (hava 2. ünite, kıyafet 3. ünite). */
-export type Who='can'|'elif';
+import type {Who} from '../crazy-weather/rules';
+export type {Who};
 export type Sky='sunny'|'hot'|'warm'|'cold'|'raining'|'snowing'|'windy'|'cloudy'|'foggy'|'stormy';
 export interface Weather{en:Sky;tr:string;id:string;/** Birbirine benzeyen havalar aynı soruda yan yana gelmez */kin:'sun'|'ice'|'wet'|'wind'|'cloud'|'fog'}
 export const WEATHER:readonly Weather[]=[
@@ -30,7 +31,7 @@ export function shownOf(c:Cloth,sky:Sky,clue:boolean,rnd=Math.random){
   for(const w of shuffle(WEATHER,rnd).sort((a,b)=>far(a)-far(b))){if(out.length===4)break;if(bad.has(w.kin)||out.some(o=>o.kin===w.kin||o.en==='windy'&&w.en==='stormy'||o.en==='stormy'&&w.en==='windy'))continue;out.push(w);}
   return shuffle(out.map(w=>w.en),rnd);
 }
-export const MAX=24;
+export const MAX=30;
 /** Birinci bölüm (Can): her kıyafet, havası söylenerek. İkinci bölüm (Elif): havası söylenmeyen ipuçları, aralarında söylenenler. Arka arkaya aynı tür hava gelmez. */
 export function plan(clothes:readonly Cloth[],rnd=Math.random):Round[]{
   for(let n=0;;n++){

@@ -1,6 +1,7 @@
 import {ASK,WEATHER,fateOf,its,plan,puton,ready,skyOf,wearing,type Cloth,type Fate,type Round,type Sky,type Who} from './rules';
 import {CELLS,SCENE,Stage,newKid,type Art,type Bit,type Kid} from './stage';
 import {SwitchAudio} from './audio';
+import {item as clothing,wear} from '../crazy-weather/rules';
 import {homeUrl} from '../../engine/world';
 import art from '../crazy-weather/img/art.json';
 type Mouth=Kid['mouth'];
@@ -16,7 +17,7 @@ const keep=()=>{try{localStorage.setItem('hot-or-cold',JSON.stringify(store));}c
 /* ---- durum ---- */
 type Screen='title'|'play'|'end';
 let screen:Screen='title',run=0,busy=true,rounds:Round[]=[],at=0,misses=0,stars=0,answered:(()=>void)|null=null,repeat:()=>void=()=>{},mood:Mouth='smile',party=false,lost=0;
-const stage=new Stage($<HTMLCanvasElement>('stage'),files,ART);stage.low=store.low;stage.calm=calm;let kid:Kid=newKid('can',0);
+const stage=new Stage($<HTMLCanvasElement>('stage'),files,ART);stage.low=store.low;stage.calm=calm;const fresh=(who:Who,x=0):Kid=>({...newKid(who,x),on:{top:'T-shirt',bottom:'jeans',feet:'shoes'}});let kid:Kid=fresh('can');
 /* ---- canlandırma ---- */
 const tweens=new Set<(dt:number)=>void>(),smooth=(k:number)=>k*k*(3-2*k),back=(k:number)=>1+2.7*Math.pow(k-1,3)+1.7*Math.pow(k-1,2);
 function tween(ms:number,f:(k:number)=>void,ease:(k:number)=>number=smooth){return new Promise<void>(ok=>{let a=0;const T=calm?1:ms*fast,g=(dt:number)=>{a+=dt*1000;const k=Math.min(1,a/T);f(ease(k));if(k>=1){tweens.delete(g);ok();}};tweens.add(g);});}
@@ -35,9 +36,9 @@ async function go(s:Sky,x=stage.foot.x,y=stage.foot.y-stage.foot.u*3){
   await tween(850,k=>{if(me===going)stage.turn=k;},k=>k*k*(1.6-.6*k));if(me!==going)return;stage.sky=s;stage.next=null;
 }
 /* ---- kıyafet ---- */
-const SUMMER=['swimsuit','shorts','sandals','sunglasses'],spotY=(c:Cloth)=>({hat:-4.1,scarf:-2.1,gloves:-1.1,sunglasses:-3.2,sandals:-.3,boots:-.4,shorts:-1,jeans:-.9,skirt:-1.1} as Record<string,number>)[c.en]??-1.6;
+const DAILY={top:'T-shirt',bottom:'jeans',feet:'shoes'},spotY=(c:Cloth)=>clothing(c.en).y;
 function dress(c:Cloth|null,quiet=false){
-  kid.on.clear();kid.trial='';kid.fresh='';kid.pop=1;if(!c)return;if(SUMMER.includes(c.en))kid.trial=c.en;else if(!c.base)kid.on.add(c.en);kid.fresh=c.en;kid.pop=0;const k=kid;void tween(520,q=>{k.pop=q;},q=>q);
+  kid.on={...DAILY};kid.fresh='';kid.pop=1;if(!c)return;kid.on=wear(c.en==='sandals'?wear(DAILY,'shorts'):DAILY,c.en);kid.fresh=c.en;kid.pop=0;const k=kid;void tween(520,q=>{k.pop=q;},q=>q);
   if(!c.base)cloudOf();if(!quiet){audio.play('pop',.9);const p=stage.toScreen(kid,0,spotY(c));burst(p.x,p.y,14,.8);}void tween(300,q=>{k.squash=-.05*Math.sin(q*Math.PI);});
 }
 /* ---- yerleşim ---- */
@@ -65,7 +66,7 @@ function frame(ms:number){
   const arm=k.ice?52:k.cheer>.1?20+Math.min(1,k.cheer*1.6)*112:f.blow>.3?74+Math.sin(t*13)*12:f.sweat>.4?6:k.cold>.3?9:f.wet>.4?30:16+Math.sin(t*1.7)*2;k.arm+=(arm-k.arm)*Math.min(1,dt*10);
   const hop=k.cheer>.45&&!calm&&!k.ice?Math.abs(Math.sin(t*7))*.3:0;k.lift+=(hop-k.lift)*Math.min(1,dt*16);
   if(!calm&&!k.ice){k.lean+=(Math.sin(t*1.2)*.012-k.lean)*Math.min(1,dt*6);if(!tweens.size)k.squash+=((Math.sin(t*2.2)*.007+f.sweat*.03+(hop?(.18-hop)*.12:0))-k.squash)*Math.min(1,dt*9);}
-  k.nod=f.sweat*6+(mood==='sad'?3:0);const p=stage.toScreen(k,0,-3.2),fresh=ms-look.at<2500,lx=lost?Math.sin(t*3.4):fresh?(look.x-p.x)/(stage.foot.u*3):Math.sin(t*.6)*.6,ly=lost?.1:fresh?(look.y-p.y)/(stage.foot.u*3):Math.sin(t*.9)*.3,m=Math.max(1,Math.hypot(lx,ly));if(!k.ice){k.look[0]+=(lx/m-k.look[0])*Math.min(1,dt*9);k.look[1]+=(ly/m-k.look[1])*Math.min(1,dt*9);}
+  k.hot=f.sweat;k.nod=f.sweat*6+(mood==='sad'?3:0);const p=stage.toScreen(k,0,-3.2),fresh=ms-look.at<2500,lx=lost?Math.sin(t*3.4):fresh?(look.x-p.x)/(stage.foot.u*3):Math.sin(t*.6)*.6,ly=lost?.1:fresh?(look.y-p.y)/(stage.foot.u*3):Math.sin(t*.9)*.3,m=Math.max(1,Math.hypot(lx,ly));if(!k.ice){k.look[0]+=(lx/m-k.look[0])*Math.min(1,dt*9);k.look[1]+=(ly/m-k.look[1])*Math.min(1,dt*9);}
   const u=stage.foot.u;if(!calm&&!k.ice&&!stage.next&&SCENE[stage.sky]==='snow'&&Math.random()<dt*1.1){const q=stage.toScreen(k,.1,-2.65);bit({kind:'puff',x:q.x,y:q.y,vx:.7*u,vy:-.25*u,r:.1*u,grow:.34*u,life:1.5});}
   if(!calm&&f.sweat>.4&&Math.random()<dt*9){const q=stage.toScreen(k,rnd(-.8,.8),-4.1);bit({kind:'puff',x:q.x,y:q.y,vx:rnd(-.3,.3)*u,vy:-1.7*u,r:.14*u,grow:.5*u,life:1.1});}
   if(party&&!calm&&Math.random()<dt*16)bit({kind:'paper',x:rnd(0,W),y:-10,vx:rnd(-20,20),vy:rnd(60,140),g:60,r:rnd(4,8),rot:rnd(0,6),vr:rnd(-4,4),life:5,color:pick(PAPER)});
@@ -107,10 +108,10 @@ async function choose(r:Round,s:Sky,b:HTMLButtonElement){
   b.classList.remove('no');b.classList.add('off');if(misses>1)document.querySelector(`.sky[data-sky=${r.sky}]`)?.classList.add('hint');busy=false;repeat();
 }
 async function swap(who:Who,id:number){ // İkinci bölümde öteki çocuk gelir
-  const far=W/stage.foot.u/2+2.4;await tween(600,q=>{kid.x=-far*q;});if(id!==run)return;kid=newKid(who,far);await tween(700,q=>{kid.x=far*(1-q);});kid.x=0;
+  const far=W/stage.foot.u/2+2.4;await tween(600,q=>{kid.x=-far*q;});if(id!==run)return;kid=fresh(who,far);await tween(700,q=>{kid.x=far*(1-q);});kid.x=0;
 }
 async function start(){
-  const id=++run;audio.unlock();audio.stop();screen='play';busy=true;party=false;answered=null;at=misses=stars=0;stage.bits=[];calmDown();mood='smile';kid=newKid('can',0);rounds=plan(CLOSET);if(test&&query.has('rounds'))rounds=rounds.slice(0,+query.get('rounds')!);
+  const id=++run;audio.unlock();audio.stop();screen='play';busy=true;party=false;answered=null;at=misses=stars=0;stage.bits=[];calmDown();mood='smile';kid=fresh('can');rounds=plan(CLOSET);if(test&&query.has('rounds'))rounds=rounds.slice(0,+query.get('rounds')!);
   for(const s of ['title','end'])$(s).hidden=true;for(const s of ['top','bottom','cards'])$(s).hidden=false;$('cards').replaceChildren();hud();layout();show('Choose the weather!');
   void go(skyOf(rounds[0].sky).kin==='cloud'?'warm':'cloudy');await Promise.all([speak('Choose the weather!'),sleep(1200)]);if(id!==run)return;
   for(at=0;at<rounds.length;at++){
@@ -129,8 +130,8 @@ async function finish(id:number){
 /* ---- giriş: hava ve kıyafet kendiliğinden değişir ---- */
 const SHOW:readonly [Sky,string][]=[['sunny','sunglasses'],['snowing','hat'],['windy','scarf'],['hot','swimsuit'],['raining','raincoat'],['cold','coat']];
 async function title(){
-  const id=++run;answered=null;audio.stop();screen='title';busy=true;party=false;stage.bits=[];calmDown();mood='smile';kid=newKid('can',0);$('title').hidden=false;for(const s of ['cards','top','bottom','end'])$(s).hidden=true;layout();
-  const l=SHOW.map(([s,n])=>[s,CLOSET.find(c=>c.en===n)] as const).filter(x=>x[1]);for(let i=0;;i++){const [s,c]=l[i%l.length];if(i&&i%l.length===0)kid=newKid(kid.who==='can'?'elif':'can',0);void go(s);await sleep(i?450:0);if(id!==run)return;dress(c!,true);kid.cheer=.6;mood='laugh';await new Promise(r=>setTimeout(r,1300));if(id!==run)return;mood='smile';await new Promise(r=>setTimeout(r,2400));if(id!==run)return;}
+  const id=++run;answered=null;audio.stop();screen='title';busy=true;party=false;stage.bits=[];calmDown();mood='smile';kid=fresh('can');$('title').hidden=false;for(const s of ['cards','top','bottom','end'])$(s).hidden=true;layout();
+  const l=SHOW.map(([s,n])=>[s,CLOSET.find(c=>c.en===n)] as const).filter(x=>x[1]);for(let i=0;;i++){const [s,c]=l[i%l.length];if(i&&i%l.length===0)kid=fresh(kid.who==='can'?'elif':'can');void go(s);await sleep(i?450:0);if(id!==run)return;dress(c!,true);kid.cheer=.6;mood='laugh';await new Promise(r=>setTimeout(r,1300));if(id!==run)return;mood='smile';await new Promise(r=>setTimeout(r,2400));if(id!==run)return;}
 }
 /* ---- düğmeler ---- */
 $('play').onclick=$('more').onclick=()=>void start();$('home').onclick=$('exit').onclick=()=>void title();$('again').onclick=()=>{if(screen==='play'&&!busy){audio.unlock();repeat();}};
@@ -146,5 +147,5 @@ void(async()=>{
   try{await go1();}catch{$('loadnote').textContent='Resimler inmedi. Yeniden deneniyor…';await new Promise(r=>setTimeout(r,1500));try{await go1();}catch{$('loadnote').textContent='Bağlantı yok. Sayfayı yenileyin.';return;}}
   await $<HTMLImageElement>('logo').decode?.().catch(()=>{});requestAnimationFrame(frame);$('loading').hidden=true;void title();void stage.load(['autumn-'+v,'rain-'+v]).catch(()=>{});
 })();
-if(test)Object.assign(window,{weather:{get state(){const r=rounds[at];return{screen,busy,at,total:rounds.length,want:r?.sky,cloth:r?.cloth.en,who:r?.who,clue:r?.clue,shown:r?.shown,misses,stars,sky:now(),fx:{...stage.fx},ice:kid.ice,cold:kid.cold,on:[...kid.on],trial:kid.trial};},closet:CLOSET.map(c=>c.en),stage,
-  /** Resim çekmek için: havayı, kıyafeti ve çocuğu elle kurar. */pose(s:Sky,c:string,who:Who='can',face:Mouth='laugh'){run++;kid=newKid(who,0);stage.next=null;stage.sky=s;calmDown();mood=face;const x=CLOSET.find(q=>q.en===c);if(x)dress(x,true);void scenes(s);}}});
+if(test)Object.assign(window,{weather:{get state(){const r=rounds[at];return{screen,busy,at,total:rounds.length,want:r?.sky,cloth:r?.cloth.en,who:r?.who,clue:r?.clue,shown:r?.shown,misses,stars,sky:now(),fx:{...stage.fx},ice:kid.ice,cold:kid.cold,on:Object.values(kid.on)};},closet:CLOSET.map(c=>c.en),stage,
+  /** Resim çekmek için: havayı, kıyafeti ve çocuğu elle kurar. */pose(s:Sky,c:string,who:Who='can',face:Mouth='laugh'){run++;kid=fresh(who);stage.next=null;stage.sky=s;calmDown();mood=face;const x=CLOSET.find(q=>q.en===c);if(x)dress(x,true);void scenes(s);}}});

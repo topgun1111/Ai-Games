@@ -1,5 +1,6 @@
 {
  "games": {
+  "hot-or-cold": "Hava Durumu ve Kıyafetler Oyunu: 3. Sınıf İngilizce",
   "achoo": "Vücudun Bölümleri Oyunu: 2. Sınıf İngilizce",
   "champions": "Comparatives and Superlatives Game for Kids",
   "clock": "Telling the Time Game for ESL Kids",
@@ -18,8 +19,8 @@
   "snake": "English Vocabulary Snake Game",
   "taxi": "Giving Directions Game for ESL Kids",
   "train": "Sentence Building Game: English Word Order",
-  "hot-or-cold": "Hava Durumu ve Kıyafetler Oyunu: 3. Sınıf İngilizce",
-  "wheel": "Spin the Wheel English Quiz Game"
+  "wheel": "Spin the Wheel English Quiz Game",
+  "crazy-weather": "Kıyafetler ve Hava Oyunu: 3. Sınıf İngilizce"
  },
  "topics": [
   {
@@ -415,13 +416,14 @@
   }
  ],
  "class": {
+  "hot-or-cold": "Her sorudan önce sınıfa sorun: How is the weather today? Öğrenciler söylesin, bir öğrenci tahtada seçsin.",
   "achoo": "Önce kendi yüzünüzde ve vücudunuzda gösterip söyletin, sonra parçaları tahtada yerine taktırın.",
   "clock": "Saati anlatmak için önce serbest saati (Free clock) açın, sonra ünitenize uygun seviyeyle oynayın.",
   "free-time": "Oyundan sonra her öğrenci kendisi için bir cümle kursun: I like …, but I don't like …",
   "match": "Yeni kelimeler için iyi bir başlangıçtır. Önce resimle, sonra yalnız sesle eşleştirin.",
   "school-life": "Beş bölümlük yarıştır. Akıllı tahtada iki takım birlikte oynayabilir.",
   "snake": "Bir tur 60 saniyedir, kısa tekrar için uygundur. Bir öğrenci oynarken sınıf doğru kelimeyi söylesin.",
-  "hot-or-cold": "Her sorudan önce sınıfa sorun: How is the weather today? Öğrenciler söylesin, bir öğrenci tahtada seçsin.",
-  "wheel": "Ünite sonunda tekrar için uygundur. Sınıfı 2-4 takıma ayırın; resimli, dinleme ya da cümle sorularını seçin."
+  "wheel": "Ünite sonunda tekrar için uygundur. Sınıfı 2-4 takıma ayırın; resimli, dinleme ya da cümle sorularını seçin.",
+  "crazy-weather": "Oyundan sonra her öğrenci bugün giydiklerini söylesin: I'm wearing … Sonra havayı söyleyin, doğru kıyafeti onlar bulsun."
  }
 }
