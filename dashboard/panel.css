@@ -31,3 +31,4 @@ th[scope=col]:not(:first-child){text-align:right;padding-left:14px}
 .bots ul{margin:0;padding-left:20px}
 .bots li{overflow-wrap:anywhere}
 @media(min-width:760px){.sheet{padding-inline:28px}.tiles{grid-template-columns:repeat(4,1fr)}.two{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}}
+@media(max-width:360px){.columns text:not(.value){font-size:10.5px}.tiles dd{font-size:1.6rem}}
