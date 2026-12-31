@@ -18,6 +18,7 @@
   "snake": "English Vocabulary Snake Game",
   "taxi": "Giving Directions Game for ESL Kids",
   "train": "Sentence Building Game: English Word Order",
+  "weather-switch": "Hava Durumu ve Kıyafetler Oyunu: 3. Sınıf İngilizce",
   "wheel": "Spin the Wheel English Quiz Game"
  },
  "topics": [
@@ -420,6 +421,7 @@
   "match": "Yeni kelimeler için iyi bir başlangıçtır. Önce resimle, sonra yalnız sesle eşleştirin.",
   "school-life": "Beş bölümlük yarıştır. Akıllı tahtada iki takım birlikte oynayabilir.",
   "snake": "Bir tur 60 saniyedir, kısa tekrar için uygundur. Bir öğrenci oynarken sınıf doğru kelimeyi söylesin.",
+  "weather-switch": "Her sorudan önce sınıfa sorun: How is the weather today? Öğrenciler söylesin, bir öğrenci tahtada seçsin.",
   "wheel": "Ünite sonunda tekrar için uygundur. Sınıfı 2-4 takıma ayırın; resimli, dinleme ya da cümle sorularını seçin."
  }
 }
