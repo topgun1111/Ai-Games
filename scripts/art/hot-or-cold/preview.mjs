@@ -1,0 +1,6 @@
+// Ana sayfa resmi (1280x720) ve sekme simgesi, oyunun kendisinden: yazdan kışa geçiş anı. Site çalışırken depo kökünde: CHROMIUM_PATH=... node scripts/art/hot-or-cold/preview.mjs http://127.0.0.1:4173 games/hot-or-cold
+import {createRequire} from 'node:module';import {execFileSync} from 'node:child_process';
+const {chromium}=createRequire(process.cwd()+'/package.json')('@playwright/test'),[root,out]=process.argv.slice(2);
+const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']}),p=await b.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1.5});await p.goto(root+'/games/hot-or-cold/?test=1');await p.waitForSelector('#play',{state:'visible',timeout:60000});
+await p.addStyleTag({content:'#menu,#title~*,.about,details{display:none!important}'});await p.evaluate(()=>{const w=window.weather;w.pose('hot','hat','elif');Object.assign(w.stage,{next:'snowing',turn:.62,from:{x:1500,y:760}});});await p.waitForTimeout(1500);await p.screenshot({path:'/tmp/preview.png'});await b.close();
+const ff=(vf,q,f)=>execFileSync('ffmpeg',['-y','-loglevel','error','-i','/tmp/preview.png','-vf',vf,'-quality',q,out+f]);ff('scale=1280:720:flags=lanczos','88','/preview.webp');ff('crop=620:620:165:60,scale=160:160:flags=lanczos','90','/img/icon.webp');
