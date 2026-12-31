@@ -43,14 +43,21 @@ export function gameData(name) {
 }
 // Ev ya da geri düğmesi sol üstte duran oyunlarda "i" düğmesi onun altına gelir.
 const LOWER = new Set(['cowboy', 'match', 'school-life', 'snake', 'taxi', 'wheel']);
+const CLASS = ['<li><a href="../../index.php?siniflar=1">Sınıflar ve üniteler</a></li>', '<li><a href="../../ogretmenler.php">Öğretmenler için</a></li>'];
+/** Oyunun müfredattaki yeri; öğretmen "i" düğmesinde görür. */
+function unitsOf(m) {
+  const names = u => JSON.parse(readFileSync(`bank/seed/grade-${u.grade}.json`, 'utf8')).units.find(x => x.unit === u.unit)?.name;
+  const units = (m.units ?? []).length > 12 ? '1-5. sınıfın bütün üniteleri' : (m.units ?? []).map(u => `${u.grade}. sınıf ${u.unit}. ünite${names(u) ? ` (${esc(names(u))})` : ''}`).join(', ');
+  return `Türkiye'de, İngilizce dersi müfredatına göre hazırlandı. ${units ? `Yeri: ${units}.` : ''}`;
+}
 /** Açılış ekranındaki "i" düğmesi: oyunun tanıtımı ve konu sayfalarına bağlantılar. Oyun başlayınca görünmez. Oyunun biçimleri içine sızmaz. */
 export function guide(name, html) {
   const g = guides[name];
   if (!g) return '';
-  const m = JSON.parse(readFileSync(`games/${name}/game.json`, 'utf8')), en = !!m.world, h = /<h1\b/i.test(html) ? 'h2' : 'h1';
+  const m = JSON.parse(readFileSync(`games/${name}/game.json`, 'utf8')), en = !!m.world, tr = en && g.tr, h = /<h1\b/i.test(html) ? 'h2' : 'h1';
   const list = (tag, items) => `<${tag}>${items.map(x => `<li>${esc(x)}</li>`).join('')}</${tag}>`;
   const links = en ? search.topics.filter(t => t.games[name]).map(t => `<li><a href="../../topics/${t.slug}/">${esc(t.title)}</a></li>`)
-    : [`<li><a href="../../index.php?siniflar=1">Sınıflar ve üniteler</a></li>`];
+    : CLASS;
   const id = '#about-game', top = LOWER.has(name) ? 62 : 6;
   return `<style>${id},${id} :not(svg,svg *){all:revert;box-sizing:border-box}
 ${id}{display:none}
@@ -80,9 +87,18 @@ ${id} a{color:#1a55ab;display:inline-block;vertical-align:top;padding-block:4px}
 ${list('ol', g.play)}
 <h3>${en ? 'Good to know' : 'Bilmekte yarar var'}</h3>
 ${list('ul', g.good)}
-<h3>${en ? 'For teachers and parents' : 'Öteki oyunlar'}</h3>
-<ul>${links.join('')}</ul>
-</div></details><script>for(const t of['keydown','keyup'])document.getElementById('about-game').addEventListener(t,e=>e.stopPropagation())</script>`; // Enter ve boşluk oyuna gitmesin
+<h3>${en ? 'For teachers and parents' : 'Öğretmenler için'}</h3>
+${en ? '' : `<p>${unitsOf(m)}</p>`}<ul>${links.join('')}</ul>
+</div>${tr ? `<template><div lang="tr">
+<h2>${esc(m.title)}</h2>
+<p>${esc(tr.intro)}</p>
+<h3>Nasıl oynanır?</h3>
+${list('ol', tr.play)}
+<h3>Bilmekte yarar var</h3>
+${list('ul', tr.good)}
+<h3>Öğretmenler için</h3>
+<p>${unitsOf(m)}</p><ul>${CLASS.join('')}</ul>
+</div></template>` : ''}</details><script>${tr ? `if(/[?&](grade|unit)=|[?&]world=0/.test(location.search)&&!/[?&]world=1/.test(location.search)){const d=document.getElementById('about-game'),t=d.querySelector('template');d.lang='tr';d.firstElementChild.setAttribute('aria-label','Bu oyun hakkında');d.querySelector('div').replaceWith(t.content);t.remove()}` : ''}for(const t of['keydown','keyup'])document.getElementById('about-game').addEventListener(t,e=>e.stopPropagation())</script>`; // Enter ve boşluk oyuna gitmesin
 }
 // Ziyaretçi sayacı (home/visits.php): sayfa açıldıktan sonra çalışır.
 const VISIT = `<script data-root="../../">${readFileSync('home/visit.js', 'utf8')}</script>`;

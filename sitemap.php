@@ -13,7 +13,7 @@ if ($base === '') {
     $https = ($_SERVER['HTTPS'] ?? 'off') !== 'off' && ($_SERVER['HTTPS'] ?? '') !== '' || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
     $base = ($https ? 'https://' : 'http://') . $host . rtrim(site_folder(), '/');
 }
-$pages = ['', 'about.php', 'privacy.php', 'privacy.php?lang=tr', 'credits.php', 'index.php?siniflar=1'];
+$pages = ['', 'about.php', 'privacy.php', 'privacy.php?lang=tr', 'credits.php', 'index.php?siniflar=1', 'ogretmenler.php'];
 if (is_file(__DIR__ . '/topics/index.php')) {
     $pages[] = 'topics/';
     foreach (topics() as $t) {

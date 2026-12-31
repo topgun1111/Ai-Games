@@ -57,6 +57,28 @@ test('Home • every unit page lists its approved words and sentences under the 
    expect(await page.evaluate(()=>document.querySelector('.games')!.getBoundingClientRect().bottom<=document.querySelector('.study')!.getBoundingClientRect().top)).toBe(true)
   }
 })
+test('Home • teachers in Türkiye: made here, follows the curriculum, easy to reach',async({page,request})=>{
+  await page.setViewportSize({width:320,height:640})
+  const fits=async()=>expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0),about=()=>page.locator('meta[name=description]').getAttribute('content')
+  await page.goto(root+'index.php');await fits();await expect(page.locator('link[hreflang=tr]')).toHaveAttribute('href',/siniflar=1$/)
+  await page.getByRole('link',{name:'buradan başlayın'}).click();await expect(page).toHaveURL(root+'ogretmenler.php');await fits()
+  await expect(page.locator('html')).toHaveAttribute('lang','tr');await expect(page.locator('main')).toContainText('Maarif Modeli');await expect(page.locator('main')).toContainText('Bakanlığının sitesi değildir')
+  for(const href of await page.locator('a[href]:not([href^=http]):not([href^=mailto])').evaluateAll(a=>[...new Set(a.map(x=>(x as HTMLAnchorElement).href))]))expect((await request.get(href)).status(),href).toBe(200)
+  const seen=new Set<string>()
+  for(const q of ['siniflar=1','sinif=1','sinif=2','sinif=4','sinif=4&unite=4','sinif=5&unite=5']){
+   await page.goto(root+'index.php?'+q);await fits();const t=await page.title(),d=(await about())!;expect(d.length,d).toBeLessThanOrEqual(165);expect(seen.has(t)).toBe(false);seen.add(t)
+   await expect(page.locator('main')).toContainText("Türkiye'de");await expect(page.locator('main a[href="ogretmenler.php"]').first()).toBeVisible()
+   if(q.startsWith('sinif='))JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!)
+  }
+  await page.goto(root+'index.php?sinif=1');await expect(page.locator('.made')).toContainText('1. sınıfta İngilizce dersi yoktur');expect(await about()).not.toContain('Müfredata göre')
+  await page.goto(root+'index.php?sinif=4&unite=4');await expect(page.locator('.made')).toContainText('2018');expect(await page.title()).toBe('4. Sınıf İngilizce 4. Ünite Kelimeleri ve Oyunları: Free Time')
+})
+test('Home • the guide of a shared game is Turkish from a class page, English for the world',async({page})=>{
+  for(const [q,lang,text] of [['','en','How to play'],['?grade=3&unit=4','tr','Nasıl oynanır?']] as const){
+   await page.goto(root+'games/match/'+q);const about=page.locator('#about-game');await expect(about.locator('summary')).toBeVisible({timeout:30000});await about.locator('summary').click()
+   await expect(about).toHaveAttribute('lang',lang);await expect(about.getByRole('heading',{name:text})).toBeVisible()
+  }
+})
 test('Home • topic pages open from the front page and lead to the games',async({page,request})=>{
   await page.setViewportSize({width:320,height:640})
   await page.goto(root+'index.php');await page.getByRole('link',{name:'Games by topic'}).click()

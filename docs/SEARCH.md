@@ -18,3 +18,13 @@ Everything that is written for search engines is in one file, `home/search.json`
 `dashboard/bots.php` lists the bots of the last 24 hours and the earlier ones. `home/bots.php` writes a visit to `data/word-bank/bots.json` when the browser name fits `pattern` in `home/bots.json`; people are not written there (visits of people: [DASHBOARD.md](DASHBOARD.md)), and no IP address. Google, Bing and others with `hosts` are checked by reverse DNS, so imitations are counted apart. The page needs the teacher password (AG-081); nothing that a visitor can choose (unknown names, unknown addresses) is shown. After a change of `pattern` run `node scripts/host.mjs --texts`. The rule for game pages works only on the hosting, not on the Rust server.
 
 Not done here: adding the site to Google Search Console and Bing (needs the owner's account), links from other sites.
+
+## Teachers in Türkiye (AG-084)
+Owner's wish: teachers in Türkiye find the site easily and see that it is made in Türkiye and follows the units. Titles and descriptions of the class pages are in `index.php` (`$tag`, `$about`); the curriculum of each grade comes from `program` in `bank/seed/grade-N.json` (`programme()` in `home/site.php`), so a new curriculum is changed there only.
+
+- `ogretmenler.php` (Turkish, in the sitemap) explains the site to teachers. Units, counts and games are read from the files; a new game with `units` appears by itself.
+- Grade 1 has no English lesson: never write that it follows the curriculum. Never write "MEB onaylı"; the page says that the site is independent.
+- No names, school or city of the owner anywhere.
+- The page says that there are no adverts. If adverts come, change it together with `about.php` and `privacy.php`.
+- `hreflang` joins the English front page and `index.php?siniflar=1`.
+- A game with both `world` and `units` needs `tr` (intro, play, good) in `home/games.json`: its "i" guide is Turkish when opened from a class page. Class games say their unit there.
