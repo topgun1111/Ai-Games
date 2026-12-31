@@ -40,6 +40,7 @@ function layout(){
   if(tall){rack.left=em*.4+'px';rack.right=em*.4+'px';rack.top=foot+em*1.3+'px';rack.bottom=em*3+'px';}else{rack.left=x+u*3.05+em*.3+'px';rack.right=em*.9+'px';rack.top=hud+em*.2+'px';rack.bottom=em*3+'px';}
   // Askı iki raflıdır; ürünün boyu kalan yere göre
   const rw=$('rack').clientWidth,rh=$('rack').clientHeight;if(rw)$('rack').style.setProperty('--item',Math.floor(Math.min(rw/2-em*.6,rh/2-em*.9))+'px');
+  if(rw)$('rack').style.setProperty('--card',Math.floor(Math.min(rw/2-em*.8,(rh-em*1.6)*.8,H*.38))+'px'); // yüz kartı ilerleme çubuğuna binmesin
 }
 /* ---- hava: hedefler; döngü yavaşça onlara gider ---- */
 const air={gust:0,raining:0,fog:0,snowing:0,sun:.7,bow:0,wind:.25};
