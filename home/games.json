@@ -344,16 +344,17 @@
   ]
  },
  "crazy-weather": {
-  "about": "3. sınıf İngilizce kıyafetler oyunu: hava bir anda değişir, Can ve Elif'i güneşe, yağmura, rüzgâra ve kara göre giydir. Ücretsiz.",
+  "about": "2. ve 3. sınıf İngilizce kıyafetler oyunu: hava bir anda değişir, Can ve Elif'i güneşe, yağmura, rüzgâra ve kara göre giydir. Ücretsiz.",
   "teaches": "Kıyafetler ve hava durumu (Clothes and weather)",
-  "intro": "Rüzgâr horozu bozulunca hava çıldırır! Crazy Weather, 3. sınıfın Personal Life ünitesindeki 29 kıyafet kelimesinin hepsini çalıştırır.",
+  "intro": "Rüzgâr horozu bozulunca hava çıldırır! Crazy Weather, Personal Life ünitesindeki kıyafet kelimelerinin hepsini çalıştırır: 2. sınıfta 17, 3. sınıfta 29 kelime.",
   "play": [
-   "Dinle: It's raining! Put on your raincoat!",
+   "Sınıfını seç. 2. sınıfta Can you pass my coat, please?, 3. sınıfta Put on your raincoat! gibi cümleler duyarsın.",
    "Doğru kıyafeti askıdan al, Can'a ya da Elif'e giydir.",
-   "Yanlış seçersen komik şeyler olur: karda mayo giyen buz tutar."
+   "Yanlış seçersen komik şeyler olur: sıcakta palto giyen ter içinde kalır."
   ],
   "good": [
-   "Altı yer vardır: okul sabahı, yağmurlu yol, rüzgârlı bahçe, karlı tepe, deniz kıyısı ve gökkuşağı şenliği. Birini seç ya da bütün günü oyna.",
+   "Altı yer vardır: okul sabahı, yağmurlu yol, rüzgârlı bahçe, karlı tepe, deniz kıyısı ve şenlik (2. sınıfta doğum günü). Birini seç ya da bütün günü oyna.",
+   "2. sınıfta hava (How's the weather?) ve renkler (What colour is his cap?) de sorulur.",
    "Read bölümünde askıda resim değil, yazılı kelime vardır.",
    "Storm race bölümünde her soruda hava değişir ve süre işler.",
    "Tek kişi ya da iki takım oynanır. Akıllı tahtada da çalışır."
