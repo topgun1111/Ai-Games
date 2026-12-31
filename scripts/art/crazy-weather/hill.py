@@ -6,6 +6,12 @@ import land; from land import *
 from bpy_extras.object_utils import world_to_camera_view as wcv
 land.KY = 0
 EL, DIST = 11, 46
+_peak = land.peak
+def peak(*a, **k):
+    """Dağın düz yüzü güneşi ayna gibi yansıtıp beyaz leke yapmasın."""
+    was = set(bpy.data.objects); _peak(*a, **k)
+    for o in set(bpy.data.objects) - was:
+        for m in o.data.materials: i = m.node_tree.nodes['Principled BSDF'].inputs; i['Coat Weight'].default_value = 0; i['Specular IOR Level'].default_value = 0; i['Roughness'].default_value = 1
 VIEW = dict(wide=dict(w=17.6, h=9.9, cz=3.35), tall=dict(w=8.4, h=18.2, cz=.9))
 P_ = {}
 SNOW_ = lambda: _s('snow')

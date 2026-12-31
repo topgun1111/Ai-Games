@@ -1,6 +1,6 @@
 # Crazy Weather — oyun planı (AG-082)
 
-Yeni bir sohbet önce bu dosyayı okusun. 2026-12-31. Durum: **plan**, kod ve çizim yok. Yalnız Türkiye tarafı: 3. sınıf 3. ünite (Personal Life). Ad geçicidir, öğretmen verir.
+Yeni bir sohbet önce bu dosyayı okusun. 2026-12-31. Durum: **yapıldı**; güncel bilgi [games/crazy-weather/NOTES.md](../games/crazy-weather/NOTES.md) dosyasındadır, bu plan karar geçmişi için durur. Yalnız Türkiye tarafı: 3. sınıf 3. ünite (Personal Life). Ad geçicidir, öğretmen verir.
 
 ## Kararlar (öğretmen, 2026-12-31)
 - Ünitedeki kıyafet adlarının tamamı geçer; olabildiğince çok kelime; müfredat dışına çıkılmaz.
