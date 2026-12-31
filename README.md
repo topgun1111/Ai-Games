@@ -31,6 +31,7 @@ Open the home page for the English catalogue. Choose **Türkiye** to browse by g
 | [Body Detective](games/achoo/) | Put a toy’s body parts back in place by listening or reading. | — | G2 U3 |
 | [Body Words](games/body-words/) | Put the written words on Elif’s or Can’s body, then hear each word in a sentence. | — | G2 U3, G3 U3 |
 | [Crazy Weather](games/crazy-weather/) | Dress Can and Elif for sun, rain, wind and snow: all 29 clothes of the unit. | — | G3 U3 |
+| [Secret Friend](games/secret-friend/) | Ask “Do you like …?” and find who is behind the door; ask for slower or repeated answers. | — | G4 U4 |
 | [Free Time Club](games/free-time/) | Practise free time activities, likes and dislikes, and put words in order. | — | G4 U4 |
 
 The links above open source folders. Unit counts come from each game’s `game.json`. A listing means the game supports that unit. The available activities also depend on the words, recordings and pictures the game needs.

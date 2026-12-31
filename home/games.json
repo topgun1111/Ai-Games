@@ -390,5 +390,21 @@
    "Mix bölümü önce yanlış yapılan kelimeleri sorar.",
    "Tek kişi ya da iki takım oynanır. Akıllı tahtada da çalışır."
   ]
+ },
+ "secret-friend": {
+  "about": "4. sınıf İngilizce Free Time soru sorma oyunu: Do you like flying a kite? diye sor, cevabı dinle, gizli arkadaşını bul. Ücretsiz.",
+  "teaches": "Soru sorma ve cevap verme (Do you like …? Yes, I do. / No, I don't.)",
+  "intro": "Pencerelerdeki çocuklardan biri kapının arkasında. Secret Friend, 4. sınıfın Free Time ünitesindeki etkinliklerle soru sormayı ve anlamadığını söylemeyi çalıştırır.",
+  "play": [
+   "Bir etkinlik seç, soruyu dinle: Do you like singing?",
+   "Cevaba uymayan çocukların perdesini kapat.",
+   "Cevap çok hızlı ya da çok kısıksa söyle: Slowly, please. ya da Can you say that again, please?"
+  ],
+  "good": [
+   "Tek pencere kalınca kapı açılır ve gizli arkadaş sevdiklerini anlatır.",
+   "Üç seviye vardır: 6 çocuk, 12 çocuk ve kartlarda yalnız yazı olan Read.",
+   "Az soruyla bulan daha çok yıldız alır. Çocuklar ve sevdikleri her oyunda değişir.",
+   "Tek kişi ya da iki takım oynanır. Akıllı tahtada ve telefonda çalışır."
+  ]
  }
 }
