@@ -1,4 +1,4 @@
-"""Weather Switch arka planları: Crazy Weather köyünün (../crazy-weather/hill.py) yaz ve yağmur hâli (bpy 5.x).
+"""Hot or Cold? arka planları: Crazy Weather köyünün (../crazy-weather/hill.py) yaz ve yağmur hâli (bpy 5.x).
 python village.py CIKTI summer|rain wide|tall GENISLIK ORNEK
 Yerleşim ve kamera sonbahar ve kar çekimleriyle aynıdır; oyun birinden ötekine geçince evler yerinden oynamaz. hill.py değişmez, yalnız renkleri buradan verilir."""
 import sys, os

@@ -1,10 +1,10 @@
 import {describe,expect,it} from 'vitest';
 import {existsSync,readFileSync} from 'node:fs';
-import {ASK,CLOTHES,LINES,MAX,WEATHER,fateOf,plan,ready,skyOf,shownOf} from '../games/weather-switch/rules';
-import voice from '../games/weather-switch/voice/voice.json';
+import {ASK,CLOTHES,LINES,MAX,WEATHER,fateOf,plan,ready,skyOf,shownOf} from '../games/hot-or-cold/rules';
+import voice from '../games/hot-or-cold/voice/voice.json';
 import art from '../games/crazy-weather/img/art.json';
 const now=ready(art.sheets);
-describe('Weather Switch',()=>{
+describe('Hot or Cold?',()=>{
   it('kelimeler 3. sınıf bankasındadır ve onaylıdır; yazılış ve Türkçe aynıdır',()=>{
     const units=JSON.parse(readFileSync('bank/seed/grade-3.json','utf8')).units as {unit:number;words:{id:string;en:string;tr:string}[];sentences:{en:string}[]}[],words=units.flatMap(u=>u.words),ok=JSON.parse(readFileSync('bank/approved.json','utf8')).items;
     for(const i of [...WEATHER,...CLOTHES]){const w=words.find(w=>w.id===i.id);expect([w?.en,w?.tr],i.en).toEqual([i.en,i.tr]);expect(ok[i.id],i.en).toBeTruthy();}

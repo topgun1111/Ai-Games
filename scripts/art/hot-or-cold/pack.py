@@ -1,4 +1,4 @@
-"""python pack.py HAVA KOY ../../../games/weather-switch/img : çekimleri oyunun resimlerine çevirir.
+"""python pack.py HAVA KOY ../../../games/hot-or-cold/img : çekimleri oyunun resimlerine çevirir.
 sky.webp: 4 sütun, sıra stage.ts içindeki CELLS ile aynıdır; summer/rain × wide/tall: arka planlar; logo."""
 import os, sys
 import numpy as np

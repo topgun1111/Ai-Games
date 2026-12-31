@@ -1,4 +1,4 @@
-"""Weather Switch hava resimleri (bpy 5.x): python sky.py CIKTI GENISLIK ORNEK [ad,ad]
+"""Hot or Cold? hava resimleri (bpy 5.x): python sky.py CIKTI GENISLIK ORNEK [ad,ad]
 Seçim kartlarındaki 3D resimler ve gökyüzünde süzülen parçalar (sun, cloud, dark). Kamera tam önden, paralel; alan -1.6..1.6."""
 import sys, os
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE + '/../crazy-weather']

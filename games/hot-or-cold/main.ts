@@ -11,8 +11,8 @@ const query=new URLSearchParams(location.search),test=query.has('test'),fast=tes
 const sleep=(ms:number)=>new Promise<void>(r=>setTimeout(r,ms*fast)),rnd=(a:number,b:number)=>a+Math.random()*(b-a),clamp=(v:number,a:number,b:number)=>Math.max(a,Math.min(b,v)),pick=<T>(l:readonly T[])=>l[Math.floor(Math.random()*l.length)];
 /* ---- ayarlar: yalnız bu cihazda; öğrenci bilgisi yok ---- */
 const store={sound:2 as 0|1|2,low:false};
-try{Object.assign(store,JSON.parse(localStorage.getItem('weather-switch')||'{}'));}catch{/* gizli pencere */}
-const keep=()=>{try{localStorage.setItem('weather-switch',JSON.stringify(store));}catch{/* gizli pencere */}};
+try{Object.assign(store,JSON.parse(localStorage.getItem('hot-or-cold')||'{}'));}catch{/* gizli pencere */}
+const keep=()=>{try{localStorage.setItem('hot-or-cold',JSON.stringify(store));}catch{/* gizli pencere */}};
 /* ---- durum ---- */
 type Screen='title'|'play'|'end';
 let screen:Screen='title',run=0,busy=true,rounds:Round[]=[],at=0,misses=0,stars=0,answered:(()=>void)|null=null,repeat:()=>void=()=>{},mood:Mouth='smile',party=false,lost=0;

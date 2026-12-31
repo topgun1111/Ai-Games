@@ -1,4 +1,4 @@
-/* Weather Switch: hangi kıyafet hangi havada giyilir, sorular ve seçenekler. Kelimeler 3. sınıf bankasındandır (hava 2. ünite, kıyafet 3. ünite). */
+/* Hot or Cold?: hangi kıyafet hangi havada giyilir, sorular ve seçenekler. Kelimeler 3. sınıf bankasındandır (hava 2. ünite, kıyafet 3. ünite). */
 export type Who='can'|'elif';
 export type Sky='sunny'|'hot'|'warm'|'cold'|'raining'|'snowing'|'windy'|'cloudy'|'foggy'|'stormy';
 export interface Weather{en:Sky;tr:string;id:string;/** Birbirine benzeyen havalar aynı soruda yan yana gelmez */kin:'sun'|'ice'|'wet'|'wind'|'cloud'|'fog'}

@@ -4,14 +4,14 @@ import {Stage as Shared,newKid,type Art,type Kid} from '../crazy-weather/stage';
 import type {Sky} from './rules';
 export {newKid};export type {Art,Kid};
 type G=CanvasRenderingContext2D;
-/** Ortak çizimin kullandığımız iki parçası. Adları tests/weather-switch.test.ts denetler. */
+/** Ortak çizimin kullandığımız iki parçası. Adları tests/hot-or-cold.test.ts denetler. */
 interface Painter{kid(g:G,k:Kid,t:number):void;spr(g:G,sheet:string,name:string):void}
 export type Scene='summer'|'rain'|'autumn'|'snow';
 export const SCENE:Record<Sky,Scene>={sunny:'summer',hot:'summer',warm:'summer',raining:'rain',stormy:'rain',cold:'snow',snowing:'snow',windy:'autumn',cloudy:'autumn',foggy:'autumn'};
 export interface Bit{kind:'star'|'dot'|'puff'|'ring'|'paper'|'shard'|'leaf'|'drop';x:number;y:number;vx:number;vy:number;g:number;r:number;grow:number;rot:number;vr:number;age:number;life:number;color:string}
 /** Yanlış havanın çocuğa etkisi, 0..1 */
 export interface Effects{sweat:number;wet:number;blow:number;fog:number}
-/** sky.webp: 4 sütun; sıra scripts/art/weather-switch/pack.py ile aynıdır */
+/** sky.webp: 4 sütun; sıra scripts/art/hot-or-cold/pack.py ile aynıdır */
 export const CELLS=['sunny','hot','warm','cold','raining','snowing','windy','cloudy','foggy','stormy','white','dark'] as const;
 const TAU=Math.PI*2,PAD=[2.75,5.5,.25] as const,ROOM={wide:{w:2400,h:1350,x:1200,y:1117},tall:{w:1200,h:2600,x:600,y:1426}};
 const h=(i:number,k=0)=>{const v=Math.sin(i*127.1+k*311.7)*43758.5453;return v-Math.floor(v);},mod=(a:number,b:number)=>((a%b)+b)%b;

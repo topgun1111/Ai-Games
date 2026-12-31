@@ -1,5 +1,5 @@
-"""Weather Switch sesleri: Supertonic 2, ses 5 (öğretmenin seçimi).
- python weather_switch.py CALISMA record   sonra   python weather_switch.py CALISMA pack ../../games/weather-switch/voice   (kurulum: docs/SOUND.md)
+"""Hot or Cold? sesleri: Supertonic 2, ses 5 (öğretmenin seçimi).
+ python hot_or_cold.py CALISMA record   sonra   python hot_or_cold.py CALISMA pack ../../games/hot-or-cold/voice   (kurulum: docs/SOUND.md)
 Crazy Weather'ın henüz çizilmemiş kıyafetleri de kayıtlıdır; resmi gelen kıyafet oyuna kendiliğinden girer."""
 import json, os, sys
 import soundfile as sf

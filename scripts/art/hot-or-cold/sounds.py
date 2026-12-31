@@ -1,4 +1,4 @@
-"""Weather Switch hava sesleri (özgün; koddan): python sounds.py ../../../games/weather-switch/sound. Yağmur ve yaz kuşları döngüdür; gök gürültüsü ve damla efekttir. Kalan sesler crazy-weather, achoo ve wheel klasörlerinden gelir."""
+"""Hot or Cold? hava sesleri (özgün; koddan): python sounds.py ../../../games/hot-or-cold/sound. Yağmur ve yaz kuşları döngüdür; gök gürültüsü ve damla efekttir. Kalan sesler crazy-weather, achoo ve wheel klasörlerinden gelir."""
 import os, json
 HERE = os.path.dirname(os.path.abspath(__file__)); src = open(HERE + '/../clock/sounds.py', encoding='utf8').read().split('# --- efektler')[0]; exec(src)
 rng = np.random.default_rng(11); LOOPS = {}
