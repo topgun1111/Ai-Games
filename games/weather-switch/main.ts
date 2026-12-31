@@ -103,7 +103,7 @@ async function choose(r:Round,s:Sky,b:HTMLButtonElement){
   if(ok){
     const w=skyOf(s);b.classList.add('yes');void go(s,m.x,m.y);audio.play('right',.7);burst(m.x,m.y,18);if(!misses)stars++;kid.cheer=1.2;mood='laugh';show(its(s),[s],'= '+w.tr);await Promise.all([speak(its(s)),sleep(1900)]);if(id!==run)return;const f=answered;answered=null;f?.();return;
   }
-  misses++;void go(s,m.x,m.y);audio.play('bankrupt',.62);b.classList.add('no');show(`Oh no! ${its(s)}`,[s]);const f=suffer(fateOf(r.cloth,s),id);await sleep(1250);if(id!==run)return;await Promise.all([f,speak('Oh no!',its(s))]);if(id!==run)return;
+  misses++;void go(s,m.x,m.y);const hush=audio.play('bankrupt',.62);b.classList.add('no');show(`Oh no! ${its(s)}`,[s]);const f=suffer(fateOf(r.cloth,s),id);await sleep(1900);if(id!==run)return;hush();await Promise.all([f,speak('Oh no!',its(s))]);if(id!==run)return;
   b.classList.remove('no');b.classList.add('off');if(misses>1)document.querySelector(`.sky[data-sky=${r.sky}]`)?.classList.add('hint');busy=false;repeat();
 }
 async function swap(who:Who,id:number){ // İkinci bölümde öteki çocuk gelir

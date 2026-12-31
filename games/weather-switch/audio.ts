@@ -26,7 +26,8 @@ export class SwitchAudio{
   }
   mix(){if(!this.ctx)return;const on=!document.hidden&&this.level>0,t=this.ctx.currentTime,quiet=this.talking?.4:1;for(const [k,g] of this.beds)g.gain.setTargetAtTime(on?MAX[k]*quiet*(k==='music'?(this.level===2?1:0):this.air[k]??0):0,t,k==='music'?.2:.3);}
   set(level:0|1|2){this.level=level;if(!level)this.stop();this.mix();}
-  play(n:Clip,volume=1,rate=1){const b=this.clips.get(n),c=this.ctx;if(!b||!c||!this.level||c.state!=='running')return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=volume*(this.talking?.6:1);s.connect(g).connect(this.fx);s.start();}
+  /** Dönen işlev sesi yumuşakça kısar (uzun efektin üstüne konuşma gelecekse). */
+  play(n:Clip,volume=1,rate=1){const b=this.clips.get(n),c=this.ctx;if(!b||!c||!this.level||c.state!=='running')return()=>{};const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=volume*(this.talking?.6:1);s.connect(g).connect(this.fx);s.start();return()=>{g.gain.setTargetAtTime(volume*.12,c.currentTime,.12);};}
   stop(){this.asked++;const s=this.current;this.current=undefined;try{s?.stop();}catch{/* bitmiş */}this.done?.();}
   /** Cümleyi okur, bitince döner. Ses kapalıysa okuma süresi kadar bekler; araya başka cümle girerse hemen biter. */
   async say(text:string):Promise<void>{
