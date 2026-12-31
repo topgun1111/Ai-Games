@@ -1,0 +1,5 @@
+{
+  "title": "Body Words",
+  "description": "Yazılı kelimeyi vücuttaki yerine koy: 2. sınıfta Elif ile 14 kelime, 3. sınıfta Can ile 21 kelime (kaş, kirpik, dirsek, diz, sırt...). Her doğru kelime okunur ve cümlede tekrar edilir. Tek kişi ya da iki takım.",
+  "units": [{"grade": 2, "unit": 3}, {"grade": 3, "unit": 3}]
+}

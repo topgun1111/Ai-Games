@@ -20,7 +20,8 @@
   "taxi": "Giving Directions Game for ESL Kids",
   "train": "Sentence Building Game: English Word Order",
   "wheel": "Spin the Wheel English Quiz Game",
-  "crazy-weather": "Kıyafetler ve Hava Oyunu: 3. Sınıf İngilizce"
+  "crazy-weather": "Kıyafetler ve Hava Oyunu: 3. Sınıf İngilizce",
+  "body-words": "Vücut Kelimeleri Oyunu: 2. ve 3. Sınıf İngilizce"
  },
  "topics": [
   {
@@ -424,6 +425,7 @@
   "school-life": "Beş bölümlük yarıştır. Akıllı tahtada iki takım birlikte oynayabilir.",
   "snake": "Bir tur 60 saniyedir, kısa tekrar için uygundur. Bir öğrenci oynarken sınıf doğru kelimeyi söylesin.",
   "wheel": "Ünite sonunda tekrar için uygundur. Sınıfı 2-4 takıma ayırın; resimli, dinleme ya da cümle sorularını seçin.",
-  "crazy-weather": "Oyundan sonra her öğrenci bugün giydiklerini söylesin: I'm wearing … Sonra havayı söyleyin, doğru kıyafeti onlar bulsun."
+  "crazy-weather": "Oyundan sonra her öğrenci bugün giydiklerini söylesin: I'm wearing … Sonra havayı söyleyin, doğru kıyafeti onlar bulsun.",
+  "body-words": "Her bölümün sonunda Listen again düğmesine basın: kelimeler sırayla okunur, sınıf her kelimeden sonra tekrar edip kendi vücudunda gösterir."
  }
 }

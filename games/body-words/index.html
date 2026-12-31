@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Body Words</title>
+<meta name="description" content="Put the written words on the right parts of the body, then hear each word and a sentence.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#8fc3ea">
+<link rel="icon" href="./img/icon.webp">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="ui">
+  <section id="loading"><b>Body Words</b><div class="bar"><i id="bar"></i></div><p id="loadnote"></p></section>
+  <section id="title" hidden>
+    <img id="logo" alt="Body Words">
+    <div id="menu">
+      <div id="grades" role="radiogroup" aria-label="Grade"></div>
+      <div id="parts" role="radiogroup" aria-label="Part"></div>
+      <div id="players" role="radiogroup" aria-label="Players"></div>
+      <button id="play" class="big">Play</button>
+      <div class="small"><span class="made">Computer-made voice</span><a id="site">Games</a></div>
+    </div>
+  </section>
+  <main id="board" hidden><div id="slots"></div><div id="tray"></div><div id="review" hidden><button id="all" class="plain"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M17.4 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>Listen again</button><button id="next" class="big">Next</button></div></main>
+  <header id="top" hidden>
+    <button id="home" class="round" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z"/></svg></button>
+    <div id="card"><p id="say" aria-live="polite"></p></div>
+    <button id="sound" class="round" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M17.4 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="m15 9.5 5 5m0-5-5 5"/></svg></button>
+  </header>
+  <div id="bottom" hidden><div id="prog"><i></i><b></b></div><div id="teams"><div class="team red"><b>Red</b><i>0</i></div><div class="team blue"><b>Blue</b><i>0</i></div></div></div>
+  <section id="end" hidden><h2 id="etitle"></h2><div id="result"></div><div id="words"></div><div class="row"><button id="more" class="big">Play again</button><button id="exit" class="plain">Menu</button></div></section>
+</div>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
