@@ -17,7 +17,7 @@ export class SwitchAudio{
     if(!this.ctx){
       const C=window.AudioContext||(window as unknown as {webkitAudioContext:typeof AudioContext}).webkitAudioContext;if(!C)return;const c=this.ctx=new C(),out=c.createDynamicsCompressor();
       out.threshold.value=-10;out.knee.value=8;out.ratio.value=6;out.attack.value=.003;out.release.value=.18;out.connect(c.destination);const bus=(v:number)=>{const g=c.createGain();g.gain.value=v;g.connect(out);return g;};
-      this.fx=bus(.8);this.talk=bus(2.2);const get=async(u:string)=>{const r=await fetch(u);if(!r.ok)throw Error('HTTP '+r.status);return decode(c,await r.arrayBuffer());};
+      this.fx=bus(.8);this.talk=bus(2.2);const get=async(u:string)=>{if(u.startsWith('data:'))return decode(c,Uint8Array.from(atob(u.slice(u.indexOf(',')+1)),x=>x.charCodeAt(0)).buffer);/* tek sayfalık deneme */const r=await fetch(u);if(!r.ok)throw Error('HTTP '+r.status);return decode(c,await r.arrayBuffer());};
       this.ready=get(voiceUrl).then(b=>{this.voice=b;}).catch(()=>{});
       for(const [p,u] of Object.entries(sfx)){const k=p.replace(/^.*\/|\.mp3$/g,'');void get(u).then(b=>{this.clips.set(k,b);if(k in LOOP){const s=c.createBufferSource(),g=bus(0),l=LOOP[k as Loop];s.buffer=b;s.loop=true;[s.loopStart,s.loopEnd]=l;s.connect(g);this.beds.set(k as Loop,g);s.start(0,l[0]);this.mix();}}).catch(()=>{});}
       document.addEventListener('visibilitychange',()=>this.mix());
