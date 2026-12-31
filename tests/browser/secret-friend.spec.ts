@@ -32,6 +32,10 @@ for(const [name,width,height,level] of [['small phone',360,640,'six'],['small ph
   test.setTimeout(90000);await page.setViewportSize({width,height});const errors=await open(page,'',{level});await next(page);await tidy(page,width,height);await expect(page.locator('.act .pic')).toHaveCount(level==='read'?0:level==='six'?6:8);
   await page.evaluate(()=>{(window as unknown as {friend:{sound:string}}).friend.sound='low';});await act(page,best(await state(page))).click();expect((await next(page)).phase).toBe('help');for(const b of await page.locator('#help button').all())await expect(b).toBeInViewport({ratio:.98});await expect(page.locator('#bubble')).toBeInViewport({ratio:.98});expect(errors).toEqual([]);
 });
+test('Secret Friend: every activity fits on its card',async({page})=>{
+  test.setTimeout(120000);for(const [w,h,level] of [[360,640,'twelve'],[1024,768,'read'],[1280,720,'twelve'],[844,390,'read']] as const){await page.setViewportSize({width:w,height:h});await open(page,'',{level});await next(page);
+    const bad=await page.evaluate(()=>{const c=document.querySelector<HTMLElement>('.act')!,l=c.lastChild!,f=(window as unknown as {friend:{all:string[];cls(e:string):string}}).friend,out:string[]=[];for(const e of f.all){c.className=f.cls(e);l.textContent=e;const r=document.createRange();r.selectNodeContents(l);const a=r.getBoundingClientRect(),b=c.getBoundingClientRect();if(a.left<b.left+1||a.right>b.right-1||a.bottom>b.bottom-1||a.top<b.top)out.push(e);}return out;});expect(bad,`${w}x${h} ${level}`).toEqual([]);}
+});
 test('Secret Friend: the right sentence helps, the other one does not; a wrong curtain stays open',async({page})=>{
   test.setTimeout(90000);await page.setViewportSize({width:1280,height:720});const errors=await open(page,'');const sound=(v:string)=>page.evaluate(x=>{(window as unknown as {friend:{sound:string}}).friend.sound=x;},v);let s=await next(page);
   await win(page,0).click();expect((await state(page)).open[0]).toBe(true); // soru sırasında çocuk sevdiklerini söyler
