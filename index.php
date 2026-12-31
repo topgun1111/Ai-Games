@@ -108,6 +108,17 @@ function show_unit(int $grade, int $unit, array $items, array $games): void
     echo "</section>\n";
 }
 
+/** Sınıfın ve ünitenin altında: hangi müfredata göre hazırlandığı. */
+function show_programme(int $grade): void
+{
+    $text = $grade === 1
+        ? '1. sınıfta İngilizce dersi yoktur. Bu üniteler başlangıç içindir; kelimeleri 2. sınıf programından seçilmiştir.'
+        : (programme($grade) === '' ? '' : "$grade. sınıf üniteleri: " . programme($grade) . '.');
+    if ($text !== '') {
+        echo '<p class="made">', e($text), ' Türkiye\'de hazırlandı.</p>', "\n";
+    }
+}
+
 /** Sitedeki bir resmin adresi. Dosya değişince adres de değişir; tarayıcı eskisini göstermez. */
 function picture(string $path): string
 {
@@ -243,15 +254,16 @@ if ((isset($_GET['sinif']) && $grade === null) || (isset($_GET['unite']) && $uni
 $title = $world ? site()['name'] : ($grade === null ? 'İngilizce Oyunları'
     : $grade . '. Sınıf' . ($unit === null ? '' : ", Ünite $unit" . ($name === '' ? '' : ": $name")));
 $items = $unit === null ? ['word' => [], 'sentence' => []] : unit_items($grade, $unit);
+$program = $grade === null ? '' : programme($grade);
 $cover = static fn(int $g): int => ($g - 1) % 5 + 1;   // defter kabının rengi
 
 // Arama sonuçlarındaki başlık: "4. Sınıf İngilizce 4. Ünite Kelimeleri ve Oyunları: Free Time"
-$tag = $world ? $title . ': free ESL games for kids' : ($grade === null ? 'İngilizce Oyunları: Sınıflar ve Üniteler'
-    : "$grade. Sınıf İngilizce " . ($unit === null ? 'Oyunları' : "$unit. Ünite " . ($items['word'] ? 'Kelimeleri ve Oyunları' : 'Oyunları') . ($name === '' ? '' : ": $name")));
+$tag = $world ? $title . ': free ESL games for kids' : ($grade === null ? '1-5. Sınıf İngilizce Oyunları: Müfredata Göre Ünite Ünite'
+    : "$grade. Sınıf İngilizce " . ($unit === null ? 'Oyunları: Ünite Ünite' : "$unit. Ünite " . ($items['word'] ? 'Kelimeleri ve Oyunları' : 'Oyunları') . ($name === '' ? '' : ": $name")));
 $about = $world ? 'Free games for learning English: words, listening, sentences and telling the time. Play in the browser, alone or in teams. No sign-up.'
-    : ($grade === null ? 'Ünitelere göre İngilizce oyunları. Tarayıcıda, telefonda ve akıllı tahtada oynanır.'
-    : ($items['word'] ? "$grade. sınıf İngilizce $unit. ünite" . ($name === '' ? '' : " $name") . ': ' . count($items['word']) . ' kelime ve Türkçesi, örnek cümleler, ücretsiz oyunlar.'
-        : $title . ' için ücretsiz İngilizce oyunları. Üyelik yok.') . ' Telefonda ve akıllı tahtada oynanır.');
+    : ($grade === null ? 'Türkiye\'de, müfredattaki ünitelere göre hazırlanan ücretsiz İngilizce oyunları. Telefonda ve akıllı tahtada oynanır.'
+    : ($items['word'] ? "$grade. sınıf İngilizce $unit. ünite" . ($name === '' ? '' : " $name") . ': ' . count($items['word']) . ' kelime, cümleler, ücretsiz oyunlar.'
+        : ($unit === null ? "$grade. sınıf İngilizce üniteleri" : $title) . ' için ücretsiz oyunlar, kelimeler ve cümleler.') . ($program === '' ? '' : ' Müfredata göre, Türkiye\'de hazırlandı.') . ' Akıllı tahtada oynanır.');
 $path = $world ? '' : 'index.php?' . ($grade === null ? 'siniflar=1' : "sinif=$grade" . ($unit === null ? '' : "&unite=$unit"));
 site_headers();
 ?>
@@ -264,6 +276,13 @@ site_headers();
 <title><?= e($tag) ?></title>
 <meta name="description" content="<?= e($about) ?>">
 <?php site_tags($path); ?>
+<?php if ($path === '' || $grade === null && !$world): // dünya sayfası ile Türkiye sayfası aynı sitenin iki dildeki girişidir ?>
+<?php if (site()['url'] !== ''): ?>
+<link rel="alternate" hreflang="tr" href="<?= e(site()['url']) ?>/index.php?siniflar=1">
+<link rel="alternate" hreflang="x-default" href="<?= e(site()['url']) ?>/">
+<?php endif; ?>
+<?php endif; ?>
+<meta property="og:locale" content="<?= $world ? 'en_US' : 'tr_TR' ?>">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="<?= e(site()['name']) ?>">
 <meta property="og:title" content="<?= e($title) ?>">
@@ -277,6 +296,21 @@ site_headers();
     'description' => $about, 'inLanguage' => 'en', 'isAccessibleForFree' => true, 'hasPart' => array_map(static fn($g) => ['@type' => ['VideoGame', 'LearningResource'],
         'name' => $g['title'], 'description' => $g['world'], 'url' => site()['url'] . '/games/' . rawurlencode($g['name']) . '/'], $open)],
     JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+<?php endif; ?>
+<?php if ($grade !== null && site()['url'] !== ''):
+    $at = static fn(string $q): string => site()['url'] . "/index.php?$q";
+    $crumbs = [['İngilizce Oyunları', $at('siniflar=1')], ["$grade. Sınıf", $at("sinif=$grade")]];
+    if ($unit !== null) {
+        $crumbs[] = ["$unit. Ünite" . ($name === '' ? '' : ": $name"), $at("sinif=$grade&unite=$unit")];
+    }
+?>
+<script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@graph' => [
+    ['@type' => 'BreadcrumbList', 'itemListElement' => array_map(static fn($i, $c) => ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $c[0], 'item' => $c[1]], array_keys($crumbs), $crumbs)],
+    ['@type' => ['CollectionPage', 'LearningResource'], 'name' => $tag, 'description' => $about, 'url' => $at(substr($path, 10)), 'inLanguage' => 'tr', 'isAccessibleForFree' => true,
+        'educationalLevel' => "$grade. Sınıf", 'teaches' => 'İngilizce' . ($name === '' ? '' : ": $name"), 'audience' => ['@type' => 'EducationalAudience', 'educationalRole' => 'teacher'],
+        'publisher' => ['@type' => 'Organization', 'name' => site()['name'], 'url' => site()['url'] . '/']]
+        + ($program === '' ? [] : ['educationalAlignment' => ['@type' => 'AlignmentObject', 'alignmentType' => 'teaches', 'educationalFramework' => $program, 'targetName' => "$grade. Sınıf" . ($unit === null ? '' : ", $unit. Ünite")]]),
+]], JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
 <?php endif; ?>
 <style>
 @font-face{font-family:Grandstander;src:url(home/fonts/grandstander-latin-ext-800-normal.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20C0}
@@ -344,7 +378,11 @@ img{display:block}
 h1 small{display:block;font-size:.5em;line-height:1.3}
 .home h1 small{color:var(--soft)}
 .doors{display:flex;flex-wrap:wrap;gap:10px}
-@media(max-width:759px){.door span{display:none}}
+.made{margin:14px 0 0}
+.band .from{margin-top:4px;font-size:1rem}
+.home .hello a{font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.home .hello{margin:4px 0 0;color:var(--soft)}
+.home .hello a{padding:10px 0}
 .home .back{margin-bottom:10px;--deep:var(--ink)}
 .home .top+p{margin:4px 0 0}
 
@@ -418,6 +456,7 @@ footer a{display:inline-block;margin-right:20px;margin-top:14px;padding:14px 0;c
 <main class="wrap home">
 <div class="top"><h1><?= e($title) ?> <small>Free English games for kids</small></h1><nav class="doors"><?php if (is_file(__DIR__ . '/topics/index.php')): ?><a class="door" href="topics/">Games by topic</a><?php endif; ?><a class="door" href="?siniflar=1" lang="tr">Türkiye<span>: Sınıflar ve üniteler</span></a></nav></div>
 <p>Pick a game and play. No sign-up.</p>
+<p class="hello" lang="tr">Bu site Türkiye'de hazırlandı. Öğretmenseniz <a href="ogretmenler.php">buradan başlayın</a></p>
 <?php
     if ($open) {
         show_games($open, null, null, true);
@@ -430,6 +469,7 @@ footer a{display:inline-block;margin-right:20px;margin-top:14px;padding:14px 0;c
 <main class="wrap home">
 <a class="back" href="index.php" lang="en">All games</a>
 <h1><?= e($title) ?></h1>
+<p class="hello">Türkiye'de, İngilizce dersi müfredatındaki ünitelere göre hazırlandı. <a href="ogretmenler.php">Öğretmenler için</a></p>
 <p>Sınıfını seç.</p>
 <nav class="covers" aria-label="Sınıflar">
 <?php foreach ($grades as $g => $units):
@@ -458,6 +498,7 @@ footer a{display:inline-block;margin-right:20px;margin-top:14px;padding:14px 0;c
 <header class="band" style="view-transition-name:kap<?= $grade ?>"><div class="wrap">
 <a class="back" href="?siniflar=1">Sınıflar</a>
 <h1><?= $grade ?>. Sınıf <small>İngilizce oyunları</small></h1>
+<?php if ($program !== ''): ?><p class="from">Müfredata göre, Türkiye'de hazırlandı</p><?php endif; ?>
 <p>Üniteni seç.</p>
 </div></header>
 <main class="inside"><div class="wrap">
@@ -475,6 +516,7 @@ footer a{display:inline-block;margin-right:20px;margin-top:14px;padding:14px 0;c
 <?= $close ?></li>
 <?php endforeach; ?>
 </ol>
+<?php show_programme($grade); ?>
 </div>
 <?php else: ?>
 <body class="c<?= $cover($grade) ?>">
@@ -482,6 +524,7 @@ footer a{display:inline-block;margin-right:20px;margin-top:14px;padding:14px 0;c
 <a class="back" href="?sinif=<?= $grade ?>"><?= $grade ?>. Sınıf</a>
 <h1><small><?= $grade ?>. Sınıf İngilizce<?= $name === '' ? '' : ", $unit. Ünite" ?></small> <?= $name === '' ? "Ünite $unit" : e($name) ?></h1>
 <?php if ($nameTr !== ''): ?><p><?= e($nameTr) ?></p><?php endif; ?>
+<?php if ($program !== ''): ?><p class="from">Müfredata göre, Türkiye'de hazırlandı</p><?php endif; ?>
 </div></header>
 <main class="inside"><div class="wrap">
 <?php
@@ -491,6 +534,7 @@ footer a{display:inline-block;margin-right:20px;margin-top:14px;padding:14px 0;c
         echo "<p class=\"empty\">Bu ünitenin oyunları yakında eklenecek.</p>\n";
     }
     show_unit($grade, $unit, $items, $tree[$grade][$unit] ?? []);
+    show_programme($grade);
 ?>
 </div>
 <?php endif; ?>
