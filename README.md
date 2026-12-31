@@ -29,6 +29,7 @@ Open the home page for the English catalogue. Choose **Türkiye** to browse by g
 | [Freeze!](games/freeze/) | Listen and catch the right museum statue: is, isn’t, was and are with -ing verbs. Four halls, 32 activities. | Yes | — |
 | [Animal Champions](games/champions/) | Guess who is faster, heavier, taller or stronger, then watch the animals compete. | Yes | — |
 | [Body Detective](games/achoo/) | Put a toy’s body parts back in place by listening or reading. | — | G2 U3 |
+| [Crazy Weather](games/crazy-weather/) | Dress Can and Elif for sun, rain, wind and snow: all 29 clothes of the unit. | — | G3 U3 |
 | [Free Time Club](games/free-time/) | Practise free time activities, likes and dislikes, and put words in order. | — | G4 U4 |
 
 The links above open source folders. Unit counts come from each game’s `game.json`. A listing means the game supports that unit. The available activities also depend on the words, recordings and pictures the game needs.
