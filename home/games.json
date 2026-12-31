@@ -359,6 +359,21 @@
    "Tek kişi ya da iki takım oynanır. Akıllı tahtada da çalışır."
   ]
  },
+ "hot-or-cold": {
+  "about": "3. sınıf İngilizce hava durumu ve kıyafetler oyunu: cümleyi dinle, kıyafete bak, doğru havayı seç. Hava arkada hemen değişir. Ücretsiz.",
+  "teaches": "Hava durumu ve kıyafetler (The weather and clothes)",
+  "intro": "Ortadaki çocuk bir kıyafet giyer. Bu oyun, 3. sınıfın Personal Life ünitesindeki kıyafetleri hava durumu kelimeleriyle birlikte çalıştırır.",
+  "play": [
+   "Cümleyi dinle: Put on your gloves! It's cold!",
+   "Dört hava resminden doğru olanı seç. Seçtiğin hava arkada hemen başlar.",
+   "Yanlış seçersen çocuk o havaya yakalanır: donar, terler ya da ıslanır. Sonra yeniden denersin."
+  ],
+  "good": [
+   "İkinci bölümde hava söylenmez, kıyafete bakarak bulunur: How is the weather today?",
+   "Oyunun sonunda on havanın hepsi serbestçe denenir.",
+   "Süre sınırı yoktur. Akıllı tahtada ve telefonda çalışır."
+  ]
+ },
  "body-words": {
   "about": "2. ve 3. sınıf İngilizce vücudun bölümleri oyunu: yazılı kelimeyi Elif'in ya da Can'ın vücudunda doğru yere koy, dinle ve tekrar et. Ücretsiz.",
   "teaches": "Vücudun bölümleri (Parts of the body)",
