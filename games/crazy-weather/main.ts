@@ -32,7 +32,7 @@ let W=0,H=0;
 const side=()=>innerWidth<innerHeight?'tall':'wide',sheet=(r:Room)=>`${r}-${side()}`;
 function layout(){
   W=innerWidth;H=innerHeight;const tall=W<H;let d=Math.min(devicePixelRatio||1,stage.low?1:2);d=Math.min(d,Math.sqrt((stage.low?1.15e6:3.4e6)/(W*H)));if(stage.c.width!==Math.round(W*d)||stage.c.height!==Math.round(H*d)||stage.dpr!==d)stage.size(W,H,d);
-  const k=tall?clamp(W/400,.8,2.6):clamp(Math.min(W/1080,H/620),.55,4);document.documentElement.style.setProperty('--k',String(k));const em=17*k;stage.room=side();void stage.load([sheet(stage.now),sheet(stage.from)]).catch(()=>{});
+  const k=tall?clamp(Math.min(W/400,H/780),.75,2.6):clamp(Math.min(W/1080,H/620),.55,4);document.documentElement.style.setProperty('--k',String(k));const em=17*k;stage.room=side();void stage.load([sheet(stage.now),sheet(stage.from)]).catch(()=>{});
   const r=ART.rooms[stage.room],s=Math.max(W/r.w,H/r.h),title=screen==='title',end=screen==='end',rack=$('rack').style,hud=em*4.4;let foot:number,u:number,x:number;
   if(tall){foot=title?H-$('menu').offsetHeight-em*2.2:end?H*.36:H*.575;const top=title?$('logo').offsetHeight+em*1.5:hud;u=Math.min((foot-top)/5.5,W/6.5);x=W/2;}
   else{foot=H*.885;u=Math.min((foot-hud)/5.45,W*.077);x=title?u*3.3+em:end?W/2:Math.max(u*3.05+em*.3,W*.265);}
