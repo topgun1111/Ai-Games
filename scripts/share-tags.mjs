@@ -89,7 +89,7 @@ ${list('ol', g.play)}
 ${list('ul', g.good)}
 <h3>${en ? 'For teachers and parents' : 'Öğretmenler için'}</h3>
 ${en ? '' : `<p>${unitsOf(m)}</p>`}<ul>${links.join('')}</ul>
-</div>${tr ? `<div class="tr" lang="tr" hidden>
+</div>${tr ? `<template><div lang="tr">
 <h2>${esc(m.title)}</h2>
 <p>${esc(tr.intro)}</p>
 <h3>Nasıl oynanır?</h3>
@@ -98,7 +98,7 @@ ${list('ol', tr.play)}
 ${list('ul', tr.good)}
 <h3>Öğretmenler için</h3>
 <p>${unitsOf(m)}</p><ul>${CLASS.join('')}</ul>
-</div>` : ''}</details><script>${tr ? `if(/[?&](grade|unit)=|[?&]world=0/.test(location.search)&&!/[?&]world=1/.test(location.search)){const d=document.getElementById('about-game'),[a,b]=d.querySelectorAll(':scope>div');d.lang='tr';d.firstElementChild.setAttribute('aria-label','Bu oyun hakkında');b.hidden=false;a.replaceWith(b)}` : ''}for(const t of['keydown','keyup'])document.getElementById('about-game').addEventListener(t,e=>e.stopPropagation())</script>`; // Enter ve boşluk oyuna gitmesin
+</div></template>` : ''}</details><script>${tr ? `if(/[?&](grade|unit)=|[?&]world=0/.test(location.search)&&!/[?&]world=1/.test(location.search)){const d=document.getElementById('about-game'),t=d.querySelector('template');d.lang='tr';d.firstElementChild.setAttribute('aria-label','Bu oyun hakkında');d.querySelector('div').replaceWith(t.content);t.remove()}` : ''}for(const t of['keydown','keyup'])document.getElementById('about-game').addEventListener(t,e=>e.stopPropagation())</script>`; // Enter ve boşluk oyuna gitmesin
 }
 // Ziyaretçi sayacı (home/visits.php): sayfa açıldıktan sonra çalışır.
 const VISIT = `<script data-root="../../">${readFileSync('home/visit.js', 'utf8')}</script>`;
