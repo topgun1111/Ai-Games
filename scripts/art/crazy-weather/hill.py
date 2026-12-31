@@ -88,6 +88,7 @@ def scene_(snow, wide):
         for i in range(170 if wide else 210):
             x, y = r.uniform(-10, 10) if wide else r.uniform(-4.6, 4.6), r.uniform(-7, 7) if wide else r.uniform(-27, 6); z = .03; o = prism([(math.cos(a) * .15 * (1 + .35 * math.cos(3 * a)), math.sin(a) * .11 * (1 + .35 * math.cos(3 * a))) for a in np.linspace(0, 2 * pi, 18, endpoint=False)], .012, M(r.choice(F), .8), 'z', b=0); o.location = (x, y, z); o.rotation_euler = (r.uniform(-.4, .4), r.uniform(-.4, .4), r.uniform(0, 6)); o.scale = (1.15,) * 3
         for x, y, s in ((-9.0, 1.6, .8), (-8.2, 2.1, .55), (8.6, -1.6, .75)) if wide else ((-3.4, 2.6, .6), (3.5, 2.2, .55)): pumpkin(x, y, s)
+# öteki yerler scenes.py içindedir
 def cock():
     """Teneke horoz: sola bakar; mil (0,0)."""
     red, gold, dk, bl = M('#D8392E', .3, .35, coat=.5), M('#F2B23A', .28, .6, coat=.4), M('#23415C', .35, .4), M('#2C8C93', .3, .4, coat=.5)
@@ -117,6 +118,8 @@ def logo():
             x += w + .1
     with G(-3.9, -.1, 1.75): [line([(math.cos(a) * .78, 0, math.sin(a) * .78), (math.cos(a) * 1.08, 0, math.sin(a) * 1.08)], [.1, .05], M('#FFB52E', .35, coat=.6), 6) for a in np.arange(12) * pi / 6]; ball((0, 0, 0), .66, M('#FFD23F', .3, coat=.7), (1, .5, 1))
     with G(3.95, -.1, 1.7): [ball((x, 0, z), r_, M('#F4FAFF', .5, coat=.3), (1, .7, 1)) for x, z, r_ in ((-.55, 0, .42), (0, .22, .58), (.55, .02, .44), (0, -.1, .45))]; prism([(.1, -.35), (-.35, -1.05), (-.03, -1.05), (-.22, -1.65), (.4, -.88), (.1, -.88), (.3, -.35)], .16, M('#FFC93C', .3, coat=.6), b=.04)
+LIGHT = dict(snow=((.45, .62, .95), (.86, .9, .97), .74, 1.7, (1, .9, .82)), autumn=((.42, .6, .95), (.98, .86, .7), .72, 3.3, (1, .86, .66)), school=((.36, .6, 1), (.95, .93, .86), .85, 3.2, (1, .92, .8)), rain=((.42, .5, .66), (.62, .68, .78), .8, 1.3, (.86, .92, 1)),
+             windy=((.5, .62, .8), (.86, .86, .84), .8, 1.9, (1, .93, .84)), beach=((.24, .58, 1), (1, .93, .78), .92, 3.9, (1, .94, .8)), party=((.4, .62, 1), (1, .88, .84), .84, 3.0, (1, .9, .8)), night=((.12, .16, .42), (.3, .28, .5), .62, .7, (.62, .72, 1)))
 SM = dict(cock=(-1.9, 1.95, -.45, 2.95), pole=(-.95, .95, -1.05, .1), ice=(-1.85, 1.85, -.1, 5.5), logo=(-5.6, 5.4, -2.6, 3.3))
 if __name__ == '__main__':
     out, k, v, w, n = os.path.abspath(sys.argv[1]), sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5]); os.makedirs(out, exist_ok=True); s = scene(w, n); s.view_settings.view_transform = 'Khronos PBR Neutral'; s.cycles.max_bounces = 4; s.cycles.adaptive_threshold = .06; s.render.film_transparent = True; random.seed(1)
@@ -124,9 +127,9 @@ if __name__ == '__main__':
         x0, x1, z0, z1 = SM[k]; globals()[k](); s.render.resolution_x, s.render.resolution_y = w, round(w * (z1 - z0) / (x1 - x0)); sky((.92, .95, 1), (.98, .88, .82), .72); sun((math.radians(46), math.radians(-14), math.radians(-24)), 2.7, .3, (1, .95, .87)); name = k
         d = bpy.data.cameras.new('c'); c = bpy.data.objects.new('c', d); bpy.context.collection.objects.link(c); c.location, c.rotation_euler = ((x0 + x1) / 2, -20, (z0 + z1) / 2), (pi / 2, 0, 0); d.type = 'ORTHO'; d.ortho_scale = max(x1 - x0, z1 - z0); s.camera = c
     else:
-        q = VIEW[v]; snow = k == 'snow'; scene_(snow, v == 'wide'); s.render.resolution_x, s.render.resolution_y = w, round(w * q['h'] / q['w']); name = f'{k}-{v}'
+        q = VIEW[v]; snow = k == 'snow'; (scene_(snow, v == 'wide') if k in ('snow', 'autumn') else __import__('scenes').build(k, v == 'wide', globals())); s.render.resolution_x, s.render.resolution_y = w, round(w * q['h'] / q['w']); name = f'{k}-{v}'
         for m, p in GLOW.get('street', []): m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = p
-        daylight((.45, .62, .95), (.86, .9, .97), .74, 1.7, (1, .9, .82)) if snow else daylight((.42, .6, .95), (.98, .86, .7), .72, 3.3, (1, .86, .66))
+        daylight(*LIGHT[k])
         e = math.radians(EL); t = Vector((0, 0, q['cz'])); c = kit.camera(tuple(t + Vector((0, -math.cos(e), math.sin(e))) * DIST), tuple(t), lens=36 * DIST / max(q['w'], q['h'])); c.data.sensor_fit = 'AUTO'; c.data.clip_end = 300; s.camera = c
         bpy.context.view_layer.update(); H = s.render.resolution_y; f = lambda p: [round(p.x * w), round((1 - p.y) * H)]; P = {k: f(wcv(s, c, Vector(P_[k]))) for k in P_}; json.dump(dict(w=w, h=H, feet=P['feet'], u=P['unit'][0] - P['feet'][0], cock=P['cock']), open(f'{out}/{v}.json', 'w'))
     s.render.filepath = f'{out}/{name}.png'; bpy.ops.render.render(write_still=True); print('bitti', name, flush=True)

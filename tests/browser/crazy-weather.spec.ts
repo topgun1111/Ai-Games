@@ -1,22 +1,32 @@
 import {expect,test,type Page} from '@playwright/test';
-type State={screen:string;busy:boolean;at:number;total:number;want?:string;who?:'can'|'elif';ask:string;misses:number;stars:number;front:number;worn:Record<'can'|'elif',string[]>;ice:number[]};
+type State={screen:string;busy:boolean;at:number;total:number;mode:string;want?:string;who?:'can'|'elif';phase:string;ask:string;misses:number;team:0|1;marks:{team:number;gold:boolean}[];gold:number;on:Record<'can'|'elif',Record<string,string>>;ice:number[];trial:string;shots:string[]};
 const state=(p:Page)=>p.evaluate(()=>(window as unknown as {weather:{state:State}}).weather.state);
-const ready=async(p:Page)=>{await expect.poll(async()=>{const s=await state(p);return s.screen==='play'&&!s.busy;},{timeout:30000}).toBe(true);return state(p);};
-const open=async(p:Page,q='')=>{const errors:string[]=[];await p.emulateMedia({reducedMotion:'reduce'});p.on('pageerror',e=>errors.push(e.message));await p.goto('/games/crazy-weather/?test=1'+q);await expect(p.locator('#play')).toBeVisible({timeout:60000});await p.click('#play');return errors;};
-const feel=async(p:Page)=>{const s=await ready(p);expect(s.ask).not.toBe('');await p.click(`.face[data-face=${s.ask}]`);};
-for(const [name,width,height] of [['phone',390,844],['board',1920,1080],['small',844,390]] as const)test(`a whole round of Crazy Weather: ${name}`,async({page})=>{
-  test.setTimeout(150000);await page.setViewportSize({width,height});const errors=await open(page);await feel(page);
-  for(let i=0;i<10;i++){
-    await expect.poll(async()=>{const s=await state(page);return !s.busy&&!s.ask&&s.at===i;},{timeout:30000}).toBe(true);const s=await state(page);
-    for(const e of await page.locator('.item').all()){const b=(await e.boundingBox())!;expect(b.x).toBeGreaterThan(-12);expect(b.x+b.width).toBeLessThan(width+12);expect(b.y+b.height).toBeLessThan(height+8);expect(b.width).toBeGreaterThan(60);}
-    if(i===1){await page.locator('.item[data-item=swimsuit],.item[data-item=shorts],.item[data-item=sandals],.item[data-item=sunglasses]').first().click();await expect.poll(async()=>(await state(page)).misses).toBe(1);const n=await ready(page);expect([n.at,n.want]).toEqual([i,s.want]);expect(n.ice).toEqual([0,0]);}
-    await page.locator(`.item[data-item=${s.want}]`).click();
-  }
-  await feel(page);await expect.poll(async()=>(await state(page)).screen,{timeout:30000}).toBe('end');const s=await state(page);expect(s.stars).toBe(9);expect(s.worn.can).toHaveLength(5);expect(s.worn.elif).toHaveLength(5);
-  await expect(page.locator('#worn button')).toHaveCount(5);await expect(page.locator('#more')).toBeInViewport({ratio:.95});await expect(page.locator('#polaroid')).toBeInViewport({ratio:.9});expect(errors).toEqual([]);
+const open=async(p:Page,set:object,q='')=>{const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));await p.emulateMedia({reducedMotion:'reduce'});await p.addInitScript(s=>localStorage.setItem('crazy-weather',JSON.stringify(s)),{sound:0,scene:-1,mode:'listen',teams:false,...set});await p.goto('/games/crazy-weather/?test=1'+q);await expect(p.locator('#play')).toBeVisible({timeout:60000});await p.click('#play');return errors;};
+/** Sıradaki soruyu bekler: iki yüzlü soru ya da askı */
+const next=async(p:Page)=>{await expect.poll(async()=>{const s=await state(p);return s.screen==='end'||(s.screen==='play'&&!s.busy);},{timeout:45000}).toBe(true);return state(p);};
+/** Sona kadar oynar; each: her askıda çağrılır */
+async function play(p:Page,each?:(s:State)=>Promise<void>){for(let i=0;i<90;i++){const s=await next(p);if(s.screen==='end')return s;if(s.ask){await p.click(`.face[data-face="${s.ask}"]`);await expect.poll(async()=>(await state(p)).ask).not.toBe(s.ask);continue;}await each?.(s);const now=await next(p);if(now.ask||now.screen==='end')continue;await p.click(`.item[data-item="${now.want}"]`);await expect.poll(async()=>(await state(p)).at,{timeout:15000}).toBe(now.at+1);}throw Error('bitmedi');}
+const inside=async(p:Page,sel:string,w:number,h:number)=>{for(const e of await p.locator(sel).all()){const b=(await e.boundingBox())!;expect(b.x,sel).toBeGreaterThan(-12);expect(b.x+b.width).toBeLessThan(w+12);expect(b.y+b.height).toBeLessThan(h+8);expect(b.width).toBeGreaterThan(sel==='.item'?60:20);}};
+test('Crazy Weather: the whole day, one task in each weather',async({page})=>{
+  test.setTimeout(240000);await page.setViewportSize({width:1280,height:720});const errors=await open(page,{},'&rounds=2'),seen=new Set<string>(),end=await play(page,async s=>{seen.add(s.phase);});
+  expect([...seen]).toEqual(['school','rain','windy','snow','beach','twist','party','night']);expect(end.shots).toEqual(['school','rain','windy','snow','twist','party','night']);expect(end.gold).toBe(end.total);
+  await expect(page.locator('#album button')).toHaveCount(7);await page.locator('#album button').first().click();await expect(page.locator('#caption')).toContainText('He’s wearing a shirt'.replace('’',"'"));await expect(page.locator('#more')).toBeInViewport({ratio:.95});expect(errors).toEqual([]);
+});
+for(const [name,width,height,scene,mode,odd] of [['phone',390,844,3,'listen','ice'],['phone, windy',390,844,2,'read','trial'],['board',1920,1080,0,'read','trial'],['small',844,390,4,'listen','trial']] as const)test(`Crazy Weather, one place: ${name}`,async({page})=>{
+  test.setTimeout(180000);await page.setViewportSize({width,height});const errors=await open(page,{scene,mode});let tried=false;
+  const end=await play(page,async s=>{
+    await inside(page,'.item',width,height);if(mode==='read'){await expect(page.locator('.tag')).toHaveCount(4);expect(await page.locator('#say').textContent()).not.toContain(s.want!);}
+    if(tried)return;const wrong=page.locator(`.item:not([data-item="${s.want}"])`).first(),was=s.on[s.who!];tried=true;await wrong.click();await expect.poll(async()=>(await state(page)).misses).toBe(1);if(odd==='ice')await page.waitForTimeout(100);const n=await next(page);expect([n.at,n.want,n.trial,n.ice]).toEqual([s.at,s.want,'',[0,0]]);expect(n.on[s.who!]).toEqual(was);
+  });
+  expect(end.gold).toBe(end.total-1);await expect(page.locator('#polaroid')).toBeInViewport({ratio:.9});await expect(page.locator('#more')).toBeInViewport({ratio:.95});await inside(page,'#worn button',width,height);expect(errors).toEqual([]);
+});
+test('Crazy Weather: storm race with two teams; time runs out once',async({page})=>{
+  test.setTimeout(180000);await page.setViewportSize({width:390,height:844});const errors=await open(page,{mode:'storm',teams:true},'&rounds=6');let late=false;await next(page);await expect(page.locator('#time')).toBeInViewport();
+  const end=await play(page,async s=>{expect(s.team).toBe(s.at%2);if(!late&&s.at===1){late=true;await page.evaluate(()=>(window as unknown as {weather:{expire():void}}).weather.expire());await expect.poll(async()=>(await state(page)).at).toBe(2);}});
+  expect(end.marks).toHaveLength(5);expect(end.marks.filter(m=>m.team===1)).toHaveLength(2);await expect(page.locator('#etitle')).toHaveText('Red team wins!');expect(errors).toEqual([]);
 });
 test('Crazy Weather: clothes can be dragged',async({page})=>{
-  test.setTimeout(90000);await page.setViewportSize({width:1280,height:720});await open(page);await feel(page);await expect.poll(async()=>{const s=await state(page);return !s.busy&&!s.ask;},{timeout:30000}).toBe(true);const s=await state(page),b=(await page.locator(`.item[data-item=${s.want}]`).boundingBox())!;
-  await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.mouse.move(b.x+b.width/2+60,b.y+30,{steps:3});await page.mouse.up();expect((await state(page)).worn.can).toHaveLength(0);
-  await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.mouse.move(1280*.265-90,420,{steps:8});await page.mouse.up();await expect.poll(async()=>(await state(page)).worn.can.length,{timeout:15000}).toBe(1);
+  test.setTimeout(90000);await page.setViewportSize({width:1280,height:720});await open(page,{scene:3});const q=await next(page);await page.click(`.face[data-face="${q.ask}"]`);await expect.poll(async()=>{const s=await state(page);return !s.busy&&!s.ask&&!!s.want;},{timeout:30000}).toBe(true);const s=await state(page),b=(await page.locator(`.item[data-item="${s.want}"]`).boundingBox())!;
+  await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.mouse.move(b.x+b.width/2+40,b.y+b.height/2+30,{steps:3});await page.mouse.up();expect((await state(page)).at).toBe(0);
+  await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.mouse.move(1280*.265-90,420,{steps:8});await page.mouse.up();await expect.poll(async()=>(await state(page)).at,{timeout:15000}).toBe(1);
 });
