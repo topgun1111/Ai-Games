@@ -6,7 +6,7 @@ import musicUrl from '../free-time/sound/music.mp3?url';
 const sfx=import.meta.glob('../achoo/sound/{tap,pop,whoosh,boing,right,win,giggle}.mp3',{eager:true,query:'?url',import:'default'}) as Record<string,string>;
 export type Clip='tap'|'pop'|'whoosh'|'boing'|'right'|'win'|'giggle';
 export type Voice='main'|'second';
-export interface How{voice?:Voice;rate?:number;/** Kapının arkasından, boğuk */low?:boolean}
+export interface How{voice?:Voice;rate?:number;/** Kapının arkasından anlaşılmaz mırıltı: kayıt ters çevrilir ve boğulur */low?:boolean}
 const say=index as unknown as Record<Voice,Record<string,[number,number]>>,LOOP=(loops as unknown as {music:[number,number]}).music;
 const decode=(c:AudioContext,b:ArrayBuffer)=>new Promise<AudioBuffer>((ok,no)=>{const p=c.decodeAudioData(b,ok,no);p?.catch?.(no);});
 /** Oyunun kendi kayıtları (scripts/voices/secret_friend.py); efektler Body Detective'den, ezgi Free Time Club'dan. Ses hiç açılmasa da oyun durmaz. */
@@ -31,6 +31,8 @@ export class FriendAudio{
   set(level:0|1|2){this.level=level;if(!level)this.stop();this.mix();}
   play(n:Clip,volume=1,rate=1){const b=this.clips.get(n),c=this.ctx;if(!b||!c||!this.level||c.state!=='running')return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=volume*(this.talking?.6:1);s.connect(g).connect(this.fx);s.start();}
   stop(){this.asked++;const s=this.current;this.current=undefined;try{s?.stop();}catch{/* bitmiş */}this.done?.();}
+  /** Kaydın yalnız o sözü, tersten. Yalnız boğmak yetmiyordu: söz hâlâ anlaşılıyor, telefonda da hiç duyulmuyordu (konuşma tanımayla denendi). */
+  private turned(c:AudioContext,b:AudioBuffer,[at,long]:[number,number]){const r=b.sampleRate,o=Math.floor(at*r),n=Math.max(1,Math.min(b.length-o,Math.floor(long*r))),x=c.createBuffer(1,n,r),from=b.getChannelData(0),to=x.getChannelData(0);for(let i=0;i<n;i++)to[i]=from[o+n-1-i];return x;}
   /** Metni okur; sonuna kadar okunduysa true döner. Ses kapalıysa okuma süresi kadar bekler; araya başkası girerse hemen biter. */
   async say(text:string,{voice='main',rate=1,low=false}:How={}):Promise<boolean>{
     this.stop();const e=say[voice]?.[text],me=this.asked,wait=500+text.length*42;
@@ -39,8 +41,8 @@ export class FriendAudio{
     await new Promise<void>(ok=>{
       let over=false;const end=()=>{if(over)return;over=true;if(this.done===end){this.done=undefined;this.talking=false;this.mix();}ok();};this.done=end;this.talking=true;this.mix();
       if(!b||!e||!c||!this.level||c.state!=='running'){setTimeout(end,wait);return;}
-      const s=c.createBufferSource();s.buffer=b;s.playbackRate.value=rate;if(low){const f=c.createBiquadFilter(),g=c.createGain();f.type='lowpass';f.frequency.value=330;f.Q.value=.6;g.gain.value=.55;s.connect(f).connect(g).connect(this.talk);}else s.connect(this.talk);
-      s.onended=end;this.current=s;s.start(c.currentTime+.03,Math.max(0,e[0]-.02),e[1]+.06);setTimeout(end,(e[1]/rate)*1000+450);
+      const s=c.createBufferSource(),part=low?this.turned(c,b,e):undefined;s.buffer=part??b;s.playbackRate.value=rate;if(low){const f=c.createBiquadFilter(),g=c.createGain();f.type='lowpass';f.frequency.value=700;f.Q.value=.6;g.gain.value=.5;s.connect(f).connect(g).connect(this.talk);}else s.connect(this.talk);
+      s.onended=end;this.current=s;if(part)s.start(c.currentTime+.03);else s.start(c.currentTime+.03,Math.max(0,e[0]-.02),e[1]+.06);setTimeout(end,(e[1]/rate)*1000+450);
     });
     return me===this.asked;
   }

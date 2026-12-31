@@ -74,7 +74,7 @@ function hud(){
 }
 /* ---- sesler ---- */
 /** Kapının arkasından hep aynı ses gelir: kız mı erkek mi, belli olmaz. */
-const DOOR:Record<Sound,How>={clear:{rate:1.12},fast:{rate:2.15},low:{rate:1.05,low:true}};
+const DOOR:Record<Sound,How>={clear:{rate:1.12},fast:{rate:3},low:{rate:1.15,low:true}};
 const voice=(c:Child):How=>isShe(c.look)?{voice:'second',rate:1.08}:{rate:1.12};
 /** Çocuk sevdiklerini tek tek söyler; söylenenin resmi parlar. */
 async function tells(c:Child,mark:(i:number)=>void,first=false):Promise<boolean>{if(first&&!await audio.say(ME,voice(c)))return false;for(let i=0;i<c.likes.length;i++){mark(i);if(!await audio.say(likes(c.likes[i]),voice(c)))return false;await sleep(140);}mark(-1);return true;}

@@ -1,6 +1,6 @@
 """Secret Friend sesleri: main = Supertonic 2, ses 5 (öğretmenin seçimi, 2026-12-26); second = Kokoro kadın sesi (Free Time Club'daki gibi), yalnız kapı açılınca kızlar.
  python secret_friend.py CALISMA record main|second   sonra   python secret_friend.py CALISMA pack ../../games/secret-friend/voice   (kurulum: docs/SOUND.md; record main kusurlu: yalnız düşük puanlılar)
-Hızlı ve kısık cevap ayrı kayıt değildir: oyun aynı kaydı hızlandırır ya da boğar (audio.ts)."""
+Hızlı ve kısık cevap ayrı kayıt değildir: oyun aynı kaydı hızlandırır ya da ters çevirip boğar (audio.ts)."""
 import json, os, sys
 import soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__))

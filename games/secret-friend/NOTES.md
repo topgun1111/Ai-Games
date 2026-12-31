@@ -14,7 +14,7 @@ Yeni bir sohbet önce bu dosyayı okusun. AG-087, 2026-12-31. Yalnız Türkiye t
 - Dağılım: her çocuğun üçlüsü ayrıdır, her etkinliği seven sayısı dengelidir. Benzer resimler (`NEAR`) aynı turda gelmez.
 
 ## Dosyalar
-- `rules.ts` bütün kurallar; `stage.ts` çizim (ölçüler `WIN`); `main.ts` akış ve yerleşim (`layout`: yatayda kapı sağda, dik ekranda üstte); `audio.ts` ses: hızlı ve kısık cevap aynı kaydın hızlandırılmış ve boğulmuş hâlidir.
+- `rules.ts` bütün kurallar; `stage.ts` çizim (ölçüler `WIN`); `main.ts` akış ve yerleşim (`layout`: yatayda kapı sağda, dik ekranda üstte); `audio.ts` ses: hızlı ve kısık cevap aynı kaydın hızlandırılmış (3 kat) ve ters çevrilip boğulmuş hâlidir. 2,15 kat hız ve yalnız boğma denendi, söz hâlâ anlaşılıyordu.
 - Başka oyunlardan: etkinlikler `games/free-time/activities.json` ve `rules.ts`, ezgi `games/free-time/sound`, kuklalar `games/detective/puppet.ts` ve `img`, efektler `games/achoo/sound`. Onlar değişirse bu oyunu da deneyin. Elif ile Can `img/duo.webp` içinde hazır resimdir.
 - `?test=1` testlere `window.friend` açar, beklemeleri kısaltır; `&rounds=1` turu kısaltır. Testler: `tests/secret-friend.test.ts`, `tests/browser/secret-friend.spec.ts`.
 
