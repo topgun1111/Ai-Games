@@ -31,6 +31,14 @@ function site(): array
     return $site;
 }
 
+/** Sınıfın dayandığı program, bankanın seed dosyasından. 1. sınıfta MEB'in İngilizce dersi yoktur; boş döner. */
+function programme(int $grade): string
+{
+    $file = dirname(__DIR__) . "/bank/seed/grade-$grade.json";
+    $d = $grade > 1 && is_file($file) ? json_decode((string) file_get_contents($file), true) : null;
+    return is_string($d['program'] ?? null) ? $d['program'] : '';
+}
+
 /** Bu isteğin geldiği klasör, sonunda / ile. 404 sayfası her adreste açıldığı için göreli bağlantı kullanamaz. */
 function site_folder(): string
 {
@@ -128,6 +136,9 @@ function page_end(string $lang = 'en', string $root = ''): void
 function site_links(string $lang = 'en', string $root = '', bool $topics = true): void
 {
     $tr = $lang === 'tr';
+    if ($tr) {
+        echo '<a href="', e($root), "ogretmenler.php\">Öğretmenler için</a>\n";
+    }
     if ($topics && !$tr && is_file(dirname(__DIR__) . '/topics/index.php')) { // derleme yazar; bkz. home/topics.php
         echo '<a href="', e($root), "topics/\">Games by topic</a>\n";
     }

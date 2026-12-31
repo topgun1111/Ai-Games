@@ -28,7 +28,20 @@
    "Start with o'clock, then half past, quarter past and quarter to, and minutes past and to.",
    "The free clock has no questions. Teachers can use it to explain the time on the board.",
    "At the end the whole day plays again."
-  ]
+  ],
+  "tr": {
+   "intro": "Clock Town'da bütün gün saatle birlikte ilerler. Akrebi ve yelkovanı çevirin; güneş, lambalar ve kasabalılar saate uyar.",
+   "play": [
+    "Cümleyi dinle, saati o vakte kur.",
+    "Bir işin ne zaman yapıldığını bul: kasabada görene kadar saati çevir.",
+    "Saati oku, üç cevaptan doğrusunu seç."
+   ],
+   "good": [
+    "O'clock ile başlayın; sonra half past, quarter past, quarter to, en son past ve to gelir.",
+    "Free clock bölümünde soru yoktur. Saati tahtada anlatmak için kullanabilirsiniz.",
+    "Oyunun sonunda bütün gün baştan oynar."
+   ]
+  }
  },
  "cowboy": {
   "about": "Free numbers game in English: listen to the sheriff and hit the right wooden target. Numbers 1 to 20, 50 or 100, with thirteen and thirty.",
@@ -149,7 +162,20 @@
    "Choose pictures, listening or both, and 8 to 24 clams.",
    "Octo the octopus sometimes moves the clams. You can turn that off.",
    "Dive again brings new words first."
-  ]
+  ],
+  "tr": {
+   "intro": "Word Match deniz altında geçen bir eşleştirme oyunudur. Her istiridye çifti bir İngilizce kelimeyi ve onun eşini saklar.",
+   "play": [
+    "İki istiridye aç.",
+    "Eşlerse inciyi alırsın ve yeniden oynarsın.",
+    "Sonunda bir cümlenin kelimelerini sıraya koy, hazine sandığını aç."
+   ],
+   "good": [
+    "Resim, dinleme ya da ikisi; 8 ile 24 arasında istiridye seçilir.",
+    "Ahtapot Octo bazen istiridyelerin yerini değiştirir. Bunu kapatabilirsiniz.",
+    "Dive again önce yeni kelimeleri getirir."
+   ]
+  }
  },
  "monster": {
   "about": "Free body parts game: it's got three eyes and a long tail. Listen, build the monster and pull the lever to wake it up.",
@@ -195,7 +221,21 @@
    "The snake does not die when it touches a wall. It slides along it.",
    "A blue butterfly shows the way when you need help.",
    "Words that you got wrong are listed at the end for more practice."
-  ]
+  ],
+  "tr": {
+   "intro": "Word Snake, biraz bilinen kelimeler için hızlı bir tekrar oyunudur. Kelime yukarıda, cevaplar meyvelerin üstündedir.",
+   "play": [
+    "Kelimeyi dinle ve oku.",
+    "Yılanı doğru resmin ya da kelimenin olduğu meyveye götür.",
+    "Süre bitmeden olabildiğince çok doğru meyve ye."
+   ],
+   "good": [
+    "60, 90 ya da 120 saniye seçilir.",
+    "Yılan duvara çarpınca ölmez, duvar boyunca kayar.",
+    "Yardım gerekince mavi kelebek yolu gösterir.",
+    "Yanlış yapılan kelimeler sonda listelenir."
+   ]
+  }
  },
  "taxi": {
   "about": "Free game for giving directions: turn left, go straight, stop next to the park. Drive a taxi and follow the passenger. No sign-up.",
@@ -241,7 +281,21 @@
    "Choose picture, listening or sentence questions, or a mix.",
    "Give the teams no time limit, 20 seconds or 40 seconds.",
    "With one player you have three lives."
-  ]
+  ],
+  "tr": {
+   "intro": "Word Wheel bütün sınıfla oynanan bir bilgi yarışmasıdır. Sorunun kaç puan olduğuna çark karar verir.",
+   "play": [
+    "SPIN düğmesine bas.",
+    "Çarktaki puan için soruyu cevapla.",
+    "Sıra öteki takıma geçer. En çok puanı toplayan takım kazanır."
+   ],
+   "good": [
+    "BONUS puanı ikiye katlar, BANKRUPT siler, LOSE A TURN sırayı geçirir.",
+    "Resimli, dinleme ya da cümle soruları seçilir; karışık da olur.",
+    "Süre 20 ya da 40 saniyedir, kapatılabilir.",
+    "Tek kişi üç canla oynar."
+   ]
+  }
  },
  "achoo": {
   "about": "2. sınıf İngilizce vücudun bölümleri oyunu: oyuncak hapşırdı, parçaları dağıldı! Dinle ya da oku, parçayı yerine tak. Ücretsiz.",

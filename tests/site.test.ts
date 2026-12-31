@@ -39,3 +39,7 @@ it('her oyunun tanıtımı var: açıklama kısa ve farklı, düğme ana başlı
     if(search.topics.some(t=>t.games[g]))expect(guide(g,'')).toContain('../../topics/');
   }
 });
+it('Türkiye oyunlarının tanıtımı ünitesini söyler; ortak oyunun Türkçe tanıtımı da vardır',()=>{
+  expect(guide('free-time','')).toContain('4. sınıf 4. ünite (Free Time)');
+  for(const g of readdirSync('games')){const m=JSON.parse(readFileSync(`games/${g}/game.json`,'utf8'));if(m.world&&m.units?.length){expect((guides[g] as {tr?:unknown}).tr,g).toBeTruthy();const h=guide(g,'');expect(h.match(/<h1>/g),g).toHaveLength(1);expect(h,g).toContain('<template><div lang="tr">');}}
+});
