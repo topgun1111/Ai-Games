@@ -8,7 +8,7 @@ export const FACE:Record<Mood,Mouth>={happy:'laugh',sad:'sad',tired:'tired',angr
 export interface Kid{who:Who;x:number;on:Outfit;/** Denenen parça */trial:string;mouth:Mouth;/** Üşüme 0..1 */cold:number;/** Terleme 0..1 */hot:number;wet:number;ice:number;cheer:number;arm:number;lift:number;squash:number;lean:number;nod:number;shake:number;blink:number;look:[number,number];/** Yeni giyilen parça */fresh:string;pop:number}
 export interface Bit{kind:'star'|'dot'|'puff'|'ring'|'paper'|'shard'|'leaf'|'drop'|'steam'|'glow'|'petal';x:number;y:number;vx:number;vy:number;g:number;r:number;grow:number;rot:number;vr:number;age:number;life:number;color:string}
 export const newKid=(who:Who,x:number):Kid=>({who,x,on:{},trial:'',mouth:'smile',cold:0,hot:0,wet:0,ice:0,cheer:0,arm:16,lift:0,squash:0,lean:0,nod:0,shake:0,blink:2,look:[0,0],fresh:'',pop:1});
-const TAU=Math.PI*2,R=Math.PI/180,HEAD=-3.2,NECK=-2.25,SH=[.6,-2.06] as const,PAD=[2.75,5.5,.25] as const;
+const TAU=Math.PI*2,R=Math.PI/180,HEAD=-3.2,NECK=-2.25,SH=[.6,-2.06] as const,PAD=[2.75,5.5,.25] as const,/** Şemsiye tutan kolun açısı (scripts/art/crazy-weather/grade2.py, held) */HOLD=149;
 interface Flake{x:number;y:number;z:number;p:number}
 export class Stage{
   private g:G;private img=new Map<string,HTMLImageElement>();private soft=new Map<string,[HTMLCanvasElement,number,number,number]>();private body=document.createElement('canvas');private flakes:Flake[]=[];
@@ -33,8 +33,9 @@ export class Stage{
   private dark(g:G,x:number,y:number,rx:number,ry:number,a:number){const o=g.globalAlpha;g.globalAlpha=o*a;g.drawImage(this.shade,x-rx,y-ry,rx*2,ry*2);g.globalAlpha=o;}
   /** Yeni giyilen parça bir an büyür. */
   private grow(g:G,k:Kid,item:string,cy:number,f:()=>void){if(k.fresh!==item||k.pop>=1){f();return;}const z=1+Math.sin(k.pop*Math.PI)*.16*(1-k.pop*.4);g.save();g.translate(0,cy);g.scale(z,z);g.translate(0,-cy);f();g.restore();}
-  /** Katman çocuğun kendi sayfasında ya da ortak sayfada */
-  private lay(g:G,w:Who,n:string,a=.35,dx=.03,dy=.075){this.put(g,this.art.sheets[w]?.[n]?w:'all',n,a,dx,dy);}
+  image(n:string){return this.img.get(n);}
+  /** Katman çocuğun kendi sayfasında, ortak sayfada ya da 2. sınıfın sayfasında */
+  private lay(g:G,w:Who,n:string,a=.35,dx=.03,dy=.075){const s=this.art.sheets,two=s.grade2,own=`${n}_${w}`;if(s[w]?.[n])this.put(g,w,n,a,dx,dy);else if(two?.[own])this.put(g,'grade2',own,a,dx,dy);else this.put(g,two?.[n]?'grade2':'all',n,a,dx,dy);}
   /** Çocuk: ayak ortası (0,0). Katman sırası: çanta, bacak, gövde, üst ve alt, ayakkabı, kravat, dış giysi, kollar, baş, atkı. */
   private kid(g:G,k:Kid,t:number){
     const w=k.who,o=k.trial?wear(k.on,k.trial):k.on,put=(slot:keyof Outfit,cy:number,f:()=>void)=>this.grow(g,k,o[slot]??'',cy,f),top=o.top??'vest',over=o.over??'',bot=o.bottom??'',feet=o.feet??'',tuck=(top==='shirt'&&!!bot)||bot==='skirt',id=(n:string)=>n==='T-shirt'?'tee':n;
@@ -45,12 +46,14 @@ export class Stage{
     if(over)put('over',-1.4,()=>this.lay(g,w,over,.45,.02,.1));if(over==='raincoat'&&(o.button||w==='elif'))this.grow(g,k,'button',-1.45,()=>this.lay(g,w,'button',.4,.02,.04));
     if(o.beads)put('beads',-1.85,()=>this.lay(g,w,'necklace',.4,.02,.05));if(o.bag)put('bag',-1.7,()=>this.lay(g,w,'bag',.4));
     const sleeve:Record<string,string>={'T-shirt':'teea',shirt:'shirta',sweatshirt:'sweatshirta',jumper:'jumpera',uniform:'uniforma',dress:'dressa',pyjamas:'pyjamasa',swimsuit:'swimsuita',coat:'coata',jacket:'jacketa',raincoat:'raincoata'},s1=sleeve[top],s2=sleeve[over];
+    const hand=o.hold?(w==='can'?-1:1):0,sway=Math.sin(t*1.7)*1.5+(k.cheer>.2?Math.sin(t*9)*5*k.cheer:0)+(k.cold>.3?Math.sin(t*46)*.8*k.cold:0);
     for(const d of [-1,1]){
-      g.save();g.translate(SH[0]*d,SH[1]);g.scale(d,1);g.rotate(-(k.arm+(k.cold>.3&&!k.ice?Math.sin(t*46+d)*1.6*k.cold:0)+(k.cheer>.2?Math.sin(t*13+d*.8)*13*k.cheer:0))*R);
+      const held=d===hand;if(held){g.save();g.translate(SH[0]*d,SH[1]);g.scale(d,1);g.rotate(-sway*R);g.translate(-SH[0],-SH[1]);put('hold',-3.4,()=>this.lay(g,w,'umbrella',0));g.restore();}
+      g.save();g.translate(SH[0]*d,SH[1]);g.scale(d,1);g.rotate(held?-(HOLD+sway)*R:-(k.arm+(k.cold>.3&&!k.ice?Math.sin(t*46+d)*1.6*k.cold:0)+(k.cheer>.2?Math.sin(t*13+d*.8)*13*k.cheer:0))*R);
       const outer=s2||s1;if(outer)this.shadow(g,this.art.sheets[w]?.[outer]?w:'all',outer,-.05,.08,.4);this.spr(g,w,'arm');if(s1)put('top',.4,()=>this.lay(g,w,s1,.3,0,.05));if(o.hands)put('hands',1,()=>this.lay(g,w,'gloves',.3));if(s2)put('over',.4,()=>this.lay(g,w,s2,.35,0,.05));g.restore();
     }
     g.save();g.translate(0,NECK);g.rotate((k.nod+Math.sin(t*1.4+k.x)*1.1)*R);g.translate(0,-NECK);
-    this.shadow(g,w,'head',0,.16,.42);this.spr(g,w,'head');this.face(g,k,t);this.put(g,w,o.head?'hairhat':'hair',.3,0,.05);if(o.head)put('head',HEAD-.6,()=>this.lay(g,w,'hat',.4,0,.09));if(o.eyes)put('eyes',HEAD,()=>this.lay(g,w,'sunglasses',.35,.02,.06));g.restore();
+    this.shadow(g,w,'head',0,.16,.42);this.spr(g,w,'head');this.face(g,k,t);this.put(g,w,o.head?'hairhat':'hair',.3,0,.05);if(o.head)put('head',HEAD-.6,()=>this.lay(g,w,o.head!,.4,0,.09));if(o.eyes)put('eyes',HEAD,()=>this.lay(g,w,o.eyes!,.35,.02,.06));g.restore();
     if(o.scarf)put('scarf',-2.1,()=>this.lay(g,w,'scarf',.45,.02,.09));
     if(w==='elif'){g.save();g.translate(0,HEAD+.4);g.rotate((k.nod*1.4+Math.sin(t*1.4+k.x-.5)*2.2+Math.sin(t*9)*this.wind*Math.max(k.cold,this.gust)*1.4)*R);g.translate(0,-HEAD-.4);this.put(g,w,'braids',.35,.03,.07);if(o.ears)put('ears',-2.9,()=>this.lay(g,w,'earring',.35,.02,.05));g.restore();}
   }

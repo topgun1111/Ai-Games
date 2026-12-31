@@ -1,5 +1,5 @@
 import {expect,test,type Page} from '@playwright/test';
-type State={screen:string;busy:boolean;at:number;total:number;mode:string;want?:string;who?:'can'|'elif';phase:string;ask:string;misses:number;team:0|1;marks:{team:number;gold:boolean}[];gold:number;on:Record<'can'|'elif',Record<string,string>>;ice:number[];trial:string;shots:string[]};
+type State={grade:number;screen:string;busy:boolean;at:number;total:number;mode:string;want?:string;who?:'can'|'elif';phase:string;ask:string;misses:number;team:0|1;marks:{team:number;gold:boolean}[];gold:number;on:Record<'can'|'elif',Record<string,string>>;ice:number[];trial:string;shots:string[]};
 const state=(p:Page)=>p.evaluate(()=>(window as unknown as {weather:{state:State}}).weather.state);
 const open=async(p:Page,set:object,q='')=>{const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));await p.emulateMedia({reducedMotion:'reduce'});await p.addInitScript(s=>localStorage.setItem('crazy-weather',JSON.stringify(s)),{sound:0,scene:-1,mode:'listen',teams:false,...set});await p.goto('/games/crazy-weather/?test=1'+q);await expect(p.locator('#play')).toBeVisible({timeout:60000});await p.click('#play');return errors;};
 /** Sıradaki soruyu bekler: iki yüzlü soru ya da askı */
@@ -29,4 +29,14 @@ test('Crazy Weather: clothes can be dragged',async({page})=>{
   test.setTimeout(90000);await page.setViewportSize({width:1280,height:720});await open(page,{scene:3});const q=await next(page);await page.click(`.face[data-face="${q.ask}"]`);await expect.poll(async()=>{const s=await state(page);return !s.busy&&!s.ask&&!!s.want;},{timeout:30000}).toBe(true);const s=await state(page),b=(await page.locator(`.item[data-item="${s.want}"]`).boundingBox())!;
   await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.mouse.move(b.x+b.width/2+40,b.y+b.height/2+30,{steps:3});await page.mouse.up();expect((await state(page)).at).toBe(0);
   await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.mouse.move(1280*.265-90,420,{steps:8});await page.mouse.up();await expect.poll(async()=>(await state(page)).at,{timeout:15000}).toBe(1);
+});
+test('Crazy Weather, grade 2: the whole day in its own words',async({page})=>{
+  test.setTimeout(240000);await page.setViewportSize({width:1280,height:720});const errors=await open(page,{},'&grade=2&unit=3&rounds=2'),said=new Set<string>(),end=await play(page,async s=>{said.add(s.phase);expect(s.grade).toBe(2);expect(await page.locator('#say').textContent()).not.toMatch(/put on|wear/i);});
+  expect([...said]).toEqual(['school','rain','windy','snow','beach','twist','party']);expect(end.shots).toEqual(['school','rain','windy','snow','twist','party']);expect(end.gold).toBe(end.total);expect(errors).toEqual([]);
+});
+test('Crazy Weather, grade 2: rain on a phone, weather and colour questions; the menu changes the grade',async({page})=>{
+  test.setTimeout(180000);await page.setViewportSize({width:390,height:844});const errors=await open(page,{scene:1,grade:2}),asked:string[]=[];
+  for(;;){const s=await next(page);if(s.screen==='end')break;if(s.ask){asked.push(s.ask);await page.click(`.face[data-face="${s.ask}"]`);await expect.poll(async()=>(await state(page)).ask).not.toBe(s.ask);continue;}await inside(page,'.item',390,844);await page.click(`.item[data-item="${s.want}"]`);await expect.poll(async()=>(await state(page)).at,{timeout:15000}).toBe(s.at+1);}
+  const end=await state(page);expect(asked).toEqual(['raining','yellow']);expect(end.on.can).toMatchObject({hold:'umbrella',feet:'boots',over:'jacket'});await expect(page.locator('#caption')).toContainText("I've got");
+  await page.click('#exit');await expect(page.locator('#grades [data-v="2"]')).toHaveAttribute('aria-checked','true');await page.click('#grades [data-v="3"]');await expect(page.locator('#place')).toContainText('Rainy road');await page.click('#play');const three=await next(page);expect(three.grade).toBe(3);expect(three.ask).toBe('angry');expect(errors).toEqual([]);
 });

@@ -1,5 +1,5 @@
 {
   "title": "Crazy Weather",
-  "description": "Rüzgâr horozu bozuldu, hava çıldırdı! Can ve Elif'i güneşe, yağmura, rüzgâra ve kara göre giydir: 29 kıyafet, altı yer. Dinleme, okuma ve fırtına yarışı; tek kişi ya da iki takım.",
-  "units": [{"grade": 3, "unit": 3}]
+  "description": "Rüzgâr horozu bozuldu, hava çıldırdı! Can ve Elif'i güneşe, yağmura, rüzgâra ve kara göre giydir. 2. sınıfta 17, 3. sınıfta 29 kıyafet; dinleme, okuma ve fırtına yarışı; tek kişi ya da iki takım.",
+  "units": [{"grade": 2, "unit": 3}, {"grade": 3, "unit": 3}]
 }

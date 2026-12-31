@@ -1,16 +1,22 @@
-import {BOTH,LINES,PHASES,SCENES,SLIP,feelLine,isLine,item,nameOf,ownLine,plan,points,race,shuffle,wear,whoseLine,type Item,type Mark,type Mood,type Outfit,type Phase,type Room,type Round,type Slip,type Who} from './rules';
+import {BOTH,GRADE3,LINES,feelLine,isLine,item,nameOf,ownLine,plan,points,race,shuffle,wear,whoseLine,type Book,type Item,type Mark,type Mood,type Outfit,type Phase,type Room,type Round,type Slip,type Who} from './rules';
+import {GRADE2,LINES2,WEATHER,WHAT,colourLine,its} from './grade2';
 import {FACE,Stage,newKid,type Art,type Bit,type Kid,type Mouth} from './stage';
 import {WeatherAudio} from './audio';
 import {homeUrl} from '../../engine/world';
 import art from './img/art.json';
-const imgs=import.meta.glob('./img/*.webp',{eager:true,query:'?url',import:'default'}) as Record<string,string>,files=Object.fromEntries(Object.entries(imgs).map(([p,u])=>[p.replace(/^.*\/|\.webp$/g,''),u]));
+import two from './img/grade2.json';
+/* Hava resimleri Hot or Cold? oyunundandır (yalnız 2. sınıfta iner) */
+const imgs={...import.meta.glob('./img/*.webp',{eager:true,query:'?url',import:'default'}),...import.meta.glob('../hot-or-cold/img/sky.webp',{eager:true,query:'?url',import:'default'})} as Record<string,string>,files=Object.fromEntries(Object.entries(imgs).map(([p,u])=>[p.replace(/^.*\/|\.webp$/g,''),u]));
 const $=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
-const query=new URLSearchParams(location.search),test=query.has('test'),fast=test?.1:1,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,audio=new WeatherAudio(),ART=art as unknown as Art;
+const query=new URLSearchParams(location.search),test=query.has('test'),fast=test?.1:1,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,audio=new WeatherAudio(),ART={...art,sheets:{...art.sheets,grade2:two.sheet}} as unknown as Art,OWN=two.items as Record<string,number>;
 const sleep=(ms:number)=>new Promise<void>(r=>setTimeout(r,ms*fast)),rnd=(a:number,b:number)=>a+Math.random()*(b-a),clamp=(v:number,a:number,b:number)=>Math.max(a,Math.min(b,v));
 /* ---- ayarlar: yalnız bu cihazda; öğrenci bilgisi yok ---- */
 type Mode='listen'|'read'|'storm';
-const store={sound:2 as 0|1|2,low:false,mode:'listen' as Mode,scene:-1,teams:false,speed:'slow' as 'slow'|'fast'};
+const store={grade:3 as 2|3,sound:2 as 0|1|2,low:false,mode:'listen' as Mode,scene:-1,teams:false,speed:'slow' as 'slow'|'fast'};
 try{Object.assign(store,JSON.parse(localStorage.getItem('crazy-weather')||'{}'));}catch{/* gizli pencere */}
+const wanted=Number(query.get('grade'));if(wanted===2||wanted===3)store.grade=wanted;else if(store.grade!==2)store.grade=3;
+let book:Book=store.grade===2?GRADE2:GRADE3;
+const kind=(en:string)=>book.items.find(i=>i.en===en)!,/** 2. sınıfta çocuklar kendileri konuşur */own=(w:Who)=>book.got?kids[w]:null;
 const keep=()=>{try{localStorage.setItem('crazy-weather',JSON.stringify(store));}catch{/* gizli pencere */}};
 /* ---- durum ---- */
 type Screen='title'|'play'|'end';
@@ -35,7 +41,7 @@ function layout(){
   const k=tall?clamp(Math.min(W/400,H/780),.75,2.6):clamp(Math.min(W/1080,H/620),.55,4);document.documentElement.style.setProperty('--k',String(k));const em=17*k;stage.room=side();void stage.load([sheet(stage.now),sheet(stage.from)]).catch(()=>{});
   const r=ART.rooms[stage.room],s=Math.max(W/r.w,H/r.h),title=screen==='title',end=screen==='end',rack=$('rack').style,hud=em*4.4;let foot:number,u:number,x:number;
   if(tall){foot=title?H-$('menu').offsetHeight-em*2.2:end?H*.36:H*.575;const top=title?$('logo').offsetHeight+em*1.5:hud;u=Math.min((foot-top)/5.5,W/6.5);x=W/2;}
-  else{foot=H*.885;u=Math.min((foot-hud)/5.45,W*.077);x=title?u*3.3+em:end?W/2:Math.max(u*3.05+em*.3,W*.265);}
+  else{foot=H*.885;u=Math.min((foot-hud)/5.45,W*.077);x=title?u*3.3+em:end?W/2:Math.max(u*(store.grade===2?3.65:3.05)+em*.3,W*.265);/* 2. sınıfta kenarda şemsiye payı */}
   u=Math.max(u,12);const oy=clamp(foot-r.feet[1]*s,H-r.h*s,0),ox=clamp(x-r.feet[0]*s,W-r.w*s,0);stage.view={s,ox,oy};stage.foot={x,y:foot,u};
   if(tall){rack.left=em*.4+'px';rack.right=em*.4+'px';rack.top=foot+em*1.3+'px';rack.bottom=em*3+'px';}else{rack.left=x+u*3.05+em*.3+'px';rack.right=em*.9+'px';rack.top=hud+em*.2+'px';rack.bottom=em*3+'px';}
   // Askı iki raflıdır; ürünün boyu kalan yere göre
@@ -48,8 +54,8 @@ function setAir(a:Partial<typeof air>){Object.assign(air,a);audio.storm=air.snow
 const CALM={gust:0,raining:0,fog:0,snowing:0,sun:0,bow:0,wind:.2};
 /** Bölümün havası; adım: kaçıncı cümle okunuyor */
 function weatherOf(p:Phase,step:number){
-  const last=step>=p.intro.length-1;
-  return({school:{...CALM,sun:1},rain:{...CALM,raining:last?1:.55,wind:.7},windy:{...CALM,fog:last?.12:1,gust:last?1:0,wind:last?1.1:.2},snow:{...CALM,snowing:1,wind:.6},beach:{...CALM,sun:1.2},twist:{...CALM,snowing:1,wind:.5},party:{...CALM,sun:.55,bow:1},night:CALM} as Record<string,typeof air>)[p.id];
+  const last=step>=p.intro.length-(p.sky?0:1);
+  return({school:{...CALM,sun:1},rain:{...CALM,raining:last?1:.55,wind:.7},windy:{...CALM,fog:last?.12:p.sky?0:1,gust:last?1:0,wind:last?1.1:.2},snow:{...CALM,snowing:1,wind:.6},beach:{...CALM,sun:1.2},twist:{...CALM,snowing:1,wind:.5},party:{...CALM,sun:.55,bow:1},night:CALM} as Record<string,typeof air>)[p.id];
 }
 /* ---- döngü ---- */
 let before=0,slow=0,frames=0,leafAt=0,look={x:0,y:0,at:-9e9};const lock=new Set<Kid>();
@@ -91,13 +97,13 @@ async function speak(text:string,by:Kid|null=null){talker=by;$('again').classLis
 function feelNow(p:Phase|null=phase){
   for(const k of both){
     const l=p?.asks[k.who]??[],left=l.filter(a=>!Object.values(k.on).includes(a.en)).length/Math.max(1,l.length),r=p?.id;
-    k.cold=r==='snow'||r==='twist'?left:r==='windy'?left*.6:0;k.hot=r==='beach'?left:0;k.wet=r==='rain'&&k.on.over!=='raincoat'?.8:0;
+    k.cold=r==='snow'||r==='twist'?left:r==='windy'?left*.6:0;k.hot=r==='beach'?left:0;k.wet=r==='rain'&&k.on.over!=='raincoat'&&!k.on.hold?.8:0;
     moods[k.who]=k.cold>.45?'cold':k.hot>.45?'hot':k.wet?'sad':r==='night'&&left>.4?'tired':'smile';
   }
 }
 /* ---- askı ---- */
-const CELL=(n:string)=>{const i=ART.items[n]??0,c=ART.cols,r=ART.rows;return`background-image:url("${files.items}");background-size:${c*100}% ${r*100}%;background-position:${i%c/(c-1)*100}% ${r>1?Math.floor(i/c)/(r-1)*100:0}%`;};
-const cellOf=(i:Item,w:Who)=>[`${i.en}_${w}`,i.en,`${i.en}_can`,`${i.en}_elif`].find(n=>n in ART.items)??i.en;
+const CELL=(n:string)=>{const extra=n in OWN,i=extra?OWN[n]:ART.items[n]??0,{cols:c,rows:r}=extra?two:ART;return`background-image:url("${extra?files['grade2-items']:files.items}");background-size:${c*100}% ${r*100}%;background-position:${i%c/(c-1)*100}% ${r>1?Math.floor(i/c)/(r-1)*100:0}%`;};
+const cellOf=(i:Item,w:Who)=>[`${i.en}_${w}`,i.en,`${i.en}_can`,`${i.en}_elif`].find(n=>n in ART.items||n in OWN)??i.en;
 const pic=(i:Item,w:Who,cls='pic')=>{const e=document.createElement('span');e.className=cls;e.style.cssText=CELL(cellOf(i,w));return e;};
 let drag:{el:HTMLElement;id:number;x:number;y:number;moved:boolean}|null=null;
 const mid=(e:Element)=>{const r=e.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,w:r.width};};
@@ -118,8 +124,8 @@ async function turn(id:number,say=false){if(!store.teams)return id===run;team=te
 async function choose(r:Round,it:Item,e:HTMLElement){
   if(busy)return;const id=run,k=kids[r.who];busy=true;audio.stop();document.querySelectorAll('.item').forEach(x=>x.classList.remove('hint'));await fly(e,k,it,store.mode==='storm'?240:360);if(id!==run)return;
   if(it===r.item){
-    e.style.visibility='hidden';k.on=wear(k.on,it.en);k.fresh=it.en;k.pop=0;void tween(520,q=>{k.pop=q;},q=>q);const p=stage.toScreen(k,0,it.y);audio.play('pop');audio.play('right',.7);burst(p.x,p.y,22);k.cheer=1.1;feelNow();moods[r.who]='laugh';mark();show(nameOf(it),it.en,'= '+it.tr);$('row').classList.add('gone');
-    await Promise.all([speak(nameOf(it)),sleep(store.mode==='storm'?700:1250)]);if(id===run)answer();return;
+    e.style.visibility='hidden';k.on=wear(k.on,it.en);k.fresh=it.en;k.pop=0;void tween(520,q=>{k.pop=q;},q=>q);const p=stage.toScreen(k,0,it.y);audio.play('pop');audio.play('right',.7);burst(p.x,p.y,22);k.cheer=1.1;feelNow();moods[r.who]='laugh';mark();const line=store.mode!=='storm'&&book.got?.(it.en)||nameOf(it);show(line,it.en,'= '+it.tr);$('row').classList.add('gone');
+    await Promise.all([speak(line,line===nameOf(it)?null:k),sleep(store.mode==='storm'?700:1250)]);if(id===run)answer();return;
   }
   misses++;const odd=r.phase.odd.includes(it.en);
   if(store.mode==='storm'){ // Yarışta kısa: süre gider, soru sürer
@@ -135,7 +141,7 @@ async function late(){
 }
 /** Yanlış havada giyilen şey: buz tutar, terletir, ıslatır, uçar ya da güldürür. Sonra askıya döner. */
 async function slip(kind:Slip,it:Item,e:HTMLElement,k:Kid,id:number){
-  const u=stage.foot.u,o=other(k),om=moods[o.who],line=SLIP[kind](k.who),home=()=>{e.classList.remove('held');e.style.transform='';e.style.visibility='';};
+  const u=stage.foot.u,o=other(k),om=moods[o.who],line=book.slip[kind](k.who),home=()=>{e.classList.remove('held');e.style.transform='';e.style.visibility='';};
   e.style.visibility='hidden';k.trial=it.en;k.fresh=it.en;k.pop=0;void tween(400,q=>{k.pop=q;},q=>q);audio.play('pop',.7);poof(k,10);show(nameOf(it),it.en,'= '+it.tr);
   const first=async(m:Mouth,sfx:()=>void)=>{moods[k.who]=m;moods[o.who]='oh';sfx();await Promise.all([speak(nameOf(it)),sleep(1000)]);return id===run;},then=async()=>{show(line);await Promise.all([speak(line),sleep(1200)]);return id===run;};
   if(kind==='freeze'){
@@ -150,22 +156,29 @@ async function slip(kind:Slip,it:Item,e:HTMLElement,k:Kid,id:number){
   k.trial='';poof(k,8);moods[o.who]=om;home();await sleep(380);
 }
 /* ---- iki seçenekli soru ---- */
-async function pick(q:string,list:{key:string;label:string;who:Who;mouth:Mouth}[],yes:string,id:number){
+type Card={key:string;label:string;draw:(c:HTMLCanvasElement)=>void};
+const faceCard=(key:string,label:string,who:Who,mouth:Mouth):Card=>({key,label,draw:c=>stage.portrait(c,kids[who],mouth)});
+async function pick(q:string,list:Card[],yes:string,id:number){
   misses=0;ask=yes;$('rack').classList.add('asking');$('row').classList.remove('gone');
-  $('row').replaceChildren(...shuffle(list).map(f=>{const b=document.createElement('button'),c=document.createElement('canvas'),s=document.createElement('b');b.className='face';b.dataset.face=f.key;c.width=c.height=360;s.textContent=f.label;stage.portrait(c,kids[f.who],f.mouth);b.append(c,s);
+  $('row').replaceChildren(...shuffle(list).map(f=>{const b=document.createElement('button'),c=document.createElement('canvas'),s=document.createElement('b');b.className='face';b.dataset.face=f.key;c.width=c.height=360;s.textContent=f.label;f.draw(c);b.append(c,s);
     b.onclick=()=>{if(busy)return;audio.unlock();if(f.key===yes){busy=true;b.classList.add('yes');const m=mid(b);burst(m.x,m.y,16);audio.play('right',.7);answer();}else{audio.play('boing',.7);b.classList.remove('no');void b.offsetWidth;b.classList.add('no');void speak('Try again!').then(()=>{if(!busy&&id===run)repeat();});}};return b;}));
   repeat=()=>{show(q);void speak(q);};busy=false;repeat();await wait();ask='';return id===run;
 }
 const unask=()=>{$('row').replaceChildren();$('rack').classList.remove('asking');};
 async function feel([who,yes,no]:[Who,Mood,Mood],id:number){
-  if(!await pick(feelLine(who,yes,no),[yes,no].map(m=>({key:m,label:m,who,mouth:FACE[m]})),yes,id))return;const full=isLine(who,yes);show(full,yes);await Promise.all([speak(full),sleep(800)]);if(id===run)unask();
+  if(!await pick(feelLine(who,yes,no),[yes,no].map(m=>faceCard(m,m,who,FACE[m])),yes,id))return;const full=isLine(who,yes);show(full,yes);await Promise.all([speak(full),sleep(800)]);if(id===run)unask();
 }
+/* 2. sınıfın iki sorusu: "How's the weather?" ve "What colour is his coat?" */
+const SKY=['sunny','hot','warm','cold','raining','snowing','windy','cloudy'],PAINT:Record<string,string>={red:'#e0342b',blue:'#2f78d0',green:'#2f8f5b',yellow:'#ffcb2e',pink:'#f2607a',purple:'#8a3fc2',white:'#ffffff'};
+const skyCard=(key:string):Card=>({key,label:key,draw:c=>{const i=stage.image('sky'),n=SKY.indexOf(key),g=c.getContext('2d')!,q=(i?.naturalWidth??0)/4;if(i)g.drawImage(i,n%4*q,Math.floor(n/4)*q,q,q,14,14,332,332);}});
+const paintCard=(key:string):Card=>({key,label:key,draw:c=>{const g=c.getContext('2d')!;g.translate(180,184);g.beginPath();for(let i=0;i<=72;i++){const a=i/72*Math.PI*2,r=126+15*Math.sin(a*5+1)+9*Math.sin(a*3);g.lineTo(Math.cos(a)*r,Math.sin(a)*r);}g.closePath();g.fillStyle=PAINT[key];g.fill();g.lineWidth=7;g.strokeStyle='rgba(35,65,92,.35)';g.stroke();g.fillStyle='rgba(255,255,255,.5)';g.beginPath();g.ellipse(-48,-62,34,17,-.6,0,Math.PI*2);g.fill();}});
+async function ask2(q:string,yes:string,no:string,card:(k:string)=>Card,id:number){if(!await pick(q,[card(yes),card(no)],yes,id))return;const full=its(yes);show(full,yes);await Promise.all([speak(full),sleep(1100)]);if(id===run)unask();}
 /** Rüzgâr birinin ceketini kapar: "Whose jacket is this?" */
 async function whose(en:string,id:number){
-  const who:Who=Math.random()<.5?'can':'elif',k=kids[who],it=item(en),full=ownLine(who,en),slot=it.slot,e=el('span','stray');e.append(pic(it,who));stage.wind=2.4;stage.gust=1.6;audio.play('whoosh',1,.7);moods.can=moods.elif='oh';
+  const who:Who=Math.random()<.5?'can':'elif',k=kids[who],it=kind(en),full=ownLine(who,en),slot=it.slot,e=el('span','stray');e.append(pic(it,who));stage.wind=2.4;stage.gust=1.6;audio.play('whoosh',1,.7);moods.can=moods.elif='oh';
   const {[slot]:_,...rest}=k.on;k.on=rest as Outfit;poof(k,8);$('ui').append(e);const p=stage.toScreen(k,0,it.y),w=stage.foot.u*3,tall=W<H,tx=tall?W/2:W*.735,ty=tall?stage.foot.y+(H-stage.foot.y)*.2:H*.24,z=tall?.75:.95;e.style.width=w+'px';
   await tween(1300,q=>{const a=q*Math.PI*2;e.style.transform=`translate(${p.x-w/2+(tx-p.x)*q+Math.sin(a)*W*.06}px,${p.y-w/2+(ty-p.y)*q-Math.sin(q*Math.PI)*H*.16}px) rotate(${q*720}deg) scale(${1+(z-1)*q})`;});if(id!==run){e.remove();return;}e.classList.add('hang');$('rack').classList.add('whose');
-  if(await pick(whoseLine(en),BOTH.map(w=>({key:w,label:w==='can'?'Can':'Elif',who:w,mouth:'smile' as Mouth})),who,id)){show(full,en);unask();$('rack').classList.remove('whose');e.classList.remove('hang');await tween(500,q=>{e.style.transform=`translate(${tx-w/2+(p.x-tx)*q}px,${ty-w/2+(p.y-ty)*q}px) scale(${z+(1-z)*q})`;});if(id===run){k.on=wear(k.on,en);k.fresh=en;k.pop=0;void tween(500,q=>{k.pop=q;},q=>q);k.cheer=1;moods.can=moods.elif='laugh';audio.play('pop');await Promise.all([speak(full),sleep(900)]);}}
+  if(await pick(whoseLine(en),BOTH.map(w=>faceCard(w,w==='can'?'Can':'Elif',w,'smile')),who,id)){show(full,en);unask();$('rack').classList.remove('whose');e.classList.remove('hang');await tween(500,q=>{e.style.transform=`translate(${tx-w/2+(p.x-tx)*q}px,${ty-w/2+(p.y-ty)*q}px) scale(${z+(1-z)*q})`;});if(id===run){k.on=wear(k.on,en);k.fresh=en;k.pop=0;void tween(500,q=>{k.pop=q;},q=>q);k.cheer=1;moods.can=moods.elif='laugh';audio.play('pop');await Promise.all([speak(full),sleep(900)]);}}
   e.remove();$('rack').classList.remove('whose');
 }
 /* ---- oyun ---- */
@@ -187,30 +200,31 @@ async function start(){
   if(store.mode==='storm')await storm(id);else await story(id);if(id===run)void finish(id);
 }
 async function story(id:number){
-  const list=PHASES.filter(p=>store.scene<0||p.scene===store.scene),on:Record<Who,Outfit>={can:kids.can.on,elif:kids.elif.on},plans=list.map(p=>{let l=plan(p,on);if(test&&query.has('rounds'))l=l.slice(0,+query.get('rounds')!);for(const w of BOTH)on[w]=l.filter(r=>r.who===w).reduce((o,r)=>wear(o,r.item.en),p.start?.[w]??on[w]);return l;});
+  const list=book.phases.filter(p=>store.scene<0||p.scene===store.scene),on:Record<Who,Outfit>={can:kids.can.on,elif:kids.elif.on},plans=list.map(p=>{let l=plan(p,on,Math.random,book.items);if(test&&query.has('rounds'))l=l.slice(0,+query.get('rounds')!);for(const w of BOTH)on[w]=l.filter(r=>r.who===w).reduce((o,r)=>wear(o,r.item.en),p.start?.[w]??on[w]);return l;});
   total=plans.reduce((n,l)=>n+l.length,0);hud();layout();
   for(let i=0;i<list.length;i++){void(list[i+1]&&stage.load([sheet(list[i+1].room)]).catch(()=>{}));await chapter(list[i],plans[i],id);if(id!==run)return;}
 }
 async function chapter(p:Phase,l:Round[],id:number){
   phase=p;$('rack').hidden=true;stage.bits=stage.bits.slice(-40);const c=stage.cockAt();if(c)look={x:c.x,y:c.y,at:performance.now()+2200};moods.can=moods.elif='oh';$('say').textContent='';await crow();if(id!==run)return;
   setAir(weatherOf(p,0));if(p.room!==stage.now)await travel(p.room,2300,()=>{if(p.start)dress(p.start);feelNow(p);},id);else{if(p.start)dress(p.start);feelNow(p);await sleep(600);}if(id!==run)return;layout();feelNow(p);if(p.id==='rain')audio.play('thunder',.6);if(p.id==='party')moods.can=moods.elif='laugh';
-  for(let i=0;i<p.intro.length;i++){const [s,hot]=p.intro[i];setAir(weatherOf(p,i));if(p.id==='rain'&&i){stage.bolt=.8;audio.play('thunder',.8);}show(s,hot);await Promise.all([speak(s),sleep(1300)]);if(id!==run)return;}
-  $('rack').hidden=false;layout();if(p.feel){moods[p.feel[0]]=FACE[p.feel[1]];await feel(p.feel,id);if(id!==run)return;}
+  for(let i=0;i<p.intro.length;i++){const [s,hot,by]=p.intro[i];setAir(weatherOf(p,i));if(p.id==='rain'&&i){stage.bolt=.8;audio.play('thunder',.8);}if(by)kids[by].cheer=.5;show(s,hot);await Promise.all([speak(s,by?kids[by]:null),sleep(1300)]);if(id!==run)return;}
+  $('rack').hidden=false;layout();if(p.sky){setAir(weatherOf(p,9));if(p.id==='rain'){stage.bolt=.8;audio.play('thunder',.8);}await ask2(WEATHER,...p.sky,skyCard,id);if(id!==run)return;}if(p.feel){moods[p.feel[0]]=FACE[p.feel[1]];await feel(p.feel,id);if(id!==run)return;}
   if(store.teams&&!at){team=1;if(!await turn(id,true))return;}
   for(let i=0;i<l.length;i++){
     const r=l[i],k=kids[r.who];round=r;misses=0;hud();feelNow(p);for(const x of both)x.cheer=0;if(p.id==='party'&&!i)moods[other(k).who]='smile';hang(r);
-    if(r.who!==l[i-1]?.who)void tween(420,q=>{k.lift=Math.max(k.lift,Math.sin(q*Math.PI)*.3);});repeat=()=>{show(r.say,r.hot,'',store.mode==='read'&&!r.clue&&misses<2);void speak(r.say,r.clue||/^I /.test(r.say)?k:null);};busy=false;repeat();await wait();if(id!==run)return;busy=true;
-    if(l[i+1]?.who!==r.who){$('row').replaceChildren();k.cheer=1.4;feelNow(p);moods[r.who]='laugh';const s=p.praise?.[r.who]??'You look great!';show(s);await Promise.all([speak(s),sleep(1000)]);if(id!==run)return;}
+    if(r.who!==l[i-1]?.who)void tween(420,q=>{k.lift=Math.max(k.lift,Math.sin(q*Math.PI)*.3);});repeat=()=>{show(r.say,r.hot,'',store.mode==='read'&&!r.clue&&misses<2);void speak(r.say,r.clue||/^I /.test(r.say)?k:own(r.who));};busy=false;repeat();await wait();if(id!==run)return;busy=true;
+    if(l[i+1]?.who!==r.who){$('row').replaceChildren();k.cheer=1.4;feelNow(p);moods[r.who]='laugh';const s=p.praise?.[r.who]??book.praise;show(s);await Promise.all([speak(s),sleep(1000)]);if(id!==run)return;}
     if(store.teams&&i<l.length-1&&!await turn(id))return;
   }
   round=null;$('row').replaceChildren();if(p.whose){await whose(p.whose,id);if(id!==run)return;}
+  if(p.colour){const [w,en,yes,no]=p.colour,k=kids[w];if(Object.values(k.on).includes(en)){k.cheer=.7;await ask2(colourLine(w,en),yes,no,paintCard,id);if(id!==run)return;}}
   if(p.wears)await photo(p,id);if(store.teams&&id===run)await turn(id);
 }
 /** Bölümün fotoğrafı: ne giydikleri okunur, resim albüme girer. */
 async function photo(p:Phase,id:number){
-  $('rack').hidden=true;moods.can=moods.elif='laugh';for(const k of both){k.cheer=.5;k.look=[0,0];}look.at=-9e9;await sleep(500);if(id!==run)return;const scene=PHASES.filter(q=>q.scene===p.scene&&(q.id===p.id||(p.id==='twist'&&q.id==='beach'))),words=[...new Set(scene.flatMap(q=>[...q.asks.can,...q.asks.elif].map(a=>a.en)))],s:Shot={scene:p.id,canvas:snap(),words,wears:p.wears!};shots.push(s);
+  $('rack').hidden=true;moods.can=moods.elif='laugh';for(const k of both){k.cheer=.5;k.look=[0,0];}look.at=-9e9;await sleep(500);if(id!==run)return;const scene=book.phases.filter(q=>q.scene===p.scene&&(q.id===p.id||(p.id==='twist'&&q.id==='beach'))),words=[...new Set(scene.flatMap(q=>[...q.asks.can,...q.asks.elif].map(a=>a.en)))],s:Shot={scene:p.id,canvas:snap(),words,wears:p.wears!};shots.push(s);
   audio.play('photo');stage.flash=1.2;void tween(700,q=>{stage.flash=1.2*(1-q);});const c=$<HTMLCanvasElement>('shotpic');copy(s.canvas,c);$('shot').hidden=false;
-  for(const w of BOTH){$('shotline').textContent=p.wears![w];show(p.wears![w]);await speak(p.wears![w]);await sleep(250);if(id!==run)return;}$('shot').hidden=true;
+  for(const w of BOTH){$('shotline').textContent=p.wears![w];show(p.wears![w]);await speak(p.wears![w],own(w));await sleep(250);if(id!==run)return;}$('shot').hidden=true;
 }
 /** Ekrandaki sahnenin çocukların çevresindeki parçası */
 function snap(){
@@ -219,11 +233,11 @@ function snap(){
 const copy=(a:HTMLCanvasElement,b:HTMLCanvasElement)=>{b.width=a.width;b.height=a.height;b.getContext('2d')!.drawImage(a,0,0);};
 /* ---- fırtına yarışı ---- */
 async function storm(id:number){
-  const l=race(test&&query.has('rounds')?+query.get('rounds')!:store.teams?16:14),T=store.speed==='fast'?8:15;total=l.length;hud();layout();show('Are you ready?');void stage.load(l.slice(0,3).map(r=>sheet(r.phase.room))).catch(()=>{});await Promise.all([crow(),speak('Are you ready?')]);if(id!==run)return;$('time').hidden=false;if(store.teams)team=1;
+  const l=race(test&&query.has('rounds')?+query.get('rounds')!:store.teams?16:14,Math.random,book),T=store.speed==='fast'?8:15;total=l.length;hud();layout();show('Are you ready?');void stage.load(l.slice(0,3).map(r=>sheet(r.phase.room))).catch(()=>{});await Promise.all([crow(),speak('Are you ready?')]);if(id!==run)return;$('time').hidden=false;if(store.teams)team=1;
   for(let i=0;i<l.length;i++){
     const r=l[i],p=r.phase,k=kids[r.who];phase=p;round=r;misses=0;$('rack').hidden=true;$('time').style.setProperty('--t','1');$('time').classList.remove('low-time');void stage.load(l.slice(i+1,i+3).map(q=>sheet(q.phase.room))).catch(()=>{});setAir(weatherOf(p,9));
-    const rest=(w:Who):Outfit=>w===r.who?r.on:p.start?.[w]??PHASES.find(q=>q.scene===p.scene&&q.start)!.start![w];await travel(p.room,store.speed==='fast'?700:1000,()=>{dress({can:rest('can'),elif:rest('elif')});feelNow(p);},id);if(id!==run)return;if(!await turn(id))return;
-    hud();$('rack').hidden=false;layout();for(const x of both)x.cheer=0;hang(r);clock={left:T,all:T};repeat=()=>{show(r.say,r.hot);void speak(r.say,/^I /.test(r.say)?k:null);};busy=false;repeat();await wait();clock=null;if(id!==run)return;busy=true;$('row').replaceChildren();
+    const rest=(w:Who):Outfit=>w===r.who?r.on:p.start?.[w]??book.phases.find(q=>q.scene===p.scene&&q.start)!.start![w];await travel(p.room,store.speed==='fast'?700:1000,()=>{dress({can:rest('can'),elif:rest('elif')});feelNow(p);},id);if(id!==run)return;if(!await turn(id))return;
+    hud();$('rack').hidden=false;layout();for(const x of both)x.cheer=0;hang(r);clock={left:T,all:T};repeat=()=>{show(r.say,r.hot);void speak(r.say,/^I /.test(r.say)?k:own(r.who));};busy=false;repeat();await wait();clock=null;if(id!==run)return;busy=true;$('row').replaceChildren();
   }
   round=null;$('time').hidden=true;moods.can=moods.elif='laugh';shots=[{scene:'storm',canvas:snap(),words:[...new Set(l.map(r=>r.item.en))],wears:{}}];
 }
@@ -238,33 +252,37 @@ async function finish(id:number){
 let page=0;
 function leaf(i:number){
   const s=shots[i];if(!s)return;page=i;copy(s.canvas,$<HTMLCanvasElement>('photo'));$('caption').textContent=s.wears.can??'';$('caption').hidden=!s.wears.can;[...$('album').children].forEach((e,j)=>e.classList.toggle('on',j===i));
-  $('worn').replaceChildren(...s.words.slice(0,14).map((en,n)=>{const it=item(en),b=document.createElement('button');b.dataset.word=en;b.append(pic(it,n%2?'can':'elif'),Object.assign(document.createElement('span'),{textContent:en,className:en.length>9?'long':''}));b.onclick=()=>{audio.unlock();void speak(nameOf(it));};return b;}));$('worn').classList.toggle('many',s.words.length>6);
+  $('worn').replaceChildren(...s.words.slice(0,14).map((en,n)=>{const it=kind(en),b=document.createElement('button');b.dataset.word=en;b.append(pic(it,n%2?'can':'elif'),Object.assign(document.createElement('span'),{textContent:en,className:en.length>9?'long':''}));b.onclick=()=>{audio.unlock();void speak(nameOf(it));};return b;}));$('worn').classList.toggle('many',s.words.length>6);
 }
-async function read(s:Shot,list:readonly Who[]=BOTH){const id=run;for(const w of list)if(s.wears[w]){$('caption').textContent=s.wears[w]!;await speak(s.wears[w]!);if(id!==run||audio.talking||shots[page]!==s)return;}}
-$('photo').onclick=v=>{const s=shots[page],r=$('photo').getBoundingClientRect(),w:Who=v.clientX<r.left+r.width/2?'can':'elif';if(!s?.wears[w])return;audio.unlock();$('caption').textContent=s.wears[w]!;const q=w==='can'?'What is he wearing?':'What is she wearing?';void speak(q).then(()=>{if(!audio.talking&&screen==='end'&&shots[page]===s)void read(s,[w]);});};
+async function read(s:Shot,list:readonly Who[]=BOTH){const id=run;for(const w of list)if(s.wears[w]){$('caption').textContent=s.wears[w]!;await speak(s.wears[w]!,own(w));if(id!==run||audio.talking||shots[page]!==s)return;}}
+$('photo').onclick=v=>{const s=shots[page],r=$('photo').getBoundingClientRect(),w:Who=v.clientX<r.left+r.width/2?'can':'elif';if(!s?.wears[w])return;audio.unlock();$('caption').textContent=s.wears[w]!;const q=book.got?WHAT:w==='can'?'What is he wearing?':'What is she wearing?';void speak(q).then(()=>{if(!audio.talking&&screen==='end'&&shots[page]===s)void read(s,[w]);});};
 function title(){
   run++;answered=null;drag=null;clock=null;audio.stop();screen='title';busy=true;party=false;phase=round=null;stage.now=stage.from='autumn';stage.front=1;stage.flash=0;stage.bits=[];setAir({...CALM,sun:.7});undress();document.querySelectorAll('.stray').forEach(e=>e.remove());for(const s of ['rack','top','bottom','end','shot','time'])$(s).hidden=true;$('title').hidden=false;document.body.dataset.team='';menu();layout();for(const k of both)k.cheer=1;
 }
 /* ---- düğmeler ---- */
 function radio<T extends string>(host:string,list:readonly [T,string,string][],get:()=>T,put:(v:T)=>void){$(host).replaceChildren(...list.map(([v,en,t])=>{const b=document.createElement('button');b.setAttribute('role','radio');b.dataset.v=v;b.setAttribute('aria-checked',String(get()===v));b.append(en,small(t));b.onclick=()=>{put(v);audio.unlock();audio.play('tap');keep();menu();layout();};return b;}));}
+/** Sınıf değişince içerik, ses ve resimler de değişir. */
+function level(g:2|3){store.grade=g;book=g===2?GRADE2:GRADE3;audio.use(g);if(screen==='title')audio.warm();void more().catch(()=>{});}
+const more=()=>stage.load(store.grade===2?['grade2','grade2-items','sky']:[]);
 function menu(){
+  radio<'2'|'3'>('grades',[['2','Grade 2',`${GRADE2.items.length} kelime`],['3','Grade 3',`${GRADE3.items.length} kelime`]],()=>String(store.grade) as '2'|'3',v=>level(Number(v) as 2|3));
   radio<Mode>('modes',[['listen','Listen','Dinle, giydir'],['read','Read','Kelimeyi oku'],['storm','Storm race','Fırtına yarışı']],()=>store.mode,v=>store.mode=v);
   radio<'1'|'2'>('players',[['1','1 player','Tek kişi'],['2','2 teams','İki takım']],()=>store.teams?'2':'1',v=>store.teams=v==='2');
   radio<'slow'|'fast'>('speed',[['slow','Slow','15 saniye'],['fast','Fast','8 saniye']],()=>store.speed,v=>store.speed=v);
   const st=store.mode==='storm';$('speed').hidden=!st;$('places').hidden=st;
-  $('scenes').replaceChildren(...[-1,0,1,2,3,4,5].map(n=>{const b=document.createElement('button');b.setAttribute('role','radio');b.dataset.v=String(n);b.setAttribute('aria-checked',String(store.scene===n));b.setAttribute('aria-label',n<0?'All day':SCENES[n][0]);if(n<0)b.textContent='All';else b.style.cssText=`background-image:url("${files.thumbs}");background-position:${n*20}% 0`;b.onclick=()=>{store.scene=n;audio.unlock();audio.play('tap');keep();menu();};return b;}));
-  const [en,tr]=store.scene<0?['All day','Bütün gün, 6 yer']:SCENES[store.scene];$('place').replaceChildren(en,small(tr));$('sound').dataset.level=String(store.sound);
+  $('scenes').replaceChildren(...[-1,0,1,2,3,4,5].map(n=>{const b=document.createElement('button');b.setAttribute('role','radio');b.dataset.v=String(n);b.setAttribute('aria-checked',String(store.scene===n));b.setAttribute('aria-label',n<0?'All day':book.scenes[n][0]);if(n<0)b.textContent='All';else b.style.cssText=`background-image:url("${files.thumbs}");background-position:${n*20}% 0`;b.onclick=()=>{store.scene=n;audio.unlock();audio.play('tap');keep();menu();};return b;}));
+  const [en,tr]=store.scene<0?['All day','Bütün gün, 6 yer']:book.scenes[store.scene];$('place').replaceChildren(en,small(tr));$('sound').dataset.level=String(store.sound);
 }
 $('play').onclick=$('more').onclick=()=>void start();$('home').onclick=$('exit').onclick=title;$('again').onclick=()=>{if(screen==='play'&&!busy){audio.unlock();repeat();}};
 $('sound').onclick=()=>{store.sound=((store.sound+2)%3) as 0|1|2;audio.unlock();audio.set(store.sound);keep();$('sound').dataset.level=String(store.sound);};
-($('site') as HTMLAnchorElement).href=homeUrl(location.search||'?grade=3&unit=3');
+($('site') as HTMLAnchorElement).href=homeUrl(location.search||`?grade=${store.grade}&unit=3`);
 $('stage').addEventListener('pointerdown',v=>{look={x:v.clientX,y:v.clientY,at:performance.now()};if(screen!=='title')return;audio.unlock();for(const k of both)if(Math.abs(v.clientX-stage.foot.x-k.x*stage.foot.u)<stage.foot.u*1.4&&v.clientY>stage.foot.y-stage.foot.u*5){k.cheer=1.1;audio.play('pop');}const c=stage.cockAt();if(c&&Math.hypot(v.clientX-c.x,v.clientY-c.y)<stage.foot.u*1.2)void crow();});
 addEventListener('resize',()=>{layout();});addEventListener('contextmenu',e=>e.preventDefault());audio.set(store.sound);
 /* ---- açılış ---- */
 void(async()=>{
   $<HTMLImageElement>('logo').src=files.logo;stage.now=stage.from='autumn';requestAnimationFrame(frame);layout();
-  const go=async()=>{await stage.load(['can','elif','all',sheet('autumn'),'items'],k=>{$('bar').style.width=k*100+'%';});await Promise.all(['400 20px Titan','700 20px Andika'].map(f=>document.fonts?.load?.(f).catch(()=>{})));};
+  const go=async()=>{await stage.load(['can','elif','all',sheet('autumn'),'items',...store.grade===2?['grade2','grade2-items','sky']:[]],k=>{$('bar').style.width=k*100+'%';});await Promise.all(['400 20px Titan','700 20px Andika'].map(f=>document.fonts?.load?.(f).catch(()=>{})));};
   try{await go();}catch{$('loadnote').textContent='Resimler inmedi. Yeniden deneniyor…';await new Promise(r=>setTimeout(r,1500));try{await go();}catch{$('loadnote').textContent='Bağlantı yok. Sayfayı yenileyin.';return;}}
-  await $<HTMLImageElement>('logo').decode?.().catch(()=>{});$('loading').hidden=true;title();audio.warm();void stage.load([sheet(PHASES.find(p=>p.scene===Math.max(0,store.scene))!.room)]).catch(()=>{});
+  await $<HTMLImageElement>('logo').decode?.().catch(()=>{});$('loading').hidden=true;audio.use(store.grade);title();audio.warm();void stage.load([sheet(book.phases.find(p=>p.scene===Math.max(0,store.scene))!.room)]).catch(()=>{});
 })();
-if(test)Object.assign(window,{weather:{get state(){return{screen,busy,at,total,mode:store.mode,want:round?.item.en,who:round?.who,phase:phase?.id??'',ask,misses,team,marks,gold:marks.filter(m=>m.gold).length,front:stage.front,on:{can:kids.can.on,elif:kids.elif.on},ice:[kids.can.ice,kids.elif.ice],trial:kids.can.trial||kids.elif.trial,shots:shots.map(s=>s.scene)};},lines:LINES.length,/** Testte süre durur; bu onu bitirir */expire(){if(clock)clock.left=0;},get left(){return clock?.left??-1;}}});
+if(test)Object.assign(window,{weather:{get state(){return{grade:store.grade,screen,busy,at,total,mode:store.mode,want:round?.item.en,who:round?.who,phase:phase?.id??'',ask,misses,team,marks,gold:marks.filter(m=>m.gold).length,front:stage.front,on:{can:kids.can.on,elif:kids.elif.on},ice:[kids.can.ice,kids.elif.ice],trial:kids.can.trial||kids.elif.trial,shots:shots.map(s=>s.scene)};},lines:LINES.length+LINES2.length,/** Testte süre durur; bu onu bitirir */expire(){if(clock)clock.left=0;},get left(){return clock?.left??-1;}}});
