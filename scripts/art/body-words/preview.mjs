@@ -1,0 +1,9 @@
+// Ana sayfa resmi (1280x720) ve sekme simgesi, oyunun kendisinden. Site çalışırken depo kökünde: CHROMIUM_PATH=... node scripts/art/body-words/preview.mjs http://127.0.0.1:5173 games/body-words
+import {createRequire} from 'node:module';import {execFileSync} from 'node:child_process';
+const {chromium}=createRequire(process.cwd()+'/package.json')('@playwright/test'),[root,out]=process.argv.slice(2);
+const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']}),p=await b.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1.5}),S=()=>p.evaluate(()=>window.body.state);
+await p.addInitScript(()=>localStorage.setItem('body-words',JSON.stringify({sound:0,part:'face',teams:false})));await p.goto(root+'/games/body-words/?test=1&grade=3');await p.waitForSelector('#play',{state:'visible',timeout:60000});await p.waitForTimeout(500);await p.screenshot({path:'/tmp/icon.png'});await p.click('#play');
+for(const [i,w] of ['hair','eyelash','ear','eyebrow','nose'].entries()){while((await S()).busy)await p.waitForTimeout(40);await p.click(`.word[data-word=${w}]`);await p.click(`.slot[data-slot=${w}]`);while((await S()).at<=i)await p.waitForTimeout(40);}
+while((await S()).busy)await p.waitForTimeout(40);await p.waitForTimeout(900);await p.addStyleTag({content:'#top,#bottom,#tray,#menu{opacity:0!important}#title{display:block!important;z-index:5;pointer-events:none}#logo{right:auto!important;left:72%!important;top:auto!important;bottom:2.5%!important;width:23.5%!important}'});await p.waitForTimeout(300);await p.screenshot({path:'/tmp/preview.png'});
+await b.close();
+const ff=(vf,q,f)=>execFileSync('ffmpeg',['-y','-loglevel','error','-i','/tmp/preview.png','-vf',vf,'-quality',q,out+f]);ff('scale=1280:720:flags=lanczos','88','/preview.webp');execFileSync('ffmpeg',['-y','-loglevel','error','-i','/tmp/icon.png','-vf','crop=440:440:231:100,scale=160:160:flags=lanczos','-quality','90',out+'/img/icon.webp']);
