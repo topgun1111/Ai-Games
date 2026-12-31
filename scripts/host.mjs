@@ -36,7 +36,7 @@ RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteCond %{REQUEST_URI} !/\\.well-known/
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
-# Yalnız botlar: aynı dosyayı home/serve.php gönderir ve ziyareti yazar (bots.php sayfası).
+# Yalnız botlar: aynı dosyayı home/serve.php gönderir ve ziyareti yazar (dashboard/bots.php sayfası).
 RewriteCond %{HTTP_USER_AGENT} "${BOTS.replace(/\\/g, '\\')}" [NC]
 RewriteCond %{DOCUMENT_ROOT}${path}/home/serve.php -f
 RewriteRule ^(robots\\.txt|games/[A-Za-z0-9_-]+/)$ home/serve.php [L]

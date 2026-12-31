@@ -37,7 +37,7 @@ The links above open source folders. Unit counts come from each game’s `game.j
 
 For example, to teach **Grade 2, Unit 1** with Word Match, start on the server that will run the lesson.
 
-1. Open `bank/` on that site. For the first password, use localhost on the server device or follow the setup prompt using the code in the server’s private `kurulum-kodu.php` file.
+1. Open `dashboard/` on that site (visitors, word bank, world words and bots under one menu and one password; see [docs/DASHBOARD.md](docs/DASHBOARD.md)) and choose the word bank. For the first password, use localhost on the server device or follow the setup prompt using the code in the server’s private `kurulum-kodu.php` file.
 2. Select the grade and unit. Review the English, Turkish meanings and any sentences or replies. Approve the items you want to teach. Word Match asks for at least four words. Check picture and sound coverage for the mode you plan to use.
 3. Open **Türkiye → Grade 2 → Unit 1 → Word Match**. The unit is already selected. Start a round and check the sound on the classroom device.
 4. To diagnose a missing word, open `bank/api.php?grade=2&unit=1` on the same site. This shows what the normal classroom request returns. Use `bank/api.php?list=1` to compare counts across units.

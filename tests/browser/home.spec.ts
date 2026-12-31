@@ -77,7 +77,10 @@ test('Home • bots page: a bot is listed with its page, a person is not',async(
   await visit('index.php?sinif=4&unite=4&x=kaba',google);await visit('topics/telling-the-time/','Mozilla/5.0 (compatible; bingbot/2.0)');await visit('about.php','Mozilla/5.0 (Linux; Android 9; CUBOT X19) Chrome/120');await visit('about.php/kaba','<b>evilbot/1')
   // Sunucu kuralının yaptığı: oyunun kendi dosyası olduğu gibi gelir (yalnız Apache yollar; burada adres elle verilir).
   expect((await visit('home/serve.php',google)).status()).toBe(404)
-  await expect.poll(async()=>{await page.goto(root+'bots.php');return page.locator('.bots>li').count()}).toBe(3)
+  // Şifresiz açılmaz; girişten sonra aynı sayfaya dönülür.
+  await page.goto(root+'bots.php');await expect(page).toHaveURL(root+'bank/?next=bots')
+  await page.fill('#gate-password','teacher-123');await page.click('#gate-button');await expect(page).toHaveURL(root+'dashboard/bots.php')
+  await expect.poll(async()=>{await page.goto(root+'dashboard/bots.php');return page.locator('.bots>li').count()}).toBe(3)
   const text=await page.locator('main').innerText();expect(text).toContain('Aktif botlar (3)');expect(text).toContain('Geçmiş botlar (0)');expect(text).not.toMatch(/evil|kaba|CUBOT/)
   await page.locator('.bots>li',{hasText:'Googlebot'}).locator('summary').click();await expect(page.getByText('/index.php?sinif=4&unite=4')).toBeVisible()
   await page.locator('.bots>li',{hasText:'Bingbot'}).locator('summary').click();await expect(page.getByText('/topics/telling-the-time/')).toBeVisible()

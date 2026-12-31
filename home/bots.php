@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Arama motoru botlarının ziyaret kaydı (bots.php sayfası gösterir). Bkz. docs/SEARCH.md
+ * Arama motoru botlarının ziyaret kaydı (dashboard/bots.php gösterir). Bkz. docs/SEARCH.md
  * Yalnız home/bots.json içindeki kalıba uyan botlar yazılır; insanların ziyareti hiçbir biçimde kaydedilmez.
  * Kayıt: data/word-bank/bots.json (web'den kapalı, yeni sürümde silinmez). IP adresi yazılmaz.
  * Sayfa herkese açık olduğu için dışarıdan gelen yazı saklanmaz: bot adları listeden, adresler bilinen biçimlerden gelir.

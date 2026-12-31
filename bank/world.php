@@ -8,7 +8,8 @@ header('Cache-Control: no-cache');
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: no-referrer');
-header("Content-Security-Policy: default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
+header("Content-Security-Policy: default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'");
+require __DIR__ . '/menu.php';
 $v = static fn(string $f): string => $f . '?v=' . (int) @filemtime(__DIR__ . '/' . $f);
 ?>
 <!doctype html>
@@ -30,6 +31,7 @@ $v = static fn(string $f): string => $f . '?v=' . (int) @filemtime(__DIR__ . '/'
 </main>
 
 <div id="app" hidden>
+<?php panel_menu('world'); ?>
   <header class="top">
     <h1>Dünya Kelime Havuzu</h1>
     <input id="search" type="search" placeholder="Kelime ya da cümle ara" aria-label="Havuzda ara">
