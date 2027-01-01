@@ -238,7 +238,7 @@ img{display:block}
 .home{padding-top:24px;padding-bottom:16px}
 .home h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.5rem)}
 .home>p{margin:4px 0 20px;color:var(--soft)}
-.covers{display:grid;gap:16px}
+.covers{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .covers a{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:116px;padding:14px 14px 14px 30px;
   border-radius:4px 12px 12px 4px;background:var(--kap);box-shadow:3px 3px 0 #fff,4px 4px 0 #a9bfd4,7px 7px 0 #fff,8px 8px 0 #a9bfd4;transition:transform .15s}
 .covers a::before{content:"";position:absolute;inset:0 auto 0 0;width:14px;border-radius:4px 0 0 4px;background:rgba(0,0,0,.2)}
@@ -247,9 +247,9 @@ img{display:block}
 .label{padding:10px 14px;background:#fff;border:3px solid #fff;outline:2px solid var(--deep);outline-offset:-7px;border-radius:3px;min-width:9.4rem;color:var(--ink)}
 .label strong{display:block;font-size:1.75rem;padding-bottom:3px;border-bottom:2px solid var(--rule)}
 .label span{display:block;padding-top:3px;color:var(--soft);font-size:.95rem;white-space:nowrap}
-.stickers{display:flex;flex:none}
+.stickers{display:flex;flex:0 1 auto;align-items:center;justify-content:flex-end;min-width:0}
 .sticker{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)}
-.stickers img{width:clamp(46px,14.5vw,76px);height:auto}
+.stickers img{flex:0 1 auto;width:clamp(46px,14.5vw,76px);min-width:0;height:auto}
 .stickers img+img{margin-left:-6px}
 .stickers img:nth-child(odd){transform:rotate(-6deg)}
 .stickers img:nth-child(2){transform:translateY(8px) rotate(7deg)}

@@ -118,8 +118,7 @@ function site_menu(string $lang, string $root, string $here = ''): void
         $list .= '<li><a href="' . e($root . $path === '' ? './' : $root . $path) . '"' . ($key !== '' && $key === $here ? ' aria-current="page"' : '')
             . ($other === '' ? '' : " lang=\"$other\" hreflang=\"$other\"") . '>' . e($text) . "</a></li>\n";
     }
-    $home = $root . ($tr ? 'turkiye/' : '');
-    echo '<header class="menu"><div><a class="brand" href="', e($home === '' ? './' : $home), '">', e(site()['name']), "</a>\n",
+    echo '<header class="menu"><div><a class="brand" href="', e($root === '' ? './' : $root), '">', e(site()['name']), "</a>\n",
         '<nav class="wide" aria-label="', $tr ? 'Ana menü' : 'Main menu', "\"><ul>\n$list</ul></nav>\n",
         '<details><summary>', $tr ? 'Menü' : 'Menu', "</summary><nav><ul>\n$list</ul></nav></details></div></header>\n";
 }

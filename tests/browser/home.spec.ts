@@ -146,6 +146,18 @@ test('Home • information pages, icons and search files answer',async({page,req
   expect(await(await request.get(root+'robots.txt')).text()).toContain(`Sitemap: ${site}/sitemap.php`)
   expect((await request.get(root+'404.php')).status()).toBe(404)
 })
+test('Home • the logo opens the front page; grade covers fit phones of every width',async({page})=>{
+  for(const path of ['turkiye/','turkiye/4-sinif/','turkiye/4-sinif/4-unite/','turkiye/4-sinif/4-unite/kartlar/','turkiye/ogretmenler/','topics/','about.php']){
+   await page.goto(root+path);await page.locator('.menu .brand').click();await expect(page,path).toHaveURL(root);await expect(page.locator('html')).toHaveAttribute('lang','en')
+  }
+  await page.goto(root+'turkiye/')
+  for(const width of [320,344,360,366,375,390,412,480,600,759,760,1000]){
+   await page.setViewportSize({width,height:800})
+   // Kapak kenar boşluğuna da taşmamalı; resimler kapağın içinde kalmalı ve ezilmemeli.
+   const bad=await page.locator('.covers a').evaluateAll(a=>a.filter(x=>{const b=x.getBoundingClientRect();return b.right>innerWidth-15||[...x.querySelectorAll('.stickers img')].some(i=>{const r=i.getBoundingClientRect();return r.width>0&&(r.right>b.right+1||r.width<34||Math.abs(r.width-r.height)>r.width*.25)})}).length)
+   expect(bad,`${width}`).toBe(0);expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),`${width}`).toBeLessThanOrEqual(0)
+  }
+})
 test('Home • printable cards and worksheets open as PDF from the menu and from the unit',async({page,request})=>{
   const print=JSON.parse(readFileSync('print/print.json','utf8')) as Record<string,Record<string,{files:{file:string;pages:{picture:string}[]}[]}>>
   for(const width of [320,1280]){
