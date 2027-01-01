@@ -845,3 +845,5 @@ Owner asked for word cards, sentence cards and worksheets for every grade 2 unit
 ## AG-100 • Pinterest: proof that the site is the owner's
 Claude • Claimed 2027-01-01T20:45:03Z • claude/AG-100-pinterest • base bd2efae
 Owner opened a Pinterest business account for the site and gave its verification tag (2027-01-01). Scope: index.php (one meta tag in the head), tests/site.test.ts, docs/SEARCH.md. No addresses, menus or games change.
+
+AG-099 • Checkpoint • 2027-01-01T20:55:58Z • dc88a90 on claude/AG-099-print-grade2. Unit 1 (School Life) is ready and sent to the owner as PDF: 41 word cards, cards with Turkish backs, 16 pairs of sentence cards, 11 worksheets with teacher page and key. Checked against the programme page (unite/629); the MEB textbook PDFs could not be opened from here. Nothing is on the site. Next: the owner's answer on unit 1, then units 2-6 in the same way (scripts/print/README.md), print.json, page pictures, tests, one pull request.
