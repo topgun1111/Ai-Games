@@ -80,7 +80,7 @@ foreach ($pages as $p) {
     // Kart ve kâğıt resimleri Google Görseller'de de bulunsun. Adres, sayfadaki resminkiyle aynıdır.
     if (preg_match('~^turkiye/(\d+)-sinif/(\d+)-unite/(kartlar|calisma-kagidi)/$~', $p, $m)) {
         foreach (array_unique(array_column(array_merge(...array_column($print["$m[1]-$m[2]"][$m[3]]['files'], 'pages')), 'picture')) as $x) {
-            echo '<image:image><image:loc>', e("$base/print/g$m[1]u$m[2]/$x"), '</image:loc></image:image>';
+            echo '<image:image><image:loc>', e(media("print/g$m[1]u$m[2]/$x", "$base/")), '</image:loc></image:image>';
         }
     }
     echo "</url>\n";

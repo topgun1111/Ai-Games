@@ -14,6 +14,7 @@ The owner approved this on 2027-01-01 and wants it settled once: **do not rename
 | `/turkiye/4-sinif/4-unite/kartlar/` | printable word cards |
 | `/turkiye/4-sinif/4-unite/calisma-kagidi/` | printable worksheets |
 | `/turkiye/4-sinif/4-unite/dinleme/` | the QR code of the listening sheet; opens the unit until there is a recording, then plays it |
+| `/rss/games/`, `/rss/4-sinif/` | Pinterest feeds, one for each board (AG-101); later `/rss/2-sinif/` and so on. Pasted into Pinterest: never change them. [PINTEREST.md](PINTEREST.md) |
 | `/turkiye/kartlar/` | everything printable |
 | `/turkiye/ogretmenler/` | for teachers in Türkiye |
 

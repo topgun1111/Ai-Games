@@ -6,6 +6,8 @@
 2. Emojili kelimeler: `npm pack @iconify-json/fluent-emoji` (`/tmp/em`), sonra `emoji.mjs`. Aynı Microsoft Fluent çizimlerinin vektör hâli.
 3. `make.py` kartları, `sheets.py` çalışma paketini (9 etkinlik, öğretmen sayfası, cevap anahtarı) HTML olarak yazar; `pdf.mjs` PDF yapar. `pip install segno pillow` gerekir. Sayfadan taşan yer varsa `pdf.mjs` sayıyı yazar; hepsi 0 olmalıdır.
 
+Yeni ünite siteye girerken Pinterest pinleri de çizilir: docs/PINTEREST.md
+
 `menu/mockup.py`: üst ve yan menü önerisinin resmi.
 
 ## Öğretmenin istekleri (1 Ocak 2027)
