@@ -46,6 +46,35 @@ function print_send(int $grade, int $unit, array $set): bool
     return false;
 }
 
+/** Resmin küçüğü: galeride görünür, asıl resim büyütülünce iner. */
+function print_small(string $picture): string
+{
+    return preg_replace('/\.webp$/', '-kucuk.webp', $picture) ?? $picture;
+}
+
+/**
+ * Bir PDF'in kutusu: adı, düğmesi ve sayfalarının galerisi. Küçük resme dokununca sayfa büyür (CSS :target; kod yok),
+ * geri tuşu da kapatır.
+ */
+function print_pack(string $folder, string $about, array $f): void
+{
+    $id = $f['file'];
+    $last = count($f['pages']);
+    echo '<section class="pack" id="', e($id), '"><div class="what"><h2>', e($f['title']), '</h2><span>', e($f['text']), '</span></div><a class="pdf" href="?pdf=', e(rawurlencode($id)), '" aria-label="', e("{$f['title']}: PDF aç"), "\">PDF aç</a>\n<ul class=\"strip\" tabindex=\"0\" aria-label=\"", e("{$f['title']}: sayfalar"), "\">\n";
+    foreach ($f['pages'] as $i => $p) {
+        $n = $i + 1;
+        echo "<li><a href=\"#", e("$id-$n"), '"><img src="', e(base() . $folder . print_small($p['picture'])), '" alt="', e("{$p['title']}, büyüt"), '" width="360" height="509"', $i < 4 ? '' : ' loading="lazy"', '><strong>', e($p['title']), '</strong><span>', e($p['text']), "</span></a></li>\n";
+    }
+    echo "</ul>\n";
+    foreach ($f['pages'] as $i => $p) {
+        $n = $i + 1;
+        $go = static fn(int $to, string $class, string $text, string $sign): string => $to < 1 || $to > $last ? "<i class=\"$class\"></i>" : '<a class="' . $class . '" href="#' . e("$id-$to") . "\" aria-label=\"$text\">$sign</a>";
+        echo '<figure class="big" id="', e("$id-$n"), '"><a class="shut" href="#', e($id), '" aria-label="Kapat"><img loading="lazy" src="', e(base() . $folder . $p['picture']), '" alt="', e("$about {$f['title']}: {$p['title']}"), '" width="1000" height="1414"></a><figcaption>',
+            $go($n - 1, 'prev', 'Önceki sayfa', '‹'), '<b>', e($p['title']), "<small>$n / $last</small></b>", $go($n + 1, 'next', 'Sonraki sayfa', '›'), '<a class="x" href="#', e($id), "\">Kapat</a></figcaption></figure>\n";
+    }
+    echo "</section>\n";
+}
+
 /** Bir ünitenin kartları ya da çalışma kâğıdı. */
 function print_page(int $grade, int $unit, string $kind): void
 {
@@ -66,15 +95,11 @@ function print_page(int $grade, int $unit, string $kind): void
     site_headers();
     page_head('tr', $tag, "$grade. Sınıf $name: $what", $set['about'], $path, class_data($grade, $unit, $name, $tag, $set['about'], $path, $what));
     unit_top($grade, $unit, "<small>$grade. Sınıf İngilizce, $unit. Ünite</small> " . e("$name: $what"), $kind);
-    echo '<div class="prose"><p>', e($set['intro']), "</p></div>\n<ul class=\"files\">\n";
+    echo '<p class="lead">', e($set['intro']), "</p>\n";
     foreach ($set['files'] as $f) {
-        echo '<li><div><strong>', e($f['title']), '</strong>', e($f['text']), '</div><a class="pdf" href="?pdf=', e(rawurlencode($f['file'])), '" aria-label="', e("{$f['title']}: PDF aç"), "\">PDF aç</a></li>\n";
+        print_pack("print/g{$grade}u$unit/", "$grade. sınıf İngilizce $unit. ünite $name", $f);
     }
-    echo "</ul>\n<ul class=\"sheets\">\n";
-    foreach ($set['pages'] as $i => $p) {
-        echo '<li><img src="', e(base() . "print/g{$grade}u$unit/{$p['picture']}"), '" alt="', e("$grade. sınıf İngilizce $unit. ünite $name " . ($cards ? 'kelime kartları' : 'çalışma kâğıdı') . ": {$p['title']}"), '" width="1000" height="1414"', $i < 2 ? '' : ' loading="lazy"', '><strong>', e($p['title']), '</strong><span>', e($p['text']), "</span></li>\n";
-    }
-    echo "</ul>\n<div class=\"prose\"><h2>", $cards ? 'Kartlarla ne yapılır?' : 'Derste kullanma', "</h2>\n<ul>\n";
+    echo "<div class=\"prose\"><h2>", $cards ? 'Kartlarla ne yapılır?' : 'Derste kullanma', "</h2>\n<ul>\n";
     foreach ($set['tips'] as $tip) {
         echo '<li>', e($tip), "</li>\n";
     }
@@ -93,22 +118,33 @@ function print_index(): void
     page_head('tr', 'İngilizce Kelime Kartları ve Çalışma Kâğıtları (PDF)', $title, $about, 'turkiye/kartlar/');
     echo "<body>\n";
     site_menu('tr', base(), 'print');
-    echo '<main class="wrap home prints"><h1>', e($title), "</h1>\n<p>Ünitelere göre hazırlanmış, ücretsiz PDF'ler. Yeni üniteler eklendikçe burada görünür.</p>\n";
-    $last = 0;
+    $units = [];
     foreach (print_units() as $key => $sets) {
         [$g, $u] = array_map('intval', explode('-', (string) $key));
-        if (!isset($grades[$g][$u])) {
-            continue;
-        }
-        echo $g === $last ? '' : ($last ? "</ul>\n" : '') . "<h2>$g. Sınıf</h2>\n<ul class=\"sheets\">\n";
-        $last = $g;
-        foreach (array_intersect_key(PRINT_KINDS, $sets) as $kind => $text) {
-            $p = $sets[$kind]['pages'][0];
-            $name = "$u. Ünite: {$grades[$g][$u][0]}";
-            echo '<li><a href="', e(base() . class_path($g, $u, $kind)), '"><img src="', e(base() . "print/g{$g}u$u/{$p['picture']}"), '" alt="', e("$g. sınıf İngilizce $name, $text"), '" width="1000" height="1414"><strong>', e($name), '</strong><span>', e($text), "</span></a></li>\n";
+        if (isset($grades[$g][$u])) {
+            $units[$g][$u] = array_intersect_key($sets, PRINT_KINDS);
         }
     }
-    echo $last ? "</ul>\n" : '';
+    ksort($units);
+    echo '<main class="wrap home prints"><h1>', e($title), "</h1>\n<p>Ünitelere göre, ücretsiz PDF. Yeni üniteler eklendikçe burada görünür.</p>\n";
+    if (count($units) > 1) {
+        echo "<nav aria-label=\"Sınıflar\"><ul class=\"grades\">\n";
+        foreach (array_keys($units) as $g) {
+            echo "<li><a href=\"#sinif-$g\" aria-label=\"$g. Sınıf\">$g</a></li>\n";
+        }
+        echo "</ul></nav>\n";
+    }
+    foreach ($units as $g => $list) {
+        ksort($list);
+        echo '<section class="c', cover($g), "\" id=\"sinif-$g\"><h2>$g. Sınıf</h2>\n<ul class=\"gallery\">\n";
+        foreach ($list as $u => $sets) {
+            foreach (array_intersect_key(PRINT_KINDS, $sets) as $kind => $text) {
+                $f = $sets[$kind]['files'][0];
+                echo '<li><a href="', e(base() . class_path($g, $u, $kind)), '"><img src="', e(base() . "print/g{$g}u$u/" . print_small($f['pages'][0]['picture'])), '" alt="" width="360" height="509" loading="lazy"><em>', e($text), '</em><strong>', e($grades[$g][$u][0]), "</strong><span>$u. Ünite<br>", e($f['text']), "</span></a></li>\n";
+            }
+        }
+        echo "</ul></section>\n";
+    }
     page_bottom();
     echo "</footer>\n</main>\n</body>\n</html>\n";
 }

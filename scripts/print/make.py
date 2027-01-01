@@ -48,6 +48,6 @@ def back(w): return f'<div class="card"><div class="in"><div class="w">{e(w["tr"
 all_=words+[None]*(-len(words)%9); pages=[all_[i:i+9] for i in range(0,len(all_),9)]; N=len(pages)
 fr=[page(map(front,p),'',foot(f'Kelime kartları {i+1}/{N}')) for i,p in enumerate(pages)]
 bk=[page([back(p[r*3+c]) for r in range(3) for c in (2,1,0)],'back',foot(f'Arka yüz {i+1}/{N}')) for i,p in enumerate(pages)]
-H=lambda b,c='':f'<!doctype html><html lang="tr"><meta charset="utf-8"><style>{CSS}{c}</style><body>{b}</body></html>'
-open(OUT+'/kart1.html','w').write(H(''.join(fr))); open(OUT+'/kart2.html','w').write(H(''.join(a+b for a,b in zip(fr,bk))))
+H=lambda b,c='',t='':f'<!doctype html><html lang="tr"><meta charset="utf-8"><title>{t}</title><style>{CSS}{c}</style><body>{b}</body></html>'
+open(OUT+'/kart1.html','w').write(H(''.join(fr),t='4. Sınıf İngilizce Free Time Kelime Kartları')); open(OUT+'/kart2.html','w').write(H(''.join(a+b for a,b in zip(fr,bk)),t='4. Sınıf İngilizce Free Time Kelime Kartları (arkası Türkçe)'))
 

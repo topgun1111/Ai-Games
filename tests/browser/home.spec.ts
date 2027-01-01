@@ -147,19 +147,25 @@ test('Home • information pages, icons and search files answer',async({page,req
   expect((await request.get(root+'404.php')).status()).toBe(404)
 })
 test('Home • printable cards and worksheets open as PDF from the menu and from the unit',async({page,request})=>{
-  const print=JSON.parse(readFileSync('print/print.json','utf8')) as Record<string,Record<string,{files:{file:string}[];pages:{picture:string}[]}>>
+  const print=JSON.parse(readFileSync('print/print.json','utf8')) as Record<string,Record<string,{files:{file:string;pages:{picture:string}[]}[]}>>
   for(const width of [320,1280]){
    await page.setViewportSize({width,height:800});await page.goto(root+'turkiye/');await menu(page)
    await page.getByRole('link',{name:'Kartlar ve Çalışma Kâğıtları',exact:true}).click();await expect(page).toHaveURL(root+'turkiye/kartlar/')
-   await expect(page.locator('.sheets a')).toHaveCount(Object.values(print).reduce((n,s)=>n+Object.keys(s).length,0))
+   await expect(page.locator('.gallery a')).toHaveCount(Object.values(print).reduce((n,s)=>n+Object.keys(s).length,0))
    expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0)
   }
   for(const [key,sets] of Object.entries(print))for(const [kind,set] of Object.entries(sets)){
    const at=root+`turkiye/${key.replace('-','-sinif/')}-unite/`
    await page.goto(at);await page.locator('.tabs').getByRole('link',{name:kind==='kartlar'?'Kartlar':'Çalışma kâğıdı'}).click();await expect(page).toHaveURL(at+kind+'/')
-   await expect(page.locator('.tabs [aria-current]')).toHaveText(kind==='kartlar'?'Kartlar':'Çalışma kâğıdı');await expect(page.locator('.sheets img')).toHaveCount(set.pages.length)
+   await expect(page.locator('.tabs [aria-current]')).toHaveText(kind==='kartlar'?'Kartlar':'Çalışma kâğıdı');await expect(page.locator('.pack')).toHaveCount(set.files.length)
    expect(await page.evaluate(async()=>{for(const i of document.images){i.loading='eager';await i.decode()}return [...document.images].every(i=>i.naturalWidth>0)})).toBe(true)
    for(const f of set.files){
+    // Galeri: dokununca büyür, ileri gider, kapanır; geri tuşu da kapatır.
+    const pack=page.locator(`[id="${f.file}"]`),big=(n:number)=>page.locator(`[id="${f.file}-${n}"]`);await expect(pack.locator('.strip a')).toHaveCount(f.pages.length)
+    await pack.locator('.strip a').first().click();await expect(big(1)).toBeVisible();await expect(big(1).locator('.prev')).toBeHidden()
+    await big(1).getByRole('link',{name:'Sonraki sayfa'}).click();await expect(big(1)).toBeHidden();await expect(big(2).locator('img')).toBeInViewport({ratio:.99})
+    expect(await big(2).locator('img').evaluate(async i=>{await (i as HTMLImageElement).decode();return (i as HTMLImageElement).naturalWidth})).toBe(1000)
+    await page.goBack();await expect(big(1)).toBeVisible();await big(1).getByRole('link',{name:'Kapat',exact:true}).last().click();await expect(big(1)).toBeHidden()
     const href=await page.locator(`a[href="?pdf=${f.file}"]`).evaluate(a=>(a as HTMLAnchorElement).href),r=await request.get(href)
     expect(r.headers()['content-type']).toBe('application/pdf');expect((await r.body()).subarray(0,5).toString()).toBe('%PDF-')
    }

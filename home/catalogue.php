@@ -372,16 +372,38 @@ h1 small{display:block;font-size:.5em;line-height:1.3}
 @media(min-width:1700px){.unit>.wrap{max-width:1500px}}
 
 /* Yazdırılabilir kartlar ve kâğıtlar */
-.files{display:grid;gap:12px;margin:20px 0 8px}
-.files li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:14px 16px;border:2px solid var(--rule);border-radius:10px}
-.files div{flex:1 1 15rem}
-.files strong{display:block;font-size:1.2rem}
-.pdf{display:inline-flex;align-items:center;min-height:52px;padding:4px 22px 0;border-radius:8px;background:var(--kap);color:#fff;font:800 1.2rem/1.1 Grandstander,Andika,system-ui,sans-serif}
-.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:28px 24px;margin:20px 0}
-.sheets img{width:100%;height:auto;border:1px solid var(--rule);border-radius:6px;box-shadow:0 2px 8px rgba(20,33,61,.12)}
-.sheets strong{display:block;margin-top:10px;font-size:1.15rem}
-.sheets span{color:var(--soft)}
-.prints h2{margin:28px 0 4px;font-size:1.6rem}
+.lead{max-width:46rem;margin:18px 0 4px}
+.pdf{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:4px 18px 0;border-radius:8px;background:var(--kap);color:#fff;font:800 1.1rem/1.1 Grandstander,Andika,system-ui,sans-serif;white-space:nowrap}
+.pack{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;margin:16px 0;padding:14px 14px 10px;border:2px solid var(--rule);border-radius:12px;scroll-margin-top:12px}
+.what h2{font-size:1.3rem;color:var(--ink)}
+.what span,.strip span,.gallery span{color:var(--soft)}
+.strip{grid-column:1/-1;display:flex;gap:12px;margin:12px -14px 0;padding:2px 14px 10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 14px;-webkit-overflow-scrolling:touch}
+.strip li{flex:0 0 clamp(7.6rem,31vw,10rem);scroll-snap-align:start}
+.strip a,.gallery a{display:block}
+.strip img,.gallery img{width:100%;height:auto;border:1px solid var(--rule);border-radius:6px;background:#fff}
+.strip strong{display:block;margin-top:6px;font-size:.95rem;line-height:1.2}
+.strip span{display:block;font-size:.85rem;line-height:1.25}
+.strip a:hover img,.gallery a:hover img{border-color:var(--kap);box-shadow:0 0 0 2px var(--kap)}
+@media(min-width:760px){.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:18px 16px;overflow:visible}}
+/* Büyütülmüş sayfa: adresteki #ad ile açılır */
+.big{display:none;margin:0}
+.big:target{position:fixed;z-index:20;inset:0;display:flex;flex-direction:column;background:#14213d}
+.big .shut{flex:1;min-height:0;display:grid;place-items:center;padding:10px;cursor:zoom-out}
+.big img{width:auto;height:auto;max-width:100%;max-height:100%;min-height:0;border-radius:4px;background:#fff}
+.big figcaption{display:grid;grid-template-columns:56px minmax(0,1fr) 56px auto;align-items:center;gap:6px;padding:6px 10px calc(8px + env(safe-area-inset-bottom));color:#fff;text-align:center}
+.big small{display:block;font-weight:400}
+.big .prev,.big .next,.big .x{display:grid;place-items:center;min-height:52px;border-radius:8px;background:#fff;color:#14213d;font-weight:700}
+.big .prev,.big .next{font-size:2rem;line-height:1;padding-bottom:6px}
+.big i{visibility:hidden}
+.big .x{padding:0 16px}
+.big :focus-visible{outline-color:#ffd166}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(10rem,44%),1fr));gap:20px 16px}
+.gallery em{display:inline-block;margin:8px 0 4px;padding:3px 10px 1px;border-radius:5px;background:var(--kap);color:#fff;font-style:normal;font-size:.9rem;font-weight:700}
+.gallery strong{display:block;font:800 1.2rem/1.15 Grandstander,Andika,system-ui,sans-serif}
+.gallery span{display:block;font-size:.95rem;line-height:1.3}
+@media(min-width:760px){.gallery{grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:28px 24px}}
+.prints section{scroll-margin-top:12px}
+.prints section h2{margin:22px 0 10px;font-size:1.6rem;color:var(--deep)}
 .prose{max-width:46rem;margin-top:16px}
 .prose h2{margin:24px 0 6px;font-size:1.5rem;color:var(--deep)}
 .prose ul{list-style:disc;padding-left:1.3rem}

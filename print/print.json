@@ -2,44 +2,81 @@
  "4-4": {
   "kartlar": {
    "about": "4. sınıf İngilizce 4. ünite Free Time kelime kartları: 33 resimli kart, ücretsiz PDF. Arkası Türkçe olan çift taraflı baskısı da var.",
-   "intro": "Ünitenin 33 kelimesinin hepsi için resimli kartlar. Bir A4 sayfada 9 kart vardır; kesik çizgilerden kesilir. Son sayfadaki 3 boş kartı kendi kelimelerinizle doldurabilirsiniz.",
+   "intro": "Ünitenin 33 kelimesi için resimli kartlar. Kesik çizgilerden kesin; boş kartları siz doldurun.",
    "files": [
     {
      "file": "kelime-kartlari",
      "title": "Kelime kartları",
-     "text": "4 sayfa, tek taraflı. Resim ve İngilizcesi."
+     "text": "4 sayfa, 33 kart",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "9 kart",
+       "picture": "4-sinif-ingilizce-free-time-kelime-kartlari-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "9 kart",
+       "picture": "4-sinif-ingilizce-free-time-kelime-kartlari-3.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "9 kart",
+       "picture": "4-sinif-ingilizce-free-time-kelime-kartlari-4.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "6 kart, 3 boş",
+       "picture": "4-sinif-ingilizce-free-time-kelime-kartlari-5.webp"
+      }
+     ]
     },
     {
      "file": "kelime-kartlari-arkali",
      "title": "Arkası Türkçe kartlar",
-     "text": "8 sayfa. Yazıcıda çift taraflı, uzun kenardan çevirmeyi seçin."
-    }
-   ],
-   "pages": [
-    {
-     "title": "Kartlar, 1. sayfa",
-     "text": "9 kart",
-     "picture": "4-sinif-ingilizce-free-time-kelime-kartlari-1.webp"
-    },
-    {
-     "title": "1. sayfanın arkası",
-     "text": "Türkçeleri",
-     "picture": "4-sinif-ingilizce-free-time-kelime-kartlari-2.webp"
-    },
-    {
-     "title": "Kartlar, 2. sayfa",
-     "text": "9 kart",
-     "picture": "4-sinif-ingilizce-free-time-kelime-kartlari-3.webp"
-    },
-    {
-     "title": "Kartlar, 3. sayfa",
-     "text": "9 kart",
-     "picture": "4-sinif-ingilizce-free-time-kelime-kartlari-4.webp"
-    },
-    {
-     "title": "Kartlar, 4. sayfa",
-     "text": "6 kart ve 3 boş kart",
-     "picture": "4-sinif-ingilizce-free-time-kelime-kartlari-5.webp"
+     "text": "8 sayfa, çift taraflı baskı",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "ön",
+       "picture": "4-sinif-ingilizce-free-time-kelime-kartlari-1.webp"
+      },
+      {
+       "title": "1. sayfa",
+       "text": "arka",
+       "picture": "4-sinif-ingilizce-free-time-kelime-kartlari-2.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "ön",
+       "picture": "4-sinif-ingilizce-free-time-kelime-kartlari-3.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "arka",
+       "picture": "4-sinif-ingilizce-free-time-kelime-kartlari-6.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "ön",
+       "picture": "4-sinif-ingilizce-free-time-kelime-kartlari-4.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "arka",
+       "picture": "4-sinif-ingilizce-free-time-kelime-kartlari-7.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "ön",
+       "picture": "4-sinif-ingilizce-free-time-kelime-kartlari-5.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "arka",
+       "picture": "4-sinif-ingilizce-free-time-kelime-kartlari-8.webp"
+      }
+     ]
     }
    ],
    "tips": [
@@ -47,74 +84,75 @@
     "Sessiz sinema: bir öğrenci kart çeker ve canlandırır, sınıf tahmin eder.",
     "Do you like …?: herkes bir kart alır, sınıfta dolaşıp kartındaki etkinliği sorar.",
     "İki gruba ayırma: kartları “I like” ve “I don't like” diye tahtaya yapıştırsınlar.",
-    "Kalın kâğıda basıp kaplarsanız yıllarca kullanırsınız."
+    "Kalın kâğıda basıp kaplarsanız yıllarca kullanırsınız.",
+    "Arkası Türkçe kartlarda yazıcıda “çift taraflı, uzun kenardan çevir” seçeneğini işaretleyin."
    ]
   },
   "calisma-kagidi": {
    "about": "4. sınıf İngilizce 4. ünite Free Time çalışma kâğıdı: bulmaca, okuma, dinleme, diyalog, zar oyunu. 9 etkinlik, cevap anahtarı, ücretsiz PDF.",
-   "intro": "Dokuz etkinlik sayfası, bir öğretmen sayfası ve cevap anahtarı. Her sayfada tek bir iş vardır; hepsini basabilir ya da yalnız o günkü dersin sayfasını seçebilirsiniz. Öğretmen sayfasında süreler ve dinleme metni bulunur.",
+   "intro": "Her sayfada tek bir iş vardır: hepsini basın ya da o günkü dersin sayfasını seçin. Süreler ve dinleme metni öğretmen sayfasında.",
    "files": [
     {
      "file": "calisma-kagidi",
-     "title": "Çalışma kâğıdı paketi",
-     "text": "11 sayfa: 9 etkinlik, öğretmen sayfası, cevap anahtarı."
-    }
-   ],
-   "pages": [
-    {
-     "title": "1. Free time words",
-     "text": "Resme bakıp kelimeyi yazma, 10 dakika",
-     "picture": "4-sinif-ingilizce-free-time-calisma-kagidi-1.webp"
-    },
-    {
-     "title": "2. Crossword",
-     "text": "Resimli bulmaca, 10 dakika",
-     "picture": "4-sinif-ingilizce-free-time-calisma-kagidi-2.webp"
-    },
-    {
-     "title": "3. Elif and Can",
-     "text": "Okuma, True / False, 15 dakika",
-     "picture": "4-sinif-ingilizce-free-time-calisma-kagidi-3.webp"
-    },
-    {
-     "title": "4. Listening",
-     "text": "Dinleyip yüz çizme, 10 dakika",
-     "picture": "4-sinif-ingilizce-free-time-calisma-kagidi-4.webp"
-    },
-    {
-     "title": "5. I like, I don't like",
-     "text": "Cümle yazma ve -ing, 15 dakika",
-     "picture": "4-sinif-ingilizce-free-time-calisma-kagidi-5.webp"
-    },
-    {
-     "title": "6. Can you say that again?",
-     "text": "Diyalog tamamlama ve canlandırma, 15 dakika",
-     "picture": "4-sinif-ingilizce-free-time-calisma-kagidi-6.webp"
-    },
-    {
-     "title": "7. Find a friend",
-     "text": "Sınıf anketi, 15 dakika",
-     "picture": "4-sinif-ingilizce-free-time-calisma-kagidi-7.webp"
-    },
-    {
-     "title": "8. Free time race",
-     "text": "Zarla konuşma oyunu, 20 dakika",
-     "picture": "4-sinif-ingilizce-free-time-calisma-kagidi-8.webp"
-    },
-    {
-     "title": "9. My free time",
-     "text": "Kendini çizip yazma, 20 dakika",
-     "picture": "4-sinif-ingilizce-free-time-calisma-kagidi-9.webp"
-    },
-    {
-     "title": "Öğretmen sayfası",
-     "text": "Süreler, kullanım ve dinleme metni",
-     "picture": "4-sinif-ingilizce-free-time-calisma-kagidi-10.webp"
-    },
-    {
-     "title": "Cevap anahtarı",
-     "text": "Bulmacanın çözümüyle",
-     "picture": "4-sinif-ingilizce-free-time-calisma-kagidi-11.webp"
+     "title": "Free Time çalışma paketi",
+     "text": "9 etkinlik, cevap anahtarı",
+     "pages": [
+      {
+       "title": "1. Free time words",
+       "text": "Resme bakıp kelimeyi yazma (10 dk)",
+       "picture": "4-sinif-ingilizce-free-time-calisma-kagidi-1.webp"
+      },
+      {
+       "title": "2. Crossword",
+       "text": "Resimli bulmaca (10 dk)",
+       "picture": "4-sinif-ingilizce-free-time-calisma-kagidi-2.webp"
+      },
+      {
+       "title": "3. Elif and Can",
+       "text": "Okuma, True / False (15 dk)",
+       "picture": "4-sinif-ingilizce-free-time-calisma-kagidi-3.webp"
+      },
+      {
+       "title": "4. Listening",
+       "text": "Dinleyip yüz çizme (10 dk)",
+       "picture": "4-sinif-ingilizce-free-time-calisma-kagidi-4.webp"
+      },
+      {
+       "title": "5. I like, I don't like",
+       "text": "Cümle yazma ve -ing (15 dk)",
+       "picture": "4-sinif-ingilizce-free-time-calisma-kagidi-5.webp"
+      },
+      {
+       "title": "6. Can you say that again?",
+       "text": "Diyalog tamamlama ve canlandırma (15 dk)",
+       "picture": "4-sinif-ingilizce-free-time-calisma-kagidi-6.webp"
+      },
+      {
+       "title": "7. Find a friend",
+       "text": "Sınıf anketi (15 dk)",
+       "picture": "4-sinif-ingilizce-free-time-calisma-kagidi-7.webp"
+      },
+      {
+       "title": "8. Free time race",
+       "text": "Zarla konuşma oyunu (20 dk)",
+       "picture": "4-sinif-ingilizce-free-time-calisma-kagidi-8.webp"
+      },
+      {
+       "title": "9. My free time",
+       "text": "Kendini çizip yazma (20 dk)",
+       "picture": "4-sinif-ingilizce-free-time-calisma-kagidi-9.webp"
+      },
+      {
+       "title": "Öğretmen sayfası",
+       "text": "Süreler, kullanım ve dinleme metni",
+       "picture": "4-sinif-ingilizce-free-time-calisma-kagidi-10.webp"
+      },
+      {
+       "title": "Cevap anahtarı",
+       "text": "Bulmacanın çözümüyle",
+       "picture": "4-sinif-ingilizce-free-time-calisma-kagidi-11.webp"
+      }
+     ]
     }
    ],
    "tips": [
