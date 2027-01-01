@@ -1,0 +1,185 @@
+{
+ "paper-book": {
+  "topic": "reading-sentences",
+  "board": "reading",
+  "line": "Reading practice for beginners",
+  "title": "Beginner Reading Card for ESL Kids",
+  "text": "An English reading card for beginners. Words: {words}. Read the sentence, look at the picture and point. From The Paper Book, a free reading game.",
+  "pins": [
+   "apple",
+   "river",
+   "island",
+   "turtle",
+   "rain",
+   "locks",
+   "night",
+   "home",
+   "nut",
+   "tall",
+   "boxes",
+   "signs",
+   "boats",
+   "storm",
+   "dig",
+   "shell"
+  ],
+  "scenes": [
+   {
+    "id": "apple",
+    "group": "The Forest",
+    "name": "pick-the-red-apple",
+    "say": "Pick the red apple.",
+    "alt": "Pip the mouse under a tree with a red apple, a green apple and a beehive",
+    "words": "apple, tree, bee"
+   },
+   {
+    "id": "rain",
+    "group": "The Forest",
+    "name": "sit-under-the-big-mushroom",
+    "say": "Sit under the big mushroom.",
+    "alt": "Pip the mouse in the rain next to a cave, a big mushroom and a small mushroom",
+    "words": "rain, mushroom, cave"
+   },
+   {
+    "id": "nut",
+    "group": "The Forest",
+    "name": "give-the-nut-to-the-squirrel",
+    "say": "Give the nut to the squirrel.",
+    "alt": "Pip the mouse with a nut in front of a bird, a squirrel and a hedgehog",
+    "words": "nut, squirrel, hedgehog"
+   },
+   {
+    "id": "tall",
+    "group": "The Forest",
+    "name": "climb-the-tall-tree",
+    "say": "Climb the tall tree.",
+    "alt": "Pip the mouse next to a tall tree, a short tree and a little house with a blue door",
+    "words": "tree, tall, short"
+   },
+   {
+    "id": "night",
+    "group": "The Forest",
+    "name": "light-the-lamp",
+    "say": "Light the lamp.",
+    "alt": "Pip the mouse in the dark forest with a lamp, a bell and two yellow eyes",
+    "words": "night, lamp, bell"
+   },
+   {
+    "id": "boxes",
+    "group": "The Forest",
+    "name": "open-the-small-box",
+    "say": "Open the small box.",
+    "alt": "Pip the mouse with a big box, a small box and a round basket",
+    "words": "box, big, small"
+   },
+   {
+    "id": "river",
+    "group": "The Forest",
+    "name": "walk-over-the-bridge",
+    "say": "Walk over the bridge.",
+    "alt": "Pip the mouse at a river with a bridge, a brown log and a green leaf",
+    "words": "river, bridge, log"
+   },
+   {
+    "id": "signs",
+    "group": "The Forest",
+    "name": "follow-the-sign-with-the-fish",
+    "say": "Follow the sign with the fish.",
+    "alt": "Pip the mouse in front of three signs with a fish, a bone and a carrot",
+    "words": "sign, fish, carrot"
+   },
+   {
+    "id": "boats",
+    "group": "The Sea",
+    "name": "take-the-red-boat",
+    "say": "Take the red boat.",
+    "alt": "Pip the mouse at the sea with a red boat, a green boat and a yellow duck",
+    "words": "boat, sea, duck"
+   },
+   {
+    "id": "storm",
+    "group": "The Sea",
+    "name": "sail-to-the-lighthouse",
+    "say": "Sail to the lighthouse.",
+    "alt": "Pip the mouse in a boat in a storm, with a lighthouse and rocks",
+    "words": "storm, lighthouse, rock"
+   },
+   {
+    "id": "island",
+    "group": "The Sea",
+    "name": "stop-at-the-island-with-one-tree",
+    "say": "Stop at the island with one tree.",
+    "alt": "Pip the mouse in a boat under a rainbow, with a whale and two islands",
+    "words": "island, rainbow, whale"
+   },
+   {
+    "id": "dig",
+    "group": "The Sea",
+    "name": "dig-under-the-palm-tree",
+    "say": "Dig under the palm tree.",
+    "alt": "Pip the mouse on a beach with a rock, a tent and a palm tree",
+    "words": "beach, tent, palm tree"
+   },
+   {
+    "id": "turtle",
+    "group": "The Sea",
+    "name": "ride-the-turtle",
+    "say": "Ride the turtle.",
+    "alt": "Pip the mouse under the sea with a turtle, a jellyfish and an octopus",
+    "words": "turtle, jellyfish, octopus"
+   },
+   {
+    "id": "shell",
+    "group": "The Sea",
+    "name": "open-the-shell-next-to-the-red-coral",
+    "say": "Open the shell next to the red coral.",
+    "alt": "Pip the mouse under the sea with three shells and a red coral",
+    "words": "shell, coral, key"
+   },
+   {
+    "id": "locks",
+    "group": "The Sea",
+    "name": "put-the-key-in-the-star",
+    "say": "Put the key in the star.",
+    "alt": "Pip the mouse with a key in front of a treasure chest with a moon, a star and a heart",
+    "words": "treasure, star, heart"
+   },
+   {
+    "id": "home",
+    "group": "The Sea",
+    "name": "go-to-the-house-with-the-blue-roof",
+    "say": "Go to the house with the blue roof.",
+    "alt": "Pip the mouse in front of three houses with a red, a yellow and a blue roof",
+    "words": "house, roof, blue"
+   }
+  ]
+ },
+ "//later": "Sahneleri daha seçilmemiş eski oyunlar. Yeni oyun buraya YAZILMAZ: sahneleri oyunla birlikte seçilir (4-8 tane; her sahne başka bir şey öğretiyorsa daha çok).",
+ "later": [
+  "snake",
+  "match",
+  "wheel",
+  "cowboy",
+  "monster",
+  "clock",
+  "taxi",
+  "food-truck",
+  "moving",
+  "champions",
+  "freeze",
+  "train",
+  "echo",
+  "crane",
+  "detective",
+  "luggage"
+ ],
+ "//laterUnits": "Pinleri daha çizilmemiş yazdırılabilir üniteler; çizilince buradan silinir.",
+ "laterUnits": [
+  "2-1",
+  "2-2",
+  "2-3",
+  "2-4",
+  "2-5",
+  "2-6"
+ ]
+}

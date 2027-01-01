@@ -35,3 +35,5 @@ Owner's wish: teachers in Türkiye find the site easily and see that it is made 
 - The page says that there are no adverts. If adverts come, change it together with `about.php` and `privacy.php`.
 - `hreflang` joins the English front page and `turkiye/`.
 - A game with both `world` and `units` needs `tr` (intro, play, good) in `home/games.json`: its "i" guide is Turkish when opened from a class page. Class games say their unit there.
+
+Pictures for Google Images (AG-102): scenes of a game stand on its topic page with their sentence, see [PINTEREST.md](PINTEREST.md).
