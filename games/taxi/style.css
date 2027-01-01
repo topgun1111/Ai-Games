@@ -43,3 +43,5 @@ h1{font-size:clamp(54px,15vmin,190px);line-height:.95;color:var(--sun);-webkit-t
 @media(max-aspect-ratio:1/1){html,body{font-size:clamp(17px,4.4vmin,40px)}#top{flex-wrap:wrap}#card{order:3;margin:auto;font-size:1.05em}#top::after{content:'';order:2;width:100%}h1 span{display:block}h1{font-size:23vmin;margin-top:5vh}#tips{font-size:.9em}}
 @media(max-height:430px){#menu{padding:.6em 1em;gap:.5em}#title{padding:1.5vmin}h1{font-size:19vmin}#levels small{font-size:.7em}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}#wipe{transition:none}}
+/* Katlanır telefon açıkken (neredeyse kare ekran): başlık tek satır, menü küçük; Play hep ekranda kalır */
+@media(min-aspect-ratio:3/4) and (max-aspect-ratio:1/1){html,body{font-size:clamp(15px,3.2vmin,34px)}h1 span{display:inline}h1{font-size:14vmin;margin-top:1vh}}

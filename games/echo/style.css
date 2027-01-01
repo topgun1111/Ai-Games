@@ -40,3 +40,5 @@ svg{width:66%;height:66%;fill:currentColor}svg .wave,svg .off{fill:none;stroke:c
 @media(max-height:480px){#title{flex-direction:row;justify-content:center;gap:22px}#logo{width:38vw;flex:none}#menu{width:auto;max-width:460px;gap:5px;padding:8px 14px 6px}#menu p,#menu>small{font-size:14px}#levels button{min-height:44px;border-radius:15px}#again{left:50%;min-height:44px}#end{width:min(700px,94vw);gap:6px;padding:10px 14px}#pairs{grid-template-columns:1fr 1fr}.pair button{min-height:46px;font-size:17px}.pair i{width:36px;height:36px}.big,.plain{min-height:46px}}
 @media(max-width:420px){.pair button{font-size:17px;gap:5px;padding:3px 4px}.pair i{width:38px;height:38px}#menu{padding-inline:11px;font-size:16px}.big{padding-inline:28px}#title{padding-inline:12px}.team{padding-left:10px;gap:6px}#teams{gap:6px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+/* Katlanır telefon yan tutulunca (alçak ama geniş ekran): logo küçülür, menü sığar */
+@media(min-height:481px) and (max-height:560px){#title{padding-block:8px 14px}#logo{width:min(46vw,68vh)}#menu{padding-block:10px 6px;gap:7px}}
