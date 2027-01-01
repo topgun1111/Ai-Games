@@ -841,3 +841,7 @@ Owner approved the playable demo and asked to finish the game (2027-01-01): a po
 ## AG-099 • Printable packs for grade 2 (six units)
 Claude • Claimed 2027-01-01T20:31:00Z • claude/AG-099-print-grade2 • base 5991eff
 Owner asked for word cards, sentence cards and worksheets for every grade 2 unit, not too simple, checked against the TYMM programme; unit 1 is shown to the owner first, nothing is published before that (2027-01-01). Scope: scripts/print/ (new files), scripts/art/words/m_school.py (new), print/, tests, docs. No addresses or menus change.
+
+## AG-100 • Pinterest: proof that the site is the owner's
+Claude • Claimed 2027-01-01T20:45:03Z • claude/AG-100-pinterest • base bd2efae
+Owner opened a Pinterest business account for the site and gave its verification tag (2027-01-01). Scope: index.php (one meta tag in the head), tests/site.test.ts, docs/SEARCH.md. No addresses, menus or games change.
