@@ -784,3 +784,7 @@ Waiting for the owner's answer (nothing built yet): (1) fixed addresses for the 
 AG-091 (proposal) • The printable sample (grade 4 unit 4: 33 word cards, cards with Turkish backs, worksheet with key) was sent to the owner as PDF on 2027-01-01. Scripts and notes: branch claude/AG-091-print, scripts/print/README.md. Waiting for approval; nothing is on the site.
 
 AG-091 (proposal) • Second version sent 2027-01-01 after the owner asked for more activities, large type, and the site address in red with a QR code at the foot of every page: nine activity pages, teacher page with listening text, answer key. Printed QR codes hold index.php?sinif=4&unite=4, so that address must always keep working. Still waiting for approval and for the answer on menu and addresses.
+
+## AG-091 • Fixed addresses, menus, printable cards and worksheets
+Claude • Claimed 2027-01-01T12:46:34Z • claude/AG-091-turkiye • base d9a3015
+Owner approved the menu picture and the addresses (2027-01-01) and wants them settled once. Class pages move to /turkiye/, /turkiye/4-sinif/, /turkiye/4-sinif/4-unite/ (then kartlar/, calisma-kagidi/, dinleme/), /turkiye/kartlar/, /turkiye/ogretmenler/; old addresses redirect for good. One top menu on all pages, a side menu with grades and units on unit pages, none inside games. First printable pack: grade 4 unit 4. Scope: index.php, ogretmenler.php, 404.php, about.php, sitemap.php, home/*.php, print/, engine/world.ts (homeUrl only), scripts/copy-php.mjs, scripts/share-tags.mjs (one link), dashboard/index.php (page names), tests, docs. No game code.
