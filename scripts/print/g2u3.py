@@ -3,9 +3,9 @@ from lib import *
 K = Pack(2, 3); B, P = K.by, K.P; im = lambda w, c='': f'<img class="{c}" src="{B[w]}">'
 KID = {n: K.art('k_' + n.lower()) for n in ('Ela', 'Efe', 'Ada', 'Can')}; BODY = K.art('k_body')
 K.cards()
-K.talk_cards([(f'g2u3-s{n:02}', p) for n, p in ((1, B["I'm seven"]), (2, B['birthday']), (3, B['cake']), (4, B['gift']), (5, B['ear']), (8, B['tall']), (9, B['short']), (13, B['umbrella']), (15, B['cold']), (18, B['snowing']), (19, B['hair']), (23, B['eye']), (26, B['balloon']), (27, B['cloudy']), (29, B['happy']), (30, B['candle']))])
+K.talk_cards([(f'g2u3-s{n:02}', p) for n, p in ((1, B["I'm seven"]), (2, B['birthday']), (3, B['cake']), (4, B['gift']), (5, B['ear']), (8, K.art('f_mother')), (13, K.recolour('umbrella', 33)), (15, B['cold']), (18, B['snowing']), (19, B['hair']), (23, B['eye']), (26, B['balloon']), (27, B['cloudy']), (29, B['happy']), (30, B['candle']))])
 # 1: çizgilerin ucu BODY resmindeki yere gider (0-1)
-L = [('hair', .40, .07), ('ear', .245, .30), ('hand', .04, .47), ('leg', .41, .80)]; Rt = [('eye', .565, .25), ('nose', .475, .305), ('mouth', .52, .355), ('arm', .80, .50), ('foot', .62, .95)]
+L = [('hair', .40, .07), ('ear', .265, .31), ('hand', .04, .47), ('leg', .41, .80)]; Rt = [('eye', .55, .30), ('nose', .475, .35), ('mouth', .45, .41), ('arm', .85, .51), ('foot', .62, .95)]
 W_, H_, X0, Y0 = 104, 120, 40, 8
 def lab(side, items, ys):
     o = ''

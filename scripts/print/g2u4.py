@@ -5,7 +5,7 @@ for n in ('f_father', 'f_mother'): K.art(n)
 B, P = K.by, K.P; F_ = {w: K.art('f_' + w) for w in ('grandfather', 'grandmother', 'father', 'mother', 'sister', 'brother')}; F_['baby'] = B['baby']
 KID = {n: K.art('k_' + n.lower()) for n in ('Ela', 'Efe', 'Ada', 'Can')}
 K.cards()
-K.talk_cards([(f'g2u4-s{n:02}', p) for n, p in ((1, F_['father']), (3, B['family']), (4, B['baby']), (5, KID['Ela']), (6, B['dad']), (15, B['beautiful']), (16, B['mum']), (22, B['old']), (25, B['twins']), (26, F_['brother']), (27, B['hug']), (28, B['sleepy']))])
+K.talk_cards([(f'g2u4-s{n:02}', p) for n, p in ((1, F_['father']), (3, B['family']), (4, B['baby']), (5, KID['Ela']), (6, B['dad']), (15, B['beautiful']), (16, B['mum']), (22, K.duo('buyuk', 'f_grandfather', 'f_grandmother')), (25, B['twins']), (26, K.art('schoolgirl')), (27, B['hug']), (28, B['sleepy']))])
 # 1
 bx = lambda w, h=40: f'<div style="width:42mm;text-align:center"><img src="{F_[w]}" style="height:{h}mm;max-width:40mm;object-fit:contain;display:block;margin:auto">{LN}</div>'
 tie = lambda n: f'<svg viewBox="0 0 184 9" style="display:block;width:184mm;height:9mm" fill="none" stroke="#93a3b8" stroke-width=".8"><path d="{n}"/></svg>'

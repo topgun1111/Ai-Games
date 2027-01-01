@@ -40,6 +40,14 @@ class Pack:
         k = Image.new('L', p.size, 0); d = w * .09; ImageDraw.Draw(k).rounded_rectangle((d, d * .4, w - d, h - d * .6), d, fill=255); k = k.filter(ImageFilter.GaussianBlur(w * .04))
         solid = a.point(lambda v: 255 if v > 200 else 0).filter(ImageFilter.MaxFilter(3)); a = ImageChops.lighter(ImageChops.multiply(a, k), ImageChops.multiply(a, solid)).point(lambda v: 0 if v < 6 else v)
         p.putalpha(a); p = p.crop(a.point(lambda v: 255 if v > 24 else 0).getbbox()); return s.flat(p, 'b_' + n, True)
+    def duo(s, n, a, b):
+        """İki resmi yan yana koyar. Ad HD klasöründe yoksa emojidir."""
+        q = [Image.open(next(f for f in (f'{HD}/{x}.png', f'{EM}/{x}.png') if os.path.exists(f))).convert('RGBA') for x in (a, b)]; q = [x.crop(x.getchannel('A').point(lambda v: 255 if v > 200 else 0).getbbox()) for x in q]; h = 560; q = [x.resize((x.width * h // x.height, h)) for x in q]
+        o = Image.new('RGBA', (q[0].width + q[1].width + 30, h)); o.paste(q[0], (0, 0)); o.paste(q[1], (q[0].width + 30, 0)); return s.flat(o, 'd_' + n)
+    def recolour(s, n, hue):
+        """Emojinin mor-mavi parçalarını başka renge çevirir (hue 0-255)."""
+        p = Image.open(f'{EM}/{n}.png').convert('RGBA'); a = p.getchannel('A'); h, sa, v = p.convert('RGB').convert('HSV').split(); m = h.point(lambda x: 255 if 150 < x < 215 else 0)
+        h = Image.composite(Image.new('L', p.size, hue), h, m); sa = Image.composite(sa.point(lambda x: min(255, int(x * 1.25))), sa, m); v = Image.composite(v.point(lambda x: min(255, int(90 + x * .95))), v, m); q = Image.merge('HSV', (h, sa, v)).convert('RGBA'); q.putalpha(a); return s.flat(q, f'r_{n}{hue}')
     def emo(s, n): return s.flat(Image.open(f'{EM}/{n}.png').convert('RGBA'), 'e_' + n)
     def word(s, w):
         if w['id'] in s.own: return s.art(s.own[w['id']])
