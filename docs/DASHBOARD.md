@@ -2,6 +2,8 @@
 
 `dashboard/` tek kapıdır: Ziyaretçiler, Kelime bankası, Dünya kelimeleri, Botlar. Hepsi kelime bankasının şifresiyle açılır (`bank/lib.php`, 30 günlük giriş). Girişi olmayan `bank/?next=...` adresine gider, şifreden sonra istediği sayfaya döner.
 
+**Giriş:** ana sayfanın ve `/turkiye/` sayfasının altındaki çark simgesi (`panel_link()`, `home/site.php`; yazısı görünmez). Panel menüsündeki "Ana sayfa" siteye döner (AG-095).
+
 **Yeni bölüm eklemek:** `dashboard/` içine `panel_start()` ile başlayan bir sayfa, `bank/menu.php` içindeki `PANEL_MENU` listesine bir satır, `bank/dashboard.js` içindeki `NEXT` listesine aynı ad.
 
 ## Ziyaretçi sayacı

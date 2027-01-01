@@ -199,6 +199,17 @@ function site_links(string $lang = 'en', string $root = '', bool $topics = true)
     echo '<p class="rights">© 2026–', max(2027, (int)date('Y')), ' ', e(site()['name']), '. ', $tr ? 'Tüm hakları saklıdır.' : 'All rights reserved.', "</p>\n";
 }
 
+/** Yönetim paneline giriş: yalnız simge görünür, adı ekran okuyucular içindir. Panel yoksa hiçbir şey yazmaz. */
+function panel_link(string $lang = 'en', string $root = ''): void
+{
+    if (is_file(dirname(__DIR__) . '/dashboard/index.php')) {
+        $name = $lang === 'tr' ? 'Yönetim paneli' : 'Teacher panel';
+        echo '<a class="gear" href="', e($root), 'dashboard/" rel="nofollow" aria-label="', $name, '" title="', $name, '">',
+            '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">',
+            '<circle cx="12" cy="12" r="5.5" stroke-width="3.5"/><circle cx="12" cy="12" r="9" stroke-width="4" pathLength="16" stroke-dasharray="1 1" stroke-dashoffset=".5"/></svg></a>', "\n";
+    }
+}
+
 /** İletişim satırı; e-posta ayarlanmadıysa hiçbir şey yazmaz. */
 function contact(string $before): void
 {

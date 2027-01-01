@@ -59,6 +59,7 @@ if ($open) {
 ?>
 <footer class="wrap">
 <?php site_links('en', '', false); ?>
+<?php panel_link(); ?>
 </footer>
 </main>
 </body>

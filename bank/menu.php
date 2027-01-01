@@ -16,6 +16,7 @@ function panel_menu(string $here): void
         return;
     }
     echo '<nav class="panel" aria-label="Yönetim paneli">';
+    echo '<a class="home" href="../">← Ana sayfa</a>';
     foreach (PANEL_MENU as $id => [$text, $path]) {
         echo '<a href="../', $path, '"', $id === $here ? ' aria-current="page"' : '', '>', $text, '</a>';
     }

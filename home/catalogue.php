@@ -418,6 +418,7 @@ h1 small{display:block;font-size:.5em;line-height:1.3}
 footer.wrap{padding-bottom:16px}
 .home footer.wrap{padding-left:0}
 footer a{display:inline-block;margin-right:20px;margin-top:14px;padding:14px 0;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+footer .gear{display:inline-grid;place-items:center;width:48px;height:48px;margin:0 0 0 -11px;padding:0}
 
 /* Akıllı tahta: uzaktan okunur, büyük dokunma alanı */
 @media(min-width:1700px){html{font-size:125%}.wrap{max-width:1640px}}
