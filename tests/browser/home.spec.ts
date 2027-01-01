@@ -137,6 +137,7 @@ test('Home • information pages, icons and search files answer',async({page,req
   expect(urls.every(u=>u.startsWith(site+'/')&&!u.includes('world='))).toBe(true)
   expect(urls.length).toBeGreaterThan(50);expect(map.match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g)).toHaveLength(urls.length)
   for(const u of urls)expect((await request.get(here(u))).status(),u).toBe(200)
+  const pictures=[...map.matchAll(/<image:loc>([^<]+)/g)].map(m=>m[1]!);expect(pictures.length).toBeGreaterThan(10);for(const u of pictures)expect((await request.get(here(u))).headers()['content-type'],u).toBe('image/webp')
   // Asıl adres etiketi ve paylaşım resmi sitenin kendi adresini gösterir.
   for(const [path,own] of [['index.php','/'],['index.php?sinif=2&unite=1','/turkiye/2-sinif/1-unite/'],['turkiye/4-sinif/4-unite/kartlar/','/turkiye/4-sinif/4-unite/kartlar/'],['ogretmenler.php','/turkiye/ogretmenler/'],['games/taxi/','/games/taxi/'],['games/taxi/?world=1','/games/taxi/'],['games/achoo/','/games/achoo/']] as const){
    const html=(await(await request.get(root+path)).text()).replace(/&amp;/g,'&');expect(/<link rel="canonical" href="([^"]+)"/.exec(html)?.[1],path).toBe(site+own)

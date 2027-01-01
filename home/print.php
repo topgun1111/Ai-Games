@@ -72,7 +72,7 @@ function print_page(int $grade, int $unit, string $kind): void
     }
     echo "</ul>\n<ul class=\"sheets\">\n";
     foreach ($set['pages'] as $i => $p) {
-        echo '<li><img src="', e(picture("print/g{$grade}u$unit/{$p['picture']}")), '" alt="', e("$grade. sınıf $name: {$p['title']}"), '" width="700" height="990"', $i < 2 ? '' : ' loading="lazy"', '><strong>', e($p['title']), '</strong><span>', e($p['text']), "</span></li>\n";
+        echo '<li><img src="', e(base() . "print/g{$grade}u$unit/{$p['picture']}"), '" alt="', e("$grade. sınıf İngilizce $unit. ünite $name " . ($cards ? 'kelime kartları' : 'çalışma kâğıdı') . ": {$p['title']}"), '" width="1000" height="1414"', $i < 2 ? '' : ' loading="lazy"', '><strong>', e($p['title']), '</strong><span>', e($p['text']), "</span></li>\n";
     }
     echo "</ul>\n<div class=\"prose\"><h2>", $cards ? 'Kartlarla ne yapılır?' : 'Derste kullanma', "</h2>\n<ul>\n";
     foreach ($set['tips'] as $tip) {
@@ -105,7 +105,7 @@ function print_index(): void
         foreach (array_intersect_key(PRINT_KINDS, $sets) as $kind => $text) {
             $p = $sets[$kind]['pages'][0];
             $name = "$u. Ünite: {$grades[$g][$u][0]}";
-            echo '<li><a href="', e(base() . class_path($g, $u, $kind)), '"><img src="', e(picture("print/g{$g}u$u/{$p['picture']}")), '" alt="" width="700" height="990"><strong>', e($name), '</strong><span>', e($text), "</span></a></li>\n";
+            echo '<li><a href="', e(base() . class_path($g, $u, $kind)), '"><img src="', e(base() . "print/g{$g}u$u/{$p['picture']}"), '" alt="', e("$g. sınıf İngilizce $name, $text"), '" width="1000" height="1414"><strong>', e($name), '</strong><span>', e($text), "</span></a></li>\n";
         }
     }
     echo $last ? "</ul>\n" : '';
