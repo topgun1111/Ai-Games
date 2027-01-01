@@ -771,3 +771,5 @@ AG-088 • Done • 2027-01-01T01:45:26Z • PR #83 merged with the owner's appr
 ## AG-089 • Yandex Webmaster: verification file
 Claude • Claimed 2027-01-01T11:01:16Z • claude/AG-089-yandex • base 5d13a22
 Owner asked to add playtownenglish.com to Yandex (2027-01-01). The HTML file that Yandex gives goes to the site's main folder. Scope: yandex_20a11d0918b8394e.html, scripts/copy-php.mjs, tests/site.test.ts, docs/SEARCH.md. No game code.
+
+AG-089 • Done • 2027-01-01T11:26:40Z • PR #84 merged as 5a6af3d and on the hosting (Hosting run 53131531153). Seen live: playtownenglish.com/yandex_20a11d0918b8394e.html. 437 unit tests and all browser tests passed. Keep the file: Yandex checks it again. Next (owner, in Yandex Webmaster): press the check button, then give the sitemap https://playtownenglish.com/sitemap.php. The owner does not want pages in other languages (Russian, Spanish, Portuguese) for now.
