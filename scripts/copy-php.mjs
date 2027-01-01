@@ -11,6 +11,10 @@ for (const name of (await readdir('.')).sort()) {
   await copyFile(name, join('dist', name));
   copied.push(name);
 }
+// Arama motorlarının "bu site senin mi" dosyaları (Yandex, Google): silinirse onay düşer.
+for (const name of await readdir('.')) {
+  if (/^(?:yandex_|google)[0-9a-f]{16}\.html$/.test(name)) await copyFile(name, join('dist', name));
+}
 if (copied.includes('index.php')) {
   // Rust Advanced istemcileri sürümün index.html dosyasını açar. Oyun listesinin görünmesi için
   // index.html, index.php'ye yönlendirir.

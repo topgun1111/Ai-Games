@@ -12,6 +12,9 @@ it('barındırma ayarları alt klasörü ve https\'i tanır',()=>{
   expect(sub).toContain('RewriteCond %{HTTP_HOST} ^www\\.example\\.com(:[0-9]+)?$ [NC]');expect(sub).toContain('RewriteRule ^ https://example.com%{REQUEST_URI} [R=301,L]');
   expect(rules({url:''})).not.toMatch(/ErrorDocument|RewriteEngine/);
 });
+it('Yandex onay dosyası yerindedir ve değişmemiştir',()=>{
+  expect(readFileSync('yandex_20a11d0918b8394e.html','utf8')).toContain('<body>Verification: 20a11d0918b8394e</body>');
+});
 it('her oyunda tek açıklama, tek başlık ve JavaScript uyarısı vardır',()=>{
   for(const g of readdirSync('games')){
     const html=shareTags().transformIndexHtml(readFileSync(`games/${g}/index.html`,'utf8'),{filename:`/x/games/${g}/index.html`});
