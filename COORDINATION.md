@@ -838,6 +838,8 @@ AG-097 • Done • 2027-01-01T18:44:47Z • PR #93 merged with the owner's appr
 Claude • Claimed 2027-01-01T20:02:52Z • claude/AG-098-paper-book • base 902805f
 Owner approved the playable demo and asked to finish the game (2027-01-01): a pop-up paper book, two chapters (Forest, Sea) of eight pages, three reading levels, optional reading aloud. Scope: games/paper-book/ (new), package.json (three), scripts/world/packs/paper-book.json and the word pool, scripts/art/paper-book, scripts/voices/paper_book.py, home/games.json, home/search.json, credits.php, scripts/test-part.mjs, tests.
 
+AG-098 • Done • 2027-01-01T21:47:40Z • PR #95 merged (ea6d36c) and on the hosting (Hosting run 53202767637, second attempt: the server did not answer the first). 450 unit tests and all browser tests passed; both chapters are played from first to last page in the tests. 11 words with pictures and sound added to the world pool. Seen live: the page and its guide; the cloud browser has no 3D graphics, so the live game itself was not played there. Not checked: a real phone or smartboard. Notes and how to add a chapter: games/paper-book/NOTES.md.
+
 ## AG-099 • Printable packs for grade 2 (six units)
 Claude • Claimed 2027-01-01T20:31:00Z • claude/AG-099-print-grade2 • base 5991eff
 Owner asked for word cards, sentence cards and worksheets for every grade 2 unit, not too simple, checked against the TYMM programme; unit 1 is shown to the owner first, nothing is published before that (2027-01-01). Scope: scripts/print/ (new files), scripts/art/words/m_school.py (new), print/, tests, docs. No addresses or menus change.
@@ -863,3 +865,9 @@ Plan:
 4. Also: scripts/copy-php.mjs copies pins/ and writes the feed pages; tests; docs/ADDRESSES.md.
 
 Pinterest in the cloud browser: login worked, but the profile stays empty and it answered "Too Many Requests" several times on a new account; do not keep trying. The two boards were not made by Claude: the owner makes them on the phone. The feeds are pasted by the owner at a computer: Ayarlar > toplu Pin oluşturma ("Bulk create Pins") > Auto-publish.
+
+AG-101 • Done • 2027-01-01T22:22:19Z • PR #96 merged as 940c1b6 and on the hosting (Hosting run 53206527788, third attempt: FTP did not answer the first two). 34 pins (17 world games, 17 pages and covers of grade 4 Free Time), feeds https://playtownenglish.com/rss/games/ and https://playtownenglish.com/rss/4-sinif/ (addresses are permanent), and `media` in site.json (empty) for a later move to R2. Unit and all browser tests passed. Seen live: both feeds, one pin picture, one pin link. Not checked: Pinterest reading the feeds; no file is on R2. Next: the owner makes the two boards and connects the feeds at a computer; grade 2 printables (AG-099) and every new world game need pins: docs/PINTEREST.md.
+
+## AG-102 • Pin queue (one a day), panel page, Paper Book scenes for Pinterest and Google
+Claude • Claimed 2027-01-01T22:37:58Z • claude/AG-102-pin-queue • base 1b80bf7
+Owner asked (2027-01-02) for a system that shares pictures of games and worksheets by itself without looking like spam, and approved the plan and taking over the Pinterest work from AG-101. The feeds must not be connected to Pinterest before this is on the site: now they offer all pins at once. Scope: home/rss.php, home/pins.php (new), dashboard/pins.php (new), bank/menu.php and bank/dashboard.js (one line each), scripts/pins/, pins/, home/topics.php, sitemap.php, scripts/copy-php.mjs, tests, docs. Feed addresses of AG-101 stay; one new: /rss/reading/.

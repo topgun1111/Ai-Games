@@ -13,7 +13,7 @@ if (!function_exists('e')) {
     }
 }
 
-/** @return array{name:string,url:string,email:string} url sonunda / yoktur; ayarlanmadıysa boştur. */
+/** @return array{name:string,url:string,email:string,media:string} url ve media sonunda / yoktur; ayarlanmadıysa boştur. */
 function site(): array
 {
     static $site = null;
@@ -22,13 +22,24 @@ function site(): array
         $data = is_file($file) ? json_decode((string) file_get_contents($file), true) : null;
         $text = static fn(string $k): string => is_string($data[$k] ?? null) ? trim($data[$k]) : '';
         $url = rtrim($text('url'), '/');
+        $media = rtrim($text('media'), '/');
         $site = [
             'name' => $text('name') !== '' ? $text('name') : 'English Games',
             'url' => preg_match('~^https?://[A-Za-z0-9.-]+(:\d{1,5})?(/[A-Za-z0-9._/-]*)?$~D', $url) ? $url : '',
             'email' => filter_var($text('email'), FILTER_VALIDATE_EMAIL) ? $text('email') : '',
+            'media' => preg_match('~^https://[a-z0-9.-]+(/[A-Za-z0-9._/-]*)?$~D', $media) ? $media : '',
         ];
     }
     return $site;
+}
+
+/**
+ * Büyük dosyaların (print/ ve pins/) adresi. site.json > media boşsa dosya sitenin kendisindedir: $root . $path
+ * Doluysa (R2 gibi ayrı bir depo) oradan gelir. Taşıma adımları: docs/PINTEREST.md
+ */
+function media(string $path, string $root = ''): string
+{
+    return (site()['media'] !== '' ? site()['media'] . '/' : $root) . $path;
 }
 
 /** Sınıfın dayandığı program, bankanın seed dosyasından. 1. sınıfta MEB'in İngilizce dersi yoktur; boş döner. */
@@ -58,7 +69,7 @@ function site_tags(string $path, string $root = ''): void
 }
 
 require_once __DIR__ . '/bots.php';
-bot_watch(preg_replace('~((topics|turkiye)/([a-z0-9-]+/){0,3}|[a-z]+-games/)$~', '', site_folder())); // yalnız botları yazar
+bot_watch(preg_replace('~((topics|turkiye|rss)/([a-z0-9-]+/){0,3}|[a-z]+-games/)$~', '', site_folder())); // yalnız botları yazar
 
 /** Ziyaretçi sayacının kodu (home/visits.php); sayfanın içindedir, ayrı bir dosya indirilmez. */
 function visit_js(): string
@@ -73,7 +84,8 @@ function site_headers(): void
     header('Cache-Control: no-cache');
     header('X-Content-Type-Options: nosniff');
     header('Referrer-Policy: no-referrer');
-    header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'self'; script-src 'sha256-" . base64_encode(hash('sha256', visit_js(), true)) . "'; base-uri 'none'; form-action 'none'");
+    $media = preg_replace('~^(https://[^/]+).*$~', ' $1', site()['media']);
+    header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self'$media; font-src 'self'; manifest-src 'self'; connect-src 'self'; script-src 'sha256-" . base64_encode(hash('sha256', visit_js(), true)) . "'; base-uri 'none'; form-action 'none'");
 }
 
 /** Bağlantı paylaşınca (WhatsApp vb.) görünen başlık ve resim. */

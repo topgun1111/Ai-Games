@@ -1,0 +1,33 @@
+{
+ "units": {
+  "4-4": {
+   "kartlar": {"lead": "33 resimli kart", "cover": [1]},
+   "calisma-kagidi": {"lead": "9 etkinlik, cevaplı", "cover": [2, 8]},
+   "words": {
+    "kelime-kartlari-arkali-1": "colouring book, draw, fly a kite, marbles, play with marbles, play chess, play table tennis, play football, read comics",
+    "kelime-kartlari-arkali-3": "watch cartoons, learn English, dance, sing, like, slowly, free time, go camping, go fishing",
+    "kelime-kartlari-arkali-5": "listen to music, paint, collect stamps, puppet show, origami, puzzle, board game, skateboard, karate",
+    "kelime-kartlari-arkali-7": "play volleyball, play hide and seek, skip rope, play hopscotch, spinning top, love"
+   }
+  }
+ },
+ "games": {
+  "snake": {"crop": [240, 800], "line": "Hear the word, find the right fruit, eat it!"},
+  "match": {"crop": [190, 905], "line": "Open the clams and match each word with its picture or sound."},
+  "wheel": {"crop": [60, 800], "line": "Spin the wheel and answer for points. Great for 2 to 4 teams!"},
+  "cowboy": {"crop": [115, 790], "line": "Listen to the sheriff and hit the right number."},
+  "monster": {"crop": [0, 880], "line": "It's got three eyes and a long tail. Listen and build it!"},
+  "clock": {"crop": [205, 865], "line": "Turn the hands of a giant clock and wake up a toy town."},
+  "taxi": {"crop": [145, 985], "line": "Turn left, go straight, stop next to the park. Follow your passenger!"},
+  "food-truck": {"crop": [25, 1070], "line": "Listen to your customers and make what they would like."},
+  "moving": {"crop": [165, 1015], "line": "Put the lamp on the table, behind the sofa or between two chairs."},
+  "champions": {"crop": [130, 985], "line": "Who is faster? Who is the tallest? Guess and watch the contest!"},
+  "freeze": {"crop": [120, 1070], "line": "The statues come alive at night. Find the one that is dancing!"},
+  "train": {"crop": [0, 1000], "line": "Put the word wagons in order and ride with your sentence."},
+  "echo": {"crop": [210, 860], "line": "Ship or sheep? Listen and fly into the right tunnel."},
+  "crane": {"crop": [305, 880], "line": "Pick up the big red ball! Listen and load the right toys."},
+  "detective": {"crop": [70, 900], "line": "Who ate the cake? Listen to the clues and find out."},
+  "luggage": {"crop": [200, 870], "line": "Find the big red suitcase or the small bag with white stars."},
+  "paper-book": {"crop": [180, 920], "line": "Read the page and help Pip the mouse in the forest and at sea."}
+ }
+}
