@@ -55,6 +55,7 @@ page_head('en', "$title: free ESL games for kids", $title, $about, '', $pinteres
 <h1><?= e($title) ?> <small>Free English games for kids</small></h1>
 <p>Pick a game and play. No sign-up.</p>
 <p class="hello" lang="tr">Bu site Türkiye'de hazırlandı. Öğretmenseniz <a href="turkiye/ogretmenler/">buradan başlayın</a></p>
+<p lang="tr"><a class="sheetlink" href="turkiye/kartlar/">Kartlar ve çalışma kâğıtları (PDF)</a></p>
 </div>
 <?php
 if ($games) {

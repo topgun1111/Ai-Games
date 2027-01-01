@@ -105,7 +105,8 @@ function grades_page(): void
 <main class="wrap home">
 <h1>İngilizce Oyunları</h1>
 <p class="hello">Türkiye'de, İngilizce dersi müfredatındaki ünitelere göre hazırlandı. <a href="ogretmenler/">Öğretmenler için</a></p>
-<p>Sınıfını seç.</p>
+<?php print_banner(); ?>
+<p>Oyunlar için sınıfını seç.</p>
 <nav class="covers" aria-label="Sınıflar">
 <?php foreach ($grades as $g => $units):
     $names = [];
@@ -181,7 +182,8 @@ function grade_page(int $grade): void
 <?php if ($src !== ''): ?><img src="<?= e($src) ?>" alt="" width="192" height="192"><?php endif; ?>
 <span class="words"><span class="name"><?= $unitName === '' ? "Ünite $u" : e($unitName) ?></span><?php if ($unitTr !== ''): ?><span class="tr"><?= e($unitTr) ?></span><?php endif; ?></span>
 <span class="count"><?= $count ? "$count oyun" : 'Yakında' ?></span>
-<?= $close ?></li>
+<?= $close ?>
+<?php if ($kinds = print_kinds($grade, $u)): ?><div class="get"><?php foreach ($kinds as $kind => $text): ?><a href="<?= e("$u-unite/$kind/") ?>" aria-label="<?= e("$u. ünite: $text") ?>"><?= e($text) ?></a><?php endforeach; ?></div><?php endif; ?></li>
 <?php endforeach; ?>
 </ol>
 <?php show_programme($grade); ?>
@@ -271,6 +273,7 @@ function unit_page(int $grade, int $unit): void
     site_headers();
     page_head('tr', $tag, $title, $about, class_path($grade, $unit), class_data($grade, $unit, $name, $tag, $about, class_path($grade, $unit)));
     unit_top($grade, $unit, "<small>$grade. Sınıf İngilizce" . ($name === '' ? '' : ", $unit. Ünite") . '</small> ' . ($name === '' ? "Ünite $unit" : e($name)));
+    print_doors($grade, $unit);
     $games = $tree[$grade][$unit] ?? [];
     if ($games) {
         show_games($games, $grade, $unit);
