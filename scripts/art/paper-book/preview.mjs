@@ -1,0 +1,7 @@
+// npx vite --port 5199 açıkken: CHROMIUM_PATH=... node scripts/art/paper-book/preview.mjs KLASOR   → ön sayfa resmi (pv-island.png; 1280x720 preview.webp yapılır, sonra scripts/art/share.py)
+import {chromium} from '@playwright/test';
+const out=process.argv[2],b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader']}),p=await b.newPage({viewport:{width:1280,height:720}});
+await p.addInitScript(()=>localStorage.setItem('paper-book-world',JSON.stringify({quality:'high',sound:false})));
+for(const[c,i,n]of[[1,2,'island']]){await p.goto('http://127.0.0.1:5199/games/paper-book/?world=1&test=1');await p.waitForFunction('window.paperBook',null,{timeout:90000});await p.addStyleTag({content:'#note,#top{opacity:0!important}#logo{position:fixed;left:0;right:0;top:128px;text-align:center;font:800 84px/.88 Grandstander;color:#c8383f;-webkit-text-stroke:14px #fffaf0;paint-order:stroke fill;filter:drop-shadow(0 5px 4px #0004)}#logo i{font:inherit;font-size:54px;display:block}'});await p.evaluate(()=>{const d=document.createElement('div');d.id='logo';d.innerHTML='<i>The</i>Paper<br>Book';document.body.append(d)});
+ await p.evaluate(([c,i])=>{const paperBook=window.paperBook;paperBook.speed(4);paperBook.go(c,i)},[c,i]);await p.waitForFunction('paperBook.ready()',null,{timeout:90000});await p.waitForTimeout(2500);await p.screenshot({path:`${out}/pv-${n}.png`})}
+await b.close();

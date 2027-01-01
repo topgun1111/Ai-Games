@@ -1,0 +1,300 @@
+{
+ "game": "paper-book",
+ "topics": {
+  "animals": "Animals",
+  "clothes": "Clothes",
+  "colours": "Colours and shapes",
+  "food": "Food and drinks",
+  "home": "Home",
+  "jobs": "Jobs",
+  "nature": "Nature",
+  "school": "School",
+  "stories": "Stories",
+  "travel": "Holidays",
+  "weather": "Weather and seasons"
+ },
+ "words": [
+  {
+   "en": "mouse",
+   "type": "noun",
+   "topic": "animals",
+   "level": 1
+  },
+  {
+   "en": "worm",
+   "type": "noun",
+   "topic": "animals",
+   "level": 2
+  },
+  {
+   "en": "crab",
+   "type": "noun",
+   "topic": "animals",
+   "level": 2
+  },
+  {
+   "en": "jellyfish",
+   "type": "noun",
+   "topic": "animals",
+   "level": 3
+  },
+  {
+   "en": "sea",
+   "type": "noun",
+   "topic": "nature",
+   "level": 1
+  },
+  {
+   "en": "log",
+   "type": "noun",
+   "topic": "nature",
+   "level": 3
+  },
+  {
+   "en": "beehive",
+   "type": "noun",
+   "topic": "nature",
+   "level": 3
+  },
+  {
+   "en": "boat",
+   "type": "noun",
+   "topic": "travel",
+   "level": 1
+  },
+  {
+   "en": "lighthouse",
+   "type": "noun",
+   "topic": "travel",
+   "level": 3
+  },
+  {
+   "en": "bell",
+   "type": "noun",
+   "topic": "home",
+   "level": 2
+  },
+  {
+   "en": "treasure",
+   "type": "noun",
+   "topic": "stories",
+   "level": 2
+  },
+  {
+   "en": "bear",
+   "type": "noun",
+   "topic": "animals",
+   "level": 3
+  },
+  {
+   "en": "squirrel",
+   "type": "noun",
+   "topic": "animals",
+   "level": 3
+  },
+  {
+   "en": "hedgehog",
+   "type": "noun",
+   "topic": "animals",
+   "level": 3
+  },
+  {
+   "en": "owl",
+   "type": "noun",
+   "topic": "animals",
+   "level": 3
+  },
+  {
+   "en": "bird",
+   "type": "noun",
+   "topic": "animals",
+   "level": 1
+  },
+  {
+   "en": "snake",
+   "type": "noun",
+   "topic": "animals",
+   "level": 3
+  },
+  {
+   "en": "dog",
+   "type": "noun",
+   "topic": "animals",
+   "level": 1
+  },
+  {
+   "en": "rabbit",
+   "type": "noun",
+   "topic": "animals",
+   "level": 1
+  },
+  {
+   "en": "crocodile",
+   "type": "noun",
+   "topic": "animals",
+   "level": 3
+  },
+  {
+   "en": "frog",
+   "type": "noun",
+   "topic": "animals",
+   "level": 2
+  },
+  {
+   "en": "bee",
+   "type": "noun",
+   "topic": "animals",
+   "level": 2
+  },
+  {
+   "en": "duck",
+   "type": "noun",
+   "topic": "animals",
+   "level": 1
+  },
+  {
+   "en": "whale",
+   "type": "noun",
+   "topic": "animals",
+   "level": 3
+  },
+  {
+   "en": "turtle",
+   "type": "noun",
+   "topic": "animals",
+   "level": 1
+  },
+  {
+   "en": "octopus",
+   "type": "noun",
+   "topic": "animals",
+   "level": 3
+  },
+  {
+   "en": "fish",
+   "type": "noun",
+   "topic": "animals",
+   "level": 1
+  },
+  {
+   "en": "cat",
+   "type": "noun",
+   "topic": "animals",
+   "level": 1
+  },
+  {
+   "en": "goldfish",
+   "type": "noun",
+   "topic": "animals",
+   "level": 1
+  },
+  {
+   "en": "apple",
+   "type": "noun",
+   "topic": "food",
+   "level": 1
+  },
+  {
+   "en": "mushroom",
+   "type": "noun",
+   "topic": "food",
+   "level": 3
+  },
+  {
+   "en": "cave",
+   "type": "noun",
+   "topic": "nature",
+   "level": 3
+  },
+  {
+   "en": "bridge",
+   "type": "noun",
+   "topic": "travel",
+   "level": 3
+  },
+  {
+   "en": "river",
+   "type": "noun",
+   "topic": "nature",
+   "level": 2
+  },
+  {
+   "en": "tree",
+   "type": "noun",
+   "topic": "nature",
+   "level": 2
+  },
+  {
+   "en": "door",
+   "type": "noun",
+   "topic": "school",
+   "level": 1
+  },
+  {
+   "en": "hat",
+   "type": "noun",
+   "topic": "clothes",
+   "level": 1
+  },
+  {
+   "en": "box",
+   "type": "noun",
+   "topic": "school",
+   "level": 1
+  },
+  {
+   "en": "key",
+   "type": "noun",
+   "topic": "home",
+   "level": 1
+  },
+  {
+   "en": "rainbow",
+   "type": "noun",
+   "topic": "weather",
+   "level": 1
+  },
+  {
+   "en": "island",
+   "type": "noun",
+   "topic": "nature",
+   "level": 3
+  },
+  {
+   "en": "tent",
+   "type": "noun",
+   "topic": "nature",
+   "level": 3
+  },
+  {
+   "en": "house",
+   "type": "noun",
+   "topic": "home",
+   "level": 1
+  },
+  {
+   "en": "baker",
+   "type": "noun",
+   "topic": "jobs",
+   "level": 2
+  },
+  {
+   "en": "lamp",
+   "type": "noun",
+   "topic": "home",
+   "level": 1
+  },
+  {
+   "en": "star",
+   "type": "noun",
+   "topic": "colours",
+   "level": 1
+  },
+  {
+   "en": "shell",
+   "type": "noun",
+   "topic": "animals",
+   "level": 3
+  }
+ ]
+}

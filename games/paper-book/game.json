@@ -1,0 +1,7 @@
+{
+  "title": "The Paper Book",
+  "description": "Açılan kâğıt kitapta okuma oyunu. Cümleyi oku, fare Pip'e yardım et: orman ve deniz bölümleri, 16 sayfa. Üç okuma seviyesi vardır; isteyen cümleleri dinleyebilir.",
+  "world": {
+    "description": "A reading game in a pop-up paper book. Read the page and help Pip the mouse: pick the right apple, cross the river, find the treasure. Two chapters, 16 pages and three reading levels."
+  }
+}

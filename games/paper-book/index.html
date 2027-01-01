@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Paper Book</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#6b4331">
+<link rel="icon" href="./icon.webp">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="A paper pop-up book. Keys 1 to 3 choose a thing, Space reads the sentence aloud."></canvas>
+<p id="loading">Opening the paper box…</p>
+<section id="title" hidden>
+  <h1 class="sr">The Paper Book</h1>
+  <p>Read the page. Then tap the right thing.</p>
+  <div class="row">
+    <div class="pick" id="level" role="radiogroup" aria-label="How much to read"><button role="radio" data-v="1">Short</button><button role="radio" data-v="2">Longer</button><button role="radio" data-v="3">A story</button></div>
+    <div class="pick" id="aloud" role="radiogroup" aria-label="Who reads"><button role="radio" data-v="0">I read</button><button role="radio" data-v="1">Read to me</button></div>
+  </div>
+  <div class="row"><div class="pick" id="chapter" role="radiogroup" aria-label="Chapter"><button role="radio" data-v="0">1 The Forest</button><button role="radio" data-v="1">2 The Sea</button></div><button id="play" class="big">Open the book</button></div>
+  <div class="row small"><button id="quality"></button><a id="site" href="../../index.php">All games</a><small>Computer-made voice</small></div>
+</section>
+<header id="top" hidden>
+  <button class="round" id="home" aria-label="Back to the cover"><svg viewBox="0 0 24 24"><path d="M4 11.500 12 4l8 7.500V20h-5.500v-5h-5v5H4z"/></svg></button>
+  <ol id="dots" aria-label="Pages"></ol>
+  <button class="round" id="read" aria-label="Read every page to me"><svg viewBox="0 0 24 24"><path d="M12 6.500C9.500 4.500 6 4.500 3.500 5.500v12c2.500-1 6-1 8.500 1 2.500-2 6-2 8.500-1v-12c-2.500-1-6-1-8.500 1zM12 6.500v12"/></svg></button>
+  <button class="round" id="sound" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M17.400 6.600a7.600 7.600 0 0 1 0 10.800"/><path class="off" d="m15 9.500 5 5m0-5-5 5"/></svg></button>
+</header>
+<div id="note" class="away" hidden><div><p id="say" aria-live="polite"></p><button class="round" id="ear" aria-label="Listen to the sentence"><svg viewBox="0 0 24 24"><path d="M7 9a5.500 5.500 0 1 1 9.500 4c-1.500 1.500-2 2-2 4a3 3 0 0 1-5.500 1.500M10 9.500a2.500 2.500 0 1 1 4 2"/></svg></button></div><button id="next" class="big" hidden></button></div>
+<section id="end" hidden><div><h2 id="etitle"></h2><ol id="estars" aria-hidden="true"></ol><p id="etext"></p><div class="row"><button id="more" class="big"></button><button id="again" class="plain">Read it again</button><button id="exit" class="plain">Cover</button></div></div></section>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

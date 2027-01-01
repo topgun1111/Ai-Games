@@ -18,6 +18,7 @@ page_start('Credits', 'Pictures, voices, fonts and software used on this site, w
 <h2>Software</h2>
 <ul>
 <li>Babylon.js, <a href="licenses/babylonjs.txt">Apache 2.0</a>, for the 3D games</li>
+<li>three.js, <a href="licenses/threejs.txt">MIT licence</a>, for The Paper Book</li>
 </ul>
 <h2>Fonts</h2>
 <p>All fonts are under the SIL Open Font License 1.1.</p>
