@@ -1,4 +1,1396 @@
 {
+ "2-1": {
+  "kartlar": {
+   "about": "2. sınıf İngilizce 1. ünite School Life kartları: 41 resimli kelime kartı ve 16 çift cümle kartı, ücretsiz PDF.",
+   "intro": "Ünitenin 41 kelimesi için resimli kartlar, soru ve cevap için cümle kartları. Kesik çizgilerden kesin; boş kartları siz doldurun.",
+   "files": [
+    {
+     "file": "kelime-kartlari",
+     "title": "Kelime kartları",
+     "text": "5 sayfa, 41 kart",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-school-life-kelime-kartlari-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-school-life-kelime-kartlari-2.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-school-life-kelime-kartlari-3.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-school-life-kelime-kartlari-4.webp"
+      },
+      {
+       "title": "5. sayfa",
+       "text": "5 kart, 4 boş",
+       "picture": "2-sinif-ingilizce-school-life-kelime-kartlari-5.webp"
+      }
+     ]
+    },
+    {
+     "file": "cumle-kartlari",
+     "title": "Cümle kartları",
+     "text": "4 sayfa, 16 soru ve cevap",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "soru ve cevap",
+       "picture": "2-sinif-ingilizce-school-life-cumle-kartlari-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "soru ve cevap",
+       "picture": "2-sinif-ingilizce-school-life-cumle-kartlari-2.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "soru ve cevap",
+       "picture": "2-sinif-ingilizce-school-life-cumle-kartlari-3.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "soru ve cevap",
+       "picture": "2-sinif-ingilizce-school-life-cumle-kartlari-4.webp"
+      }
+     ]
+    },
+    {
+     "file": "kelime-kartlari-arkali",
+     "title": "Arkası Türkçe kartlar",
+     "text": "10 sayfa, çift taraflı baskı",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-school-life-kelime-kartlari-1.webp"
+      },
+      {
+       "title": "1. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-school-life-kelime-kartlari-turkce-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-school-life-kelime-kartlari-2.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-school-life-kelime-kartlari-turkce-2.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-school-life-kelime-kartlari-3.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-school-life-kelime-kartlari-turkce-3.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-school-life-kelime-kartlari-4.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-school-life-kelime-kartlari-turkce-4.webp"
+      },
+      {
+       "title": "5. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-school-life-kelime-kartlari-5.webp"
+      },
+      {
+       "title": "5. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-school-life-kelime-kartlari-turkce-5.webp"
+      }
+     ]
+    }
+   ],
+   "tips": [
+    "Cümle kartları: mavi soru kartlarını bir gruba, yeşil cevap kartlarını öbür gruba dağıtın; eşini bulan birlikte okusun.",
+    "Hafıza oyunu: kelime kartlarından iki takım basın, ters çevirip eşlerini bulsunlar.",
+    "Neresi eksik: beş kartı tahtaya asın, sınıf gözünü kapatsın, birini alın; eksik olanı söylesinler.",
+    "Sessiz sinema: bir öğrenci kart çeker ve canlandırır, sınıf tahmin eder.",
+    "Kalın kâğıda basıp kaplarsanız yıllarca kullanırsınız.",
+    "Arkası Türkçe kartlarda yazıcıda “çift taraflı, uzun kenardan çevir” seçeneğini işaretleyin."
+   ]
+  },
+  "calisma-kagidi": {
+   "about": "2. sınıf İngilizce 1. ünite School Life çalışma kâğıdı: okuma, dinleme, diyalog, kes yapıştır, zar oyunu. 11 etkinlik, cevap anahtarı, ücretsiz PDF.",
+   "intro": "Her sayfada tek bir iş vardır: hepsini basın ya da o günkü dersin sayfasını seçin. Süreler ve dinleme metni öğretmen sayfasında.",
+   "files": [
+    {
+     "file": "calisma-kagidi",
+     "title": "School Life çalışma paketi",
+     "text": "11 etkinlik, cevap anahtarı",
+     "pages": [
+      {
+       "title": "1. Who's this?",
+       "text": "Resme bakıp kelimeyi yazma (10 dk)",
+       "picture": "2-sinif-ingilizce-school-life-calisma-kagidi-1.webp"
+      },
+      {
+       "title": "2. Places at school",
+       "text": "Kelime avı ve yazma (15 dk)",
+       "picture": "2-sinif-ingilizce-school-life-calisma-kagidi-2.webp"
+      },
+      {
+       "title": "3. Where are they?",
+       "text": "Okuyup kişiyi doğru yere yapıştırma (20 dk)",
+       "picture": "2-sinif-ingilizce-school-life-calisma-kagidi-3.webp"
+      },
+      {
+       "title": "4. Days of the week",
+       "text": "Günler treni ve takvim (15 dk)",
+       "picture": "2-sinif-ingilizce-school-life-calisma-kagidi-4.webp"
+      },
+      {
+       "title": "5. Listening",
+       "text": "Dinleyip numaralama ve eşleştirme (15 dk)",
+       "picture": "2-sinif-ingilizce-school-life-calisma-kagidi-5.webp"
+      },
+      {
+       "title": "6. Nice to meet you!",
+       "text": "Tanışma diyaloğu (15 dk)",
+       "picture": "2-sinif-ingilizce-school-life-calisma-kagidi-6.webp"
+      },
+      {
+       "title": "7. My friends",
+       "text": "Sınıf anketi ve arkadaşını tanıtma (20 dk)",
+       "picture": "2-sinif-ingilizce-school-life-calisma-kagidi-7.webp"
+      },
+      {
+       "title": "8. a or b?",
+       "text": "a ve b sesleri (15 dk)",
+       "picture": "2-sinif-ingilizce-school-life-calisma-kagidi-8.webp"
+      },
+      {
+       "title": "9. Special days",
+       "text": "Bayramları eşleştirme (15 dk)",
+       "picture": "2-sinif-ingilizce-school-life-calisma-kagidi-9.webp"
+      },
+      {
+       "title": "10. School race",
+       "text": "Zarla konuşma oyunu (20 dk)",
+       "picture": "2-sinif-ingilizce-school-life-calisma-kagidi-10.webp"
+      },
+      {
+       "title": "11. My school",
+       "text": "Okulunu çizip anlatma (25 dk)",
+       "picture": "2-sinif-ingilizce-school-life-calisma-kagidi-11.webp"
+      },
+      {
+       "title": "Öğretmen sayfası",
+       "text": "Süreler, kullanım ve dinleme metni",
+       "picture": "2-sinif-ingilizce-school-life-calisma-kagidi-12.webp"
+      },
+      {
+       "title": "Cevap anahtarı",
+       "text": "Bütün sayfaların cevapları",
+       "picture": "2-sinif-ingilizce-school-life-calisma-kagidi-13.webp"
+      }
+     ]
+    }
+   ],
+   "tips": [
+    "Sayfalar ünitenin sırasına uygundur; 11. sayfa ünite sonu görevidir.",
+    "Dinleme sayfasında metni öğretmen okur; metin 12. sayfadadır.",
+    "Kes yapıştır sayfasını arkasına başka sayfa gelmeyecek şekilde tek taraflı basın.",
+    "Zar oyunu için 3-4 kişilik gruplar kurun. Zar yoksa telefondaki bir zar uygulaması yeter.",
+    "Sayfaların altındaki karekod bu ünitenin oyunlarını açar; öğrenci evde telefonundan oynayabilir."
+   ]
+  }
+ },
+ "2-2": {
+  "kartlar": {
+   "about": "2. sınıf İngilizce 2. ünite Classroom Life kartları: 74 resimli kelime kartı ve 14 çift cümle kartı, ücretsiz PDF.",
+   "intro": "Ünitenin 74 kelimesi için resimli kartlar, soru ve cevap için cümle kartları. Kesik çizgilerden kesin; boş kartları siz doldurun.",
+   "files": [
+    {
+     "file": "kelime-kartlari",
+     "title": "Kelime kartları",
+     "text": "9 sayfa, 74 kart",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-2.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-3.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-4.webp"
+      },
+      {
+       "title": "5. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-5.webp"
+      },
+      {
+       "title": "6. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-6.webp"
+      },
+      {
+       "title": "7. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-7.webp"
+      },
+      {
+       "title": "8. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-8.webp"
+      },
+      {
+       "title": "9. sayfa",
+       "text": "2 kart, 7 boş",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-9.webp"
+      }
+     ]
+    },
+    {
+     "file": "cumle-kartlari",
+     "title": "Cümle kartları",
+     "text": "4 sayfa, 14 soru ve cevap",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "soru ve cevap",
+       "picture": "2-sinif-ingilizce-classroom-life-cumle-kartlari-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "soru ve cevap",
+       "picture": "2-sinif-ingilizce-classroom-life-cumle-kartlari-2.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "soru ve cevap",
+       "picture": "2-sinif-ingilizce-classroom-life-cumle-kartlari-3.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "soru ve cevap",
+       "picture": "2-sinif-ingilizce-classroom-life-cumle-kartlari-4.webp"
+      }
+     ]
+    },
+    {
+     "file": "kelime-kartlari-arkali",
+     "title": "Arkası Türkçe kartlar",
+     "text": "18 sayfa, çift taraflı baskı",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-1.webp"
+      },
+      {
+       "title": "1. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-turkce-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-2.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-turkce-2.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-3.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-turkce-3.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-4.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-turkce-4.webp"
+      },
+      {
+       "title": "5. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-5.webp"
+      },
+      {
+       "title": "5. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-turkce-5.webp"
+      },
+      {
+       "title": "6. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-6.webp"
+      },
+      {
+       "title": "6. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-turkce-6.webp"
+      },
+      {
+       "title": "7. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-7.webp"
+      },
+      {
+       "title": "7. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-turkce-7.webp"
+      },
+      {
+       "title": "8. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-8.webp"
+      },
+      {
+       "title": "8. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-turkce-8.webp"
+      },
+      {
+       "title": "9. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-9.webp"
+      },
+      {
+       "title": "9. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-classroom-life-kelime-kartlari-turkce-9.webp"
+      }
+     ]
+    }
+   ],
+   "tips": [
+    "Cümle kartları: mavi soru kartlarını bir gruba, yeşil cevap kartlarını öbür gruba dağıtın; eşini bulan birlikte okusun.",
+    "Hafıza oyunu: kelime kartlarından iki takım basın, ters çevirip eşlerini bulsunlar.",
+    "Neresi eksik: beş kartı tahtaya asın, sınıf gözünü kapatsın, birini alın; eksik olanı söylesinler.",
+    "Sessiz sinema: bir öğrenci kart çeker ve canlandırır, sınıf tahmin eder.",
+    "Kalın kâğıda basıp kaplarsanız yıllarca kullanırsınız.",
+    "Arkası Türkçe kartlarda yazıcıda “çift taraflı, uzun kenardan çevir” seçeneğini işaretleyin."
+   ]
+  },
+  "calisma-kagidi": {
+   "about": "2. sınıf İngilizce 2. ünite Classroom Life çalışma kâğıdı: okuma, dinleme, diyalog, kes yapıştır, zar oyunu. 11 etkinlik, cevap anahtarı, ücretsiz PDF.",
+   "intro": "Her sayfada tek bir iş vardır: hepsini basın ya da o günkü dersin sayfasını seçin. Süreler ve dinleme metni öğretmen sayfasında.",
+   "files": [
+    {
+     "file": "calisma-kagidi",
+     "title": "Classroom Life çalışma paketi",
+     "text": "11 etkinlik, cevap anahtarı",
+     "pages": [
+      {
+       "title": "1. In my classroom",
+       "text": "Resimli bulmaca (10 dk)",
+       "picture": "2-sinif-ingilizce-classroom-life-calisma-kagidi-1.webp"
+      },
+      {
+       "title": "2. Read and colour",
+       "text": "Okuyup söylenen renge boyama (15 dk)",
+       "picture": "2-sinif-ingilizce-classroom-life-calisma-kagidi-2.webp"
+      },
+      {
+       "title": "3. How many?",
+       "text": "Sayıp yazıyla yazma (10 dk)",
+       "picture": "2-sinif-ingilizce-classroom-life-calisma-kagidi-3.webp"
+      },
+      {
+       "title": "4. Eleven to twenty",
+       "text": "11-20 sayıları ve toplama (15 dk)",
+       "picture": "2-sinif-ingilizce-classroom-life-calisma-kagidi-4.webp"
+      },
+      {
+       "title": "5. Listening",
+       "text": "Dinleyip numaralama ve boyama (15 dk)",
+       "picture": "2-sinif-ingilizce-classroom-life-calisma-kagidi-5.webp"
+      },
+      {
+       "title": "6. My teacher says …",
+       "text": "Sınıf yönergelerini okuma (10 dk)",
+       "picture": "2-sinif-ingilizce-classroom-life-calisma-kagidi-6.webp"
+      },
+      {
+       "title": "7. Can I …?",
+       "text": "İzin isteme diyaloğu (15 dk)",
+       "picture": "2-sinif-ingilizce-classroom-life-calisma-kagidi-7.webp"
+      },
+      {
+       "title": "8. His or her?",
+       "text": "his, her ve my (15 dk)",
+       "picture": "2-sinif-ingilizce-classroom-life-calisma-kagidi-8.webp"
+      },
+      {
+       "title": "9. c or d?",
+       "text": "c ve d sesleri (15 dk)",
+       "picture": "2-sinif-ingilizce-classroom-life-calisma-kagidi-9.webp"
+      },
+      {
+       "title": "10. Classroom race",
+       "text": "Zarla konuşma oyunu (20 dk)",
+       "picture": "2-sinif-ingilizce-classroom-life-calisma-kagidi-10.webp"
+      },
+      {
+       "title": "11. My classroom",
+       "text": "Sınıfını çizip anlatma (25 dk)",
+       "picture": "2-sinif-ingilizce-classroom-life-calisma-kagidi-11.webp"
+      },
+      {
+       "title": "Öğretmen sayfası",
+       "text": "Süreler, kullanım ve dinleme metni",
+       "picture": "2-sinif-ingilizce-classroom-life-calisma-kagidi-12.webp"
+      },
+      {
+       "title": "Cevap anahtarı",
+       "text": "Bütün sayfaların cevapları",
+       "picture": "2-sinif-ingilizce-classroom-life-calisma-kagidi-13.webp"
+      }
+     ]
+    }
+   ],
+   "tips": [
+    "Sayfalar ünitenin sırasına uygundur; 11. sayfa ünite sonu görevidir.",
+    "Dinleme sayfasında metni öğretmen okur; metin 12. sayfadadır.",
+    "Kes yapıştır sayfasını arkasına başka sayfa gelmeyecek şekilde tek taraflı basın.",
+    "Zar oyunu için 3-4 kişilik gruplar kurun. Zar yoksa telefondaki bir zar uygulaması yeter.",
+    "Sayfaların altındaki karekod bu ünitenin oyunlarını açar; öğrenci evde telefonundan oynayabilir."
+   ]
+  }
+ },
+ "2-3": {
+  "kartlar": {
+   "about": "2. sınıf İngilizce 3. ünite Personal Life kartları: 54 resimli kelime kartı ve 15 çift cümle kartı, ücretsiz PDF.",
+   "intro": "Ünitenin 54 kelimesi için resimli kartlar, soru ve cevap için cümle kartları. Kesik çizgilerden kesin; boş kartları siz doldurun.",
+   "files": [
+    {
+     "file": "kelime-kartlari",
+     "title": "Kelime kartları",
+     "text": "6 sayfa, 54 kart",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-personal-life-kelime-kartlari-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-personal-life-kelime-kartlari-2.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-personal-life-kelime-kartlari-3.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-personal-life-kelime-kartlari-4.webp"
+      },
+      {
+       "title": "5. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-personal-life-kelime-kartlari-5.webp"
+      },
+      {
+       "title": "6. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-personal-life-kelime-kartlari-6.webp"
+      }
+     ]
+    },
+    {
+     "file": "cumle-kartlari",
+     "title": "Cümle kartları",
+     "text": "4 sayfa, 15 soru ve cevap",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "soru ve cevap",
+       "picture": "2-sinif-ingilizce-personal-life-cumle-kartlari-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "soru ve cevap",
+       "picture": "2-sinif-ingilizce-personal-life-cumle-kartlari-2.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "soru ve cevap",
+       "picture": "2-sinif-ingilizce-personal-life-cumle-kartlari-3.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "soru ve cevap",
+       "picture": "2-sinif-ingilizce-personal-life-cumle-kartlari-4.webp"
+      }
+     ]
+    },
+    {
+     "file": "kelime-kartlari-arkali",
+     "title": "Arkası Türkçe kartlar",
+     "text": "12 sayfa, çift taraflı baskı",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-personal-life-kelime-kartlari-1.webp"
+      },
+      {
+       "title": "1. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-personal-life-kelime-kartlari-turkce-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-personal-life-kelime-kartlari-2.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-personal-life-kelime-kartlari-turkce-2.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-personal-life-kelime-kartlari-3.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-personal-life-kelime-kartlari-turkce-3.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-personal-life-kelime-kartlari-4.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-personal-life-kelime-kartlari-turkce-4.webp"
+      },
+      {
+       "title": "5. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-personal-life-kelime-kartlari-5.webp"
+      },
+      {
+       "title": "5. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-personal-life-kelime-kartlari-turkce-5.webp"
+      },
+      {
+       "title": "6. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-personal-life-kelime-kartlari-6.webp"
+      },
+      {
+       "title": "6. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-personal-life-kelime-kartlari-turkce-6.webp"
+      }
+     ]
+    }
+   ],
+   "tips": [
+    "Cümle kartları: mavi soru kartlarını bir gruba, yeşil cevap kartlarını öbür gruba dağıtın; eşini bulan birlikte okusun.",
+    "Hafıza oyunu: kelime kartlarından iki takım basın, ters çevirip eşlerini bulsunlar.",
+    "Neresi eksik: beş kartı tahtaya asın, sınıf gözünü kapatsın, birini alın; eksik olanı söylesinler.",
+    "Sessiz sinema: bir öğrenci kart çeker ve canlandırır, sınıf tahmin eder.",
+    "Kalın kâğıda basıp kaplarsanız yıllarca kullanırsınız.",
+    "Arkası Türkçe kartlarda yazıcıda “çift taraflı, uzun kenardan çevir” seçeneğini işaretleyin."
+   ]
+  },
+  "calisma-kagidi": {
+   "about": "2. sınıf İngilizce 3. ünite Personal Life çalışma kâğıdı: okuma, dinleme, diyalog, kes yapıştır, zar oyunu. 11 etkinlik, cevap anahtarı, ücretsiz PDF.",
+   "intro": "Her sayfada tek bir iş vardır: hepsini basın ya da o günkü dersin sayfasını seçin. Süreler ve dinleme metni öğretmen sayfasında.",
+   "files": [
+    {
+     "file": "calisma-kagidi",
+     "title": "Personal Life çalışma paketi",
+     "text": "11 etkinlik, cevap anahtarı",
+     "pages": [
+      {
+       "title": "1. My body",
+       "text": "Bedenin bölümlerini yazma (15 dk)",
+       "picture": "2-sinif-ingilizce-personal-life-calisma-kagidi-1.webp"
+      },
+      {
+       "title": "2. My clothes",
+       "text": "Kelime avı ve yazma (15 dk)",
+       "picture": "2-sinif-ingilizce-personal-life-calisma-kagidi-2.webp"
+      },
+      {
+       "title": "3. Who am I?",
+       "text": "Okuyup kişiyi bulma (15 dk)",
+       "picture": "2-sinif-ingilizce-personal-life-calisma-kagidi-3.webp"
+      },
+      {
+       "title": "4. What have you got?",
+       "text": "Havaya göre giysi yapıştırma (20 dk)",
+       "picture": "2-sinif-ingilizce-personal-life-calisma-kagidi-4.webp"
+      },
+      {
+       "title": "5. Listening",
+       "text": "Dinleyip numaralama ve yaş yazma (15 dk)",
+       "picture": "2-sinif-ingilizce-personal-life-calisma-kagidi-5.webp"
+      },
+      {
+       "title": "6. How’s the weather?",
+       "text": "Hava durumunu yazma (15 dk)",
+       "picture": "2-sinif-ingilizce-personal-life-calisma-kagidi-6.webp"
+      },
+      {
+       "title": "7. Happy birthday!",
+       "text": "Doğum günü diyaloğu (15 dk)",
+       "picture": "2-sinif-ingilizce-personal-life-calisma-kagidi-7.webp"
+      },
+      {
+       "title": "8. A sweet monster",
+       "text": "Sayma, yazma, okuyup boyama (15 dk)",
+       "picture": "2-sinif-ingilizce-personal-life-calisma-kagidi-8.webp"
+      },
+      {
+       "title": "9. e, f, g, h, i or j?",
+       "text": "e-j harfleri ve sesleri (15 dk)",
+       "picture": "2-sinif-ingilizce-personal-life-calisma-kagidi-9.webp"
+      },
+      {
+       "title": "10. Birthday race",
+       "text": "Zarla konuşma oyunu (20 dk)",
+       "picture": "2-sinif-ingilizce-personal-life-calisma-kagidi-10.webp"
+      },
+      {
+       "title": "11. My monster",
+       "text": "Canavarını çizip anlatma (25 dk)",
+       "picture": "2-sinif-ingilizce-personal-life-calisma-kagidi-11.webp"
+      },
+      {
+       "title": "Öğretmen sayfası",
+       "text": "Süreler, kullanım ve dinleme metni",
+       "picture": "2-sinif-ingilizce-personal-life-calisma-kagidi-12.webp"
+      },
+      {
+       "title": "Cevap anahtarı",
+       "text": "Bütün sayfaların cevapları",
+       "picture": "2-sinif-ingilizce-personal-life-calisma-kagidi-13.webp"
+      }
+     ]
+    }
+   ],
+   "tips": [
+    "Sayfalar ünitenin sırasına uygundur; 11. sayfa ünite sonu görevidir.",
+    "Dinleme sayfasında metni öğretmen okur; metin 12. sayfadadır.",
+    "Kes yapıştır sayfasını arkasına başka sayfa gelmeyecek şekilde tek taraflı basın.",
+    "Zar oyunu için 3-4 kişilik gruplar kurun. Zar yoksa telefondaki bir zar uygulaması yeter.",
+    "Sayfaların altındaki karekod bu ünitenin oyunlarını açar; öğrenci evde telefonundan oynayabilir."
+   ]
+  }
+ },
+ "2-4": {
+  "kartlar": {
+   "about": "2. sınıf İngilizce 4. ünite Family Life kartları: 29 resimli kelime kartı ve 12 çift cümle kartı, ücretsiz PDF.",
+   "intro": "Ünitenin 29 kelimesi için resimli kartlar, soru ve cevap için cümle kartları. Kesik çizgilerden kesin; boş kartları siz doldurun.",
+   "files": [
+    {
+     "file": "kelime-kartlari",
+     "title": "Kelime kartları",
+     "text": "4 sayfa, 29 kart",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-family-life-kelime-kartlari-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-family-life-kelime-kartlari-2.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-family-life-kelime-kartlari-3.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "2 kart, 7 boş",
+       "picture": "2-sinif-ingilizce-family-life-kelime-kartlari-4.webp"
+      }
+     ]
+    },
+    {
+     "file": "cumle-kartlari",
+     "title": "Cümle kartları",
+     "text": "3 sayfa, 12 soru ve cevap",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "soru ve cevap",
+       "picture": "2-sinif-ingilizce-family-life-cumle-kartlari-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "soru ve cevap",
+       "picture": "2-sinif-ingilizce-family-life-cumle-kartlari-2.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "soru ve cevap",
+       "picture": "2-sinif-ingilizce-family-life-cumle-kartlari-3.webp"
+      }
+     ]
+    },
+    {
+     "file": "kelime-kartlari-arkali",
+     "title": "Arkası Türkçe kartlar",
+     "text": "8 sayfa, çift taraflı baskı",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-family-life-kelime-kartlari-1.webp"
+      },
+      {
+       "title": "1. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-family-life-kelime-kartlari-turkce-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-family-life-kelime-kartlari-2.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-family-life-kelime-kartlari-turkce-2.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-family-life-kelime-kartlari-3.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-family-life-kelime-kartlari-turkce-3.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-family-life-kelime-kartlari-4.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-family-life-kelime-kartlari-turkce-4.webp"
+      }
+     ]
+    }
+   ],
+   "tips": [
+    "Cümle kartları: mavi soru kartlarını bir gruba, yeşil cevap kartlarını öbür gruba dağıtın; eşini bulan birlikte okusun.",
+    "Hafıza oyunu: kelime kartlarından iki takım basın, ters çevirip eşlerini bulsunlar.",
+    "Neresi eksik: beş kartı tahtaya asın, sınıf gözünü kapatsın, birini alın; eksik olanı söylesinler.",
+    "Sessiz sinema: bir öğrenci kart çeker ve canlandırır, sınıf tahmin eder.",
+    "Kalın kâğıda basıp kaplarsanız yıllarca kullanırsınız.",
+    "Arkası Türkçe kartlarda yazıcıda “çift taraflı, uzun kenardan çevir” seçeneğini işaretleyin."
+   ]
+  },
+  "calisma-kagidi": {
+   "about": "2. sınıf İngilizce 4. ünite Family Life çalışma kâğıdı: okuma, dinleme, diyalog, kes yapıştır, zar oyunu. 11 etkinlik, cevap anahtarı, ücretsiz PDF.",
+   "intro": "Her sayfada tek bir iş vardır: hepsini basın ya da o günkü dersin sayfasını seçin. Süreler ve dinleme metni öğretmen sayfasında.",
+   "files": [
+    {
+     "file": "calisma-kagidi",
+     "title": "Family Life çalışma paketi",
+     "text": "11 etkinlik, cevap anahtarı",
+     "pages": [
+      {
+       "title": "1. My family tree",
+       "text": "Aile ağacını yazma (15 dk)",
+       "picture": "2-sinif-ingilizce-family-life-calisma-kagidi-1.webp"
+      },
+      {
+       "title": "2. Secret words",
+       "text": "Şifre çözerek kelime bulma (15 dk)",
+       "picture": "2-sinif-ingilizce-family-life-calisma-kagidi-2.webp"
+      },
+      {
+       "title": "3. Ege’s family",
+       "text": "Okuma, True / False (15 dk)",
+       "picture": "2-sinif-ingilizce-family-life-calisma-kagidi-3.webp"
+      },
+      {
+       "title": "4. Family album",
+       "text": "Okuyup resmi yapıştırma (20 dk)",
+       "picture": "2-sinif-ingilizce-family-life-calisma-kagidi-4.webp"
+      },
+      {
+       "title": "5. Listening",
+       "text": "Dinleyip numaralama ve eşleştirme (15 dk)",
+       "picture": "2-sinif-ingilizce-family-life-calisma-kagidi-5.webp"
+      },
+      {
+       "title": "6. Hair and eyes",
+       "text": "Saç ve göz rengi yazma (15 dk)",
+       "picture": "2-sinif-ingilizce-family-life-calisma-kagidi-6.webp"
+      },
+      {
+       "title": "7. Who is she?",
+       "text": "Aileyi tanıtma diyaloğu (15 dk)",
+       "picture": "2-sinif-ingilizce-family-life-calisma-kagidi-7.webp"
+      },
+      {
+       "title": "8. k, l, m, n, o or p?",
+       "text": "k-p harfleri ve “o” sesi (15 dk)",
+       "picture": "2-sinif-ingilizce-family-life-calisma-kagidi-8.webp"
+      },
+      {
+       "title": "9. Guess who!",
+       "text": "Soru sorup kişiyi bulma oyunu (15 dk)",
+       "picture": "2-sinif-ingilizce-family-life-calisma-kagidi-9.webp"
+      },
+      {
+       "title": "10. Family race",
+       "text": "Zarla konuşma oyunu (20 dk)",
+       "picture": "2-sinif-ingilizce-family-life-calisma-kagidi-10.webp"
+      },
+      {
+       "title": "11. My family fact file",
+       "text": "Aile bilgi kartı hazırlama (25 dk)",
+       "picture": "2-sinif-ingilizce-family-life-calisma-kagidi-11.webp"
+      },
+      {
+       "title": "Öğretmen sayfası",
+       "text": "Süreler, kullanım ve dinleme metni",
+       "picture": "2-sinif-ingilizce-family-life-calisma-kagidi-12.webp"
+      },
+      {
+       "title": "Cevap anahtarı",
+       "text": "Bütün sayfaların cevapları",
+       "picture": "2-sinif-ingilizce-family-life-calisma-kagidi-13.webp"
+      }
+     ]
+    }
+   ],
+   "tips": [
+    "Sayfalar ünitenin sırasına uygundur; 11. sayfa ünite sonu görevidir.",
+    "Dinleme sayfasında metni öğretmen okur; metin 12. sayfadadır.",
+    "Kes yapıştır sayfasını arkasına başka sayfa gelmeyecek şekilde tek taraflı basın.",
+    "Zar oyunu için 3-4 kişilik gruplar kurun. Zar yoksa telefondaki bir zar uygulaması yeter.",
+    "Sayfaların altındaki karekod bu ünitenin oyunlarını açar; öğrenci evde telefonundan oynayabilir."
+   ]
+  }
+ },
+ "2-5": {
+  "kartlar": {
+   "about": "2. sınıf İngilizce 5. ünite Homes & Houses & Neighbourhoods kartları: 47 resimli kelime kartı ve 10 çift cümle kartı, ücretsiz PDF.",
+   "intro": "Ünitenin 47 kelimesi için resimli kartlar, soru ve cevap için cümle kartları. Kesik çizgilerden kesin; boş kartları siz doldurun.",
+   "files": [
+    {
+     "file": "kelime-kartlari",
+     "title": "Kelime kartları",
+     "text": "6 sayfa, 47 kart",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-kelime-kartlari-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-kelime-kartlari-2.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-kelime-kartlari-3.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-kelime-kartlari-4.webp"
+      },
+      {
+       "title": "5. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-kelime-kartlari-5.webp"
+      },
+      {
+       "title": "6. sayfa",
+       "text": "2 kart, 7 boş",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-kelime-kartlari-6.webp"
+      }
+     ]
+    },
+    {
+     "file": "cumle-kartlari",
+     "title": "Cümle kartları",
+     "text": "3 sayfa, 10 soru ve cevap",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "soru ve cevap",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-cumle-kartlari-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "soru ve cevap",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-cumle-kartlari-2.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "soru ve cevap",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-cumle-kartlari-3.webp"
+      }
+     ]
+    },
+    {
+     "file": "kelime-kartlari-arkali",
+     "title": "Arkası Türkçe kartlar",
+     "text": "12 sayfa, çift taraflı baskı",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-kelime-kartlari-1.webp"
+      },
+      {
+       "title": "1. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-kelime-kartlari-turkce-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-kelime-kartlari-2.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-kelime-kartlari-turkce-2.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-kelime-kartlari-3.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-kelime-kartlari-turkce-3.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-kelime-kartlari-4.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-kelime-kartlari-turkce-4.webp"
+      },
+      {
+       "title": "5. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-kelime-kartlari-5.webp"
+      },
+      {
+       "title": "5. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-kelime-kartlari-turkce-5.webp"
+      },
+      {
+       "title": "6. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-kelime-kartlari-6.webp"
+      },
+      {
+       "title": "6. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-kelime-kartlari-turkce-6.webp"
+      }
+     ]
+    }
+   ],
+   "tips": [
+    "Cümle kartları: mavi soru kartlarını bir gruba, yeşil cevap kartlarını öbür gruba dağıtın; eşini bulan birlikte okusun.",
+    "Hafıza oyunu: kelime kartlarından iki takım basın, ters çevirip eşlerini bulsunlar.",
+    "Neresi eksik: beş kartı tahtaya asın, sınıf gözünü kapatsın, birini alın; eksik olanı söylesinler.",
+    "Sessiz sinema: bir öğrenci kart çeker ve canlandırır, sınıf tahmin eder.",
+    "Kalın kâğıda basıp kaplarsanız yıllarca kullanırsınız.",
+    "Arkası Türkçe kartlarda yazıcıda “çift taraflı, uzun kenardan çevir” seçeneğini işaretleyin."
+   ]
+  },
+  "calisma-kagidi": {
+   "about": "2. sınıf İngilizce 5. ünite Homes & Houses & Neighbourhoods çalışma kâğıdı: okuma, dinleme, diyalog, kes yapıştır, zar oyunu. 11 etkinlik, cevap anahtarı, ücretsiz PDF.",
+   "intro": "Her sayfada tek bir iş vardır: hepsini basın ya da o günkü dersin sayfasını seçin. Süreler ve dinleme metni öğretmen sayfasında.",
+   "files": [
+    {
+     "file": "calisma-kagidi",
+     "title": "Homes & Houses & Neighbourhoods çalışma paketi",
+     "text": "11 etkinlik, cevap anahtarı",
+     "pages": [
+      {
+       "title": "1. Rooms in my house",
+       "text": "Odaların adını yazma (15 dk)",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-calisma-kagidi-1.webp"
+      },
+      {
+       "title": "2. Pets and furniture",
+       "text": "Resimli bulmaca (10 dk)",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-calisma-kagidi-2.webp"
+      },
+      {
+       "title": "3. Where is it?",
+       "text": "in, on, under, behind yazma (15 dk)",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-calisma-kagidi-3.webp"
+      },
+      {
+       "title": "4. Where are the pets?",
+       "text": "Okuyup doğru odaya yapıştırma (20 dk)",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-calisma-kagidi-4.webp"
+      },
+      {
+       "title": "5. Listening",
+       "text": "Dinleyip numaralama ve eşleştirme (15 dk)",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-calisma-kagidi-5.webp"
+      },
+      {
+       "title": "6. Which pet am I?",
+       "text": "Hayvan bilmeceleri okuma (15 dk)",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-calisma-kagidi-6.webp"
+      },
+      {
+       "title": "7. Come and see!",
+       "text": "Ev ve evcil hayvan diyaloğu (15 dk)",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-calisma-kagidi-7.webp"
+      },
+      {
+       "title": "8. Our pets",
+       "text": "Sınıf anketi ve grafik (20 dk)",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-calisma-kagidi-8.webp"
+      },
+      {
+       "title": "9. q, r, s, t, v or w?",
+       "text": "q-w harfleri, “v” ve “w” sesi (15 dk)",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-calisma-kagidi-9.webp"
+      },
+      {
+       "title": "10. House race",
+       "text": "Zarla konuşma oyunu (20 dk)",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-calisma-kagidi-10.webp"
+      },
+      {
+       "title": "11. My house",
+       "text": "Evini çizip anlatma (25 dk)",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-calisma-kagidi-11.webp"
+      },
+      {
+       "title": "Öğretmen sayfası",
+       "text": "Süreler, kullanım ve dinleme metni",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-calisma-kagidi-12.webp"
+      },
+      {
+       "title": "Cevap anahtarı",
+       "text": "Bütün sayfaların cevapları",
+       "picture": "2-sinif-ingilizce-homes-houses-neighbourhoods-calisma-kagidi-13.webp"
+      }
+     ]
+    }
+   ],
+   "tips": [
+    "Sayfalar ünitenin sırasına uygundur; 11. sayfa ünite sonu görevidir.",
+    "Dinleme sayfasında metni öğretmen okur; metin 12. sayfadadır.",
+    "Kes yapıştır sayfasını arkasına başka sayfa gelmeyecek şekilde tek taraflı basın.",
+    "Zar oyunu için 3-4 kişilik gruplar kurun. Zar yoksa telefondaki bir zar uygulaması yeter.",
+    "Sayfaların altındaki karekod bu ünitenin oyunlarını açar; öğrenci evde telefonundan oynayabilir."
+   ]
+  }
+ },
+ "2-6": {
+  "kartlar": {
+   "about": "2. sınıf İngilizce 6. ünite Life in the City & the World kartları: 57 resimli kelime kartı ve 12 çift cümle kartı, ücretsiz PDF.",
+   "intro": "Ünitenin 57 kelimesi için resimli kartlar, soru ve cevap için cümle kartları. Kesik çizgilerden kesin; boş kartları siz doldurun.",
+   "files": [
+    {
+     "file": "kelime-kartlari",
+     "title": "Kelime kartları",
+     "text": "7 sayfa, 57 kart",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-kelime-kartlari-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-kelime-kartlari-2.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-kelime-kartlari-3.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-kelime-kartlari-4.webp"
+      },
+      {
+       "title": "5. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-kelime-kartlari-5.webp"
+      },
+      {
+       "title": "6. sayfa",
+       "text": "9 kart",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-kelime-kartlari-6.webp"
+      },
+      {
+       "title": "7. sayfa",
+       "text": "3 kart, 6 boş",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-kelime-kartlari-7.webp"
+      }
+     ]
+    },
+    {
+     "file": "cumle-kartlari",
+     "title": "Cümle kartları",
+     "text": "3 sayfa, 12 soru ve cevap",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "soru ve cevap",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-cumle-kartlari-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "soru ve cevap",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-cumle-kartlari-2.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "soru ve cevap",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-cumle-kartlari-3.webp"
+      }
+     ]
+    },
+    {
+     "file": "kelime-kartlari-arkali",
+     "title": "Arkası Türkçe kartlar",
+     "text": "14 sayfa, çift taraflı baskı",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-kelime-kartlari-1.webp"
+      },
+      {
+       "title": "1. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-kelime-kartlari-turkce-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-kelime-kartlari-2.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-kelime-kartlari-turkce-2.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-kelime-kartlari-3.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-kelime-kartlari-turkce-3.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-kelime-kartlari-4.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-kelime-kartlari-turkce-4.webp"
+      },
+      {
+       "title": "5. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-kelime-kartlari-5.webp"
+      },
+      {
+       "title": "5. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-kelime-kartlari-turkce-5.webp"
+      },
+      {
+       "title": "6. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-kelime-kartlari-6.webp"
+      },
+      {
+       "title": "6. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-kelime-kartlari-turkce-6.webp"
+      },
+      {
+       "title": "7. sayfa",
+       "text": "ön",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-kelime-kartlari-7.webp"
+      },
+      {
+       "title": "7. sayfa",
+       "text": "arka",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-kelime-kartlari-turkce-7.webp"
+      }
+     ]
+    }
+   ],
+   "tips": [
+    "Cümle kartları: mavi soru kartlarını bir gruba, yeşil cevap kartlarını öbür gruba dağıtın; eşini bulan birlikte okusun.",
+    "Hafıza oyunu: kelime kartlarından iki takım basın, ters çevirip eşlerini bulsunlar.",
+    "Neresi eksik: beş kartı tahtaya asın, sınıf gözünü kapatsın, birini alın; eksik olanı söylesinler.",
+    "Sessiz sinema: bir öğrenci kart çeker ve canlandırır, sınıf tahmin eder.",
+    "Kalın kâğıda basıp kaplarsanız yıllarca kullanırsınız.",
+    "Arkası Türkçe kartlarda yazıcıda “çift taraflı, uzun kenardan çevir” seçeneğini işaretleyin."
+   ]
+  },
+  "calisma-kagidi": {
+   "about": "2. sınıf İngilizce 6. ünite Life in the City & the World çalışma kâğıdı: okuma, dinleme, diyalog, kes yapıştır, zar oyunu. 11 etkinlik, cevap anahtarı, ücretsiz PDF.",
+   "intro": "Her sayfada tek bir iş vardır: hepsini basın ya da o günkü dersin sayfasını seçin. Süreler ve dinleme metni öğretmen sayfasında.",
+   "files": [
+    {
+     "file": "calisma-kagidi",
+     "title": "Life in the City & the World çalışma paketi",
+     "text": "11 etkinlik, cevap anahtarı",
+     "pages": [
+      {
+       "title": "1. Fruit hunt",
+       "text": "Meyve avı ve yazma (15 dk)",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-calisma-kagidi-1.webp"
+      },
+      {
+       "title": "2. Fruits, vegetables, drinks",
+       "text": "Kelimeleri gruplama (15 dk)",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-calisma-kagidi-2.webp"
+      },
+      {
+       "title": "3. Ela and Can",
+       "text": "Okuma ve yüz çizme (15 dk)",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-calisma-kagidi-3.webp"
+      },
+      {
+       "title": "4. Lunch boxes",
+       "text": "Okuyup beslenme kutusunu doldurma (20 dk)",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-calisma-kagidi-4.webp"
+      },
+      {
+       "title": "5. Listening",
+       "text": "Dinleyip numaralama ve yüz çizme (15 dk)",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-calisma-kagidi-5.webp"
+      },
+      {
+       "title": "6. I like, I don’t like",
+       "text": "Cümle yazma (15 dk)",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-calisma-kagidi-6.webp"
+      },
+      {
+       "title": "7. Time for lunch!",
+       "text": "Yemek isteme diyaloğu (15 dk)",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-calisma-kagidi-7.webp"
+      },
+      {
+       "title": "8. Do you like …?",
+       "text": "Sınıf anketi (20 dk)",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-calisma-kagidi-8.webp"
+      },
+      {
+       "title": "9. u, w, x, y or z?",
+       "text": "u-z harfleri ve “u” sesi (15 dk)",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-calisma-kagidi-9.webp"
+      },
+      {
+       "title": "10. Food race",
+       "text": "Zarla konuşma oyunu (20 dk)",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-calisma-kagidi-10.webp"
+      },
+      {
+       "title": "11. My plate",
+       "text": "Tabağını çizme ve röportaj (25 dk)",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-calisma-kagidi-11.webp"
+      },
+      {
+       "title": "Öğretmen sayfası",
+       "text": "Süreler, kullanım ve dinleme metni",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-calisma-kagidi-12.webp"
+      },
+      {
+       "title": "Cevap anahtarı",
+       "text": "Bütün sayfaların cevapları",
+       "picture": "2-sinif-ingilizce-life-in-the-city-the-world-calisma-kagidi-13.webp"
+      }
+     ]
+    }
+   ],
+   "tips": [
+    "Sayfalar ünitenin sırasına uygundur; 11. sayfa ünite sonu görevidir.",
+    "Dinleme sayfasında metni öğretmen okur; metin 12. sayfadadır.",
+    "Kes yapıştır sayfasını arkasına başka sayfa gelmeyecek şekilde tek taraflı basın.",
+    "Zar oyunu için 3-4 kişilik gruplar kurun. Zar yoksa telefondaki bir zar uygulaması yeter.",
+    "Sayfaların altındaki karekod bu ünitenin oyunlarını açar; öğrenci evde telefonundan oynayabilir."
+   ]
+  }
+ },
  "4-4": {
   "kartlar": {
    "about": "4. sınıf İngilizce 4. ünite Free Time kelime kartları: 33 resimli kart, ücretsiz PDF. Arkası Türkçe olan çift taraflı baskısı da var.",

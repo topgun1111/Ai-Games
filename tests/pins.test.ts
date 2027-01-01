@@ -54,9 +54,9 @@ describe('RSS ve media ayarı gerçek PHP ile',()=>{
     });
     it(`${name}: kart sayfası, liste ve site haritası resimleri oradan gösterir`,()=>{
       const pack=run(media,`require 'home/turkiye.php';base('../');print_page(4,4,'kartlar');`),list=run(media,`require 'home/turkiye.php';print_index();`);
-      for(const html of [pack,list]){const src=[...html.matchAll(/<img[^>]* src="([^"]*print\/[^"]+)"/g)].map(m=>m[1]!);expect(src.length).toBeGreaterThan(1);for(const s of src)expect(s).toMatch(media?/^https:\/\/files\.example\.com\/depo\/print\/g4u4\//:/^(\.\.\/)+print\/g4u4\//);}
+      for(const html of [pack,list]){const src=[...html.matchAll(/<img[^>]* src="([^"]*print\/[^"]+)"/g)].map(m=>m[1]!);expect(src.length).toBeGreaterThan(1);for(const s of src)expect(s).toMatch(media?/^https:\/\/files\.example\.com\/depo\/print\/g\du\d+\//:/^(\.\.\/)+print\/g\du\d+\//);}
       const map=run(media,`require 'sitemap.php';`),images=[...map.matchAll(/<image:loc>([^<]+)/g)].map(m=>m[1]!);
-      expect(images.length).toBeGreaterThan(10);for(const i of images)expect(i.startsWith(`${base}/print/g4u4/`),i).toBe(true);
+      expect(images.length).toBeGreaterThan(10);for(const i of images)expect(i.startsWith(`${base}/print/g`),i).toBe(true);
     });
   }
   it('media ayarı PDF adresini ve sayfanın güvenlik kuralını değiştirir, sayfa adresi aynı kalır',async()=>{
