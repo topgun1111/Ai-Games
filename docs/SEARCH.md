@@ -22,6 +22,8 @@ IndexNow (AG-090): after each publish `scripts/indexnow.mjs` (last step of `host
 
 Yandex Webmaster (AG-089): `yandex_20a11d0918b8394e.html` in the main folder proves that the site is the owner's. Yandex checks it again from time to time, so do not delete or change it. `scripts/copy-php.mjs` copies such files (`yandex_….html`, `google….html`) to the site.
 
+Pinterest (AG-100): the `p:domain_verify` tag in the head of the front page (`index.php`) proves to Pinterest that the site is the owner's. Do not delete or change it.
+
 Not done here: adding the site to Google Search Console and Bing (needs the owner's account), links from other sites.
 
 ## Teachers in Türkiye (AG-084)

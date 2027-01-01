@@ -21,6 +21,9 @@ it('IndexNow: anahtar uygundur, yalnız o günden beri değişen sayfalar bildir
 it('Yandex onay dosyası yerindedir ve değişmemiştir',()=>{
   expect(readFileSync('yandex_20a11d0918b8394e.html','utf8')).toContain('<body>Verification: 20a11d0918b8394e</body>');
 });
+it('Pinterest onay etiketi ana sayfadadır ve değişmemiştir',()=>{
+  expect(readFileSync('index.php','utf8')).toContain('<meta name="p:domain_verify" content="ff29c87e2ea2843e3c17c4afbeca4422">');
+});
 it('her oyunda tek açıklama, tek başlık ve JavaScript uyarısı vardır',()=>{
   for(const g of readdirSync('games')){
     const html=shareTags().transformIndexHtml(readFileSync(`games/${g}/index.html`,'utf8'),{filename:`/x/games/${g}/index.html`});
