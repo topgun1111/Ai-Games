@@ -43,6 +43,12 @@ test('Dashboard • a visit is counted after the page has loaded, then shown beh
  for(const [name,url] of [['Kelime bankası','bank/'],['Dünya kelimeleri','bank/world.php'],['Botlar','dashboard/bots.php'],['Ziyaretçiler','dashboard/']] as const){
   await panel.locator('.panel').getByRole('link',{name}).click();await expect(panel).toHaveURL(root+url);await expect(panel.locator('.panel [aria-current]')).toHaveText(name);await shot(panel,'menu-'+name)
  }
+ // Botlar sayfasından ana sayfaya dönülür; ana sayfanın ve sınıflar sayfasının altındaki simge paneli açar.
+ await panel.goto(root+'dashboard/bots.php');await panel.getByRole('link',{name:'Ana sayfa'}).click();await expect(panel).toHaveURL(root)
+ for(const [path,name] of [['','Teacher panel'],['turkiye/','Yönetim paneli']] as const){
+  await panel.goto(root+path);const gear=panel.locator('footer').getByRole('link',{name});await expect(gear).toHaveText('');await shot(panel,'simge-'+(path?'turkiye':'ana'))
+  await gear.click();await expect(panel).toHaveURL(root+'dashboard/')
+ }
  await panel.goto(root+'bank/');await panel.getByRole('button',{name:'Çıkış'}).click();await expect(panel).toHaveURL(root+'bank/?next=visits');await expect(panel.locator('#gate-label')).toHaveText('Şifre')
  await teacher.close()
 })

@@ -129,9 +129,7 @@ function grades_page(): void
 </section>
 <?php endif; ?>
 <?php page_bottom(); ?>
-<?php if (is_file(SITE_DIR . '/dashboard/index.php')): ?>
-<a href="../dashboard/" rel="nofollow">Öğretmen: yönetim paneli</a>
-<?php endif; ?>
+<?php panel_link('tr', base()); ?>
 </footer>
 </main>
 </body>
