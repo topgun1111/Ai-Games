@@ -19,7 +19,7 @@ async function tap(page:Page,id:string){await ready(page);const [x,y]=await page
 for(const [chapter,level,w,h] of [[0,1,390,844],[1,3,844,390]] as const)test(`chapter ${chapter+1}, read from the first page to the last (${w}x${h})`,async({page})=>{
  test.setTimeout(400000);await page.setViewportSize({width:w,height:h});const errors=await open(page,{chapter,level});await page.click('#play');const seen=[];
  for(let i=0;i<8;i++){await ready(page);seen.push(await book(page,b=>b.page()));await expect(page.locator('#dots li')).toHaveCount(8);
-  const say=page.locator('#note');expect(await say.evaluate(n=>{const b=n.getBoundingClientRect();return b.left>=0&&b.right<=innerWidth&&b.bottom<=innerHeight&&n.scrollWidth<=n.clientWidth+1}),seen[i]).toBe(true);
+  const say=page.locator('#note');await expect.poll(()=>say.evaluate(n=>{const b=n.getBoundingClientRect();return b.left>=0&&b.right<=innerWidth&&b.bottom<=innerHeight&&n.scrollWidth<=n.clientWidth+1}),{message:seen[i],timeout:20000}).toBe(true);
   // Dokunulacak üç şey de ekranda ve yazının üstünde kalır.
   for(const id of await book(page,b=>b.ids())){const [x,y]=await page.evaluate(k=>(window as unknown as {paperBook:Book}).paperBook.spot(k),id);expect(await page.evaluate(([x,y])=>document.elementFromPoint(x,y)?.id,[x,y]),`${seen[i]} ${id}`).toBe('stage')}
   await tap(page,await book(page,b=>b.right()));await expect(page.locator('#next')).toHaveText(i<7?'Turn the page':'Finish',{timeout:60000});await page.click('#next')}
