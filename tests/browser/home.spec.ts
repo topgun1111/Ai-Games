@@ -158,6 +158,13 @@ test('Home • the logo opens the front page; grade covers fit phones of every w
    expect(bad,`${width}`).toBe(0);expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),`${width}`).toBeLessThanOrEqual(0)
   }
 })
+test('Home • the side menu is there from 900 px, also in a phone\'s desktop mode (980 px); below that the button opens the list',async({page})=>{
+  for(const path of ['turkiye/4-sinif/4-unite/','turkiye/4-sinif/4-unite/calisma-kagidi/','turkiye/2-sinif/5-unite/'])for(const width of [899,900,980,1366]){
+   await page.setViewportSize({width,height:900});await page.goto(root+path);const wide=width>=900
+   await expect(page.locator('.side'),`${path} ${width}`).toBeVisible({visible:wide});await expect(page.locator('.pick'),`${path} ${width}`).toBeVisible({visible:!wide})
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),`${path} ${width}`).toBeLessThanOrEqual(0)
+  }
+})
 // Katlanır telefonlar: dış ekran, açık iç ekran ve yan tutuş. Her sayfa türünden biri, en uzun adlı ünite de içinde.
 test('Home • every kind of page fits folding phones, with the menus closed and open',async({page})=>{
   test.setTimeout(120000)
