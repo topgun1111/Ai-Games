@@ -158,6 +158,21 @@ test('Home • information pages, icons and search files answer',async({page,req
   expect(await(await request.get(root+'robots.txt')).text()).toContain(`Sitemap: ${site}/sitemap.php`)
   expect((await request.get(root+'404.php')).status()).toBe(404)
 })
+test('Home • cards and worksheets are one tap away on every class page',async({page})=>{
+ const print=JSON.parse(readFileSync('print/print.json','utf8')) as Record<string,Record<string,unknown>>,two=Object.keys(print).filter(k=>k.startsWith('2-'))
+ for(const width of [320,390,1280]){
+  await page.setViewportSize({width,height:800})
+  for(const path of ['','turkiye/']){await page.goto(root+path);const link=page.locator('.sheetlink,.banner');await expect(link).toBeInViewport();await link.click();await expect(page).toHaveURL(root+'turkiye/kartlar/')}
+  await page.goto(root+'turkiye/');expect(await page.locator('.banner>span').first().evaluate(x=>{const r=document.createRange();r.selectNodeContents(x);const f=x.closest('a')!.querySelector('.fan img')!.getBoundingClientRect();return f.width>0&&r.getBoundingClientRect().right>f.left}),'yazı resmin altında').toBe(false)
+  await page.goto(root+'turkiye/2-sinif/');await expect(page.locator('.get a')).toHaveCount(two.length*2)
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0)
+  await page.getByRole('link',{name:'4. ünite: Çalışma kâğıdı'}).click();await expect(page).toHaveURL(root+'turkiye/2-sinif/4-unite/calisma-kagidi/')
+  await page.goto(root+'turkiye/2-sinif/4-unite/');await expect(page.locator('.doors a')).toHaveCount(2);await expect(page.locator('.doors b').last()).toBeInViewport()
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0)
+  await page.locator('.doors a').first().click();await expect(page).toHaveURL(root+'turkiye/2-sinif/4-unite/kartlar/')
+ }
+ await page.goto(root+'turkiye/3-sinif/3-unite/');await expect(page.locator('.doors')).toHaveCount(print['3-3']?1:0)
+})
 test('Home • the logo opens the front page; grade covers fit phones of every width',async({page})=>{
   for(const path of ['turkiye/','turkiye/4-sinif/','turkiye/4-sinif/4-unite/','turkiye/4-sinif/4-unite/kartlar/','turkiye/ogretmenler/','topics/','about.php']){
    await page.goto(root+path);await page.locator('.menu .brand').click();await expect(page,path).toHaveURL(root);await expect(page.locator('html')).toHaveAttribute('lang','en')

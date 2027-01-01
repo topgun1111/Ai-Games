@@ -80,6 +80,42 @@ function print_pack(string $folder, string $about, array $f): void
     echo "</section>\n";
 }
 
+/** Ünite sayfasının başında: kartlara ve çalışma kâğıdına resimli iki kapı. Ünitede yoksa çıkmaz. */
+function print_doors(int $grade, int $unit): void
+{
+    $sets = print_units()["$grade-$unit"] ?? [];
+    $kinds = print_kinds($grade, $unit);
+    if (!$kinds) {
+        return;
+    }
+    echo '<nav class="doors" aria-label="Yazdırılabilir dosyalar">', "\n";
+    foreach ($kinds as $kind => $text) {
+        $f = $sets[$kind]['files'][0];
+        echo '<a href="', e("$kind/"), '"><img src="', e(media("print/g{$grade}u$unit/" . print_small($f['pages'][0]['picture']), base())), '" alt="" width="360" height="509"><span><strong>', e($text), '</strong>', e($f['text']), "<b>Aç ve yazdır</b></span></a>\n";
+    }
+    echo "</nav>\n";
+}
+
+/** turkiye/ : bütün kartlara ve çalışma kâğıtlarına büyük kapı */
+function print_banner(): void
+{
+    $all = print_units();
+    if (!$all) {
+        return;
+    }
+    $grades = array_values(array_unique(array_map('intval', array_keys($all))));
+    sort($grades);
+    $last = array_pop($grades);
+    $which = ($grades ? implode(', ', $grades) . ' ve ' : '') . "$last. sınıf";
+    echo '<a class="banner" href="', e(base()), 'turkiye/kartlar/"><span><strong>Kartlar ve çalışma kâğıtları</strong>Ücretsiz PDF, ', e($which), '</span><span class="fan">';
+    foreach (array_slice($all, 0, 3, true) as $key => $sets) {
+        [$g, $u] = explode('-', (string) $key);
+        $set = $sets['calisma-kagidi'] ?? reset($sets);
+        echo '<img src="', e(media("print/g{$g}u$u/" . print_small($set['files'][0]['pages'][0]['picture']), base())), '" alt="" width="360" height="509">';
+    }
+    echo "</span></a>\n";
+}
+
 /** Bir ünitenin kartları ya da çalışma kâğıdı. */
 function print_page(int $grade, int $unit, string $kind): void
 {
