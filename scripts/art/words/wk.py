@@ -133,7 +133,7 @@ def _cap(r, c, front=.13, low=-.12, back=-.3, thick=.05, side=0):
     v = o.modifiers.new('b', 'BEVEL'); v.width, v.segments, v.limit_method = .018, 3, 'ANGLE'
     return kit.done(o, mm(c))
 
-def head(hair='short', hc='brown', skin='a', face='smile', glasses=False, beard=None, brow=None, shape=(1, .95, .96), girl=False, old=False, look_=0):
+def head(hair='short', hc='brown', skin='a', face='smile', glasses=False, beard=None, brow=None, shape=(1, .95, .96), girl=False, old=False, look_=0, eyes=None):
     """Merkezi (0,0,0), yarıçapı 0.5 olan baş; yüz -Y yönüne bakar."""
     sk, h = SKIN[skin], HAIR.get(hc, hc); sx, sy, sz = shape
     ball((0, 0, 0), .5, sk, shape, seg=48)
@@ -144,6 +144,7 @@ def head(hair='short', hc='brown', skin='a', face='smile', glasses=False, beard=
         if face in ('sleep', 'laugh', 'yum'): line([(x - .07, ey - .02, .0), (x, ey - .045, .04 if face != 'sleep' else -.04), (x + .07, ey - .02, .0)], .016, ink)
         else:
             ball((x, ey - .005, .02), .062, ink, (.85, .5, 1.2)); ball((x + .018, ey - .035, .052), .018, '#FFFFFF')
+            if eyes and face not in ('sleep', 'laugh', 'yum'): ball((x, ey - .0, .02), .088, '#FFFFFF', (.85, .5, 1.15)); ball((x, ey - .022, .02), .066, eyes, (.85, .5, 1.1)); ball((x, ey - .045, .02), .034, ink, (.85, .5, 1.1)); ball((x + .018, ey - .06, .045), .014, '#FFFFFF')
         tilt = {'angry': -.05, 'sad': .05, 'weak': .05}.get(face, 0)
         if not old or 1: up = .03 if girl else 0; line([(x - s * .07, ey - .012, .17 + tilt + up), (x, ey - .03, .19 + up), (x + s * .07, ey + .0, .165 - tilt * .3 + up)], .017 if not brow else brow, h if hc not in ('blond', 'white') else '#B98A2E' if hc == 'blond' else '#BBBBBB')
         if girl: 

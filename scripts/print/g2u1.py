@@ -18,30 +18,6 @@ im = lambda w, c='': f'<img class="{c}" src="{B[w]}">'
 K.cards()
 B['headmaster'], B['headmistress'] = K.art('headmaster_solo'), K.art('headmistress_solo') # küçük resimde ayırt edilsin
 K.talk_cards([(f'g2u1-s{n:02}', p) for n, p in ((3, ELIF), (2, B['friend']), (5, CAN), (6, B['headmistress']), (7, B['classroom']), (8, B['library']), (9, B['headmaster']), (23, B['teacher']), (25, B['school bus']), (13, B['Monday']), (26, B['Thursday']), (15, B['Republic Day']), (28, B["National Sovereignty and Children's Day"]), (17, B['lunch hall']), (20, B['school']), (22, B['tomorrow']))])
-css = """
-.g4{display:grid;grid-template-columns:1fr 1fr;gap:8mm 8mm;margin-top:8mm}.g4 div{display:flex;align-items:flex-end;gap:3mm}.g4 img{width:40mm;height:41mm;object-fit:contain}.g4 .ln{flex:1}
-.ws{display:grid;margin:1mm auto 0;width:max-content;border:.7mm solid var(--kap);border-radius:5mm;padding:2mm 3mm}.ws i{font-style:normal;font-size:20pt;line-height:1;width:12mm;height:10.3mm;display:grid;place-items:center}.key .ws{margin:1mm 0}.key .ws i{width:6mm;height:4.3mm;font-size:10pt;color:#93a3b8}.key .ws i.a{color:#d1121f;font-weight:700}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm 7mm;margin-top:4mm;text-align:center}.g3 img{width:44mm;height:33mm;object-fit:contain;display:block;margin:auto}
-.rd{display:grid;grid-template-columns:1fr 1fr;gap:0 2mm;border:.7mm solid var(--kap);border-radius:5mm;padding:2.5mm 3mm;font-size:13.8pt;line-height:1.5}
-.rooms{display:grid;grid-template-columns:1fr 1fr;gap:2mm 6mm;margin-top:3mm}.rooms div{display:flex;align-items:center;justify-content:space-between;border:.5mm solid #c4d9ec;border-radius:4mm;padding:1mm 2mm}.rooms img{width:54mm;height:42mm;object-fit:contain}.rooms i{width:28mm;height:34mm;border:.5mm dashed #93a3b8;border-radius:3mm}
-.cut{display:grid;grid-template-columns:repeat(6,28mm);justify-content:space-between;margin-top:2mm;border-top:.5mm dashed #14213d;padding-top:2mm}.cut div{width:28mm;height:34mm;border:.4mm dashed #14213d;display:grid;place-items:center}.cut img{width:25mm;height:31mm;object-fit:contain}
-.week{display:grid;grid-template-columns:repeat(4,1fr);gap:8mm 3mm;margin:4mm 0 5mm}.week div{position:relative;height:27mm;border:1mm solid var(--c);border-radius:4mm;padding:0 2mm;display:flex;flex-direction:column;justify-content:center;text-align:center;font-weight:700;font-size:19pt}.week div::before,.week div::after{content:"";position:absolute;bottom:-5mm;width:7mm;height:7mm;border-radius:50%;background:#fff;border:1.4mm solid #14213d}.week div::before{left:5mm}.week div::after{right:5mm}.week small{position:absolute;left:2mm;top:.5mm;font-size:11pt;color:var(--gri)}.week .eng{border-color:#14213d;background:#e3f2ea;font:800 18pt/1.1 Grand;color:var(--kap)}
-.cal{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;text-align:center}.cal img{width:44mm;height:38mm;object-fit:contain}.cal p{margin:0}.cal .ln,.say .ln{height:10mm}
-.say p{display:flex;align-items:flex-end;gap:2mm;margin:2.5mm 0 0;white-space:nowrap}.say .ln{flex:1}
-.num{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm 5mm}.num div{display:flex;align-items:center;justify-content:center;gap:3mm}.num img{width:38mm;height:28mm;object-fit:contain}.num i{width:13mm;height:13mm;border:.6mm solid #14213d;border-radius:3mm}
-.join{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}.join div{display:flex;flex-direction:column;align-items:center;gap:1.5mm}.join img{width:38mm;height:25mm;object-fit:contain}.join i{width:3mm;height:3mm;border-radius:50%;background:#14213d}.gap{height:15mm}
-.days{display:grid;grid-template-columns:10mm repeat(3,1fr);gap:2mm 4mm;align-items:center}.days u{text-decoration:none;border:.5mm solid #14213d;border-radius:4mm;text-align:center;font-weight:700;padding:.3mm}
-.d{display:grid;grid-template-columns:20mm 1fr;gap:4mm;align-items:center;margin-bottom:1.6mm;width:88%}.d.r{grid-template-columns:1fr 20mm;margin-left:12%}.d img{width:20mm;height:20mm;object-fit:contain}.d p{margin:0;border:.6mm solid #93a3b8;border-radius:5mm;padding:1.4mm 4mm;font-size:17pt;line-height:1.25}.d.r p{border-color:var(--blue)}.d .bl{display:flex;justify-content:flex-end;align-items:flex-end;height:11mm;border-bottom:.45mm solid #14213d;margin-bottom:1.2mm}.d small{font-size:11.5pt;color:var(--gri)}
-.ask2{display:grid;grid-template-columns:28mm 1fr 1fr 28mm;gap:3mm;align-items:center}.ask2 img{width:28mm;height:34mm;object-fit:contain}.bub{border:.7mm solid var(--blue);border-radius:6mm;padding:2.5mm 3mm;text-align:center;font-size:16pt;line-height:1.3}.bub+.bub{border-color:var(--kap)}
-.sv td{height:15mm}.sv td:first-child{width:12mm;text-align:center;font-weight:700}.sv td:last-child{width:66mm;text-align:center;color:var(--gri)}.sv th{font-size:15pt}
-.fr{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}.fr i{display:block;height:58mm;border:.8mm solid var(--kap);border-radius:4mm}.fr p{margin:2mm 0 0;display:flex;align-items:flex-end;gap:1.5mm;font-size:15pt;white-space:nowrap}.fr .ln{flex:1;height:9mm}
-.ab{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm 5mm;text-align:center;margin-top:2mm}.ab img{width:44mm;height:31mm;object-fit:contain;display:block;margin:auto}.ab b{font-size:21pt;letter-spacing:.3mm;white-space:nowrap}.ab u{display:inline-block;width:8mm;height:8.5mm;text-decoration:none;border:.5mm solid #d1121f;border-radius:1.5mm;vertical-align:-1.6mm;margin:0 .6mm}
-.bag{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:3mm}.bag div{border:.7mm solid var(--blue);border-radius:5mm;padding:2mm 5mm 4mm}.bag b{color:var(--blue)}
-.ma{display:grid;grid-template-columns:42mm 5mm 1fr 5mm 92mm;align-items:center;row-gap:1mm;margin-top:-1mm}.ma img{width:37mm;height:22mm;object-fit:contain;justify-self:center}.ma i{width:3.4mm;height:3.4mm;border-radius:50%;background:#14213d}.ma p{margin:0;border:.5mm solid var(--kap);border-radius:4mm;padding:1mm 3mm;font-weight:700;font-size:13.5pt;line-height:1.15;text-align:center}.ma small{display:block;font-weight:400;font-size:12pt}
-.fl{display:grid;grid-template-columns:66mm 1fr;gap:6mm;align-items:center}.fl img{width:66mm}
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-bottom:3mm;font-size:13.5pt;line-height:1.2}.how span{display:flex;align-items:center;gap:2mm}.how img{width:15mm;height:13mm;object-fit:contain}
-.draw{border:.7mm dashed #93a3b8;border-radius:6mm;height:108mm;padding:2mm 4mm;color:var(--gri);font-size:13pt}.wr p{margin:0;display:flex;align-items:flex-end;gap:2mm;height:14mm;font-size:18pt;white-space:nowrap}.wr .ln{flex:1}
-"""
 P = []
 bank = lambda ws, st='': f'<div class="bank" style="{st}">{"".join(f"<span>{w}</span>" for w in ws)}</div>'
 # 1
@@ -114,5 +90,6 @@ P.append(K.page(I['star'], 'Cevap anahtarı', K.name, '2. sınıf, 1. ünite', f
 <h2>6. Nice to meet you!</h2><p>{" / ".join(x[1] for _, x in D6 if not isinstance(x, str))}</p>
 <h2>8. a or b?</h2><p>{", ".join(w for w, _ in W8)}. flag: {", ".join(w for w, d in S8 if not d)}. day: {", ".join(w for w, d in S8 if d)}.</p>
 <h2>9. Special days</h2><p>Resimler yukarıdan aşağıya: {", ".join(L9)}.</p><h2>7, 10, 11</h2><p>Cevaplar öğrenciye göre değişir.</p>''', who=False, cls='key', t='Cevap anahtarı'))
-K.write('calisma-kagidi', 'Çalışma Kâğıdı', P, css)
-print('taslak resim:', len(K.draft), K.draft, [(w, 'sağa' if c[0][1] == c[1][1] else 'aşağı') for w, c in A.items()])
+K.P = P; NOTE = ['Resme bakıp kelimeyi yazma', 'Kelime avı ve yazma', 'Okuyup kişiyi doğru yere yapıştırma', 'Günler treni ve takvim', 'Dinleyip numaralama ve eşleştirme', 'Tanışma diyaloğu', 'Sınıf anketi ve arkadaşını tanıtma', 'a ve b sesleri', 'Bayramları eşleştirme', 'Zarla konuşma oyunu', 'Okulunu çizip anlatma']
+K.meta = [(a, b, c, n) for (a, b, c), n in zip(T, NOTE)]; finish(K)
+print([(w, 'sağa' if c[0][1] == c[1][1] else 'aşağı') for w, c in A.items()])
