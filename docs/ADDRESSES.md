@@ -5,6 +5,7 @@ The owner approved this on 2027-01-01 and wants it settled once: **do not rename
 | Address | Page |
 |---|---|
 | `/` | games for the whole world, English |
+| `/vocabulary-games/`, `/grammar-games/`, `/listening-games/` | games by skill, English (AG-096) |
 | `/topics/`, `/topics/<topic>/` | games by topic, English |
 | `/games/<game>/` | a game |
 | `/turkiye/` | grades |
@@ -16,6 +17,7 @@ The owner approved this on 2027-01-01 and wants it settled once: **do not rename
 | `/turkiye/kartlar/` | everything printable |
 | `/turkiye/ogretmenler/` | for teachers in Türkiye |
 
+- A new skill page has the same form and opens when it has at least three games: `/spelling-games/`, `/reading-games/`, `/phonics-games/`. People search for these words (Google Trends, 2027-01-01). Levels and play styles get no address.
 - No unit names in addresses: a new curriculum changes names and the address must stay.
 - Every address ends with `/`. The folders are written by the build (`scripts/class-pages.mjs`, room for 8 grades and 12 units); the pages are in `home/turkiye.php`, `home/print.php` and `home/ogretmenler.php`.
 - Old addresses (`index.php?siniflar=1`, `index.php?sinif=4&unite=4`, `ogretmenler.php`) redirect for good (301, `index.php`). The first printed sheets carry `index.php?sinif=4&unite=4`. Never remove these redirects.

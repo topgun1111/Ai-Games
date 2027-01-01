@@ -276,6 +276,41 @@ h1 small{display:block;font-size:.5em;line-height:1.3}
 .home .hello{margin:4px 0 0;color:var(--soft)}
 .home .hello a{padding:10px 0}
 
+/* Dünya oyunları: ana sayfadaki sıralar ve kategori sayfaları (home/categories.php). Renkler açık, yazı koyudur. */
+.k-vocabulary{background:#ffd166}.k-grammar{background:#a5dfa0}.k-everyday{background:#ffb9a8}.k-listening{background:#cfc0f7}
+.k-spelling{background:#9fd8ee}.k-reading{background:#f6b8d3}.k-phonics{background:#d9e28a}
+.front{display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px;margin-bottom:24px}
+.front>div{flex:1 1 280px;min-width:0}.front p{margin:4px 0 0;color:var(--soft)}
+.week{position:relative;flex:1 1 300px;max-width:620px;min-width:0;border-radius:14px;overflow:hidden}
+.week img{width:100%;height:auto}
+.week span,.week b{position:absolute;bottom:12px;color:var(--ink);background:#ffd166;border-radius:8px}
+.week span{left:12px;padding:3px 12px;font-weight:700}
+.week b{right:12px;display:grid;place-items:center;min-height:52px;padding:4px 24px 0;background:#1d5fbf;color:#fff;font:800 1.3rem/1.1 Grandstander,Andika,system-ui,sans-serif}
+.kinds{display:flex;flex-wrap:wrap;gap:10px}
+.kinds a{display:flex;align-items:center;min-height:50px;padding:2px 18px;border-radius:10px;color:var(--ink);font-weight:700}
+.kinds.small a{min-height:48px;padding:2px 16px;background:#fff}
+.kinds a:hover,.title a{text-decoration:underline;text-underline-offset:3px}
+.row{margin-top:32px}
+.row h2{font-size:1.5rem}.row>h2{margin-bottom:12px}
+.title{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-bottom:12px}
+.title h2{padding:8px 16px 4px;border-radius:10px}
+.title a{display:flex;align-items:center;min-height:48px;margin-left:auto;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(132px,18%),1fr));gap:20px 16px}
+.tiles a{display:flex;flex-direction:column;height:100%;padding-bottom:10px;border-radius:12px;background:#fff}
+.tiles .shot{border-radius:12px 12px 0 0}
+.tiles strong{margin:10px 12px 2px;font:800 1.2rem/1.15 Grandstander,Andika,system-ui,sans-serif;overflow-wrap:anywhere}
+.tiles a>span:last-child{margin:0 12px;color:var(--soft);line-height:1.35}
+.tiles a:hover{box-shadow:0 0 0 4px #1d5fbf}
+.tiles.large{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.tiles.large strong{font-size:1.4rem}
+.kind .wrap{padding-top:10px;padding-bottom:24px}
+.kind nav a{display:inline-block;padding:10px 0;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.kind h1{margin:4px 0 10px;font-size:clamp(1.9rem,1.3rem + 2.6vw,3.25rem)}
+.kind p{max-width:40rem;font-size:1.125rem}
+.help{display:flex;flex-wrap:wrap;gap:24px 48px;margin-top:32px;padding-top:24px;border-top:2px solid var(--rule)}
+.help section{flex:1 1 280px;min-width:0}
+.help h2{margin-bottom:8px;font-size:1.5rem}
+
 /* Defterin içi */
 .band{background:var(--kap);color:#fff}
 .band .wrap{padding-top:14px;padding-bottom:20px}

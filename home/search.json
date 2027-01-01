@@ -25,6 +25,151 @@
   "body-words": "Vücut Kelimeleri Oyunu: 2. ve 3. Sınıf İngilizce",
   "balloon-battle": "2 Kişilik Balon Patlatma Kelime Oyunu: 2. Sınıf"
  },
+ "categories": [
+  {
+   "id": "vocabulary",
+   "name": "Vocabulary",
+   "about": "Learn and remember new words",
+   "row": {
+    "match": "Match words and pictures",
+    "snake": "Listen and find the word",
+    "cowboy": "Numbers 1 to 100",
+    "monster": "Body parts",
+    "wheel": "Spin and answer"
+   },
+   "page": {
+    "slug": "vocabulary-games",
+    "name": "Vocabulary games",
+    "title": "Vocabulary Games for Kids",
+    "about": "Free online English vocabulary games for kids: match words and pictures, listen and find. Numbers, body parts, food, colours and more. No sign-up.",
+    "intro": "Free online games to learn and remember English words. Hear the word, see the picture and play. Most games work for one player or two teams.",
+    "games": {
+     "match": "Open the clams and match each word with its picture or its sound.",
+     "snake": "Steer the snake, listen and eat the fruit with the right word.",
+     "wheel": "Spin the big wheel and answer questions with pictures, sounds and sentences.",
+     "cowboy": "Listen to the sheriff and hit the right number, from 1 to 100.",
+     "monster": "Learn body parts and build a monster from eyes, arms, horns and tails.",
+     "food-truck": "Learn food words and make just what your customers want.",
+     "crane": "Learn colours and sizes and load the right toys with a crane.",
+     "luggage": "Find the right bag by its size, colour and pattern."
+    },
+    "help": [
+     [
+      "Which game should I start with?",
+      "New to the words? Start with Word Match, because you match each word with its picture or its sound. Then try Word Snake and find the words quickly: you have 60 seconds."
+     ],
+     [
+      "Playing with a whole class?",
+      "Open Word Wheel on the smartboard. Two to four teams spin the wheel and answer questions with pictures, sounds and sentences."
+     ]
+    ],
+    "topics": [
+     "vocabulary",
+     "numbers-1-to-100",
+     "body-parts",
+     "food-and-ordering",
+     "colours-and-sizes"
+    ]
+   }
+  },
+  {
+   "id": "grammar",
+   "name": "Grammar",
+   "about": "Build correct sentences",
+   "row": {
+    "moving": "On, behind, between",
+    "train": "Word order",
+    "champions": "Faster, the tallest",
+    "freeze": "Is flying, was painting"
+   },
+   "page": {
+    "slug": "grammar-games",
+    "name": "Grammar games",
+    "title": "English Grammar Games for Kids",
+    "about": "Free online English grammar games for kids: prepositions of place, word order, comparatives and superlatives, present continuous. No sign-up.",
+    "intro": "Free online games to practise English grammar. Listen to a sentence, do what it says and see at once if it is right. All games work for one player or two teams.",
+    "games": {
+     "moving": "Prepositions of place. Put each thing in the right place: on the table, behind the sofa.",
+     "train": "Word order. Put the word wagons in the right order and ride with your sentence.",
+     "champions": "Comparatives and superlatives. Who is faster? Who is the tallest? Guess and watch the contest.",
+     "freeze": "Present and past continuous. Find the statue that is flying a kite or was painting.",
+     "monster": "Has got. Build the monster you hear: it's got three eyes and a long tail.",
+     "detective": "Has got and is wearing. Use the clues to find out who ate the cake."
+    },
+    "help": [
+     [
+      "Which game should I start with?",
+      "Start with Moving Day. You hear short sentences with in, on and under, and you see at once where each thing goes. Sentence Train is a good next step, because you build whole sentences there."
+     ],
+     [
+      "Playing with a whole class?",
+      "Try Animal Champions on the smartboard. Both teams guess before every contest, so nobody waits."
+     ]
+    ],
+    "topics": [
+     "prepositions-of-place",
+     "word-order",
+     "comparatives-and-superlatives",
+     "present-continuous",
+     "describing-people"
+    ]
+   }
+  },
+  {
+   "id": "everyday",
+   "name": "Everyday English",
+   "about": "Understand people in real places",
+   "row": {
+    "food-truck": "Ordering food",
+    "clock": "Telling the time",
+    "taxi": "Giving directions",
+    "detective": "Describing people",
+    "luggage": "Describing things"
+   }
+  },
+  {
+   "id": "listening",
+   "name": "Listening",
+   "about": "Hear the difference",
+   "row": {
+    "crane": "Colours and sizes",
+    "echo": "Ship or sheep?"
+   },
+   "page": {
+    "slug": "listening-games",
+    "name": "Listening games",
+    "title": "English Listening Games for Kids",
+    "about": "Free online English listening games for kids: listen and do. Sounds, directions, food orders, colours, numbers and clues. No sign-up.",
+    "intro": "Free online games to practise listening to English. Hear the words or the sentence, then do what you heard. All games work for one player or two teams.",
+    "games": {
+     "echo": "Ship or sheep? Hear two words that sound almost the same and fly into the right tunnel.",
+     "crane": "Listen for colours and sizes and load the right toys: the big red ball, the blue truck.",
+     "taxi": "Listen to your passenger, turn at the right place and stop in time.",
+     "food-truck": "Listen to your customers and make the food just as they want it.",
+     "detective": "Listen to the clues about hair, eyes and clothes and find the cake eater.",
+     "luggage": "Listen and take the right suitcase from the moving belt.",
+     "cowboy": "Listen to the sheriff and hit the number you hear."
+    },
+    "help": [
+     [
+      "Which game should I start with?",
+      "Start with Crane Master. The sentences are short and you can see all the toys. Echo Cave is harder, because two words sound almost the same."
+     ],
+     [
+      "Playing with a whole class?",
+      "Play Food Truck or Taxi Town in two teams. One team listens and plays, and the other team checks."
+     ]
+    ],
+    "topics": [
+     "minimal-pairs",
+     "giving-directions",
+     "food-and-ordering",
+     "colours-and-sizes",
+     "numbers-1-to-100"
+    ]
+   }
+  }
+ ],
  "topics": [
   {
    "slug": "telling-the-time",

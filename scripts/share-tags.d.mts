@@ -7,4 +7,4 @@ export function searchTags(name:string,html:string):string;
 export const guides: Record<string, {about: string; teaches: string; intro: string; play: string[]; good: string[]}>;
 export function gameData(name: string): string;
 export function guide(name: string, html: string): string;
-export const search: {games: Record<string, string>; class: Record<string, string>; topics: {slug: string; name: string; title: string; about: string; games: Record<string, string>}[]};
+export const search: {games: Record<string, string>; class: Record<string, string>; topics: {slug: string; name: string; title: string; about: string; games: Record<string, string>}[]; categories: {id: string; name: string; about: string; row: Record<string, string>; page?: {slug: string; name: string; title: string; about: string; intro: string; games: Record<string, string>; help: [string, string][]; topics: string[]}}[]};

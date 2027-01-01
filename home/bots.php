@@ -36,7 +36,7 @@ function bot_page(string $uri, string $root): string
 {
     $path = (string) parse_url($uri, PHP_URL_PATH);
     $path = str_starts_with($path, $root) ? substr($path, strlen($root)) : ltrim($path, '/');
-    if (!preg_match('~^(|(index|about|privacy|credits|sitemap)\.php|robots\.txt|topics/([a-z0-9-]{1,60}/)?|turkiye/((kartlar|ogretmenler|\d-sinif(/\d{1,2}-unite(/(kartlar|calisma-kagidi))?)?)/)?|games/[A-Za-z0-9][A-Za-z0-9_-]{0,63}/)$~D', $path)) {
+    if (!preg_match('~^(|(index|about|privacy|credits|sitemap)\.php|robots\.txt|[a-z]{1,20}-games/|topics/([a-z0-9-]{1,60}/)?|turkiye/((kartlar|ogretmenler|\d-sinif(/\d{1,2}-unite(/(kartlar|calisma-kagidi))?)?)/)?|games/[A-Za-z0-9][A-Za-z0-9_-]{0,63}/)$~D', $path)) {
         return '';
     }
     parse_str((string) parse_url($uri, PHP_URL_QUERY), $q);
