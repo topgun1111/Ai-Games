@@ -55,7 +55,7 @@ test('front page goes from grades to units to games with previews', async () => 
 
     // Türkiye: yalnız sınıflar (ve üniteye bağlanmamış denemeler).
     const home = (await get('?siniflar=1')).body;
-    assert.ok(home.includes('<html lang="tr">') && home.includes('href="index.php"'));
+    assert.ok(home.includes('<html lang="tr">') && home.includes('href="./"'));
     for (const g of [1, 2, 3, 4, 5, 7]) assert.ok(home.includes(`href="?sinif=${g}"`), `grade ${g}`);
     assert.match(home, /2\. Sınıf<\/strong><span>7 ünite, 2 oyun/);
     assert.match(home, /3\. Sınıf<\/strong><span>6 ünite, yakında/);
