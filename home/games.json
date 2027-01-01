@@ -424,5 +424,21 @@
    "Yanlış yapılan kelime yeniden gelir. Bölüm sonunda kelimelere dokununca okunur.",
    "Telefonda dik tutunca oyuncular karşılıklı oturur. Klavyede Kırmızı A, D, W; Mavi ok tuşları."
   ]
+ },
+ "paper-book": {
+  "about": "Free English reading game for kids: read the page of a paper pop-up book and help Pip the mouse. 16 pages, three reading levels, no sign-up.",
+  "teaches": "Reading sentences and short stories in English",
+  "intro": "The Paper Book is a pop-up book that you play. Every page has a few sentences about Pip the mouse and three things to tap. Only one of them is right, and the sentences tell you which one.",
+  "play": [
+   "Read the sentences at the bottom of the page.",
+   "Tap the right thing in the picture, or use the keys 1, 2 and 3.",
+   "If it is the wrong one, something funny happens. Read again and try another one."
+  ],
+  "good": [
+   "There are two chapters, The Forest and The Sea, with eight pages in each.",
+   "Short has one sentence on a page, Longer has two, and A story has a short text with clues.",
+   "Tap the ear to hear the sentences. Choose Read to me to hear every page.",
+   "You get a gold star for every page that you read right the first time."
+  ]
  }
 }

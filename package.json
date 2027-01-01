@@ -12,7 +12,8 @@
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
-    "@babylonjs/core": "9.40.0"
+    "@babylonjs/core": "9.40.0",
+    "three": "0.170.0"
   },
   "devDependencies": {
     "@playwright/test": "1.58.2",
