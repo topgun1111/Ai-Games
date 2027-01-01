@@ -32,5 +32,9 @@ foreach (glob(__DIR__ . '/licenses/font-*.txt') ?: [] as $file) {
 echo $fonts ? '<li>' . implode(', ', $fonts) . "</li>\n" : '';
 ?>
 </ul>
+<h2 id="copyright">Copyright</h2>
+<p>© 2026–<?= max(2027, (int)date('Y')) ?> <?= e(site()['name']) ?>. All rights reserved. This covers the games, their code, pictures, sounds and texts, except the work of others listed above, which stays under its own licence.</p>
+<p>You may play the games and use them in lessons, print the cards and worksheets for your own students, and share links to this site. Please do not copy the games or the printables to another site or app, sell them, or publish changed versions without written permission.</p>
 <?php
+contact('To ask for permission, write to us:');
 page_end();

@@ -196,6 +196,8 @@ function site_links(string $lang = 'en', string $root = '', bool $topics = true)
             echo '<a href="', e($root . $href), '">', $text, "</a>\n";
         }
     }
+    // Telif satırı (LICENSE.md). Site sahibinin kendi adı yazılmaz; site adı site.json'dan gelir.
+    echo '<p class="rights">© 2026–', max(2027, (int)date('Y')), ' ', e(site()['name']), '. ', $tr ? 'Tüm hakları saklıdır.' : 'All rights reserved.', "</p>\n";
 }
 
 /** İletişim satırı; e-posta ayarlanmadıysa hiçbir şey yazmaz. */

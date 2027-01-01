@@ -163,3 +163,7 @@ Publishing on GitHub and activating a release on a server are separate steps. Se
 | The live site looks old | Compare the active server release with the latest successful publish. A README-only change produces no new game release. |
 
 For more detail, read the [engine overview](docs/ENGINE.md), [audio production guide](docs/SOUND.md) and [design strategy](docs/DESIGN_STRATEGY.md). The strategy includes proposals and benchmark targets. Test on the actual classroom board before relying on its performance.
+
+## Copyright
+
+© 2026–2027 PlayTown English. All rights reserved. This repository is public to read, but it is not open source: no licence to copy, change, publish or sell the work is given. Third-party parts keep their own licences. See [LICENSE.md](LICENSE.md).
