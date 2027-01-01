@@ -22,7 +22,8 @@
   "wheel": "Spin the Wheel English Quiz Game",
   "crazy-weather": "Kıyafetler ve Hava Oyunu: 2. ve 3. Sınıf İngilizce",
   "secret-friend": "Do You Like Soru Oyunu: 4. Sınıf Free Time",
-  "body-words": "Vücut Kelimeleri Oyunu: 2. ve 3. Sınıf İngilizce"
+  "body-words": "Vücut Kelimeleri Oyunu: 2. ve 3. Sınıf İngilizce",
+  "balloon-battle": "2 Kişilik Balon Patlatma Kelime Oyunu: 2. Sınıf"
  },
  "topics": [
   {
@@ -428,6 +429,7 @@
   "wheel": "Ünite sonunda tekrar için uygundur. Sınıfı 2-4 takıma ayırın; resimli, dinleme ya da cümle sorularını seçin.",
   "crazy-weather": "Oyundan sonra her öğrenci bugün giydiklerini söylesin: 2. sınıfta I've got a …, 3. sınıfta I'm wearing … Sonra havayı söyleyin, doğru kıyafeti onlar bulsun.",
   "secret-friend": "Oyundan sonra sınıfta oynatın: bir öğrenci gizlice bir arkadaşını seçer, sınıf Do you like …? diye sorarak bulur.",
-  "body-words": "Her bölümün sonunda Listen again düğmesine basın: kelimeler sırayla okunur, sınıf her kelimeden sonra tekrar edip kendi vücudunda gösterir."
+  "body-words": "Her bölümün sonunda Listen again düğmesine basın: kelimeler sırayla okunur, sınıf her kelimeden sonra tekrar edip kendi vücudunda gösterir.",
+  "balloon-battle": "Sınıfı iki takıma ayırın; her bölümde tahtaya yeni iki öğrenci çıksın. Balon patlayınca sınıf kelimeyi birlikte tekrar etsin."
  }
 }

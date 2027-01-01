@@ -1,0 +1,13 @@
+{
+  "title": "Balloon Battle",
+  "description": "İki oyuncu yarışır: istediğin balonu seç, kelimeyi oku, resmini bul ve patlat! Balonun rengi ve boyu puanını gösterir (10-50), ortadaki altın yıldız 100 puandır. Üç bölüm, iki takım.",
+  "picker": true,
+  "units": [
+    {"grade": 2, "unit": 1},
+    {"grade": 2, "unit": 2},
+    {"grade": 2, "unit": 3},
+    {"grade": 2, "unit": 4},
+    {"grade": 2, "unit": 5},
+    {"grade": 2, "unit": 6}
+  ]
+}

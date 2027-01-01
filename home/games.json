@@ -407,5 +407,22 @@
    "Az soruyla bulan daha çok yıldız alır. Çocuklar ve sevdikleri her oyunda değişir.",
    "Tek kişi ya da iki takım oynanır. Akıllı tahtada ve telefonda çalışır."
   ]
+ },
+ "balloon-battle": {
+  "about": "2. sınıf İngilizce iki kişilik balon patlatma oyunu: balonu seç, kelimeyi oku, resmini bul, rakibinden çok puan topla. Ücretsiz.",
+  "teaches": "2. sınıfın bütün ünitelerinin kelimeleri (okuma)",
+  "intro": "Ekran ikiye bölünür: solda Kırmızı takımın kirpisi, sağda Mavi takımın kaktüsü. Balloon Battle, 2. sınıfın altı ünitesindeki kelimeleri yarışarak okutur.",
+  "play": [
+   "İki oyuncu aynı anda oynar. Kendi tarafındaki istediğin balona dokun.",
+   "Balondaki kelimeyi oku ve altta çıkan resimlerden doğrusunu seç.",
+   "Doğruysa balon patlar, kelime okunur ve puan gelir. Yanlışsa balonun havası kaçar."
+  ],
+  "good": [
+   "Puan balonun üstünde yazar: büyük kırmızı 10, kâğıt 20, oyun hamuru 30, çizgi film 40, küçük piksel balon 50.",
+   "Ortaya gelen altın yıldız 100 puandır; onu ilk bilen alır.",
+   "Üst üste üç doğru, rakibin tarafında rüzgâr çıkarır. Son 15 saniyede puanlar iki kattır.",
+   "Yanlış yapılan kelime yeniden gelir. Bölüm sonunda kelimelere dokununca okunur.",
+   "Telefonda dik tutunca oyuncular karşılıklı oturur. Klavyede Kırmızı A, D, W; Mavi ok tuşları."
+  ]
  }
 }

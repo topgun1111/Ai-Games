@@ -1,6 +1,6 @@
 # AI Games
 
-AI Games is a collection of 19 browser games for young English learners. Players can practise listening, vocabulary, sentences, similar sounds, time, numbers and directions on a phone, computer or classroom board. Teachers in Türkiye can choose a grade and unit and review the language their class will use.
+AI Games is a collection of 24 browser games for young English learners. Players can practise listening, vocabulary, sentences, similar sounds, time, numbers and directions on a phone, computer or classroom board. Teachers in Türkiye can choose a grade and unit and review the language their class will use.
 
 **For teachers** · [Choose a game](#choose-a-game) · [Prepare a lesson](#prepare-a-lesson)  
 **For developers** · [Run locally](#run-locally) · [Follow a request](#follow-a-request) · [Add a game](#add-a-game) · [Test and publish](#test-and-publish) · [Troubleshooting](#troubleshooting)
@@ -32,6 +32,7 @@ Open the home page for the English catalogue. Choose **Türkiye** to browse by g
 | [Body Words](games/body-words/) | Put the written words on Elif’s or Can’s body, then hear each word in a sentence. | — | G2 U3, G3 U3 |
 | [Crazy Weather](games/crazy-weather/) | Dress Can and Elif for sun, rain, wind and snow: all the clothes of the unit (17 in grade 2, 29 in grade 3). | — | G2 U3, G3 U3 |
 | [Secret Friend](games/secret-friend/) | Ask “Do you like …?” and find who is behind the door; ask for slower or repeated answers. | — | G4 U4 |
+| [Balloon Battle](games/balloon-battle/) | Two players race: choose any balloon, read its word, find the picture and pop it for 10 to 50 points. | — | All 6 units of G2 |
 | [Free Time Club](games/free-time/) | Practise free time activities, likes and dislikes, and put words in order. | — | G4 U4 |
 
 The links above open source folders. Unit counts come from each game’s `game.json`. A listing means the game supports that unit. The available activities also depend on the words, recordings and pictures the game needs.
