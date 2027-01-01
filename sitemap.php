@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 /** Arama motorları için sayfa listesi. Adres site.json içindeki "url"den gelir; boşsa isteğin adresi kullanılır. */
 require __DIR__ . '/home/topics.php';
+require __DIR__ . '/home/categories.php';
 $base = site()['url'];
 if ($base === '') {
     $host = (string) ($_SERVER['HTTP_HOST'] ?? '');
@@ -22,6 +23,11 @@ if (is_file(__DIR__ . '/topics/index.php')) {
     $pages[] = 'topics/';
     foreach (topics() as $t) {
         $pages[] = "topics/{$t['slug']}/";
+    }
+}
+foreach (categories() as $c) {
+    if (is_file(__DIR__ . '/' . ($c['page']['slug'] ?? '-') . '/index.php')) {
+        $pages[] = "{$c['page']['slug']}/";
     }
 }
 /** Dosyaların en yenisinin günü. Sunucuda yalnız içeriği değişen dosya yeniden yazılır (hosting/update.php), bu yüzden gün gerçektir. */
@@ -61,7 +67,8 @@ header('X-Content-Type-Options: nosniff');
 echo '<?xml version="1.0" encoding="UTF-8"?>', "\n", '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">', "\n";
 foreach ($pages as $p) {
     $date = match (true) {
-        $p === '' => $day('index.php', ...$metas),
+        $p === '' => $day('index.php', 'home/categories.php', ...$metas),
+        preg_match('~^[a-z]+-games/$~', $p) === 1 => $day('home/categories.php', 'home/search.json', ...$metas),
         str_starts_with($p, 'games/') => $day("{$p}index.html", "{$p}index.php", "{$p}game.json"),
         str_starts_with($p, 'topics/') => $day('home/topics.php', 'home/search.json'),
         $p === 'turkiye/ogretmenler/' => $day('home/ogretmenler.php'),

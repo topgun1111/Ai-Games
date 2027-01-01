@@ -58,7 +58,7 @@ function site_tags(string $path, string $root = ''): void
 }
 
 require_once __DIR__ . '/bots.php';
-bot_watch(preg_replace('~(topics|turkiye)/([a-z0-9-]+/){0,3}$~', '', site_folder())); // yalnız botları yazar
+bot_watch(preg_replace('~((topics|turkiye)/([a-z0-9-]+/){0,3}|[a-z]+-games/)$~', '', site_folder())); // yalnız botları yazar
 
 /** Ziyaretçi sayacının kodu (home/visits.php); sayfanın içindedir, ayrı bir dosya indirilmez. */
 function visit_js(): string
