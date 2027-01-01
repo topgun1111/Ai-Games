@@ -32,6 +32,11 @@ function print_send(int $grade, int $unit, array $set): bool
 {
     $want = $_GET['pdf'] ?? null;
     foreach ($set['files'] as $f) {
+        if ($want === $f['file'] && site()['media'] !== '') { // dosyalar ayrı depodaysa oraya yollar; bu adres hep aynı kalır
+            header('Cache-Control: no-cache');
+            header('Location: ' . media("print/g{$grade}u$unit/{$f['file']}.pdf"), true, 302);
+            return true;
+        }
         $file = dirname(__DIR__) . "/print/g{$grade}u$unit/{$f['file']}.bin";
         if ($want === $f['file'] && is_file($file)) {
             header('Content-Type: application/pdf');
@@ -63,13 +68,13 @@ function print_pack(string $folder, string $about, array $f): void
     echo '<section class="pack" id="', e($id), '"><div class="what"><h2>', e($f['title']), '</h2><span>', e($f['text']), '</span></div><a class="pdf" href="?pdf=', e(rawurlencode($id)), '" aria-label="', e("{$f['title']}: PDF aç"), "\">PDF aç</a>\n<ul class=\"strip\" tabindex=\"0\" aria-label=\"", e("{$f['title']}: sayfalar"), "\">\n";
     foreach ($f['pages'] as $i => $p) {
         $n = $i + 1;
-        echo "<li><a href=\"#", e("$id-$n"), '"><img src="', e(base() . $folder . print_small($p['picture'])), '" alt="', e("{$p['title']}, büyüt"), '" width="360" height="509"', $i < 4 ? '' : ' loading="lazy"', '><strong>', e($p['title']), '</strong><span>', e($p['text']), "</span></a></li>\n";
+        echo "<li><a href=\"#", e("$id-$n"), '"><img src="', e(media($folder . print_small($p['picture']), base())), '" alt="', e("{$p['title']}, büyüt"), '" width="360" height="509"', $i < 4 ? '' : ' loading="lazy"', '><strong>', e($p['title']), '</strong><span>', e($p['text']), "</span></a></li>\n";
     }
     echo "</ul>\n";
     foreach ($f['pages'] as $i => $p) {
         $n = $i + 1;
         $go = static fn(int $to, string $class, string $text, string $sign): string => $to < 1 || $to > $last ? "<i class=\"$class\"></i>" : '<a class="' . $class . '" href="#' . e("$id-$to") . "\" aria-label=\"$text\">$sign</a>";
-        echo '<figure class="big" id="', e("$id-$n"), '"><a class="shut" href="#', e($id), '" aria-label="Kapat"><img loading="lazy" src="', e(base() . $folder . $p['picture']), '" alt="', e("$about {$f['title']}: {$p['title']}"), '" width="1000" height="1414"></a><figcaption>',
+        echo '<figure class="big" id="', e("$id-$n"), '"><a class="shut" href="#', e($id), '" aria-label="Kapat"><img loading="lazy" src="', e(media($folder . $p['picture'], base())), '" alt="', e("$about {$f['title']}: {$p['title']}"), '" width="1000" height="1414"></a><figcaption>',
             $go($n - 1, 'prev', 'Önceki sayfa', '‹'), '<b>', e($p['title']), "<small>$n / $last</small></b>", $go($n + 1, 'next', 'Sonraki sayfa', '›'), '<a class="x" href="#', e($id), "\">Kapat</a></figcaption></figure>\n";
     }
     echo "</section>\n";
@@ -140,7 +145,7 @@ function print_index(): void
         foreach ($list as $u => $sets) {
             foreach (array_intersect_key(PRINT_KINDS, $sets) as $kind => $text) {
                 $f = $sets[$kind]['files'][0];
-                echo '<li><a href="', e(base() . class_path($g, $u, $kind)), '"><img src="', e(base() . "print/g{$g}u$u/" . print_small($f['pages'][0]['picture'])), '" alt="" width="360" height="509" loading="lazy"><em>', e($text), '</em><strong>', e($grades[$g][$u][0]), "</strong><span>$u. Ünite<br>", e($f['text']), "</span></a></li>\n";
+                echo '<li><a href="', e(base() . class_path($g, $u, $kind)), '"><img src="', e(media("print/g{$g}u$u/" . print_small($f['pages'][0]['picture']), base())), '" alt="" width="360" height="509" loading="lazy"><em>', e($text), '</em><strong>', e($grades[$g][$u][0]), "</strong><span>$u. Ünite<br>", e($f['text']), "</span></a></li>\n";
             }
         }
         echo "</ul></section>\n";

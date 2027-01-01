@@ -1,30 +1,136 @@
-# Pinterest için dikey pin resimleri (1000x1500). TASLAK: yalnız onaylanan üç örneği çizer (AG-101, COORDINATION.md).
-# Kullanım: python3 scripts/pins/make.py çıktı-klasörü
-import sys
+#!/usr/bin/env python3
+"""Pinterest pinlerini çizer (1000x1500 JPEG) ve RSS'in okuduğu listeyi yazar: pins/pins.json (AG-101).
+
+Kullanım: python3 scripts/pins/make.py            yalnız eksik pinleri çizer
+          python3 scripts/pins/make.py 4-4 snake  bu ünitenin ya da oyunun pinlerini yeniden çizer
+Gerekir: pip install playwright pillow; Chrome (CHROME ile yolu verilebilir).
+
+Kaynaklar: print/print.json ve sayfa resimleri, games/<oyun>/preview*.webp, scripts/pins/texts.json.
+Yeni ünite: print.json'a girdikten sonra texts.json > units içine yazılır. Yeni dünya oyunu: texts.json > games
+("crop": 1280x720 önizlemede gösterilecek parçanın solu ve genişliği). Sonra betik bir kez çalıştırılır.
+Pinterest yayınlanmış pini değiştirmez: resimlere, akışa girmeden önce tek tek bakılır. Bkz. docs/PINTEREST.md
+"""
+import html, json, os, sys
+from datetime import datetime, timedelta, timezone
+from io import BytesIO
 from pathlib import Path
+from PIL import Image
 from playwright.sync_api import sync_playwright
-OUT=Path(sys.argv[1]).resolve();OUT.mkdir(parents=True,exist_ok=True)
-A=Path(__file__).resolve().parents[2].as_uri()+'/'
-P=A+'print/g4u4/4-sinif-ingilizce-free-time-'
-css=f'''@font-face{{font-family:G;src:url({A}home/fonts/grandstander-latin-ext-800-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1EFF}}
-@font-face{{font-family:G;src:url({A}home/fonts/grandstander-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+2000-206F}}
-@font-face{{font-family:N;font-weight:700;src:url({A}bank/fonts/andika-latin-ext-700-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1EFF}}
-@font-face{{font-family:N;font-weight:700;src:url({A}bank/fonts/andika-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+2000-206F}}
-*{{box-sizing:border-box;margin:0}}body{{width:1000px;height:1500px;position:relative;overflow:hidden;color:#14213d;font-family:N;font-weight:700}}
-h1{{font:800 104px/1 G;position:absolute;left:60px;top:64px;width:880px}}
-p{{position:absolute;left:60px;width:880px;font-size:38px;line-height:1.3}}
-img{{position:absolute;display:block}}.s{{box-shadow:0 10px 34px rgba(20,33,61,.28);background:#fff}}
-footer{{position:absolute;left:0;right:0;bottom:0;height:126px;background:#14213d;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 60px 0;font:800 50px/1 G}}footer span{{font:700 32px N;color:#ffd166}}
-.crop{{position:absolute;overflow:hidden;background:#fff;border-radius:18px}}'''
-pins={
-'pin-1-kelime-kartlari':('#ffd166',f'''<h1>Free Time<br>Kelime Kartları</h1><p style="top:292px">4. sınıf İngilizce, 4. ünite. 33 resimli kart</p>
-<div class="crop s" style="left:60px;top:372px;width:880px;height:968px"><img src="{P}kelime-kartlari-1.webp" style="width:960px;left:-40px;top:-34px"></div><footer>playtownenglish.com<span>Ücretsiz PDF</span></footer>'''),
-'pin-2-calisma-kagitlari':('#a5e0a0',f'''<h1 style="font-size:96px">Free Time<br>Çalışma Kâğıtları</h1><p style="top:292px">4. sınıf İngilizce, 4. ünite. 9 etkinlik, cevaplı</p>
-<img class="s" src="{P}calisma-kagidi-2.webp" style="width:500px;left:60px;top:400px"><img class="s" src="{P}calisma-kagidi-8.webp" style="width:560px;left:380px;top:540px"><footer>playtownenglish.com<span>Ücretsiz PDF</span></footer>'''),
-'pin-3-word-snake':('#dfebf6',f'''<div class="crop" style="left:0;top:0;width:1000px;height:900px;border-radius:0"><img src="{A}games/snake/preview-world.webp" style="height:900px;left:-300px;top:0"></div>
-<h1 style="top:950px">Word Snake</h1><p style="top:1076px;font-size:46px;line-height:1.3">A free English vocabulary game. Hear the word, find the right fruit, eat it!</p><p style="top:1284px;color:#1a55ab">Play in the browser. No sign-up.</p><footer>playtownenglish.com<span>Free ESL game</span></footer>''')}
-with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome');g=b.new_page(viewport={'width':1000,'height':1500})
-    for n,(c,h) in pins.items():
-        open(OUT/(n+'.html'),'w').write(f'<meta charset=utf-8><style>{css}body{{background:{c}}}</style><body>{h}')
-        g.goto((OUT/(n+'.html')).as_uri());g.evaluate('document.fonts.ready');g.wait_for_timeout(300);g.screenshot(path=OUT/(n+'.png'))
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / 'pins'
+URL = ROOT.as_uri() + '/'
+read = lambda p: json.loads((ROOT / p).read_text('utf8'))
+esc = lambda s: html.escape(s, quote=False)
+FONTS = ''.join(f"@font-face{{font-family:{f};font-weight:{w};src:url({URL}{p}-{s}-{w}-normal.woff2);unicode-range:{r}}}"
+                for f, w, p in [('G', 800, 'home/fonts/grandstander'), ('N', 700, 'bank/fonts/andika')]
+                for s, r in [('latin-ext', 'U+0100-02BA,U+1E00-1EFF'), ('latin', 'U+0000-00FF,U+0131,U+2000-206F')])
+CSS = FONTS + '''*{box-sizing:border-box;margin:0}body{width:1000px;height:1500px;position:relative;overflow:hidden;color:#14213d;font-family:N;font-weight:700}
+h1{font:800 104px/1 G;position:absolute;left:60px;top:64px;width:880px}
+p{position:absolute;left:60px;width:880px;font-size:38px;line-height:1.3}
+img{position:absolute;display:block}.s{box-shadow:0 10px 34px rgba(20,33,61,.28);background:#fff}
+.crop{position:absolute;overflow:hidden;background:#fff;border-radius:18px}
+.game{position:absolute;left:60px;right:60px;bottom:126px;display:flex;flex-direction:column;justify-content:center;gap:26px;padding-top:12px}
+.game>*{position:static;width:auto}.game p{font-size:46px;text-wrap:balance}.game .free{color:#1a55ab;font-size:38px}
+footer{position:absolute;left:0;right:0;bottom:0;height:126px;background:#14213d;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 60px 0;font:800 50px/1 G}
+footer span{font:700 32px N;color:#ffd166}'''
+YELLOW, GREEN = '#ffd166', '#a5e0a0'
+SHEETS = ['#a5e0a0', '#9bd0f5', '#ffc2b0', '#d8c8f6', '#ffd166']
+FREE = '<footer>playtownenglish.com<span>Ücretsiz PDF</span></footer>'
+
+
+def unit_pins(key, sets, text):
+    """Bir ünitenin pinleri: her türün kapağı, sonra her sayfası."""
+    g, u = key.split('-')
+    name = next(x['name'] for x in read(f'bank/seed/grade-{g}.json')['units'] if x['unit'] == int(u))
+    where, folder = f'{g}. sınıf İngilizce, {u}. ünite', f'{URL}print/g{g}u{u}/'
+    board, pins = f'{g}-sinif', []
+    def add(slug, title, about, link, colour, body):
+        pins.append(dict(id=f'{key}/{slug}', board=board, file=f'g{g}u{u}/{g}-sinif-ingilizce-{slug_of(name)}-{slug}-pin.jpg',
+                         title=title, text=about, link=f'turkiye/{g}-sinif/{u}-unite/{link}', html=(colour, body + FREE)))
+    for kind, what in [('kartlar', 'Kelime Kartları'), ('calisma-kagidi', 'Çalışma Kâğıtları')]:
+        if kind not in sets:
+            continue
+        files, lead, covers = sets[kind]['files'], text[kind]['lead'], text[kind]['cover']
+        sheet = lambda n: folder + files[0]['pages'][n - 1]['picture']
+        head = f'<h1 style="font-size:{104 if kind == "kartlar" else 96}px">{esc(name)}<br>{what}</h1><p style="top:292px;white-space:nowrap">{where}. {esc(lead)}</p>'
+        add(f'{kind}-kapak', f'{name} {what} | {g}. Sınıf İngilizce {u}. Ünite (Ücretsiz PDF)', sets[kind]['about'], f'{kind}/',
+            YELLOW if kind == 'kartlar' else GREEN,
+            head + (f'<div class="crop s" style="left:60px;top:372px;width:880px;height:968px"><img src="{sheet(covers[0])}" style="width:960px;left:-40px;top:-34px"></div>' if kind == 'kartlar'
+                    else f'<img class="s" src="{sheet(covers[0])}" style="width:500px;left:60px;top:400px"><img class="s" src="{sheet(covers[1])}" style="width:560px;left:380px;top:540px">'))
+        # Kartların iki yüzü bir pinde: ön sayfa önde, Türkçe arkası arkasında.
+        both = next((f for f in files if f['file'].endswith('-arkali')), None) if kind == 'kartlar' else None
+        if both:
+            for i in range(0, len(both['pages']), 2):
+                front, back = both['pages'][i:i + 2]
+                anchor, n, of = f"{both['file']}-{i + 1}", i // 2 + 1, len(both['pages']) // 2
+                add(f'kelime-kartlari-{n}', f'{name} Kelime Kartları {n}/{of} | {g}. Sınıf İngilizce {u}. Ünite',
+                    f"Önü resimli İngilizce, arkası Türkçe kelime kartları: {text['words'][anchor]}. {g}. sınıf İngilizce {u}. ünite {name}, ücretsiz PDF.",
+                    f'{kind}/?pin={anchor}#{anchor}', SHEETS[(n - 2) % 5],
+                    f'<h1 style="font-size:88px;top:60px">{esc(name)}<br>Kelime Kartları {n}</h1><p style="top:254px">{where}. Arkası Türkçe</p>'
+                    f'<img class="s" src="{folder}{back["picture"]}" style="width:640px;left:324px;top:330px"><img class="s" src="{folder}{front["picture"]}" style="width:640px;left:36px;top:446px">')
+            continue
+        f = files[0]
+        for i, p in enumerate(f['pages'], 1):
+            title = p['title'].split('. ', 1)[-1]
+            add(f"{f['file']}-{i}", f'{title} | {name} Çalışma Kâğıdı, {g}. Sınıf İngilizce {u}. Ünite',
+                f"{p['text']}. {g}. sınıf İngilizce {u}. ünite {name} çalışma kâğıdı, ücretsiz PDF. Yazdırıp derste kullanın; cevap anahtarı içinde.",
+                f"{kind}/?pin={f['file']}-{i}#{f['file']}-{i}", SHEETS[(i - 1) % 5],
+                f'<h1 class="fit" style="font-size:84px;top:58px;white-space:nowrap">{esc(title)}</h1><p style="top:158px;font-size:36px">{esc(p["text"])}<br>{where}: {esc(name)}</p>'
+                f'<img class="s" src="{folder}{p["picture"]}" style="width:752px;left:124px;top:276px">')
+    return pins
+
+
+def slug_of(name):
+    return '-'.join(name.lower().replace('&', 'and').split())
+
+
+def game_pin(name, text):
+    meta, guide = read(f'games/{name}/game.json'), read('home/games.json')[name]
+    title, picture = read('home/search.json')['games'][name], next(f for f in ('preview-world.webp', 'preview.webp') if (ROOT / 'games' / name / f).exists())
+    x, w = text['crop']
+    k = 1000 / w
+    high = round(720 * k)
+    return dict(id=f'games/{name}', board='games', file=f'games/{name}-free-esl-game-pin.jpg', title=f"{meta['title']} | {title}",
+                text=guide['about'], link=f'games/{name}/', html=('#dfebf6',
+        f'<div class="crop" style="left:0;top:0;width:1000px;height:{high}px;border-radius:0"><img src="{URL}games/{name}/{picture}" style="height:{high}px;left:{-x * k:.1f}px;top:0"></div>'
+        f'<div class="game" style="top:{high}px"><h1 class="fit" style="white-space:nowrap">{esc(meta["title"])}</h1><p>{esc(text["line"])}</p><p class="free">{esc(guide["teaches"])}<br>Play in the browser. No sign-up.</p></div>'
+        '<footer>playtownenglish.com<span>Free ESL game</span></footer>'))
+
+
+def main(redo):
+    texts, prints = read('scripts/pins/texts.json'), read('print/print.json')
+    pins = [game_pin(n, t) for n, t in texts['games'].items()]
+    for key, t in texts['units'].items():
+        pins += unit_pins(key, prints[key], t)
+    file = OUT / 'pins.json'
+    old = {p['id']: p for p in json.loads(file.read_text('utf8'))['pins']} if file.exists() else {}
+    now, fresh = datetime.now(timezone.utc).replace(microsecond=0), [p for p in pins if p['id'] not in old]
+    with sync_playwright() as pw:
+        page = pw.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome')).new_page(viewport={'width': 1000, 'height': 1500})
+        tmp = OUT / 'taslak.html'
+        for p in pins:
+            colour, body = p.pop('html')
+            target = OUT / p['file']
+            if not target.exists() or {p['id'].split('/')[0], p['id'].split('/')[1]} & set(redo):
+                target.parent.mkdir(parents=True, exist_ok=True)
+                tmp.write_text(f'<!doctype html><meta charset=utf-8><style>{CSS}body{{background:{colour}}}</style><body>{body}', 'utf8')
+                page.goto(tmp.as_uri())
+                page.evaluate('''async()=>{await document.fonts.ready;for(const i of document.images)await i.decode();
+                  for(const h of document.querySelectorAll('.fit'))for(let s=parseInt(getComputedStyle(h).fontSize);h.scrollWidth>h.clientWidth;)h.style.fontSize=--s+'px';
+                  const g=document.querySelector('.game');if(g&&(g.scrollHeight>g.clientHeight+1))throw Error('Yazı sığmıyor: '+g.innerText)}''')
+                shot = Image.open(BytesIO(page.screenshot())).convert('RGB')
+                for quality in range(92, 60, -3):
+                    shot.save(target, 'JPEG', quality=quality, optimize=True, progressive=True)
+                    if target.stat().st_size <= 260_000:
+                        break
+                print(target.relative_to(ROOT), target.stat().st_size // 1024, 'KB')
+            p['size'] = target.stat().st_size
+            # Tarih bir kez verilir; Pinterest eskiden yeniye doğru yayınlar.
+            p['date'] = old[p['id']]['date'] if p['id'] in old else (now - timedelta(minutes=len(fresh) - fresh.index(p))).strftime('%Y-%m-%dT%H:%M:%SZ')
+        tmp.unlink(missing_ok=True)
+    file.write_text(json.dumps({'pins': pins}, ensure_ascii=False, indent=1) + '\n', 'utf8')
+    print(len(pins), 'pin,', len(fresh), 'yeni')
+
+
+main(sys.argv[1:])

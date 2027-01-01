@@ -1,6 +1,6 @@
 // Depo kökündeki *.php dosyalarını dist/ klasörüne kopyalar (alt klasörlere inmez).
 // Böylece index.php gibi ana sayfa dosyaları, derlenen oyunlarla birlikte yayına girer.
-import { copyFile, cp, lstat, mkdir, readdir, writeFile } from 'node:fs/promises';
+import { copyFile, cp, lstat, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { search, site, tags } from './share-tags.mjs';
 import { writeClassPages } from './class-pages.mjs';
@@ -60,6 +60,13 @@ await copyFile('print/print.json', 'dist/print/print.json');
 for (const unit of (await readdir('print')).filter(n => /^g\du\d+$/.test(n))) {
   await mkdir(join('dist/print', unit), { recursive: true });
   for (const name of await readdir(join('print', unit))) await copyFile(join('print', unit, name), join('dist/print', unit, name.replace(/\.pdf$/, '.bin')));
+}
+// Pinterest: pin resimleri ve pano başına bir RSS (home/rss.php). RSS adresleri değişmez: docs/ADDRESSES.md
+await cp('pins', 'dist/pins', { recursive: true });
+for (const board of new Set(JSON.parse(await readFile('pins/pins.json', 'utf8')).pins.map(p => p.board))) {
+  if (!/^(?:games|\d-sinif)$/.test(board)) throw Error('RSS adresi uygun değil: ' + board);
+  await mkdir(join('dist/rss', board), { recursive: true });
+  await writeFile(join('dist/rss', board, 'index.php'), `<?php\ndeclare(strict_types=1);\nrequire __DIR__ . '/../../home/rss.php';\nrss_page('${board}');\n`);
 }
 // Telefonda "ana ekrana ekle" için ad ve simge.
 await writeFile('dist/home/manifest.json', JSON.stringify({ name: site.name, short_name: site.name, start_url: '../index.php', scope: '../', display: 'standalone',
