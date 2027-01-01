@@ -837,3 +837,11 @@ AG-097 • Done • 2027-01-01T18:44:47Z • PR #93 merged with the owner's appr
 ## AG-098 • New world game: The Paper Book (reading)
 Claude • Claimed 2027-01-01T20:02:52Z • claude/AG-098-paper-book • base 902805f
 Owner approved the playable demo and asked to finish the game (2027-01-01): a pop-up paper book, two chapters (Forest, Sea) of eight pages, three reading levels, optional reading aloud. Scope: games/paper-book/ (new), package.json (three), scripts/world/packs/paper-book.json and the word pool, scripts/art/paper-book, scripts/voices/paper_book.py, home/games.json, home/search.json, credits.php, scripts/test-part.mjs, tests.
+
+## AG-099 • Printable packs for grade 2 (six units)
+Claude • Claimed 2027-01-01T20:31:00Z • claude/AG-099-print-grade2 • base 5991eff
+Owner asked for word cards, sentence cards and worksheets for every grade 2 unit, not too simple, checked against the TYMM programme; unit 1 is shown to the owner first, nothing is published before that (2027-01-01). Scope: scripts/print/ (new files), scripts/art/words/m_school.py (new), print/, tests, docs. No addresses or menus change.
+
+## AG-100 • Pinterest: proof that the site is the owner's
+Claude • Claimed 2027-01-01T20:45:03Z • claude/AG-100-pinterest • base bd2efae
+Owner opened a Pinterest business account for the site and gave its verification tag (2027-01-01). Scope: index.php (one meta tag in the head), tests/site.test.ts, docs/SEARCH.md. No addresses, menus or games change.
