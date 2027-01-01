@@ -64,7 +64,7 @@ for (const unit of (await readdir('print')).filter(n => /^g\du\d+$/.test(n))) {
 // Pinterest: pin resimleri ve pano başına bir RSS (home/rss.php). RSS adresleri değişmez: docs/ADDRESSES.md
 await cp('pins', 'dist/pins', { recursive: true });
 for (const board of new Set(JSON.parse(await readFile('pins/pins.json', 'utf8')).pins.map(p => p.board))) {
-  if (!/^(?:games|\d-sinif)$/.test(board)) throw Error('RSS adresi uygun değil: ' + board);
+  if (!/^(?:games|reading|\d-sinif)$/.test(board)) throw Error('RSS adresi uygun değil: ' + board);
   await mkdir(join('dist/rss', board), { recursive: true });
   await writeFile(join('dist/rss', board, 'index.php'), `<?php\ndeclare(strict_types=1);\nrequire __DIR__ . '/../../home/rss.php';\nrss_page('${board}');\n`);
 }

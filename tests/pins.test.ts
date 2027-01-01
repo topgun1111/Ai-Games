@@ -4,8 +4,9 @@ import {cpSync,mkdirSync,mkdtempSync,readFileSync,readdirSync,rmSync,statSync,wr
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {afterAll,beforeAll,describe,expect,it} from 'vitest';
+type Scene={topic:string;game:string;file:string;name:string;say:string;alt:string};
 type Pin={id:string;board:string;file:string;title:string;text:string;link:string;size:number;date:string};
-const {pins}=JSON.parse(readFileSync('pins/pins.json','utf8')) as {pins:Pin[]};
+const {pins,scenes}=JSON.parse(readFileSync('pins/pins.json','utf8')) as {pins:Pin[];scenes:Scene[]};
 const print=JSON.parse(readFileSync('print/print.json','utf8')) as Record<string,Record<string,{files:{file:string;pages:{picture:string}[]}[]}>>;
 /** JPEG'in genişliği ve yüksekliği. */
 function size(b:Buffer){for(let i=2;i<b.length;){const m=b[i+1]!;if(m>=0xc0&&m<=0xc2)return [b.readUInt16BE(i+7),b.readUInt16BE(i+5)];i+=2+b.readUInt16BE(i+2);}return [];}
@@ -22,12 +23,25 @@ it('her pinin resmi, kendine ait adı ve bağlantısı vardır; yazılar Pintere
 });
 it('bağlantılar sitede gerçekten olan oyuna, sayfaya ve resme gider',()=>{
   for(const p of pins){
+    if(p.board==='reading'){const [,slug,name]=/^topics\/([a-z-]+)\/\?pin=[a-z]+#([a-z-]+)$/.exec(p.link)??[];if(slug)expect(scenes.some(s=>s.topic===slug&&s.name===name),p.link).toBe(true);else expect(JSON.parse(readFileSync(/^(games\/[a-z-]+\/)\?pin=[a-z]+$/.exec(p.link)![1]+'game.json','utf8')).world).toBeTruthy();continue;}
     if(p.board==='games'){expect(JSON.parse(readFileSync(p.link+'game.json','utf8')).world,p.link).toBeTruthy();continue;}
     const m=/^turkiye\/(\d)-sinif\/(\d+)-unite\/(kartlar|calisma-kagidi)\/(?:\?pin=([a-z-]+)-(\d+)#\4-\5)?$/.exec(p.link);
     expect(m,p.link).not.toBeNull();expect(p.board).toBe(`${m![1]}-sinif`);
     const files=print[`${m![1]}-${m![2]}`]![m![3]!]!.files;
     if(m![4])expect(files.find(f=>f.file===m![4])?.pages[Number(m![5])-1],p.link).toBeTruthy();
   }
+});
+
+it('her oyunun ve her yazdırılabilir ünitenin pini vardır; yeni oyunun sahneleri de seçilmiştir (docs/PINTEREST.md)',()=>{
+  const plan=JSON.parse(readFileSync('scripts/pins/scenes.json','utf8')),ids=new Set(pins.map(p=>p.id));
+  for(const g of readdirSync('games')){if(!JSON.parse(readFileSync(`games/${g}/game.json`,'utf8')).world)continue;expect(ids.has('games/'+g),g+': scripts/pins/texts.json').toBe(true);
+    if(!plan.later.includes(g)){expect(plan[g]?.scenes?.length,g+': scripts/pins/scenes.json').toBeGreaterThanOrEqual(4);for(const s of plan[g].scenes)expect(ids.has(`${g}/${s.id}`)).toBe(true);}}
+  for(const unit of Object.keys(print))expect(pins.some(p=>p.id.startsWith(unit+'/')),unit).toBe(true);
+});
+it('sahnelerin cümlesi oyundakiyle aynıdır, açıklaması ve resmi vardır',()=>{
+  const story=Object.values(JSON.parse(readFileSync('games/paper-book/story.json','utf8')) as Record<string,{say:string[][]}>).map(p=>p.say[0]![0]);
+  expect(scenes.filter(s=>s.game==='paper-book').map(s=>s.say)).toEqual(story);
+  for(const s of scenes){expect(s.alt.length,s.name).toBeGreaterThan(25);expect(statSync('pins/'+s.file).size).toBeLessThan(160_000);}
 });
 
 describe('RSS ve media ayarı gerçek PHP ile',()=>{
@@ -41,9 +55,12 @@ describe('RSS ve media ayarı gerçek PHP ile',()=>{
     writeFileSync(join(dir,'site.json'),JSON.stringify({...site,media}));
     return execFileSync('php',['-d','display_errors=1','-d','error_reporting=-1','-r',code],{cwd:dir,encoding:'utf8',env:{...process.env,WORD_BANK_DIR:join(dir,'data')}});
   };
+  const reset=()=>rmSync(join(dir,'data/pins.php'),{force:true});
+  const give=(at:string)=>`require 'home/pins.php';$all=[];foreach(pins_all() as $id=>$p)$all[$id]=${at};bank_secret_write('pins.php',['on'=>[],'out'=>$all,'skip'=>[],'first'=>[]]);`;
   const store='https://files.example.com/depo';
   for(const [name,media,base] of [['kendi sunucusu','',site.url],['ayrı depo',store,store]] as const){
     it(`${name}: akış geçerli XML, resimler doğru adreste, bağlantılar hep sitede`,()=>{
+      run(media,give("strtotime($p['date'])"));
       for(const board of new Set(pins.map(p=>p.board))){
         const xml=run(media,`require 'home/rss.php';rss_page('${board}');`),own=pins.filter(p=>p.board===board);
         const read=JSON.parse(execFileSync('php',['-r','$x=new SimpleXMLElement(stream_get_contents(STDIN));$o=[];foreach($x->channel->item as $i)$o[]=[(string)$i->title,(string)$i->link,(string)$i->description,(string)$i->enclosure["url"],(string)$i->enclosure["type"],strtotime((string)$i->pubDate)];echo json_encode([(string)$x["version"],$o]);'],{input:xml,encoding:'utf8'})) as [string,[string,string,string,string,string,number][]];
@@ -51,14 +68,44 @@ describe('RSS ve media ayarı gerçek PHP ile',()=>{
         for(const [title,link,text,image,type] of read[1]){const p=own.find(x=>x.title===title)!;expect(link).toBe(`${site.url}/${p.link}`);expect(text).toBe(p.text);expect(image).toBe(`${base}/pins/${p.file}`);expect(type).toBe('image/jpeg');}
         const times=read[1].map(i=>i[5]);expect(times).toEqual([...times].sort((a,b)=>b-a));
       }
+      reset();
     });
     it(`${name}: kart sayfası, liste ve site haritası resimleri oradan gösterir`,()=>{
       const pack=run(media,`require 'home/turkiye.php';base('../');print_page(4,4,'kartlar');`),list=run(media,`require 'home/turkiye.php';print_index();`);
       for(const html of [pack,list]){const src=[...html.matchAll(/<img[^>]* src="([^"]*print\/[^"]+)"/g)].map(m=>m[1]!);expect(src.length).toBeGreaterThan(1);for(const s of src)expect(s).toMatch(media?/^https:\/\/files\.example\.com\/depo\/print\/g4u4\//:/^(\.\.\/)+print\/g4u4\//);}
       const map=run(media,`require 'sitemap.php';`),images=[...map.matchAll(/<image:loc>([^<]+)/g)].map(m=>m[1]!);
-      expect(images.length).toBeGreaterThan(10);for(const i of images)expect(i.startsWith(`${base}/print/g4u4/`),i).toBe(true);
+      expect(images.length).toBeGreaterThan(10);for(const i of images)expect(i.startsWith(`${base}/print/g4u4/`)||i.startsWith(`${base}/pins/paper-book/`),i).toBe(true);
     });
   }
+  it('konu sayfası sahneleri cümlesi ve açıklamasıyla gösterir; site haritası hepsini yazar',()=>{
+    mkdirSync(join(dir,'topics'),{recursive:true});writeFileSync(join(dir,'topics/index.php'),'');
+    const html=run('',`require 'home/topics.php';topic_page('reading-sentences');`),map=run('',`require 'sitemap.php';`);
+    for(const s of scenes){expect(html).toContain(`id="${s.name}"><img src="../../pins/${s.file}" alt="${s.alt}"`);expect(html).toContain(`<figcaption>${s.say}</figcaption>`);expect(map).toContain(`<image:loc>${site.url}/pins/${s.file}</image:loc>`);}
+    expect(run('',`require 'home/topics.php';topic_page('telling-the-time');`)).not.toContain('<figure');
+  });
+  it('sıra: başlamadan tek pin görünür; başlayınca günde en çok bir pin verilir, aynı sayfa arka arkaya gelmez, hiçbir pin iki kez verilmez',()=>{
+    reset();const items=(b:string)=>(run('',`require 'home/rss.php';rss_page('${b}');`).match(/<item>/g)??[]).length;
+    for(const b of ['games','reading','4-sinif'])for(let i=0;i<3;i++)expect(items(b)).toBe(1);
+    const out=JSON.parse(run('',`require 'home/pins.php';$t=1800000000;foreach(['games','reading','4-sinif'] as $b)pins_change('start',$b,$t);$plan=pins_plan(pins_all(),pins_state(),$t);
+      $log=[];for($h=0;$h<24*150;$h++){$n=count(pins_state()['out']);$s=pins_tick($t+$h*3600);$log[]=count($s['out'])-$n;}echo json_encode([$log,pins_state()['out'],$plan]);`)) as [number[],Record<string,number>,Record<string,number>];
+    expect(Math.max(...out[0])).toBe(1);const order=Object.entries(out[1]).sort((a,b)=>a[1]-b[1]);expect(order).toHaveLength(pins.length);
+    for(let i=3;i<order.length;i++)expect(order[i]![1]-order[i-1]![1]).toBeGreaterThanOrEqual(82800);
+    const page=(id:string)=>pins.find(p=>p.id===id)!.link.split(/[?#]/)[0];
+    for(const [i,[id,t]] of order.entries())for(const [other,u] of order.slice(0,i))if(page(id)===page(other))expect(t-u,`${id} ${other}`).toBeGreaterThan(2.8*86400);
+    // Pinterest günde bir gelirse panelde görünen sıra gerçekte verilen sıradır.
+    reset();const [plan,real]=JSON.parse(run('',`require 'home/pins.php';$t=1800000000;foreach(['games','reading','4-sinif'] as $b)pins_change('start',$b,$t);$plan=pins_plan(pins_all(),pins_state(),$t);for($i=1;$i<150;$i++)pins_tick($t+$i*86400);echo json_encode([$plan,array_slice(pins_state()['out'],3)]);`));
+    expect(Object.entries(plan)).toEqual(Object.entries(real));
+    expect(new Set(order.slice(3,12).map(([id])=>pins.find(p=>p.id===id)!.board)).size).toBe(3);
+  });
+  it('sıra: uzun aradan sonra birikenler birden verilmez; durdurma, atlama ve öne alma çalışır',()=>{
+    reset();const r=JSON.parse(run('',`require 'home/pins.php';$t=1800000000;$D=86400;$n=fn()=>count(pins_state()['out']);
+      pins_change('start','games',$t);$a=[$n()];pins_tick($t+40*$D);pins_tick($t+40*$D+60);$a[]=$n();
+      pins_change('stop','all',$t);pins_tick($t+50*$D);$a[]=$n();pins_change('start','games',$t+50*$D);$a[]=$n();
+      pins_change('skip','games/wheel');pins_change('first','games/echo');pins_tick($t+51*$D);$a[]=array_key_last(pins_state()['out']);
+      for($i=52;$i<120;$i++)pins_tick($t+$i*$D);$s=pins_state();$a[]=isset($s['out']['games/wheel']);$a[]=count($s['out']);
+      try{pins_change('skip','games/echo');$a[]='oldu';}catch(BankError){$a[]='hata';}pins_change('back','games/wheel');$a[]=pins_state()['skip'];echo json_encode($a);`));
+    const games=pins.filter(p=>p.board==='games').length;expect(r).toEqual([1,2,2,2,'games/echo',false,games-1,'hata',[]]);reset();
+  });
   it('media ayarı PDF adresini ve sayfanın güvenlik kuralını değiştirir, sayfa adresi aynı kalır',async()=>{
     writeFileSync(join(dir,'kart.php'),`<?php require 'home/turkiye.php';print_page(4,4,'kartlar');`);cpSync('print/g4u4/kelime-kartlari.pdf',join(dir,'print/g4u4/kelime-kartlari.bin'));
     const port=42000+Math.floor(Math.random()*9000),url=`http://127.0.0.1:${port}/kart.php`,php=spawn('php',['-S',`127.0.0.1:${port}`,'-t',dir],{stdio:'ignore',env:{...process.env,WORD_BANK_DIR:join(dir,'data')}});

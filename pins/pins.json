@@ -171,6 +171,166 @@
    "date": "2027-01-01T21:15:45Z"
   },
   {
+   "id": "paper-book/apple",
+   "board": "reading",
+   "file": "paper-book/pick-the-red-apple-pin.jpg",
+   "title": "Pick the red apple. | Beginner Reading Card for ESL Kids",
+   "text": "Pick the red apple. An English reading card for beginners. Words: apple, tree, bee. Read the sentence, look at the picture and point. From The Paper Book, a free reading game.",
+   "link": "topics/reading-sentences/?pin=apple#pick-the-red-apple",
+   "size": 194711,
+   "date": "2027-01-01T22:28:52Z"
+  },
+  {
+   "id": "paper-book/river",
+   "board": "reading",
+   "file": "paper-book/walk-over-the-bridge-pin.jpg",
+   "title": "Walk over the bridge. | Beginner Reading Card for ESL Kids",
+   "text": "Walk over the bridge. An English reading card for beginners. Words: river, bridge, log. Read the sentence, look at the picture and point. From The Paper Book, a free reading game.",
+   "link": "games/paper-book/?pin=river",
+   "size": 209640,
+   "date": "2027-01-01T22:29:52Z"
+  },
+  {
+   "id": "paper-book/island",
+   "board": "reading",
+   "file": "paper-book/stop-at-the-island-with-one-tree-pin.jpg",
+   "title": "Stop at the island with one tree. | Beginner Reading Card for ESL Kids",
+   "text": "Stop at the island with one tree. An English reading card for beginners. Words: island, rainbow, whale. Read the sentence, look at the picture and point. From The Paper Book, a free reading game.",
+   "link": "topics/reading-sentences/?pin=island#stop-at-the-island-with-one-tree",
+   "size": 228151,
+   "date": "2027-01-01T22:30:52Z"
+  },
+  {
+   "id": "paper-book/turtle",
+   "board": "reading",
+   "file": "paper-book/ride-the-turtle-pin.jpg",
+   "title": "Ride the turtle. | Beginner Reading Card for ESL Kids",
+   "text": "Ride the turtle. An English reading card for beginners. Words: turtle, jellyfish, octopus. Read the sentence, look at the picture and point. From The Paper Book, a free reading game.",
+   "link": "games/paper-book/?pin=turtle",
+   "size": 177908,
+   "date": "2027-01-01T22:31:52Z"
+  },
+  {
+   "id": "paper-book/rain",
+   "board": "reading",
+   "file": "paper-book/sit-under-the-big-mushroom-pin.jpg",
+   "title": "Sit under the big mushroom. | Beginner Reading Card for ESL Kids",
+   "text": "Sit under the big mushroom. An English reading card for beginners. Words: rain, mushroom, cave. Read the sentence, look at the picture and point. From The Paper Book, a free reading game.",
+   "link": "topics/reading-sentences/?pin=rain#sit-under-the-big-mushroom",
+   "size": 199080,
+   "date": "2027-01-01T22:32:52Z"
+  },
+  {
+   "id": "paper-book/locks",
+   "board": "reading",
+   "file": "paper-book/put-the-key-in-the-star-pin.jpg",
+   "title": "Put the key in the star. | Beginner Reading Card for ESL Kids",
+   "text": "Put the key in the star. An English reading card for beginners. Words: treasure, star, heart. Read the sentence, look at the picture and point. From The Paper Book, a free reading game.",
+   "link": "games/paper-book/?pin=locks",
+   "size": 185833,
+   "date": "2027-01-01T22:33:52Z"
+  },
+  {
+   "id": "paper-book/night",
+   "board": "reading",
+   "file": "paper-book/light-the-lamp-pin.jpg",
+   "title": "Light the lamp. | Beginner Reading Card for ESL Kids",
+   "text": "Light the lamp. An English reading card for beginners. Words: night, lamp, bell. Read the sentence, look at the picture and point. From The Paper Book, a free reading game.",
+   "link": "topics/reading-sentences/?pin=night#light-the-lamp",
+   "size": 136663,
+   "date": "2027-01-01T22:34:52Z"
+  },
+  {
+   "id": "paper-book/home",
+   "board": "reading",
+   "file": "paper-book/go-to-the-house-with-the-blue-roof-pin.jpg",
+   "title": "Go to the house with the blue roof. | Beginner Reading Card for ESL Kids",
+   "text": "Go to the house with the blue roof. An English reading card for beginners. Words: house, roof, blue. Read the sentence, look at the picture and point. From The Paper Book, a free reading game.",
+   "link": "games/paper-book/?pin=home",
+   "size": 217635,
+   "date": "2027-01-01T22:35:52Z"
+  },
+  {
+   "id": "paper-book/nut",
+   "board": "reading",
+   "file": "paper-book/give-the-nut-to-the-squirrel-pin.jpg",
+   "title": "Give the nut to the squirrel. | Beginner Reading Card for ESL Kids",
+   "text": "Give the nut to the squirrel. An English reading card for beginners. Words: nut, squirrel, hedgehog. Read the sentence, look at the picture and point. From The Paper Book, a free reading game.",
+   "link": "topics/reading-sentences/?pin=nut#give-the-nut-to-the-squirrel",
+   "size": 191837,
+   "date": "2027-01-01T22:36:52Z"
+  },
+  {
+   "id": "paper-book/tall",
+   "board": "reading",
+   "file": "paper-book/climb-the-tall-tree-pin.jpg",
+   "title": "Climb the tall tree. | Beginner Reading Card for ESL Kids",
+   "text": "Climb the tall tree. An English reading card for beginners. Words: tree, tall, short. Read the sentence, look at the picture and point. From The Paper Book, a free reading game.",
+   "link": "games/paper-book/?pin=tall",
+   "size": 207092,
+   "date": "2027-01-01T22:37:52Z"
+  },
+  {
+   "id": "paper-book/boxes",
+   "board": "reading",
+   "file": "paper-book/open-the-small-box-pin.jpg",
+   "title": "Open the small box. | Beginner Reading Card for ESL Kids",
+   "text": "Open the small box. An English reading card for beginners. Words: box, big, small. Read the sentence, look at the picture and point. From The Paper Book, a free reading game.",
+   "link": "topics/reading-sentences/?pin=boxes#open-the-small-box",
+   "size": 197567,
+   "date": "2027-01-01T22:38:52Z"
+  },
+  {
+   "id": "paper-book/signs",
+   "board": "reading",
+   "file": "paper-book/follow-the-sign-with-the-fish-pin.jpg",
+   "title": "Follow the sign with the fish. | Beginner Reading Card for ESL Kids",
+   "text": "Follow the sign with the fish. An English reading card for beginners. Words: sign, fish, carrot. Read the sentence, look at the picture and point. From The Paper Book, a free reading game.",
+   "link": "games/paper-book/?pin=signs",
+   "size": 204976,
+   "date": "2027-01-01T22:39:52Z"
+  },
+  {
+   "id": "paper-book/boats",
+   "board": "reading",
+   "file": "paper-book/take-the-red-boat-pin.jpg",
+   "title": "Take the red boat. | Beginner Reading Card for ESL Kids",
+   "text": "Take the red boat. An English reading card for beginners. Words: boat, sea, duck. Read the sentence, look at the picture and point. From The Paper Book, a free reading game.",
+   "link": "topics/reading-sentences/?pin=boats#take-the-red-boat",
+   "size": 193824,
+   "date": "2027-01-01T22:40:52Z"
+  },
+  {
+   "id": "paper-book/storm",
+   "board": "reading",
+   "file": "paper-book/sail-to-the-lighthouse-pin.jpg",
+   "title": "Sail to the lighthouse. | Beginner Reading Card for ESL Kids",
+   "text": "Sail to the lighthouse. An English reading card for beginners. Words: storm, lighthouse, rock. Read the sentence, look at the picture and point. From The Paper Book, a free reading game.",
+   "link": "games/paper-book/?pin=storm",
+   "size": 181621,
+   "date": "2027-01-01T22:41:52Z"
+  },
+  {
+   "id": "paper-book/dig",
+   "board": "reading",
+   "file": "paper-book/dig-under-the-palm-tree-pin.jpg",
+   "title": "Dig under the palm tree. | Beginner Reading Card for ESL Kids",
+   "text": "Dig under the palm tree. An English reading card for beginners. Words: beach, tent, palm tree. Read the sentence, look at the picture and point. From The Paper Book, a free reading game.",
+   "link": "topics/reading-sentences/?pin=dig#dig-under-the-palm-tree",
+   "size": 206523,
+   "date": "2027-01-01T22:42:52Z"
+  },
+  {
+   "id": "paper-book/shell",
+   "board": "reading",
+   "file": "paper-book/open-the-shell-next-to-the-red-coral-pin.jpg",
+   "title": "Open the shell next to the red coral. | Beginner Reading Card for ESL Kids",
+   "text": "Open the shell next to the red coral. An English reading card for beginners. Words: shell, coral, key. Read the sentence, look at the picture and point. From The Paper Book, a free reading game.",
+   "link": "games/paper-book/?pin=shell",
+   "size": 198592,
+   "date": "2027-01-01T22:43:52Z"
+  },
+  {
    "id": "4-4/kartlar-kapak",
    "board": "4-sinif",
    "file": "g4u4/4-sinif-ingilizce-free-time-kartlar-kapak-pin.jpg",
@@ -339,6 +499,152 @@
    "link": "turkiye/4-sinif/4-unite/calisma-kagidi/?pin=calisma-kagidi-11#calisma-kagidi-11",
    "size": 190462,
    "date": "2027-01-01T21:32:45Z"
+  }
+ ],
+ "scenes": [
+  {
+   "topic": "reading-sentences",
+   "game": "paper-book",
+   "file": "paper-book/pick-the-red-apple.webp",
+   "group": "The Forest",
+   "name": "pick-the-red-apple",
+   "say": "Pick the red apple.",
+   "alt": "Pip the mouse under a tree with a red apple, a green apple and a beehive"
+  },
+  {
+   "topic": "reading-sentences",
+   "game": "paper-book",
+   "file": "paper-book/sit-under-the-big-mushroom.webp",
+   "group": "The Forest",
+   "name": "sit-under-the-big-mushroom",
+   "say": "Sit under the big mushroom.",
+   "alt": "Pip the mouse in the rain next to a cave, a big mushroom and a small mushroom"
+  },
+  {
+   "topic": "reading-sentences",
+   "game": "paper-book",
+   "file": "paper-book/give-the-nut-to-the-squirrel.webp",
+   "group": "The Forest",
+   "name": "give-the-nut-to-the-squirrel",
+   "say": "Give the nut to the squirrel.",
+   "alt": "Pip the mouse with a nut in front of a bird, a squirrel and a hedgehog"
+  },
+  {
+   "topic": "reading-sentences",
+   "game": "paper-book",
+   "file": "paper-book/climb-the-tall-tree.webp",
+   "group": "The Forest",
+   "name": "climb-the-tall-tree",
+   "say": "Climb the tall tree.",
+   "alt": "Pip the mouse next to a tall tree, a short tree and a little house with a blue door"
+  },
+  {
+   "topic": "reading-sentences",
+   "game": "paper-book",
+   "file": "paper-book/light-the-lamp.webp",
+   "group": "The Forest",
+   "name": "light-the-lamp",
+   "say": "Light the lamp.",
+   "alt": "Pip the mouse in the dark forest with a lamp, a bell and two yellow eyes"
+  },
+  {
+   "topic": "reading-sentences",
+   "game": "paper-book",
+   "file": "paper-book/open-the-small-box.webp",
+   "group": "The Forest",
+   "name": "open-the-small-box",
+   "say": "Open the small box.",
+   "alt": "Pip the mouse with a big box, a small box and a round basket"
+  },
+  {
+   "topic": "reading-sentences",
+   "game": "paper-book",
+   "file": "paper-book/walk-over-the-bridge.webp",
+   "group": "The Forest",
+   "name": "walk-over-the-bridge",
+   "say": "Walk over the bridge.",
+   "alt": "Pip the mouse at a river with a bridge, a brown log and a green leaf"
+  },
+  {
+   "topic": "reading-sentences",
+   "game": "paper-book",
+   "file": "paper-book/follow-the-sign-with-the-fish.webp",
+   "group": "The Forest",
+   "name": "follow-the-sign-with-the-fish",
+   "say": "Follow the sign with the fish.",
+   "alt": "Pip the mouse in front of three signs with a fish, a bone and a carrot"
+  },
+  {
+   "topic": "reading-sentences",
+   "game": "paper-book",
+   "file": "paper-book/take-the-red-boat.webp",
+   "group": "The Sea",
+   "name": "take-the-red-boat",
+   "say": "Take the red boat.",
+   "alt": "Pip the mouse at the sea with a red boat, a green boat and a yellow duck"
+  },
+  {
+   "topic": "reading-sentences",
+   "game": "paper-book",
+   "file": "paper-book/sail-to-the-lighthouse.webp",
+   "group": "The Sea",
+   "name": "sail-to-the-lighthouse",
+   "say": "Sail to the lighthouse.",
+   "alt": "Pip the mouse in a boat in a storm, with a lighthouse and rocks"
+  },
+  {
+   "topic": "reading-sentences",
+   "game": "paper-book",
+   "file": "paper-book/stop-at-the-island-with-one-tree.webp",
+   "group": "The Sea",
+   "name": "stop-at-the-island-with-one-tree",
+   "say": "Stop at the island with one tree.",
+   "alt": "Pip the mouse in a boat under a rainbow, with a whale and two islands"
+  },
+  {
+   "topic": "reading-sentences",
+   "game": "paper-book",
+   "file": "paper-book/dig-under-the-palm-tree.webp",
+   "group": "The Sea",
+   "name": "dig-under-the-palm-tree",
+   "say": "Dig under the palm tree.",
+   "alt": "Pip the mouse on a beach with a rock, a tent and a palm tree"
+  },
+  {
+   "topic": "reading-sentences",
+   "game": "paper-book",
+   "file": "paper-book/ride-the-turtle.webp",
+   "group": "The Sea",
+   "name": "ride-the-turtle",
+   "say": "Ride the turtle.",
+   "alt": "Pip the mouse under the sea with a turtle, a jellyfish and an octopus"
+  },
+  {
+   "topic": "reading-sentences",
+   "game": "paper-book",
+   "file": "paper-book/open-the-shell-next-to-the-red-coral.webp",
+   "group": "The Sea",
+   "name": "open-the-shell-next-to-the-red-coral",
+   "say": "Open the shell next to the red coral.",
+   "alt": "Pip the mouse under the sea with three shells and a red coral"
+  },
+  {
+   "topic": "reading-sentences",
+   "game": "paper-book",
+   "file": "paper-book/put-the-key-in-the-star.webp",
+   "group": "The Sea",
+   "name": "put-the-key-in-the-star",
+   "say": "Put the key in the star.",
+   "alt": "Pip the mouse with a key in front of a treasure chest with a moon, a star and a heart"
+  },
+  {
+   "topic": "reading-sentences",
+   "game": "paper-book",
+   "file": "paper-book/go-to-the-house-with-the-blue-roof.webp",
+   "group": "The Sea",
+   "name": "go-to-the-house-with-the-blue-roof",
+   "say": "Go to the house with the blue roof.",
+   "alt": "Pip the mouse in front of three houses with a red, a yellow and a blue roof"
   }
  ]
 }

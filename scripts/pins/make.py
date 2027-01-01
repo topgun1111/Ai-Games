@@ -8,17 +8,20 @@ Gerekir: pip install playwright pillow; Chrome (CHROME ile yolu verilebilir).
 Kaynaklar: print/print.json ve sayfa resimleri, games/<oyun>/preview*.webp, scripts/pins/texts.json.
 Yeni ünite: print.json'a girdikten sonra texts.json > units içine yazılır. Yeni dünya oyunu: texts.json > games
 ("crop": 1280x720 önizlemede gösterilecek parçanın solu ve genişliği). Sonra betik bir kez çalıştırılır.
+Oyundan sahneler (AG-102): scripts/pins/scenes.json; önce shoot.mjs resimleri çeker. Sahneden iki resim çıkar: pin ve konu sayfası için geniş .webp.
 Pinterest yayınlanmış pini değiştirmez: resimlere, akışa girmeden önce tek tek bakılır. Bkz. docs/PINTEREST.md
 """
 import html, json, os, sys
 from datetime import datetime, timedelta, timezone
 from io import BytesIO
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageChops, ImageStat
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'pins'
+SHOTS = ROOT / 'scripts/pins/shots'
+REDO = set(sys.argv[1:])
 URL = ROOT.as_uri() + '/'
 read = lambda p: json.loads((ROOT / p).read_text('utf8'))
 esc = lambda s: html.escape(s, quote=False)
@@ -98,9 +101,47 @@ def game_pin(name, text):
         '<footer>playtownenglish.com<span>Free ESL game</span></footer>'))
 
 
+def scene_pins(game, d, scenes):
+    """Oyunun içinden sahneler: Pinterest için dik kart, konu sayfası (Google) için geniş resim. İkisi aynı klasörde, aynı adla."""
+    by, pins = {s['id']: s for s in d['scenes']}, []
+    for s in d['scenes']:
+        wide, shot = OUT / game / f"{s['name']}.webp", SHOTS / game / f"{s['name']}-wide.png"
+        if shot.exists() and (not wide.exists() or game in REDO):
+            wide.parent.mkdir(parents=True, exist_ok=True)
+            Image.open(shot).convert('RGB').save(wide, 'WEBP', quality=82, method=6)
+        scenes.append(dict(topic=d['topic'], game=game, file=f"{game}/{wide.name}", group=s['group'], name=s['name'], say=s['say'], alt=s['alt']))
+    for i, k in enumerate(d['pins']):
+        s = by[k]
+        picture = SHOTS / game / f"{s['name']}-pin.png"
+        pins.append(dict(id=f'{game}/{k}', board=d['board'], file=f"{game}/{s['name']}-pin.jpg", title=f"{s['say']} | {d['title']}", text=f"{s['say']} {d['text'].format(words=s['words'])}",
+                         # Yarısı resmin durduğu konu sayfasına, yarısı oyuna gider.
+                         link=f"topics/{d['topic']}/?pin={k}#{s['name']}" if i % 2 == 0 else f'games/{game}/?pin={k}', html=(SHEETS[i % 5],
+            f'<div class="crop" style="left:0;top:0;width:1000px;height:930px;border-radius:0"><img src="{picture.as_uri()}" style="width:1250px;left:-125px;top:-120px"></div>'
+            f'<div class="game" style="top:930px"><h1 style="font-size:92px;text-wrap:balance">{esc(s["say"])}</h1><p class="free" style="color:#14213d">{esc(d["line"])}</p></div>'
+            '<footer>playtownenglish.com<span>Free ESL game</span></footer>')))
+    return pins
+
+
+def check(files):
+    """Boş ya da birbirine çok benzeyen resim listeye girmez."""
+    small = {f: Image.open(OUT / f).convert('L').resize((24, 24)) for f in files}
+    for f, im in small.items():
+        if ImageStat.Stat(im).stddev[0] < 12:
+            raise SystemExit(f'Resim boş görünüyor: {f}')
+    names = list(small)
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            if ImageStat.Stat(ImageChops.difference(small[a], small[b])).mean[0] < 3:
+                raise SystemExit(f'İki resim çok benziyor: {a} ve {b}')
+
+
 def main(redo):
     texts, prints = read('scripts/pins/texts.json'), read('print/print.json')
     pins = [game_pin(n, t) for n, t in texts['games'].items()]
+    scenes = []
+    for game, d in read('scripts/pins/scenes.json').items():
+        if isinstance(d, dict):
+            pins += scene_pins(game, d, scenes)
     for key, t in texts['units'].items():
         pins += unit_pins(key, prints[key], t)
     file = OUT / 'pins.json'
@@ -129,7 +170,8 @@ def main(redo):
             # Tarih bir kez verilir; Pinterest eskiden yeniye doğru yayınlar.
             p['date'] = old[p['id']]['date'] if p['id'] in old else (now - timedelta(minutes=len(fresh) - fresh.index(p))).strftime('%Y-%m-%dT%H:%M:%SZ')
         tmp.unlink(missing_ok=True)
-    file.write_text(json.dumps({'pins': pins}, ensure_ascii=False, indent=1) + '\n', 'utf8')
+    check([x['file'] for x in scenes])
+    file.write_text(json.dumps({'pins': pins, 'scenes': scenes}, ensure_ascii=False, indent=1) + '\n', 'utf8')
     print(len(pins), 'pin,', len(fresh), 'yeni')
 
 

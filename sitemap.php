@@ -70,7 +70,7 @@ foreach ($pages as $p) {
         $p === '' => $day('index.php', 'home/categories.php', ...$metas),
         preg_match('~^[a-z]+-games/$~', $p) === 1 => $day('home/categories.php', 'home/search.json', ...$metas),
         str_starts_with($p, 'games/') => $day("{$p}index.html", "{$p}index.php", "{$p}game.json"),
-        str_starts_with($p, 'topics/') => $day('home/topics.php', 'home/search.json'),
+        str_starts_with($p, 'topics/') => $day('home/topics.php', 'home/search.json', ...(topic_scenes(substr($p, 7, -1)) ? ['pins/pins.json'] : [])),
         $p === 'turkiye/ogretmenler/' => $day('home/ogretmenler.php'),
         preg_match('~/(kartlar|calisma-kagidi)/$~', $p) === 1 => $day('home/print.php', 'print/print.json'),
         str_starts_with($p, 'turkiye/') => $day('home/turkiye.php', 'home/search.json', 'bank/approved.json', ...$metas),
@@ -82,6 +82,9 @@ foreach ($pages as $p) {
         foreach (array_unique(array_column(array_merge(...array_column($print["$m[1]-$m[2]"][$m[3]]['files'], 'pages')), 'picture')) as $x) {
             echo '<image:image><image:loc>', e(media("print/g$m[1]u$m[2]/$x", "$base/")), '</image:loc></image:image>';
         }
+    }
+    foreach (str_starts_with($p, 'topics/') ? topic_scenes(substr($p, 7, -1)) : [] as $s) {
+        echo '<image:image><image:loc>', e(media("pins/{$s['file']}", "$base/")), '</image:loc></image:image>';
     }
     echo "</url>\n";
 }

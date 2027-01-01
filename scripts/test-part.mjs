@@ -3,7 +3,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-const SECONDS = { 'balloon-battle': 150, 'secret-friend': 170, 'paper-book': 90, 'body-words': 170, 'crazy-weather': 330, freeze: 300, monster: 238, taxi: 229, 'school-life': 227, crane: 209, champions: 202, detective: 153, fixes: 140, luggage: 130, echo: 129, 'free-time': 119, moving: 117, achoo: 113, wheel: 74, clock: 71, cowboy: 53, world: 51, about: 49, match: 48, snake: 32, home: 28, dashboard: 20, ideas: 20, bank: 20, 'school-life-dark': 9, 'no-webgl': 6 };
+const SECONDS = { 'balloon-battle': 150, 'secret-friend': 170, 'paper-book': 90, 'body-words': 170, 'crazy-weather': 330, freeze: 300, monster: 238, taxi: 229, 'school-life': 227, crane: 209, champions: 202, detective: 153, fixes: 140, luggage: 130, echo: 129, 'free-time': 119, moving: 117, achoo: 113, wheel: 74, clock: 71, cowboy: 53, world: 51, about: 49, match: 48, snake: 32, home: 28, dashboard: 20, ideas: 20, pins: 15, bank: 20, 'school-life-dark': 9, 'no-webgl': 6 };
 
 // Çok uzun dosyalar tek makinede kalmaz: içindeki her test ayrı dağıtılır ("train.spec.ts:35"). Süreler dosyadaki sırayla.
 const SPLIT = { train: [250, 90, 75, 130, 97], 'food-truck': [330, 150, 55, 76] };

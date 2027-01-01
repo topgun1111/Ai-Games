@@ -5,6 +5,7 @@ declare(strict_types=1);
 const PANEL_MENU = [
     'visits' => ['Ziyaretçiler', 'dashboard/'],
     'ideas' => ['Fikirler', 'dashboard/ideas.php'],
+    'pins' => ['Pinler', 'dashboard/pins.php'],
     'bank' => ['Kelime bankası', 'bank/'],
     'world' => ['Dünya kelimeleri', 'bank/world.php'],
     'bots' => ['Botlar', 'dashboard/bots.php'],

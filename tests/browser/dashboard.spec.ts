@@ -40,7 +40,7 @@ test('Dashboard • a visit is counted after the page has loaded, then shown beh
   expect(await panel.evaluate(()=>document.documentElement.scrollWidth-innerWidth),`${w} ${gun}`).toBeLessThanOrEqual(0);await shot(panel,`panel-${w}-${gun}`)
  }
  // Menü her bölümde aynıdır; şifre bir kez sorulur.
- for(const [name,url] of [['Kelime bankası','bank/'],['Dünya kelimeleri','bank/world.php'],['Fikirler','dashboard/ideas.php'],['Botlar','dashboard/bots.php'],['Ziyaretçiler','dashboard/']] as const){
+ for(const [name,url] of [['Kelime bankası','bank/'],['Dünya kelimeleri','bank/world.php'],['Fikirler','dashboard/ideas.php'],['Pinler','dashboard/pins.php'],['Botlar','dashboard/bots.php'],['Ziyaretçiler','dashboard/']] as const){
   await panel.locator('.panel').getByRole('link',{name}).click();await expect(panel).toHaveURL(root+url);await expect(panel.locator('.panel [aria-current]')).toHaveText(name);await shot(panel,'menu-'+name)
  }
  // Botlar sayfasından ana sayfaya dönülür; ana sayfanın ve sınıflar sayfasının altındaki simge paneli açar.

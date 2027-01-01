@@ -26,3 +26,6 @@ Konular ve oyun fikirleri: akıl haritası ve önceliğe göre sıra listesi (`d
 - Geri yükleme: panelde Şifreli kopya. Site yoksa: `NOTES_PASSWORD='...' node scripts/open-notes.mjs notes.json`.
 
 Testler: `tests/ideas.test.ts`, `tests/browser/ideas.spec.ts`.
+
+## Pinler (AG-102)
+Pinterest'e verilecek pinlerin sırası (`dashboard/pins.php`, `home/pins.php`): pano başlatma ve durdurma, öne alma, atlama. Kayıt `data/word-bank/pins.php`. Ayrıntı: [PINTEREST.md](PINTEREST.md)
