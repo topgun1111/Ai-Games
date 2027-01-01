@@ -1,6 +1,6 @@
 # Yönetim paneli (AG-081)
 
-`dashboard/` tek kapıdır: Ziyaretçiler, Kelime bankası, Dünya kelimeleri, Botlar. Hepsi kelime bankasının şifresiyle açılır (`bank/lib.php`, 30 günlük giriş). Girişi olmayan `bank/?next=...` adresine gider, şifreden sonra istediği sayfaya döner.
+`dashboard/` tek kapıdır: Ziyaretçiler, Fikirler, Kelime bankası, Dünya kelimeleri, Botlar. Hepsi kelime bankasının şifresiyle açılır (`bank/lib.php`, 30 günlük giriş). Girişi olmayan `bank/?next=...` adresine gider, şifreden sonra istediği sayfaya döner.
 
 **Giriş:** ana sayfanın ve `/turkiye/` sayfasının altındaki çark simgesi (`panel_link()`, `home/site.php`; yazısı görünmez). Panel menüsündeki "Ana sayfa" siteye döner (AG-095).
 
@@ -16,3 +16,13 @@
 - `data/word-bank/` dışına yazılmaz; yeni sürüm gelince silinmez.
 
 Testler: `tests/visits.test.ts`, `tests/browser/dashboard.spec.ts`.
+
+## Fikirler (AG-097)
+Konular ve oyun fikirleri: akıl haritası ve önceliğe göre sıra listesi (`dashboard/ideas.php`). Dallar kendiliğinden yerleşir; öncelik 1 Önce, 2 Sonra, 3 Bir gün.
+
+- Kayıt `data/word-bank/ideas.php` içindedir (`dashboard/ideas-lib.php`). Her sunucunun haritası ayrıdır; asıl olan playtownenglish.com. Günlük yedek, en yeni 30 gün.
+- **Depo herkese açıktır. Fikirlerin metnini depoya, deftere (COORDINATION.md), PR'a yazmayın.** Öğretmene fikir eklerken sohbette metin verin; o da panelde Metin düğmesiyle ekler. Biçim: iki boşluk = alt dal, sonda `!1` `!2` `!3` = öncelik, `not: ...` = not, başta `[~]` yapılıyor, `[x]` bitti.
+- **Şifreli kopya:** öğretmen panelde ayrı bir kopya şifresi belirler. Her kayıtta sunucu haritayı AES-256-GCM ile şifreler (anahtar: PBKDF2-SHA256, 600.000 tur). `.github/workflows/notes-copy.yml` altı saatte bir `dashboard/ideas-api.php?copy=1` adresinden alıp `notes-copy` dalına koyar. GitHub'da şifre ya da anahtar yoktur. Eski kopyalar dalın geçmişinde, o günkü şifreyle kalır.
+- Geri yükleme: panelde Şifreli kopya. Site yoksa: `NOTES_PASSWORD='...' node scripts/open-notes.mjs notes.json`.
+
+Testler: `tests/ideas.test.ts`, `tests/browser/ideas.spec.ts`.

@@ -1,0 +1,40 @@
+/* Fikir haritası. Renkler bank/dashboard.css içindedir. */
+.sheet{max-width:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 12px}
+.bar p{margin:0}
+.views{display:flex}
+.views button:first-child{border-radius:6px 0 0 6px;border-right:0}.views button:last-child{border-radius:0 6px 6px 0}
+.views [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
+#map{height:max(360px,calc(100dvh - 300px));overflow:auto;background:var(--page);border:1.5px solid var(--line);border-radius:6px;cursor:grab}
+#map.drag{cursor:grabbing;user-select:none}
+#space{position:relative;overflow:hidden;min-width:100%;min-height:100%}
+#tree{position:absolute;transform-origin:0 0}
+#tree svg{position:absolute;inset:0;pointer-events:none}
+#tree path{fill:none;stroke:var(--rule);stroke-width:2}
+.node{position:absolute;display:block;width:190px;min-height:44px;padding:8px 12px;text-align:left;line-height:1.25;overflow-wrap:anywhere;border-left-width:7px}
+.node small,.idea small{display:block;color:var(--muted);font-size:.85rem}
+.node.root{background:var(--ink);color:var(--sheet);border-color:var(--ink);font-weight:700;text-align:center}
+.top1{font-weight:700}
+.q1{border-left-color:var(--danger)}.q2{border-left-color:#d99000}.q3{border-left-color:var(--action)}
+.is-done{opacity:.65}.is-done b,.is-done>span{text-decoration:line-through}
+.fold{position:absolute;width:44px;min-height:44px;padding:0;border:0;background:none;display:grid;place-items:center}
+.fold span{min-width:26px;height:26px;padding:0 5px;border-radius:13px;background:var(--sheet);border:1.5px solid var(--rule);font-size:.85rem;line-height:23px;text-align:center}
+.zoom{display:flex;gap:8px;margin-top:8px}.zoom button{min-width:48px}
+.idea{display:block;width:100%;margin:0 0 8px;text-align:left;border-left-width:7px;overflow-wrap:anywhere}
+#list h2{margin:22px 0 10px}
+dialog{width:min(520px,calc(100vw - 20px));max-height:calc(100dvh - 20px);padding:20px;border:0;border-top:6px solid var(--margin);background:var(--sheet);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#0b1426a0}
+dialog form,#safe>div{display:grid;gap:14px}
+dialog h2{margin:0;outline:0}
+#safe #s-open{padding-top:14px;border-top:1.5px solid var(--line)}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:2px}
+.pick input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.pick span{display:grid;place-items:center;min-height:44px;border:1.5px solid var(--line);border-radius:6px;cursor:pointer;text-align:center;line-height:1.1}
+.pick :checked+span{background:var(--ink);color:var(--sheet);font-weight:700}
+.pick :focus-visible+span{outline:3px solid var(--action);outline-offset:2px}
+.p1{border-bottom:5px solid var(--danger)!important}.p2{border-bottom:5px solid #d99000!important}.p3{border-bottom:5px solid var(--action)!important}
+.buttons{display:flex;flex-wrap:wrap;gap:8px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:12px;align-items:center;max-width:calc(100vw - 20px);padding:8px 14px;border-radius:6px;background:var(--ink);color:var(--sheet);z-index:5}
+#toast button{background:none;border-color:currentColor}
+@media(max-width:600px){.node{width:150px;padding:8px}#map{height:max(340px,calc(100dvh - 360px))}}

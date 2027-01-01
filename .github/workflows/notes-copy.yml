@@ -1,0 +1,30 @@
+name: Notes copy
+# Paneldeki notların şifreli kopyasını siteden alıp notes-copy dalına koyar. Şifre burada yoktur ve gerekmez. Bkz. docs/DASHBOARD.md
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: notes-copy
+jobs:
+  copy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: notes-copy
+      - name: Get the encrypted copy
+        run: |
+          code="$(curl -sS --retry 6 --retry-delay 20 --retry-all-errors --connect-timeout 20 --max-time 60 --max-filesize 12000000 -o "$RUNNER_TEMP/new.json" -w '%{http_code}' 'https://playtownenglish.com/dashboard/ideas-api.php?copy=1')"
+          if [ "$code" = 404 ]; then echo 'No copy on the site yet.'; exit 0; fi
+          if [ "$code" != 200 ]; then echo "::error::The site answered $code"; exit 1; fi
+          # Yalnız şifreli biçim kabul edilir: açık metin depoya hiçbir zaman girmez.
+          jq -e '(keys == ["data","iv","rounds","salt","v"]) and .v == 1 and ([.data,.iv,.salt] | all(test("^[A-Za-z0-9+/]+=*$")))' "$RUNNER_TEMP/new.json" > /dev/null
+          cp "$RUNNER_TEMP/new.json" notes.json
+          git add notes.json
+          if git diff --cached --quiet; then echo 'No change.'; exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Notes copy'
+          git push
