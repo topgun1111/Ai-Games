@@ -192,6 +192,9 @@ def main():
     ftp.storbinary('STOR ' + MANIFEST, io.BytesIO(json.dumps(files).encode()))
     ftp.quit()
     print(f'Bitti: {len(files)} dosyanın hepsi sunucuda.')
+    if os.environ.get('GITHUB_OUTPUT'):  # sonraki adım (scripts/indexnow.mjs) değişiklik yoksa çalışmaz
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+            print(f'sent={len(changed)}', file=out)
 
 
 if __name__ == '__main__':

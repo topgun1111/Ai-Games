@@ -71,7 +71,9 @@ test('Home • teachers in Türkiye: made here, follows the curriculum, easy to 
    if(q.startsWith('sinif='))JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!)
   }
   await page.goto(root+'index.php?sinif=1');await expect(page.locator('.made')).toContainText('1. sınıfta İngilizce dersi yoktur');expect(await about()).not.toContain('Müfredata göre')
-  await page.goto(root+'index.php?sinif=4&unite=4');await expect(page.locator('.made')).toContainText('2018');expect(await page.title()).toBe('4. Sınıf İngilizce 4. Ünite Kelimeleri ve Oyunları: Free Time')
+  await page.goto(root+'index.php?sinif=4&unite=4');await expect(page.locator('.made')).toContainText('2018');expect(await page.title()).toBe('4. Sınıf İngilizce 4. Ünite Free Time Kelimeleri ve Anlamları, Oyunlar')
+  const others=page.getByRole('navigation',{name:'4. Sınıf İngilizce üniteleri'});await expect(others.getByRole('link')).toHaveCount(9);await expect(others.locator('[aria-current=page]')).toHaveText('4. Ünite: Free Time')
+  await others.getByRole('link',{name:'5. Ünite: My Day'}).click();await expect(page).toHaveURL(root+'index.php?sinif=4&unite=5')
 })
 test('Home • the guide of a shared game is Turkish from a class page, English for the world',async({page})=>{
   for(const [q,lang,text] of [['','en','How to play'],['?grade=3&unit=4','tr','Nasıl oynanır?']] as const){

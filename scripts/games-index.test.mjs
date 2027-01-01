@@ -50,12 +50,12 @@ test('front page goes from grades to units to games with previews', async () => 
     // Ana sayfa: yalnız herkese açık oyunlar, İngilizce; sınıflar bir düğmenin arkasında.
     const front = (await get()).body;
     assert.ok(front.includes('<html lang="en">') && front.includes('href="games/picks/"') && front.includes('For all'));
-    assert.ok(front.includes('href="?siniflar=1"') && !front.includes('?sinif=') && !front.includes('Oyna<') && !front.includes('>Türkçe<'));
+    assert.ok(front.includes('href="index.php?siniflar=1"') && !front.includes('?sinif=') && !front.includes('Oyna<') && !front.includes('>Türkçe<'));
     assert.ok(!front.includes('games/two/') && !front.includes('games/demo-game/') && !front.includes('bank/"'));
 
     // Türkiye: yalnız sınıflar (ve üniteye bağlanmamış denemeler).
     const home = (await get('?siniflar=1')).body;
-    assert.ok(home.includes('<html lang="tr">') && home.includes('href="index.php"'));
+    assert.ok(home.includes('<html lang="tr">') && home.includes('href="./"'));
     for (const g of [1, 2, 3, 4, 5, 7]) assert.ok(home.includes(`href="?sinif=${g}"`), `grade ${g}`);
     assert.match(home, /2\. Sınıf<\/strong><span>7 ünite, 2 oyun/);
     assert.match(home, /3\. Sınıf<\/strong><span>6 ünite, yakında/);

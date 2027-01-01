@@ -36,6 +36,8 @@ for (const name of await readdir('games')) {
 // Ana sayfanın yazı tipi ve ünite resimleri.
 await cp('home', 'dist/home', { recursive: true });
 await copyFile('site.json', 'dist/site.json');
+// Bing ve Yandex'e haber verirken sitenin bizim olduğunu gösteren dosya (scripts/indexnow.mjs). Anahtar gizli değildir.
+if (site.indexnow) await writeFile(`dist/${site.indexnow}.txt`, site.indexnow);
 // Konu sayfaları: her biri kendi klasöründe, kısa adresle açılır (home/topics.php).
 for (const slug of ['', ...search.topics.map(t => t.slug)]) {
   if (slug && !/^[a-z0-9-]+$/.test(slug)) throw Error('Konu adresi uygun değil: ' + slug);

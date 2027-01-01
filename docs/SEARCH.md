@@ -10,12 +10,15 @@ Everything that is written for search engines is in one file, `home/search.json`
 - The front page is still not organised by topic (owner decision): it has one link, "Games by topic", next to the "Türkiye" button (AG-078; it was at the bottom).
 - Without 3D graphics (search robots usually have none) `noGraphics` in `engine/world.ts` opens the guide under its note, so the page is not only an error text (AG-078). A new 3D game should call it.
 - `sitemap.php` writes the day a page's files last changed (`lastmod`). `www` goes to the main address (`scripts/host.mjs`).
+- Unit page titles (AG-090): "4. Sınıf İngilizce 4. Ünite Free Time Kelimeleri ve Anlamları, Oyunlar", the words teachers type. Every unit page links to the other units of its grade (`show_others` in `index.php`).
 - `class`: one Turkish line per class game for "Oyunları sınıfta kullanma" on the unit pages.
 - Unit pages (`index.php?sinif=4&unite=4`) show the unit's approved words, 12 sentences and these lines under the games. Words come from the bank, so a change in the dashboard shows there at once.
 - Titles of the class pages (grade and unit) are made in `index.php` (`$tag`, `$about`).
 
 ## Bots page (AG-080)
 `dashboard/bots.php` lists the bots of the last 24 hours and the earlier ones. `home/bots.php` writes a visit to `data/word-bank/bots.json` when the browser name fits `pattern` in `home/bots.json`; people are not written there (visits of people: [DASHBOARD.md](DASHBOARD.md)), and no IP address. Google, Bing and others with `hosts` are checked by reverse DNS, so imitations are counted apart. The page needs the teacher password (AG-081); nothing that a visitor can choose (unknown names, unknown addresses) is shown. After a change of `pattern` run `node scripts/host.mjs --texts`. The rule for game pages works only on the hosting, not on the Rust server.
+
+IndexNow (AG-090): after each publish `scripts/indexnow.mjs` (last step of `hosting.yml`) tells Bing and Yandex which pages changed; it reads the live `sitemap.php` and takes the pages whose `lastmod` is the day of the publish or later. Starting the Hosting workflow by hand sends every page. The key is `indexnow` in `site.json`; it is public, and the build writes it to `<key>.txt`. Google does not take part. No visitor data is sent.
 
 Yandex Webmaster (AG-089): `yandex_20a11d0918b8394e.html` in the main folder proves that the site is the owner's. Yandex checks it again from time to time, so do not delete or change it. `scripts/copy-php.mjs` copies such files (`yandex_….html`, `google….html`) to the site.
 
