@@ -798,3 +798,7 @@ Claude • Claimed 2027-01-01T14:00:56Z • claude/AG-092-gallery • base 3ad53
 Owner asked for a tidier, gallery-like page that still works with many cards and worksheets (2027-01-01). Each pack becomes one box: title, PDF button, a strip of page pictures that open large. /turkiye/kartlar/ becomes a grid with grade numbers. Also: readable contact address (Cloudflare), titles in the PDF files. Addresses and menus do not change. Scope: home/print.php, home/catalogue.php (styles), home/site.php (contact), print/, scripts/print/, sitemap.php, tests, docs.
 
 AG-092 • Done • 2027-01-01T14:37:00Z • PR #87 merged as c617edf and on the hosting (Hosting run 53151656749; slow: 10 minutes for 30 files, the server answers GitHub late). Printables are a gallery: one box for each PDF, pictures open large, /turkiye/kartlar/ is a grid. PDF files have titles; the contact address is wrapped in email_off. 438 unit tests and all browser tests passed. Next: packs for other units, the owner chooses the unit.
+
+## AG-093 • Logo goes to the front page; grade covers fit every phone
+Claude • Claimed 2027-01-01T14:40:17Z • claude/AG-093-logo • base 352ae11
+Owner: the logo on Turkish pages stayed in the Turkish part (2027-01-01); it now opens the front page everywhere. Seen in the owner's screenshot: the grade covers were cut off on the right on a phone about 366 px wide. Scope: home/site.php, home/catalogue.php, tests/browser/home.spec.ts, docs/ADDRESSES.md.
