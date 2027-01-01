@@ -27,8 +27,8 @@ for(const [name,width,height] of [['small phone',320,640],['phone',390,844],['sm
   }
   await page.goto(root+'index.php')
   const open=readdirSync('games').filter(g=>JSON.parse(readFileSync(`games/${g}/game.json`,'utf8')).world)
-  await expect(page.locator('.games img')).toHaveCount(open.length);await fits()
-  for(const g of open)await expect(page.locator(`a[href="games/${g}/"]`)).toBeVisible()
+  await expect(page.locator('.tiles img')).toHaveCount(open.length);await expect(page.locator('.week')).toBeVisible();await expect(page.getByRole('heading',{name:'More games'})).toHaveCount(0);await fits()
+  for(const g of open)await expect(page.locator(`.tiles a[href="games/${g}/"]`)).toBeVisible()
   await expect(page.locator('html')).toHaveAttribute('lang','en')
   expect(await page.locator('body').innerText()).not.toMatch(/Oyna|\bGrade\b|\bUnit\b/)
   await menu(page);await page.getByRole('link',{name:'Türkiye',exact:true}).click()
@@ -99,6 +99,18 @@ test('Home • topic pages open from the front page and lead to the games',async
    for(const src of await page.locator('img').evaluateAll(i=>i.map(x=>(x as HTMLImageElement).src)))expect((await request.get(src)).status(),src).toBe(200)
   }
 })
+test('Home • category pages open from the front page and lead to the games',async({page,request})=>{
+  const {categories}=JSON.parse(readFileSync('home/search.json','utf8')) as {categories:{page?:{slug:string;name:string;title:string;games:object}}[]},pages=categories.flatMap(c=>c.page??[])
+  expect(pages.map(p=>p.slug)).toEqual(expect.arrayContaining(['vocabulary-games','grammar-games','listening-games'])) // kalıcı adresler
+  for(const width of [320,1280])for(const p of pages){
+   await page.setViewportSize({width,height:800});await page.goto(root);await page.locator('.kinds').getByRole('link',{name:p.name,exact:true}).click()
+   await expect(page).toHaveURL(root+p.slug+'/');await expect(page.locator('h1')).toHaveText(p.title);await expect(page.locator('.tiles a')).toHaveCount(Object.keys(p.games).length)
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),p.slug).toBeLessThanOrEqual(0)
+   expect(await page.locator('link[rel=canonical]').getAttribute('href')).toMatch(new RegExp(`/${p.slug}/$`));JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!)
+   for(const url of await page.locator('a[href],img').evaluateAll(a=>[...new Set(a.map(x=>(x as HTMLAnchorElement).href||(x as unknown as HTMLImageElement).src))]))expect((await request.get(url)).status(),url).toBe(200)
+   expect(await(await request.get(root+'sitemap.php')).text()).toContain(`/${p.slug}/</loc>`)
+  }
+})
 test('Home • bots page: a bot is listed with its page, a person is not',async({page,request})=>{
   await page.setViewportSize({width:320,height:640})
   const google='Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
@@ -161,7 +173,7 @@ test('Home • the logo opens the front page; grade covers fit phones of every w
 // Katlanır telefonlar: dış ekran, açık iç ekran ve yan tutuş. Her sayfa türünden biri, en uzun adlı ünite de içinde.
 test('Home • every kind of page fits folding phones, with the menus closed and open',async({page})=>{
   test.setTimeout(120000)
-  for(const path of ['','turkiye/','turkiye/2-sinif/','turkiye/2-sinif/5-unite/','turkiye/4-sinif/4-unite/kartlar/','turkiye/4-sinif/4-unite/calisma-kagidi/','turkiye/kartlar/','turkiye/ogretmenler/','topics/telling-the-time/']){
+  for(const path of ['','turkiye/','turkiye/2-sinif/','turkiye/2-sinif/5-unite/','turkiye/4-sinif/4-unite/kartlar/','turkiye/4-sinif/4-unite/calisma-kagidi/','turkiye/kartlar/','turkiye/ogretmenler/','topics/telling-the-time/','grammar-games/']){
    await page.goto(root+path)
    const fits=async(at:string)=>expect(await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>!e.closest('.strip')&&getComputedStyle(e).visibility!=='hidden').filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&(r.right>innerWidth+1||r.left<-1)}).map(e=>e.tagName+'.'+e.className).slice(0,3)),`/${path} ${at}`).toEqual([])
    for(const [width,height] of [[280,653],[653,280],[344,882],[604,681],[717,512],[841,673],[882,344]] as const){

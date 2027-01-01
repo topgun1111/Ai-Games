@@ -59,6 +59,9 @@ function page_name(string $page): string
         return ($m[1] ?? '') !== '' ? "Türkiye: {$what[$m[1]]}" : (($m[2] ?? '') === '' ? 'Türkiye: sınıflar'
             : "$m[2]. sınıf" . (($m[3] ?? '') === '' ? '' : ", $m[3]. ünite") . (isset($m[4]) ? ", {$what[$m[4]]}" : ''));
     }
+    if (preg_match('~^/([a-z]+)-games/$~D', $page, $m)) { // home/categories.php
+        return 'Kategori: ' . ucfirst($m[1]) . ' games';
+    }
     if (str_starts_with($page, '/index.php?')) { // 1 Ocak 2027'den önceki adresler
         parse_str(substr($page, 11), $q);
         return isset($q['sinif']) ? "{$q['sinif']}. sınıf" . (isset($q['unite']) ? ", {$q['unite']}. ünite" : '') : 'Türkiye: sınıflar';

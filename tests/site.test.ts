@@ -29,12 +29,20 @@ it('her oyunda tek açıklama, tek başlık ve JavaScript uyarısı vardır',()=
   }
 });
 it('arama başlıkları ve konu sayfaları: hepsi farklı, uzunluğu uygun, oyunları sitede',()=>{
-  const games=readdirSync('games'),titles=[...Object.values(search.games) as string[],...search.topics.map((t:{title:string})=>t.title)];
+  const games=readdirSync('games'),titles=[...Object.values(search.games) as string[],...search.topics.map((t:{title:string})=>t.title),...search.categories.flatMap(c=>c.page?.title??[])];
   expect(new Set(titles).size).toBe(titles.length);for(const t of titles)expect(t.length,t).toBeLessThanOrEqual(60);
   expect(new Set(search.topics.map((t:{slug:string})=>t.slug)).size).toBe(search.topics.length);
   for(const t of search.topics){expect(t.slug).toMatch(/^[a-z0-9-]+$/);expect(t.about.length,t.slug).toBeLessThanOrEqual(160);expect(Object.keys(t.games).filter(g=>games.includes(g)),t.slug).not.toHaveLength(0);}
   const html=shareTags().transformIndexHtml(readFileSync('games/taxi/index.html','utf8'),{filename:'/x/games/taxi/index.html'});
   expect(html).toContain('<title>Giving Directions Game for ESL Kids | Taxi Town</title>');
+});
+it('her dünya oyunu ana sayfada tek sıradadır; kategori sayfalarının oyunları ve konuları sitede',()=>{
+  const world=readdirSync('games').filter(g=>JSON.parse(readFileSync(`games/${g}/game.json`,'utf8')).world),slugs=search.topics.map((t:{slug:string})=>t.slug);
+  expect(search.categories.flatMap(c=>Object.keys(c.row)).sort()).toEqual(world.sort());
+  for(const {page} of search.categories){if(!page)continue;
+    expect(page.slug).toMatch(/^[a-z]+-games$/);expect(page.about.length,page.slug).toBeLessThanOrEqual(160);expect(Object.keys(page.games).length).toBeGreaterThan(2);
+    for(const g of Object.keys(page.games))expect(world).toContain(g);for(const t of page.topics)expect(slugs).toContain(t);
+  }
 });
 it('her oyunun tanıtımı var: açıklama kısa ve farklı, düğme ana başlığı ikiye çıkarmaz, veri okunur',()=>{
   const games=readdirSync('games').filter(g=>existsSync(`games/${g}/game.json`)),abouts=games.map(g=>guides[g]?.about);

@@ -45,6 +45,13 @@ for (const slug of ['', ...search.topics.map(t => t.slug)]) {
   await mkdir(join('dist/topics', slug), { recursive: true });
   await writeFile(join('dist/topics', slug, 'index.php'), `<?php\ndeclare(strict_types=1);\nrequire __DIR__ . '/${slug ? '../../' : '../'}home/topics.php';\n${slug ? `topic_page('${slug}')` : 'topic_index()'};\n`);
 }
+// Kategori sayfaları: /vocabulary-games/ gibi (home/categories.php). Adres düzeni: docs/ADDRESSES.md
+for (const { page } of search.categories) {
+  if (!page) continue;
+  if (!/^[a-z]+-games$/.test(page.slug)) throw Error('Kategori adresi uygun değil: ' + page.slug);
+  await mkdir(join('dist', page.slug), { recursive: true });
+  await writeFile(join('dist', page.slug, 'index.php'), `<?php\ndeclare(strict_types=1);\nrequire __DIR__ . '/../home/categories.php';\ncategory_page('${page.slug}');\n`);
+}
 // Türkiye sayfaları: sınıflar, üniteler, kartlar (home/turkiye.php, home/print.php).
 await writeClassPages('dist');
 // Yazdırılabilir dosyalar. Uygulamalar yayında .pdf kabul etmez; home/print.php .bin dosyasını PDF olarak gönderir.
