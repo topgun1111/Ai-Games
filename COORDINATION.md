@@ -767,3 +767,7 @@ Owner asked for a competitive two-player balloon game for grade 2 (2027-01-01): 
 AG-088 • Ready, not merged • 2027-01-01T00:33:04Z • Balloon Battle is finished on claude/AG-088-balloon-battle (1df91b4), PR #83; not on the site. All checks of the pull request passed (run 53060628792: 436 unit tests, all browser tests). Not tried on a real phone or smartboard (two touches at once); sounds not heard by ear; the name is a working name. It reads games/wheel/rules.ts (wordQuiz) and alike.ts, and music and cheer of games/champions/sound: please keep those names. Next: merge PR #83 when the owner confirms, then check the page on playtownenglish.com. Notes: games/balloon-battle/NOTES.md.
 
 AG-088 • Done • 2027-01-01T01:45:26Z • PR #83 merged with the owner's approval (023ff1f) and on the hosting (Hosting run 53070220542, second attempt: the server did not answer GitHub the first time). Balloon Battle opens on playtownenglish.com with all six grade 2 units. Still open: real smartboard (two touches at once), real phone, sounds by ear, the name.
+
+## AG-089 • Yandex Webmaster: verification file
+Claude • Claimed 2027-01-01T11:01:16Z • claude/AG-089-yandex • base 5d13a22
+Owner asked to add playtownenglish.com to Yandex (2027-01-01). The HTML file that Yandex gives goes to the site's main folder. Scope: yandex_20a11d0918b8394e.html, scripts/copy-php.mjs, tests/site.test.ts, docs/SEARCH.md. No game code.
