@@ -52,3 +52,5 @@ svg{width:66%;height:66%;fill:currentColor}svg .wave,svg .off{fill:none;stroke:c
 .wait #play,.wait #more{opacity:.55;pointer-events:none!important}
 @media(max-width:420px){#halls{grid-template-columns:repeat(2,1fr)}}
 @media(max-height:480px){#halls{gap:5px}#halls button{min-height:38px;font-size:14px}#where{margin-bottom:-10px}}
+/* En küçük telefonlar (320×568): başlık ve açıklama küçülür, menünün tamamı ekranda kalır */
+@media(max-width:420px) and (min-height:481px) and (max-height:620px){#title{padding-block:4px 12px;justify-content:flex-end;gap:10px}#title h1{font-size:44px;margin:0}#menu{gap:7px;padding-block:10px 5px}#menu p{font-size:14.5px;line-height:1.25}#menu>small{font-size:12.5px}}

@@ -146,6 +146,35 @@ test('Home • information pages, icons and search files answer',async({page,req
   expect(await(await request.get(root+'robots.txt')).text()).toContain(`Sitemap: ${site}/sitemap.php`)
   expect((await request.get(root+'404.php')).status()).toBe(404)
 })
+test('Home • the logo opens the front page; grade covers fit phones of every width',async({page})=>{
+  for(const path of ['turkiye/','turkiye/4-sinif/','turkiye/4-sinif/4-unite/','turkiye/4-sinif/4-unite/kartlar/','turkiye/ogretmenler/','topics/','about.php']){
+   await page.goto(root+path);await page.locator('.menu .brand').click();await expect(page,path).toHaveURL(root);await expect(page.locator('html')).toHaveAttribute('lang','en')
+  }
+  await page.goto(root+'turkiye/')
+  for(const width of [280,320,344,360,366,375,390,412,480,600,759,760,1000]){
+   await page.setViewportSize({width,height:800})
+   // Kapak kenar boşluğuna da taşmamalı; resimler kapağın içinde kalmalı ve ezilmemeli.
+   const bad=await page.locator('.covers a').evaluateAll(a=>a.filter(x=>{const b=x.getBoundingClientRect();return b.right>innerWidth-15||[...x.querySelectorAll('.stickers img')].some(i=>{const r=i.getBoundingClientRect();return r.width>0&&(r.right>b.right+1||r.width<34||Math.abs(r.width-r.height)>r.width*.25)})}).length)
+   expect(bad,`${width}`).toBe(0);expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),`${width}`).toBeLessThanOrEqual(0)
+  }
+})
+// Katlanır telefonlar: dış ekran, açık iç ekran ve yan tutuş. Her sayfa türünden biri, en uzun adlı ünite de içinde.
+test('Home • every kind of page fits folding phones, with the menus closed and open',async({page})=>{
+  test.setTimeout(120000)
+  for(const path of ['','turkiye/','turkiye/2-sinif/','turkiye/2-sinif/5-unite/','turkiye/4-sinif/4-unite/kartlar/','turkiye/4-sinif/4-unite/calisma-kagidi/','turkiye/kartlar/','turkiye/ogretmenler/','topics/telling-the-time/']){
+   await page.goto(root+path)
+   const fits=async(at:string)=>expect(await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>!e.closest('.strip')&&getComputedStyle(e).visibility!=='hidden').filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&(r.right>innerWidth+1||r.left<-1)}).map(e=>e.tagName+'.'+e.className).slice(0,3)),`/${path} ${at}`).toEqual([])
+   for(const [width,height] of [[280,653],[653,280],[344,882],[604,681],[717,512],[841,673],[882,344]] as const){
+    await page.setViewportSize({width,height});await fits(`${width}x${height}`)
+    for(const name of ['.menu summary','.pick summary']){const b=page.locator(name);if(await b.isVisible()){await b.click();await fits(`${width}x${height} ${name}`);await b.click()}}
+   }
+  }
+  // Büyütülmüş sayfa her tutuşta okunur: dar ekranda ekran kadar, yan tutuşta en az 600 px geniş ve kaydırılır.
+  await page.goto(root+'turkiye/4-sinif/4-unite/calisma-kagidi/#calisma-kagidi-3');const big=page.locator('.big:target')
+  for(const [width,height,least] of [[280,653,250],[882,344,600],[653,280,600],[604,681,380]] as const){
+   await page.setViewportSize({width,height});expect((await big.locator('img').boundingBox())!.width,`${width}x${height}`).toBeGreaterThan(least);await expect(big.locator('.x')).toBeInViewport({ratio:1});await expect(big.locator('.next')).toBeInViewport({ratio:1})
+  }
+})
 test('Home • printable cards and worksheets open as PDF from the menu and from the unit',async({page,request})=>{
   const print=JSON.parse(readFileSync('print/print.json','utf8')) as Record<string,Record<string,{files:{file:string;pages:{picture:string}[]}[]}>>
   for(const width of [320,1280]){

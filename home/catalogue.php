@@ -238,7 +238,7 @@ img{display:block}
 .home{padding-top:24px;padding-bottom:16px}
 .home h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.5rem)}
 .home>p{margin:4px 0 20px;color:var(--soft)}
-.covers{display:grid;gap:16px}
+.covers{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .covers a{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:116px;padding:14px 14px 14px 30px;
   border-radius:4px 12px 12px 4px;background:var(--kap);box-shadow:3px 3px 0 #fff,4px 4px 0 #a9bfd4,7px 7px 0 #fff,8px 8px 0 #a9bfd4;transition:transform .15s}
 .covers a::before{content:"";position:absolute;inset:0 auto 0 0;width:14px;border-radius:4px 0 0 4px;background:rgba(0,0,0,.2)}
@@ -247,13 +247,14 @@ img{display:block}
 .label{padding:10px 14px;background:#fff;border:3px solid #fff;outline:2px solid var(--deep);outline-offset:-7px;border-radius:3px;min-width:9.4rem;color:var(--ink)}
 .label strong{display:block;font-size:1.75rem;padding-bottom:3px;border-bottom:2px solid var(--rule)}
 .label span{display:block;padding-top:3px;color:var(--soft);font-size:.95rem;white-space:nowrap}
-.stickers{display:flex;flex:none}
+.stickers{display:flex;flex:0 1 auto;align-items:center;justify-content:flex-end;min-width:0}
 .sticker{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)}
-.stickers img{width:clamp(46px,14.5vw,76px);height:auto}
+.stickers img{flex:0 1 auto;width:clamp(46px,14.5vw,76px);min-width:0;height:auto}
 .stickers img+img{margin-left:-6px}
 .stickers img:nth-child(odd){transform:rotate(-6deg)}
 .stickers img:nth-child(2){transform:translateY(8px) rotate(7deg)}
 @media(max-width:359px){.stickers img:nth-child(3){display:none}}
+@media(max-width:319px){.stickers img:nth-child(2){display:none}}
 @media(min-width:760px){
   .covers{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
   .covers a{flex-direction:column;justify-content:flex-start;gap:0;aspect-ratio:3/4.2;padding:12% 8% 8% 14%}
@@ -320,7 +321,9 @@ h1 small{display:block;font-size:.5em;line-height:1.3}
 .play{display:grid;place-items:center;min-height:52px;padding:4px 22px 0;border-radius:8px;background:var(--kap,#1d5fbf);color:#fff;font-size:1.3rem}
 .games a:hover .shot,.games a:focus-visible .shot{box-shadow:0 0 0 5px var(--kap,#1d5fbf)}
 .games a:focus-visible{outline-offset:8px;border-radius:6px}
-@media(min-width:760px){.games{grid-template-columns:1fr 1fr;gap:40px 36px;padding-top:32px}}
+/* 560: açılmış katlanır telefon da iki sütun gösterir */
+@media(min-width:560px){.games{grid-template-columns:1fr 1fr;gap:32px 24px}}
+@media(min-width:760px){.games{gap:40px 36px;padding-top:32px}}
 .trial{padding-top:40px}
 .study{margin-top:24px;padding:20px 0 8px;border-top:2px solid var(--rule)}
 .study h2{font-size:1.6rem;margin:18px 0 10px;color:var(--deep)}
@@ -397,6 +400,9 @@ h1 small{display:block;font-size:.5em;line-height:1.3}
 .big i{visibility:hidden}
 .big .x{padding:0 16px}
 .big :focus-visible{outline-color:#ffd166}
+/* Dar dış ekran: ad üstte, düğmeler altında. Yan tutulan telefon: sayfa enine sığar, aşağı kaydırılır. */
+@media(max-width:400px){.big figcaption{grid-template-columns:56px minmax(0,1fr) 56px}.big b{grid-column:1/-1;grid-row:1}.big .prev{grid-area:2/1}.big .x{grid-area:2/2}.big .next{grid-area:2/3}.big i{display:none}}
+@media(max-height:520px) and (orientation:landscape){.big .shut{display:block;overflow:auto;text-align:center}.big img{display:inline-block;width:min(100%,760px);max-height:none}.big figcaption{padding-top:4px;padding-bottom:4px}.big .prev,.big .next,.big .x{min-height:44px}}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(10rem,44%),1fr));gap:20px 16px}
 .gallery em{display:inline-block;margin:8px 0 4px;padding:3px 10px 1px;border-radius:5px;background:var(--kap);color:#fff;font-style:normal;font-size:.9rem;font-weight:700}
 .gallery strong{display:block;font:800 1.2rem/1.15 Grandstander,Andika,system-ui,sans-serif}

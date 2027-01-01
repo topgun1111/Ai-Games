@@ -29,6 +29,18 @@ for(const game of readdirSync('games'))test(`About • ${game}`,async({page})=>{
  // Klavyeyle açıp kapatmak oyunu başlatmaz.
  await button.focus();await page.keyboard.press('Enter');await expect(panel).toBeVisible();
  await page.keyboard.press('Enter');await expect(panel).toBeHidden();await expect(page.locator(title)).toBeVisible();
+ // Katlanır telefon açılıp kapanırken (ve en küçük telefonda) açılış ekranının bütün düğmeleri ekranda kalır ya da kaydırılarak ulaşılır.
+ for(const [width,height] of [[280,653],[320,568],[344,882],[604,681],[717,512],[882,344]]){
+  await page.setViewportSize({width,height});
+  await expect.poll(()=>page.evaluate(()=>{
+   const scrolls=(e:Element)=>{for(let x:Element|null=e;x;x=x.parentElement)if(/auto|scroll/.test(getComputedStyle(x).overflowY)&&x.scrollHeight>x.clientHeight+1)return true;return false};
+   return [...document.querySelectorAll('button,a,select')].filter(e=>{
+    if(e.closest('#about-game')||!e.checkVisibility({visibilityProperty:true,opacityProperty:true}))return false;
+    const r=e.getBoundingClientRect();if(r.width<2||r.height<2)return false;
+    return r.right>innerWidth+1||r.left<-1||(r.bottom>innerHeight+1||r.top<-1)&&!scrolls(e);
+   }).map(e=>e.id||e.textContent!.trim().slice(0,20));
+  }),{message:`${game} ${width}x${height}`,timeout:8000}).toEqual([]);
+ }
  // Açılış ekranı kapanınca düğme de gider.
  await page.locator(title).evaluate(e=>{(e as HTMLElement).hidden=true});await expect(button).toBeHidden();
 });
