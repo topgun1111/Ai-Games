@@ -7,6 +7,7 @@ page_start('Credits', 'Pictures, voices, fonts and software used on this site, w
 <h2>Pictures</h2>
 <ul>
 <li>Fluent Emoji by Microsoft, <a href="bank/pictures/LICENSE.txt">MIT licence</a></li>
+<li>Line drawings to colour on some worksheets: <a href="https://lucide.dev">Lucide</a>, ISC licence</li>
 <li>Some word pictures use models from KayKit Furniture Bits, Restaurant Bits and City Builder Bits by Kay Lousberg, CC0 1.0</li>
 </ul>
 <h2>Voices</h2>

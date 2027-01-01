@@ -36,7 +36,7 @@ it('her oyunun ve her yazdırılabilir ünitenin pini vardır; yeni oyunun sahne
   const plan=JSON.parse(readFileSync('scripts/pins/scenes.json','utf8')),ids=new Set(pins.map(p=>p.id));
   for(const g of readdirSync('games')){if(!JSON.parse(readFileSync(`games/${g}/game.json`,'utf8')).world)continue;expect(ids.has('games/'+g),g+': scripts/pins/texts.json').toBe(true);
     if(!plan.later.includes(g)){expect(plan[g]?.scenes?.length,g+': scripts/pins/scenes.json').toBeGreaterThanOrEqual(4);for(const s of plan[g].scenes)expect(ids.has(`${g}/${s.id}`)).toBe(true);}}
-  for(const unit of Object.keys(print))expect(pins.some(p=>p.id.startsWith(unit+'/')),unit).toBe(true);
+  for(const unit of Object.keys(print))if(!plan.laterUnits.includes(unit))expect(pins.some(p=>p.id.startsWith(unit+'/')),unit).toBe(true);
 });
 it('sahnelerin cümlesi oyundakiyle aynıdır, açıklaması ve resmi vardır',()=>{
   const story=Object.values(JSON.parse(readFileSync('games/paper-book/story.json','utf8')) as Record<string,{say:string[][]}>).map(p=>p.say[0]![0]);
@@ -72,9 +72,9 @@ describe('RSS ve media ayarı gerçek PHP ile',()=>{
     });
     it(`${name}: kart sayfası, liste ve site haritası resimleri oradan gösterir`,()=>{
       const pack=run(media,`require 'home/turkiye.php';base('../');print_page(4,4,'kartlar');`),list=run(media,`require 'home/turkiye.php';print_index();`);
-      for(const html of [pack,list]){const src=[...html.matchAll(/<img[^>]* src="([^"]*print\/[^"]+)"/g)].map(m=>m[1]!);expect(src.length).toBeGreaterThan(1);for(const s of src)expect(s).toMatch(media?/^https:\/\/files\.example\.com\/depo\/print\/g4u4\//:/^(\.\.\/)+print\/g4u4\//);}
+      for(const html of [pack,list]){const src=[...html.matchAll(/<img[^>]* src="([^"]*print\/[^"]+)"/g)].map(m=>m[1]!);expect(src.length).toBeGreaterThan(1);for(const s of src)expect(s).toMatch(media?/^https:\/\/files\.example\.com\/depo\/print\/g\du\d+\//:/^(\.\.\/)+print\/g\du\d+\//);}
       const map=run(media,`require 'sitemap.php';`),images=[...map.matchAll(/<image:loc>([^<]+)/g)].map(m=>m[1]!);
-      expect(images.length).toBeGreaterThan(10);for(const i of images)expect(i.startsWith(`${base}/print/g4u4/`)||i.startsWith(`${base}/pins/paper-book/`),i).toBe(true);
+      expect(images.length).toBeGreaterThan(10);for(const i of images)expect(i.startsWith(`${base}/print/g`)||i.startsWith(`${base}/pins/paper-book/`),i).toBe(true);
     });
   }
   it('konu sayfası sahneleri cümlesi ve açıklamasıyla gösterir; site haritası hepsini yazar',()=>{

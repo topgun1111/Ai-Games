@@ -15,3 +15,12 @@ Yeni ünite siteye girerken Pinterest pinleri de çizilir: docs/PINTEREST.md
 - Her sayfanın altında büyük ve kırmızı site adresi, yanında karekod.
 - Kartlar ve kâğıtlar sitede ayrı bir menüde durur.
 - Karekod kâğıda basılır, içindeki adres hiç değişmez. Dinleme sayfasının karekodu `dinleme/` adresidir; ses kaydı sonradan eklenirse eski kâğıtlar da çalışır.
+
+## 2. sınıf paketleri (AG-099)
+Ortak parçalar `lib.py` içinde; her ünitenin kendi dosyası vardır (`g2u1.py` … `g2u6.py`). Sıra:
+1. `scripts/art` → `/tmp/art`; `wk.py` içinde `440 ... 22` yerine `680` ve `18` yazın (50 mm için yeter, resim başına yaklaşık 25 sn), resimleri `/tmp/hd` klasörüne çizin. Yalnız baskı için olanlar: `m_school.py`, `n_grade2.py` (tümü).
+2. `npm pack @iconify-json/fluent-emoji` → `/tmp/em`; `node emoji2.mjs ad ad ...`. Boyama çizgileri: `npm pack @iconify-json/lucide @iconify-json/tabler` → `/tmp/lu`.
+3. `python3 g2u1.py`; 2 ve 6. ünitede `node svgpng.mjs /tmp/print/g2u2/img n` (6: `zero`, `six`); `node pdf2.mjs g2u1`. Çizilmemiş resim varsa küçüğünü kullanır ve "taslak resim" diye yazar; yayından önce liste boş, `pdf2.mjs` çıktısında taşma 0 olmalı.
+4. `python3 publish.py g2u1 ...`: PDF, sayfa resimleri ve `print/print.json`.
+
+Kurallar (TYMM, 2. sınıf): öğrenci kelime ve kısa cümleyi örnekten kopyalar, resim etiketler; uzun yazma yok. Her ünitede programın sesleri (1: a b, 2: c d, 4: k-p ve o, 5: q-w, 6: u w x y z), dinleme, konuşma ve ünite sonu görevi vardır. 3. ünitenin harfleri (e-j) program sayfasında yazmıyor, aradaki harflerden çıkarıldı. Resim cümleye uymalı (renk, kişi, sayı); aynı resim iki kelimede kullanılmaz.

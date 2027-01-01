@@ -217,14 +217,18 @@ test('Home • printable cards and worksheets open as PDF from the menu and from
 })
 test('Home • Pinterest feeds answer, their pictures open and every pin leads to its page',async({page,request})=>{
   const site=(JSON.parse(readFileSync('site.json','utf8')) as {url:string}).url,here=(u:string)=>root+u.replace(/&amp;/g,'&').slice(site.length+1)
-  for(const board of ['games','4-sinif']){ // kalıcı adresler: Pinterest'e yapıştırıldı
+  // Site günde bir pin verir (tests/pins.test.ts); burada hepsine bakmak için hepsi verilmiş sayılır.
+  const pins=(JSON.parse(readFileSync('pins/pins.json','utf8')) as {pins:{id:string;board:string}[]}).pins
+  writeFileSync(join(dir,'pins.php'),'<?php exit; ?>\n'+JSON.stringify({on:[],out:Object.fromEntries(pins.map(p=>[p.id,1800000000])),skip:[],first:[]}))
+  for(const board of ['games','reading','4-sinif']){ // kalıcı adresler: Pinterest'e yapıştırıldı
    const r=await request.get(root+`rss/${board}/`);expect(r.status()).toBe(200);expect(r.headers()['content-type']).toContain('application/rss+xml')
-   const items=(await r.text()).split('<item>').slice(1);expect(items.length).toBeGreaterThan(16)
+   const items=(await r.text()).split('<item>').slice(1);expect(items.length).toBe(pins.filter(p=>p.board===board).length)
    for(const i of items){
     const link=/<link>([^<]+)/.exec(i)![1]!,image=/<enclosure url="([^"]+)" length="(\d+)"/.exec(i)!,got=await request.get(here(image[1]!))
     expect(got.headers()['content-type'],image[1]).toBe('image/jpeg');expect((await got.body()).length).toBe(Number(image[2]))
     expect((await request.get(here(link))).status(),link).toBe(200)
-    if(link.includes('#')){await page.goto(here(link));await expect(page.locator('.big:target'),link).toBeVisible();await expect(page.locator('.big:target img')).toBeInViewport()}
+    if(link.includes('/topics/')){await page.goto(here(link));await expect(page.locator('figure:target img'),link).toBeInViewport()}
+    else if(link.includes('#')){await page.goto(here(link));await expect(page.locator('.big:target'),link).toBeVisible();await expect(page.locator('.big:target img')).toBeInViewport()}
    }
   }
 })
