@@ -773,3 +773,7 @@ Claude • Claimed 2027-01-01T11:01:16Z • claude/AG-089-yandex • base 5d13a2
 Owner asked to add playtownenglish.com to Yandex (2027-01-01). The HTML file that Yandex gives goes to the site's main folder. Scope: yandex_20a11d0918b8394e.html, scripts/copy-php.mjs, tests/site.test.ts, docs/SEARCH.md. No game code.
 
 AG-089 • Done • 2027-01-01T11:26:40Z • PR #84 merged as 5a6af3d and on the hosting (Hosting run 53131531153). Seen live: playtownenglish.com/yandex_20a11d0918b8394e.html. 437 unit tests and all browser tests passed. Keep the file: Yandex checks it again. Next (owner, in Yandex Webmaster): press the check button, then give the sitemap https://playtownenglish.com/sitemap.php. The owner does not want pages in other languages (Russian, Spanish, Portuguese) for now.
+
+## AG-090 • Search: unit titles, links between units, IndexNow
+Claude • Claimed 2027-01-01T11:54:05Z • claude/AG-090-search • base b2be194
+Owner asked for an SEO check and said yes to its first three fixes (2027-01-01): titles of the unit pages say "Kelimeleri ve Anlamları" (what teachers search for), every unit page links to the other units of its grade, and changed pages are announced to Bing and Yandex (IndexNow) after each publish. Scope: index.php, home/site.php, site.json, scripts/indexnow.mjs, scripts/copy-php.mjs, scripts/ftp-deploy.py, .github/workflows/hosting.yml, tests, docs. No game code. Later, separately: printable word cards and worksheets.
