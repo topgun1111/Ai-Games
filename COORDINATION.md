@@ -879,3 +879,7 @@ Claude • Claimed 2027-01-01T23:29:02Z • claude/AG-103-find-printables • ba
 Owner: worksheets are very hard to find on the site (2027-01-02). Links in the pages themselves: front page, /turkiye/, grade page, unit page. Menus and addresses stay. Scope: index.php (one line), home/turkiye.php, home/print.php, home/catalogue.php (styles), tests/browser/home.spec.ts, docs/ADDRESSES.md.
 
 AG-102 • Done • 2027-01-01T23:42:06Z • PR #98 merged as fbd7704 and on the hosting (Hosting run 53216642247). 464 unit tests and all browser tests passed. Seen live: the reading and games feeds (one pin each), the 16 pictures on topics/reading-sentences/, the panel page "Pinler". Not checked: Pinterest reading the feeds. Next: the owner connects each feed at a computer, then starts that board in the panel. Open: pins for the grade 2 printables (`laterUnits` in scripts/pins/scenes.json) and scenes of the 16 older games (`later`); how many is the owner's choice, since one pin a day is given. Rules: docs/PINTEREST.md.
+
+## AG-104 • Side menu on open foldable phones
+Claude • Claimed 2027-01-01T23:58:09Z • claude/AG-104-fold-menu • base 442079f
+Owner asked (2027-01-02) that the side menu of the unit pages also shows on an open foldable phone. Scope: home/catalogue.php (styles), tests/browser/home.spec.ts, docs/ADDRESSES.md. Menu contents and addresses stay.
