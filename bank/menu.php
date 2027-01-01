@@ -4,6 +4,7 @@ declare(strict_types=1);
 /** Yönetim panelinin menüsü. Yeni bölüm eklemek için buraya bir satır yazılır; her sayfada görünür. */
 const PANEL_MENU = [
     'visits' => ['Ziyaretçiler', 'dashboard/'],
+    'ideas' => ['Fikirler', 'dashboard/ideas.php'],
     'bank' => ['Kelime bankası', 'bank/'],
     'world' => ['Dünya kelimeleri', 'bank/world.php'],
     'bots' => ['Botlar', 'dashboard/bots.php'],

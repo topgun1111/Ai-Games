@@ -7,7 +7,7 @@ require_once dirname(__DIR__) . '/home/visits.php';
 require_once dirname(__DIR__) . '/bank/menu.php';
 
 /** Giriş yapılmamışsa giriş ekranına gönderir; oradan bu sayfaya geri dönülür (bank/dashboard.js, NEXT). */
-function panel_start(string $here, string $title): void
+function panel_start(string $here, string $title, array $styles = [], string $rules = ''): void
 {
     header('Cache-Control: no-store');
     if (isset($_POST['logout'])) {
@@ -21,7 +21,7 @@ function panel_start(string $here, string $title): void
     header('X-Content-Type-Options: nosniff');
     header('X-Frame-Options: DENY');
     header('Referrer-Policy: no-referrer');
-    header("Content-Security-Policy: default-src 'none'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'");
+    header("Content-Security-Policy: default-src 'none'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'$rules");
     $v = static fn(string $f): string => $f . '?v=' . (int) @filemtime(__DIR__ . '/' . $f);
     ?>
 <!doctype html>
@@ -33,6 +33,9 @@ function panel_start(string $here, string $title): void
 <title><?= e($title) ?> – Yönetim Paneli</title>
 <link rel="stylesheet" href="<?= $v('../bank/dashboard.css') ?>">
 <link rel="stylesheet" href="<?= $v('panel.css') ?>">
+<?php foreach ($styles as $f): ?>
+<link rel="stylesheet" href="<?= $v($f) ?>">
+<?php endforeach; ?>
 </head>
 <body>
 <?php panel_menu($here); ?>

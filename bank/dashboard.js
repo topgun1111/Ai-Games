@@ -91,7 +91,7 @@ async function api(action, data = {}) {
   return body;
 }
 // Panelin başka sayfasından girişe gelindiyse oraya dönülür (dashboard/page.php).
-const NEXT = { visits: '../dashboard/', bots: '../dashboard/bots.php' }[new URLSearchParams(location.search).get('next')];
+const NEXT = { visits: '../dashboard/', bots: '../dashboard/bots.php', ideas: '../dashboard/ideas.php' }[new URLSearchParams(location.search).get('next')];
 async function load() {
   if (NEXT) { await api('world'); location.replace(NEXT); return; }
   [bank] = await Promise.all([api('all'), pictures.words ? null : loadPictureLists()]);
