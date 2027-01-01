@@ -1,10 +1,11 @@
-// index.php'yi gerçek PHP ile, geçici bir örnek sitede dener: sınıf -> ünite -> oyunlar.
+// Ana sayfayı ve Türkiye sayfalarını gerçek PHP ile, geçici bir örnek sitede dener: sınıf -> ünite -> oyunlar.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { copyFile, cp, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { writeClassPages } from './class-pages.mjs';
 
 test('front page goes from grades to units to games with previews', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'games-index-'));
@@ -13,7 +14,8 @@ test('front page goes from grades to units to games with previews', async () => 
     if (index) await writeFile(join(dir, 'games', name, index), 'x');
     if (meta !== undefined) await writeFile(join(dir, 'games', name, 'game.json'), typeof meta === 'string' ? meta : JSON.stringify(meta));
   };
-  await copyFile('index.php', join(dir, 'index.php'));
+  for (const f of ['index.php', '404.php']) await copyFile(f, join(dir, f));
+  await writeClassPages(dir);
   await mkdir(join(dir, 'bank'));
   await copyFile('bank/lib.php', join(dir, 'bank', 'lib.php'));
   await cp('bank/seed', join(dir, 'bank', 'seed'), { recursive: true });
@@ -40,9 +42,9 @@ test('front page goes from grades to units to games with previews', async () => 
   const port = 20000 + Math.floor(Math.random() * 20000);
   const php = spawn('php', ['-d', 'display_errors=1', '-d', 'error_reporting=-1', '-S', `127.0.0.1:${port}`, '-t', dir], { stdio: 'ignore', env: { ...process.env, WORD_BANK_DIR: '' } });
   const get = async (q = '') => {
-    const r = await fetch(`http://127.0.0.1:${port}/index.php${q}`), body = await r.text();
+    const r = await fetch(`http://127.0.0.1:${port}/${q}`, { redirect: 'manual' }), body = await r.text();
     assert.ok(!/Warning|Notice|Fatal|Deprecated/.test(body), q);
-    return { code: r.status, body };
+    return { code: r.status, body, to: r.headers.get('location') };
   };
   try {
     for (let i = 0; ; i++) { try { await fetch(`http://127.0.0.1:${port}/`); break; } catch (e) { if (i > 50) throw e; await new Promise(r => setTimeout(r, 100)); } }
@@ -50,45 +52,53 @@ test('front page goes from grades to units to games with previews', async () => 
     // Ana sayfa: yalnız herkese açık oyunlar, İngilizce; sınıflar bir düğmenin arkasında.
     const front = (await get()).body;
     assert.ok(front.includes('<html lang="en">') && front.includes('href="games/picks/"') && front.includes('For all'));
-    assert.ok(front.includes('href="index.php?siniflar=1"') && !front.includes('?sinif=') && !front.includes('Oyna<') && !front.includes('>Türkçe<'));
+    assert.ok(front.includes('href="turkiye/"') && !front.includes('?sinif=') && !front.includes('Oyna<') && !front.includes('>Türkçe<'));
     assert.ok(!front.includes('games/two/') && !front.includes('games/demo-game/') && !front.includes('bank/"'));
+    assert.ok(!/<h1[\s\S]*(Türkçe|Sınıf )/.test(front));
 
     // Türkiye: yalnız sınıflar (ve üniteye bağlanmamış denemeler).
-    const home = (await get('?siniflar=1')).body;
-    assert.ok(home.includes('<html lang="tr">') && home.includes('href="./"'));
-    for (const g of [1, 2, 3, 4, 5, 7]) assert.ok(home.includes(`href="?sinif=${g}"`), `grade ${g}`);
+    const home = (await get('turkiye/')).body;
+    assert.ok(home.includes('<html lang="tr">') && home.includes('href="../turkiye/"'));
+    for (const g of [1, 2, 3, 4, 5, 7]) assert.ok(home.includes(`href="${g}-sinif/"`), `grade ${g}`);
     assert.match(home, /2\. Sınıf<\/strong><span>7 ünite, 2 oyun/);
     assert.match(home, /3\. Sınıf<\/strong><span>6 ünite, yakında/);
     assert.ok(home.includes('games/demo-game/') && home.includes('games/broken/'));
     assert.ok(!home.includes('games/two/') && !home.includes('Görünmez') && !home.includes('linked'));
 
     // Sınıf: adlarıyla üniteler, oyun yok.
-    const grade2 = (await get('?sinif=2')).body;
+    const grade2 = (await get('turkiye/2-sinif/')).body;
     assert.ok(grade2.includes('Test &amp; Unit') && grade2.includes('Deneme Ünitesi') && grade2.includes('Classroom Life'));
-    assert.ok(grade2.includes('href="?sinif=2&amp;unite=1"') && grade2.indexOf('unite=1"') < grade2.indexOf('unite=2"'));
-    assert.ok(!grade2.includes('unite=9') && /Empty Unit[\s\S]*Yakında/.test(grade2));
-    assert.ok(!grade2.includes('href="games/') && grade2.includes('home/units/g2u1.webp'));
+    assert.ok(grade2.includes('href="1-unite/"') && grade2.indexOf('"1-unite/') < grade2.indexOf('"2-unite/'));
+    assert.ok(!grade2.includes('9-unite') && /Empty Unit[\s\S]*Yakında/.test(grade2));
+    assert.ok(!grade2.includes('/games/') && grade2.includes('home/units/g2u1.webp'));
     // Bankada olmayan sınıfın oyunu da bulunur.
-    assert.ok((await get('?sinif=7')).body.includes('Ünite 3'));
-    assert.ok((await get('?sinif=7&unite=3')).body.includes('games/far/'));
+    assert.ok((await get('turkiye/7-sinif/')).body.includes('Ünite 3'));
+    assert.ok((await get('turkiye/7-sinif/3-unite/')).body.includes('games/far/'));
 
     // Ünite: oyunlar, önizleme resmi; resmi olmayan oyunda ünitenin resmi.
-    const unit = (await get('?sinif=2&unite=1')).body;
-    assert.equal(unit.match(/href="games\/two\/"/g).length, 1);
-    assert.match(unit, /src="games\/two\/preview\.webp\?v=\d+"/);
-    assert.ok(unit.includes('href="?sinif=2"') && !unit.includes('games/evil/'));
-    const evil = (await get('?sinif=2&unite=2')).body;
-    assert.ok(evil.includes('games/evil/') && !evil.includes('<script>') && evil.includes('home/units/g2u2.webp'));
-    assert.ok((await get('?sinif=4&unite=5')).body.includes('href="games/picks/?grade=4&amp;unit=5"'));
-    assert.equal((await get('?sinif=2&unite=9')).code, 200);
+    const unit = (await get('turkiye/2-sinif/1-unite/')).body;
+    assert.equal(unit.match(/href="\.\.\/\.\.\/\.\.\/games\/two\/"/g).length, 1);
+    assert.match(unit, /src="\.\.\/\.\.\/\.\.\/games\/two\/preview\.webp\?v=\d+"/);
+    assert.ok(unit.includes('href="../../../turkiye/2-sinif/"') && !unit.includes('games/evil/'));
+    const evil = (await get('turkiye/2-sinif/2-unite/')).body;
+    assert.ok(evil.includes('games/evil/') && !evil.includes('<script>alert') && evil.includes('home/units/g2u2.webp'));
+    assert.ok((await get('turkiye/4-sinif/5-unite/')).body.includes('href="../../../games/picks/?grade=4&amp;unit=5"'));
+    assert.equal((await get('turkiye/2-sinif/9-unite/')).code, 200);
+    for (const q of ['turkiye/6-sinif/', 'turkiye/2-sinif/11-unite/']) assert.equal((await get(q)).code, 404, q);
 
-    for (const q of ['?sinif=99', '?sinif=x', '?sinif[]=2', '?sinif=', '?sinif=2&unite=77', '?sinif=2&unite[]=1', '?unite=1']) assert.equal((await get(q)).code, 404, q);
+    // Eski adresler hep çalışır: basılı karekodlar ve paylaşılmış bağlantılar.
+    for (const [q, to] of [['?siniflar=1', '/turkiye/'], ['index.php?siniflar=1', '/turkiye/'], ['index.php?sinif=2', '/turkiye/2-sinif/'], ['index.php?sinif=4&unite=4', '/turkiye/4-sinif/4-unite/']]) {
+      const r = await get(q);
+      assert.deepEqual([r.code, r.to], [301, to], q);
+    }
+
+    for (const q of ['?sinif=99', '?sinif=x', '?sinif[]=2', '?sinif=', '?sinif=2&unite=77', '?sinif=2&unite[]=1', '?unite=1', '?sinif=../x']) assert.equal((await get(q)).code, 404, q);
 
     // Bozuk kayıt dosyası ya da eksik banka sayfayı kapatmaz.
     await writeFile(join(bank, 'changes.json'), 'bozuk');
-    assert.ok((await get('?sinif=2')).body.includes('School Life'));
+    assert.ok((await get('turkiye/2-sinif/')).body.includes('School Life'));
     await rm(join(dir, 'bank'), { recursive: true });
-    assert.ok((await get('?sinif=2&unite=1')).body.includes('games/two/'));
+    assert.ok((await get('turkiye/2-sinif/1-unite/')).body.includes('games/two/'));
   } finally { php.kill(); await rm(dir, { recursive: true, force: true }); }
 });
 

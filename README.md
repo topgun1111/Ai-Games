@@ -92,7 +92,7 @@ All paths below are relative to the installed site. This matters when the server
 
 | Step | World example | Classroom example |
 | --- | --- | --- |
-| Browse | `index.php` | `index.php?siniflar=1` → `index.php?sinif=2` → `index.php?sinif=2&unite=1` |
+| Browse | `index.php` | `turkiye/` → `turkiye/2-sinif/` → `turkiye/2-sinif/1-unite/` |
 | Launch | `games/match/?world=1` | `games/match/?grade=2&unit=1` |
 | Choose content | Topic and level from the world pool | Grade and unit from the teacher bank |
 | Play | Match English to sound or a picture | The same game can also use Turkish meanings |

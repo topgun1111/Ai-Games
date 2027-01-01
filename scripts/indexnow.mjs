@@ -5,7 +5,7 @@ import { site } from './share-tags.mjs';
 
 /** Site haritasındaki sayfalar; `since` verilirse yalnız o günden beri değişenler. */
 export function pages(xml, since = '') {
-  return [...xml.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?<\/url>/g)]
+  return [...xml.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?(?:<image:.*?)?<\/url>/g)]
     .filter(m => !since || (m[2] ?? '') >= since)
     .map(m => m[1].replace(/&(amp|#0?39|apos|quot|lt|gt);/g, (_, x) => ({ amp: '&', quot: '"', lt: '<', gt: '>' })[x] ?? "'"));
 }

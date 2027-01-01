@@ -18,7 +18,7 @@ page_start('About', 'Free browser games for children who are learning English: l
 <p>There are no adverts, chat or links to social media. See the <a href="privacy.php">privacy page</a> for what the site stores.</p>
 
 <h2>For teachers in Türkiye</h2>
-<p>There is a separate part for grades 1 to 5, arranged by the units of the Turkish curriculum: <a href="ogretmenler.php" lang="tr" hreflang="tr">Öğretmenler için</a>.</p>
+<p>There is a separate part for grades 1 to 5, arranged by the units of the Turkish curriculum: <a href="turkiye/ogretmenler/" lang="tr" hreflang="tr">Öğretmenler için</a>.</p>
 
 <h2>Voices</h2>
 <p>The voices in the games are made by a computer.</p>

@@ -9,11 +9,11 @@ let php:ChildProcess,dir=''
 test.beforeAll(async()=>{dir=mkdtempSync(join(tmpdir(),'fix-'));php=spawn('php',['-S',`127.0.0.1:${port}`,'-t','dist'],{stdio:'ignore',env:{...process.env,WORD_BANK_DIR:dir}});for(let i=0;;i++){try{await fetch(root);break}catch(e){if(i>60)throw e;await new Promise(r=>setTimeout(r,100))}}})
 test.afterAll(()=>{php?.kill();rmSync(dir,{recursive:true,force:true})})
 const inside=(l:import('@playwright/test').Locator)=>l.evaluate(e=>{const b=e.getBoundingClientRect(),t=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2);return b.left>=0&&b.top>=0&&b.right<=innerWidth&&b.bottom<=innerHeight&&!!t&&e.contains(t)})
-for(const [game,search,to] of [['wheel','',''],['clock','',''],['clock','world=1',''],['match','world=1',''],['wheel','world=1',''],['echo','world=1',''],['freeze','world=1',''],['champions','world=1',''],['wheel','grade=2&unit=1','?sinif=2&unite=1'],['clock','grade=4&unit=5','?sinif=4&unite=5'],['school-life','grade=2&unit=1','?sinif=2&unite=1']] as const)
+for(const [game,search,to] of [['wheel','',''],['clock','',''],['clock','world=1',''],['match','world=1',''],['wheel','world=1',''],['echo','world=1',''],['freeze','world=1',''],['champions','world=1',''],['wheel','grade=2&unit=1','turkiye/2-sinif/1-unite/'],['clock','grade=4&unit=5','turkiye/4-sinif/5-unite/'],['school-life','grade=2&unit=1','turkiye/2-sinif/1-unite/']] as const)
  test(`${game} • back to the games list (${search})`,async({page})=>{
   test.setTimeout(150000);await page.setViewportSize({width:360,height:640});await page.goto(root+`games/${game}/?${search}`);const site=page.locator('#site');await expect(site).toBeVisible({timeout:90000});await expect.poll(()=>inside(site),{timeout:30000}).toBe(true)
   if(process.env.SHOTS)await page.screenshot({path:join(process.env.SHOTS,`back-${game}.png`)})
-  await page.setViewportSize({width:844,height:390});await expect.poll(()=>inside(site)).toBe(true);await site.click();await expect(page).toHaveURL(root+'index.php'+to)
+  await page.setViewportSize({width:844,height:390});await expect.poll(()=>inside(site)).toBe(true);await site.click();await expect(page).toHaveURL(root+(to||'index.php'))
  })
 for(const [game,key] of [['clock','clock-town'],['crane','crane-master-world'],['detective','little-detective-world'],['food-truck','food-truck-world'],['luggage','lost-luggage-world'],['monster','monster-lab-world'],['moving','moving-day-world'],['train','sentence-train-world']] as const)
  test(`${game} • listening only, but the sound is off: the task can be read`,async({page})=>{

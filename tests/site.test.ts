@@ -15,7 +15,7 @@ it('barındırma ayarları alt klasörü ve https\'i tanır',()=>{
 });
 it('IndexNow: anahtar uygundur, yalnız o günden beri değişen sayfalar bildirilir',()=>{
   expect(site.indexnow).toMatch(/^[0-9a-f]{32}$/);
-  const xml='<url><loc>https://a.b/</loc><lastmod>2027-01-02</lastmod></url>\n<url><loc>https://a.b/index.php?sinif=1&amp;unite=2</loc><lastmod>2027-01-01</lastmod></url>\n<url><loc>https://a.b/x</loc></url>';
+  const xml='<url><loc>https://a.b/</loc><lastmod>2027-01-02</lastmod></url>\n<url><loc>https://a.b/index.php?sinif=1&amp;unite=2</loc><lastmod>2027-01-01</lastmod></url>\n<url><loc>https://a.b/x</loc><image:image><image:loc>https://a.b/y.webp</image:loc></image:image></url>';
   expect(pages(xml)).toEqual(['https://a.b/','https://a.b/index.php?sinif=1&unite=2','https://a.b/x']);expect(pages(xml,'2027-01-02')).toEqual(['https://a.b/']);expect(pages(xml,'2027-01-03')).toEqual([]);
 });
 it('Yandex onay dosyası yerindedir ve değişmemiştir',()=>{

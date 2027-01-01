@@ -13,7 +13,11 @@ if ($base === '') {
     $https = ($_SERVER['HTTPS'] ?? 'off') !== 'off' && ($_SERVER['HTTPS'] ?? '') !== '' || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
     $base = ($https ? 'https://' : 'http://') . $host . rtrim(site_folder(), '/');
 }
-$pages = ['', 'about.php', 'privacy.php', 'privacy.php?lang=tr', 'credits.php', 'index.php?siniflar=1', 'ogretmenler.php'];
+$pages = ['', 'about.php', 'privacy.php', 'privacy.php?lang=tr', 'credits.php', 'turkiye/', 'turkiye/ogretmenler/'];
+$print = json_decode((string) @file_get_contents(__DIR__ . '/print/print.json'), true) ?: [];
+if ($print) {
+    $pages[] = 'turkiye/kartlar/';
+}
 if (is_file(__DIR__ . '/topics/index.php')) {
     $pages[] = 'topics/';
     foreach (topics() as $t) {
@@ -43,23 +47,35 @@ foreach (glob(__DIR__ . '/games/*/game.json') ?: [] as $file) {
 }
 ksort($grades);
 foreach ($grades as $g => $units) {
-    $pages[] = "index.php?sinif=$g";
+    $pages[] = "turkiye/$g-sinif/";
     ksort($units);
     foreach ($units as $u => $_) {
-        $pages[] = "index.php?sinif=$g&unite=$u";
+        $pages[] = "turkiye/$g-sinif/$u-unite/";
+        foreach (array_intersect(['kartlar', 'calisma-kagidi'], array_keys($print["$g-$u"] ?? [])) as $kind) {
+            $pages[] = "turkiye/$g-sinif/$u-unite/$kind/";
+        }
     }
 }
 header('Content-Type: application/xml; charset=UTF-8');
 header('X-Content-Type-Options: nosniff');
-echo '<?xml version="1.0" encoding="UTF-8"?>', "\n", '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', "\n";
+echo '<?xml version="1.0" encoding="UTF-8"?>', "\n", '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">', "\n";
 foreach ($pages as $p) {
     $date = match (true) {
         $p === '' => $day('index.php', ...$metas),
         str_starts_with($p, 'games/') => $day("{$p}index.html", "{$p}index.php", "{$p}game.json"),
         str_starts_with($p, 'topics/') => $day('home/topics.php', 'home/search.json'),
-        str_starts_with($p, 'index.php') => $day('index.php', 'home/search.json', 'bank/approved.json', ...$metas),
+        $p === 'turkiye/ogretmenler/' => $day('home/ogretmenler.php'),
+        preg_match('~/(kartlar|calisma-kagidi)/$~', $p) === 1 => $day('home/print.php', 'print/print.json'),
+        str_starts_with($p, 'turkiye/') => $day('home/turkiye.php', 'home/search.json', 'bank/approved.json', ...$metas),
         default => $day(strtok($p, '?')),
     };
-    echo '<url><loc>', e("$base/$p"), '</loc>', $date === '' ? '' : "<lastmod>$date</lastmod>", "</url>\n";
+    echo '<url><loc>', e("$base/$p"), '</loc>', $date === '' ? '' : "<lastmod>$date</lastmod>";
+    // Kart ve kâğıt resimleri Google Görseller'de de bulunsun. Adres, sayfadaki resminkiyle aynıdır.
+    if (preg_match('~^turkiye/(\d+)-sinif/(\d+)-unite/(kartlar|calisma-kagidi)/$~', $p, $m)) {
+        foreach ($print["$m[1]-$m[2]"][$m[3]]['pages'] as $x) {
+            echo '<image:image><image:loc>', e("$base/print/g$m[1]u$m[2]/{$x['picture']}"), '</image:loc></image:image>';
+        }
+    }
+    echo "</url>\n";
 }
 echo "</urlset>\n";

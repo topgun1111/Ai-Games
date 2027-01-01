@@ -1,0 +1,30 @@
+# Addresses and menus (AG-091)
+
+The owner approved this on 2027-01-01 and wants it settled once: **do not rename, move or reorder any of it.** New things get a new place in the same scheme. Search engines, shared links and printed QR codes depend on it.
+
+| Address | Page |
+|---|---|
+| `/` | games for the whole world, English |
+| `/topics/`, `/topics/<topic>/` | games by topic, English |
+| `/games/<game>/` | a game |
+| `/turkiye/` | grades |
+| `/turkiye/4-sinif/` | units of a grade |
+| `/turkiye/4-sinif/4-unite/` | games, words and sentences of a unit |
+| `/turkiye/4-sinif/4-unite/kartlar/` | printable word cards |
+| `/turkiye/4-sinif/4-unite/calisma-kagidi/` | printable worksheets |
+| `/turkiye/4-sinif/4-unite/dinleme/` | the QR code of the listening sheet; opens the unit until there is a recording, then plays it |
+| `/turkiye/kartlar/` | everything printable |
+| `/turkiye/ogretmenler/` | for teachers in Türkiye |
+
+- No unit names in addresses: a new curriculum changes names and the address must stay.
+- Every address ends with `/`. The folders are written by the build (`scripts/class-pages.mjs`, room for 8 grades and 12 units); the pages are in `home/turkiye.php`, `home/print.php` and `home/ogretmenler.php`.
+- Old addresses (`index.php?siniflar=1`, `index.php?sinif=4&unite=4`, `ogretmenler.php`) redirect for good (301, `index.php`). The first printed sheets carry `index.php?sinif=4&unite=4`. Never remove these redirects.
+
+## Menus
+- Top menu, the same on every page (`site_menu()` in `home/site.php`). Turkish: Oyunlar, Kartlar ve Çalışma Kâğıtları, Öğretmenler İçin, English. English: Games, Topics, Türkiye (a "Printables" entry may join after Topics). On phones it opens with a button.
+- Side menu with grades and units on unit pages from 1000 px; on phones the button "4. Sınıf üniteleri" opens the same list. The grade page is that list itself, so it has only the grade numbers.
+- Tabs on a unit: Oyunlar, Kelimeler, Kartlar, Çalışma kâğıdı. The last two show only when the unit has them.
+- No menu inside games: the whole screen belongs to the game. Their way back is `homeUrl` in `engine/world.ts`.
+
+## Printables
+`print/print.json` lists each unit's files, page pictures and texts; PDF and WebP files are in `print/g4u4/`. Adding a unit there is enough: its folders, tabs, the list and the sitemap follow. The apps that install releases refuse `.pdf`, so the build stores them as `.bin` and `home/print.php` sends them as PDF (`?pdf=<file>`). Page pictures have descriptive names (`4-sinif-ingilizce-free-time-calisma-kagidi-2.webp`, 1000x1414) and are in the sitemap for Google Images; do not rename them. Making the files: `scripts/print/README.md`. QR codes must hold addresses from the table above.
