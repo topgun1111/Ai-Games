@@ -803,3 +803,7 @@ AG-092 • Done • 2027-01-01T14:37:00Z • PR #87 merged as c617edf and on the
 Claude • Claimed 2027-01-01T14:40:17Z • claude/AG-093-logo • base 352ae11
 Owner: the logo on Turkish pages stayed in the Turkish part (2027-01-01); it now opens the front page everywhere. Seen in the owner's screenshot: the grade covers were cut off on the right on a phone about 366 px wide. Scope: home/site.php, home/catalogue.php, tests/browser/home.spec.ts, docs/ADDRESSES.md.
 Widened 2027-01-01 (owner: check folding phones too): games/{taxi,monster,echo,freeze}/style.css (start screens only), tests/browser/about.spec.ts.
+
+## AG-094 • Copyright notice
+Claude • Claimed 2027-01-01T14:59:03Z • claude/AG-094-copyright • base c86eef5
+Owner asked how to protect the work and chose a copyright notice only, no address lock (2027-01-01). One line in every page footer, an explanation on the credits page, LICENSE.md, README. In the name of PlayTown English; the owner's own name must not appear. Scope: LICENSE.md, README.md, package.json (licence field), credits.php, home/site.php (site_links() only), tests/browser/about.spec.ts. home/site.php and about.spec.ts are also in AG-093 (PR #88): AG-094 touches other lines and is merged after PR #88.
