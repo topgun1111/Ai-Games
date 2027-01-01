@@ -17,6 +17,8 @@ Everything that is written for search engines is in one file, `home/search.json`
 ## Bots page (AG-080)
 `dashboard/bots.php` lists the bots of the last 24 hours and the earlier ones. `home/bots.php` writes a visit to `data/word-bank/bots.json` when the browser name fits `pattern` in `home/bots.json`; people are not written there (visits of people: [DASHBOARD.md](DASHBOARD.md)), and no IP address. Google, Bing and others with `hosts` are checked by reverse DNS, so imitations are counted apart. The page needs the teacher password (AG-081); nothing that a visitor can choose (unknown names, unknown addresses) is shown. After a change of `pattern` run `node scripts/host.mjs --texts`. The rule for game pages works only on the hosting, not on the Rust server.
 
+Yandex Webmaster (AG-089): `yandex_20a11d0918b8394e.html` in the main folder proves that the site is the owner's. Yandex checks it again from time to time, so do not delete or change it. `scripts/copy-php.mjs` copies such files (`yandex_….html`, `google….html`) to the site.
+
 Not done here: adding the site to Google Search Console and Bing (needs the owner's account), links from other sites.
 
 ## Teachers in Türkiye (AG-084)
