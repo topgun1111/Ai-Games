@@ -1,6 +1,7 @@
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import {expect,it} from 'vitest';
 import {rules} from '../scripts/host.mjs';
+import {pages} from '../scripts/indexnow.mjs';
 import {gameData,guide,guides,search,shareTags,site} from '../scripts/share-tags.mjs';
 it('site.json: ad vardır, adres boş ya da tamdır',()=>{
   expect(site.name).not.toBe('');expect(site.url).toMatch(/^$|^https?:\/\/[^\s?#]+[^/]$/);
@@ -11,6 +12,11 @@ it('barındırma ayarları alt klasörü ve https\'i tanır',()=>{
   expect(rules({url:'https://example.com'})).toContain('ErrorDocument 404 /404.php');
   expect(sub).toContain('RewriteCond %{HTTP_HOST} ^www\\.example\\.com(:[0-9]+)?$ [NC]');expect(sub).toContain('RewriteRule ^ https://example.com%{REQUEST_URI} [R=301,L]');
   expect(rules({url:''})).not.toMatch(/ErrorDocument|RewriteEngine/);
+});
+it('IndexNow: anahtar uygundur, yalnız o günden beri değişen sayfalar bildirilir',()=>{
+  expect(site.indexnow).toMatch(/^[0-9a-f]{32}$/);
+  const xml='<url><loc>https://a.b/</loc><lastmod>2027-01-02</lastmod></url>\n<url><loc>https://a.b/index.php?sinif=1&amp;unite=2</loc><lastmod>2027-01-01</lastmod></url>\n<url><loc>https://a.b/x</loc></url>';
+  expect(pages(xml)).toEqual(['https://a.b/','https://a.b/index.php?sinif=1&unite=2','https://a.b/x']);expect(pages(xml,'2027-01-02')).toEqual(['https://a.b/']);expect(pages(xml,'2027-01-03')).toEqual([]);
 });
 it('Yandex onay dosyası yerindedir ve değişmemiştir',()=>{
   expect(readFileSync('yandex_20a11d0918b8394e.html','utf8')).toContain('<body>Verification: 20a11d0918b8394e</body>');

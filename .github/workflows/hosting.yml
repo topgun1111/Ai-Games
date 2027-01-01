@@ -28,8 +28,16 @@ jobs:
       - name: Get the newest release
         run: mkdir -p "$RUNNER_TEMP/home/public_html" && PLAYTOWN_HOME="$RUNNER_TEMP/home" php hosting/update.php
       - name: Send the changed files
+        id: send
         env:
           FTP_HOST: ${{ secrets.ALASTYR_FTP_HOST }}
           FTP_USER: ${{ secrets.ALASTYR_FTP_USER }}
           FTP_PASSWORD: ${{ secrets.ALASTYR_FTP_PASSWORD }}
-        run: python3 scripts/ftp-deploy.py "$RUNNER_TEMP/home/public_html"
+        run: |
+          echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+          python3 scripts/ftp-deploy.py "$RUNNER_TEMP/home/public_html"
+      # Elle başlatılınca bütün sayfalar, yayından sonra yalnız değişenler bildirilir. Hata yayını bozmaz.
+      - name: Tell Bing and Yandex about the changed pages
+        if: github.event_name == 'workflow_dispatch' || steps.send.outputs.sent != '0'
+        continue-on-error: true
+        run: node scripts/indexnow.mjs "${{ github.event_name == 'workflow_dispatch' && 'all' || steps.send.outputs.day }}"
