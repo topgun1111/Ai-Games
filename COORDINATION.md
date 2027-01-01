@@ -865,3 +865,5 @@ Plan:
 4. Also: scripts/copy-php.mjs copies pins/ and writes the feed pages; tests; docs/ADDRESSES.md.
 
 Pinterest in the cloud browser: login worked, but the profile stays empty and it answered "Too Many Requests" several times on a new account; do not keep trying. The two boards were not made by Claude: the owner makes them on the phone. The feeds are pasted by the owner at a computer: Ayarlar > toplu Pin oluşturma ("Bulk create Pins") > Auto-publish.
+
+AG-101 • Done • 2027-01-01T22:22:19Z • PR #96 merged as 940c1b6 and on the hosting (Hosting run 53206527788, third attempt: FTP did not answer the first two). 34 pins (17 world games, 17 pages and covers of grade 4 Free Time), feeds https://playtownenglish.com/rss/games/ and https://playtownenglish.com/rss/4-sinif/ (addresses are permanent), and `media` in site.json (empty) for a later move to R2. Unit and all browser tests passed. Seen live: both feeds, one pin picture, one pin link. Not checked: Pinterest reading the feeds; no file is on R2. Next: the owner makes the two boards and connects the feeds at a computer; grade 2 printables (AG-099) and every new world game need pins: docs/PINTEREST.md.
