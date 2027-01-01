@@ -69,6 +69,7 @@ await writeFile('dist/robots.txt', 'User-agent: *\nAllow: /\n' + (site.url ? `Si
 // Lisanslar: yazı tipi ve yazılım lisansları yayınlanan sitede de bulunmalıdır; credits.php bunları listeler.
 await mkdir('dist/licenses', { recursive: true });
 await copyFile('node_modules/@babylonjs/core/license.md', 'dist/licenses/babylonjs.txt');
+await copyFile('node_modules/three/LICENSE', 'dist/licenses/threejs.txt');
 const known = /^(?:andika|grandstander)/;
 for (const name of await readdir('games')) {
   const fonts = await readdir(join('games', name, 'fonts')).catch(() => []);

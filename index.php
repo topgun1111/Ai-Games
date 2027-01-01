@@ -40,8 +40,10 @@ $open = array_values($games);
 $title = site()['name'];
 $about = 'Free games for learning English: words, listening, sentences and telling the time. Play in the browser, alone or in teams. No sign-up.';
 $url = site()['url'];
+// Sitenin bizim olduğunu Pinterest'e gösterir; silinirse onay düşer (docs/SEARCH.md).
+$pinterest = '<meta name="p:domain_verify" content="ff29c87e2ea2843e3c17c4afbeca4422">' . "\n";
 site_headers();
-page_head('en', "$title: free ESL games for kids", $title, $about, '', two_doors() . ($url === '' ? '' : json_ld(['@type' => 'WebSite', 'name' => $title, 'url' => "$url/",
+page_head('en', "$title: free ESL games for kids", $title, $about, '', $pinterest . two_doors() . ($url === '' ? '' : json_ld(['@type' => 'WebSite', 'name' => $title, 'url' => "$url/",
     'description' => $about, 'inLanguage' => 'en', 'isAccessibleForFree' => true, 'hasPart' => array_map(static fn($g) => ['@type' => ['VideoGame', 'LearningResource'],
         'name' => $g['title'], 'description' => $g['world'], 'url' => "$url/games/" . rawurlencode($g['name']) . '/'], $open)])));
 ?>

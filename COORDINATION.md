@@ -841,3 +841,25 @@ Owner approved the playable demo and asked to finish the game (2027-01-01): a po
 ## AG-099 • Printable packs for grade 2 (six units)
 Claude • Claimed 2027-01-01T20:31:00Z • claude/AG-099-print-grade2 • base 5991eff
 Owner asked for word cards, sentence cards and worksheets for every grade 2 unit, not too simple, checked against the TYMM programme; unit 1 is shown to the owner first, nothing is published before that (2027-01-01). Scope: scripts/print/ (new files), scripts/art/words/m_school.py (new), print/, tests, docs. No addresses or menus change.
+
+## AG-100 • Pinterest: proof that the site is the owner's
+Claude • Claimed 2027-01-01T20:45:03Z • claude/AG-100-pinterest • base bd2efae
+Owner opened a Pinterest business account for the site and gave its verification tag (2027-01-01). Scope: index.php (one meta tag in the head), tests/site.test.ts, docs/SEARCH.md. No addresses, menus or games change.
+
+AG-099 • Checkpoint • 2027-01-01T20:55:58Z • dc88a90 on claude/AG-099-print-grade2. Unit 1 (School Life) is ready and sent to the owner as PDF: 41 word cards, cards with Turkish backs, 16 pairs of sentence cards, 11 worksheets with teacher page and key. Checked against the programme page (unite/629); the MEB textbook PDFs could not be opened from here. Nothing is on the site. Next: the owner's answer on unit 1, then units 2-6 in the same way (scripts/print/README.md), print.json, page pictures, tests, one pull request.
+
+AG-100 • Done • 2027-01-01T21:26:38Z • PR #94 merged as 436ad40 and on the hosting (Hosting run 53199870940, third attempt: FTP did not answer the first two). All unit and browser tests passed. Seen live: the p:domain_verify tag on the front page; keep it. Next (not started, needs the owner's yes to the sample pins): vertical pin pictures (1000x1500) for the printables and games, one RSS feed per Pinterest board. The owner is considering R2 for the PDFs and print pictures; not decided.
+
+## AG-101 • Pinterest pins, RSS feeds, and getting ready for R2
+Claude • Claimed 2027-01-01T21:29:16Z • claude/AG-101-pinterest-rss • base ea6d36c
+Handoff for a new chat: nothing of this is on the site yet; the branch holds only the design of three sample pins (scripts/pins/make.py).
+
+Owner's decisions (2027-01-02): every printable page becomes a pin; make the RSS feeds; make the boards; the sample design is approved. Moving to R2 is postponed, but prepare so that it is easy later. The site is claimed on Pinterest (the owner says so; account playtownenglish).
+
+Plan:
+1. Pins, 1000x1500 JPEG, about 200 KB, in a new folder pins/ (not in print/, which AG-099 is changing). Made from print/print.json and the page pictures by scripts/pins/make.py, so that a new unit needs only one more run. Free Time: 2 covers, 11 worksheet pages, 4 card pages with the Turkish back shown behind the front (so no page is left out). One pin for each world game, from preview-world.webp or else preview.webp.
+2. RSS 2.0, one feed for each board: "English Games for Kids" (world games, English) and "4. Sınıf İngilizce" (grade 4 printables); later one feed per grade. Printables are not for the English board: their pages and notes are in Turkish. Pinterest wants title, description, a link on playtownenglish.com and an enclosure or media:content picture in each item; no Atom. It makes a pin from every picture of an item and publishes at most 200 a day. Published pins do not change by themselves, so check all pictures before the feed is connected. Feed addresses are permanent: add them to docs/ADDRESSES.md.
+3. R2: one setting in site.json (empty now) as the base address of print pictures, pins and PDFs, used by one function in home/. Page addresses and ?pdf= stay the same. With the setting, the image rule in site_headers() (Content-Security-Policy img-src) must allow that address, and sitemap.php must give the same picture addresses. Test both with and without it. Do not move any file now.
+4. Also: scripts/copy-php.mjs copies pins/ and writes the feed pages; tests; docs/ADDRESSES.md.
+
+Pinterest in the cloud browser: login worked, but the profile stays empty and it answered "Too Many Requests" several times on a new account; do not keep trying. The two boards were not made by Claude: the owner makes them on the phone. The feeds are pasted by the owner at a computer: Ayarlar > toplu Pin oluşturma ("Bulk create Pins") > Auto-publish.

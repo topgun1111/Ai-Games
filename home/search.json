@@ -23,7 +23,8 @@
   "crazy-weather": "Kıyafetler ve Hava Oyunu: 2. ve 3. Sınıf İngilizce",
   "secret-friend": "Do You Like Soru Oyunu: 4. Sınıf Free Time",
   "body-words": "Vücut Kelimeleri Oyunu: 2. ve 3. Sınıf İngilizce",
-  "balloon-battle": "2 Kişilik Balon Patlatma Kelime Oyunu: 2. Sınıf"
+  "balloon-battle": "2 Kişilik Balon Patlatma Kelime Oyunu: 2. Sınıf",
+  "paper-book": "Reading Game for ESL Kids"
  },
  "categories": [
   {
@@ -167,6 +168,14 @@
      "colours-and-sizes",
      "numbers-1-to-100"
     ]
+   }
+  },
+  {
+   "id": "reading",
+   "name": "Reading",
+   "about": "Read a story and help the hero",
+   "row": {
+    "paper-book": "Read and choose"
    }
   }
  ],
@@ -560,6 +569,35 @@
     "Play one game for ten minutes instead of three games for three minutes each.",
     "Turn on Listening only when a class finds a game too easy. It hides the written sentence.",
     "Try the sound and the game on your board before the lesson."
+   ]
+  },
+  {
+   "slug": "reading-sentences",
+   "name": "Reading sentences",
+   "title": "First Reading in English: Lesson Ideas and Games",
+   "about": "From one sentence to a short story: how to start reading in English, example sentences, lesson ideas and a free pop-up book game.",
+   "intro": [
+    "Children who know many English words can still find a whole sentence hard. It helps when the sentence has a job: you read it, you do something, and you see at once if you understood it."
+   ],
+   "games": {
+    "paper-book": "Read a page of a paper pop-up book and help Pip the mouse. Tap the right apple, cross the river, sail to the lighthouse and find the treasure. There are 16 pages in two chapters."
+   },
+   "levels": [
+    "One sentence: Pick the red apple.",
+    "Two sentences: Pip is hungry. Pick the red apple.",
+    "A short text with clues: Pip is hungry, but he doesn't like green apples."
+   ],
+   "say": [
+    "Sit under the big mushroom.",
+    "Don't open the blue door.",
+    "The key isn't in the big shell.",
+    "Go to the house with the blue roof."
+   ],
+   "tips": [
+    "Let children read the page alone first. Then tap the ear and read it again together.",
+    "Before anyone taps, ask how they know. They find the word that gives the answer.",
+    "Play the same chapter again with longer texts. The pictures are known, so only the reading is new.",
+    "Afterwards children draw a page of their own and write one sentence under it."
    ]
   }
  ],
