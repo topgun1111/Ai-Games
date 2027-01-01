@@ -365,8 +365,9 @@ h1 small{display:block;font-size:.5em;line-height:1.3}
 .tabs a:hover{color:var(--ink);border-color:var(--rule)}
 .tabs [aria-current]{color:var(--deep);border-color:var(--kap)}
 @media(max-width:480px){.tabs{gap:0 2px}.tabs a{padding:6px 5px;font-size:.95rem}}
-@media(min-width:1000px){
-  .unit{display:grid;grid-template-columns:19rem minmax(0,1fr)}
+/* 900: üst menüyle aynı sınır. Telefonların "masaüstü sitesi" modu 980 piksel bildirir, yan menü orada da görünür. */
+@media(min-width:900px){
+  .unit{display:grid;grid-template-columns:clamp(15rem,27vw,19rem) minmax(0,1fr)}
   .side{display:block;padding:20px 16px 32px;background:#eef5fb}
   .pick{display:none}
   .unit>.wrap{max-width:1180px;margin:0;padding:14px 32px}

@@ -22,7 +22,7 @@ The owner approved this on 2027-01-01 and wants it settled once: **do not rename
 
 ## Menus
 - Top menu, the same on every page (`site_menu()` in `home/site.php`). Turkish: Oyunlar, Kartlar ve Çalışma Kâğıtları, Öğretmenler İçin, English. English: Games, Topics, Türkiye (a "Printables" entry may join after Topics). On phones it opens with a button. The logo opens the front page `/` from every page (owner, 2027-01-01).
-- Side menu with grades and units on unit pages from 1000 px; on phones the button "4. Sınıf üniteleri" opens the same list. The grade page is that list itself, so it has only the grade numbers.
+- Side menu with grades and units on unit pages from 900 px, like the top menu (a phone's "desktop site" mode reports 980 px); on phones the button "4. Sınıf üniteleri" opens the same list. The grade page is that list itself, so it has only the grade numbers.
 - Tabs on a unit: Oyunlar, Kelimeler, Kartlar, Çalışma kâğıdı. The last two show only when the unit has them.
 - No menu inside games: the whole screen belongs to the game. Their way back is `homeUrl` in `engine/world.ts`.
 
