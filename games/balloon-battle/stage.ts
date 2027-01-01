@@ -99,7 +99,7 @@ export class Stage{
     switch(b.kind){
       case'shred':{const c=Math.cos(a*9)*.6;g.beginPath();g.moveTo(-r*1.2,0);g.quadraticCurveTo(-r*.2,-r*(.9+c),r*1.3,-r*.35);g.quadraticCurveTo(r*.5,r*.1,r*.7,r*.75);g.quadraticCurveTo(-r*.2,r*(.2-c),-r*1.2,0);g.fill();break;}
       case'scrap':case'paper':g.scale(1,Math.cos(a*7+b.rot*3)||.05);g.beginPath();g.moveTo(-r,-r*.6);g.lineTo(r*.8,-r*.75);g.lineTo(r,r*.6);g.lineTo(-r*.8,r*.7);g.closePath();g.fill();break;
-      case'blob':{const z=1+Math.min(.8,Math.hypot(b.vx,b.vy+b.g*a)/this.U*.5);g.rotate(-b.rot-b.vr*a+Math.atan2(b.vy+b.g*a,b.vx));g.beginPath();g.ellipse(0,0,r*z,r/z,0,0,TAU);g.fill();break;}
+      case'blob':{const z=1+Math.min(.28,Math.hypot(b.vx,b.vy+b.g*a)/this.U*.2);g.rotate(-b.rot-b.vr*a+Math.atan2(b.vy+b.g*a,b.vx));g.beginPath();g.ellipse(0,0,r*z,r/z,0,0,TAU);g.fill();break;}
       case'pow':{const j=Math.floor(b.age*10),z=r*Math.min(1,.55+j*.22);g.rotate([0,.09,-.07,.05][j%4]);g.beginPath();for(let i=0;i<22;i++){const e=i/22*TAU,q=z*(i%2?.66:1.02+.16*Math.sin(i*5+j));g.lineTo(Math.cos(e)*q*1.18,Math.sin(e)*q);}g.closePath();g.fillStyle='#FFE27A';g.fill();g.strokeStyle='#1d1a22';g.lineWidth=r*.055;g.stroke();g.fillStyle='#E5352D';g.font=`400 ${z*.62}px Titan,${this.font}`;g.textAlign='center';g.textBaseline='middle';g.lineWidth=z*.12;g.strokeText('POP!',0,0);g.fillText('POP!',0,0);break;}
       case'dash':g.lineWidth=r*.16;g.beginPath();g.moveTo(-r,0);g.lineTo(r,0);g.stroke();break;
       case'star':g.beginPath();for(let i=0;i<10;i++){const e=i/10*TAU,q=i%2?r*.45:r;g.lineTo(Math.cos(e)*q,Math.sin(e)*q);}g.closePath();g.fill();break;

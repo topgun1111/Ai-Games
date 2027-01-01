@@ -2,6 +2,7 @@
 import {shuffled,type BankWord} from '../../engine/bank';
 import {pictureOf} from '../../engine/pictures';
 import {wordQuiz} from '../wheel/rules';
+import {alike} from '../wheel/alike';
 export type Rng=()=>number;
 /** Her türün rengi, boyu ve canlandırma tarzı ayrıdır (stage.ts). size: en büyüğe göre boy; speed: saniyede yarı ekranın kaçta kaçı; letters: sığan en uzun kelime. */
 export type Kind='rubber'|'paper'|'clay'|'ink'|'pixel'|'gold';
@@ -37,7 +38,8 @@ export function ask(w:BankWord,choices:number,pool:readonly BankWord[],random:Rn
     const near=shuffled([n-2,n-1,n+1,n+2,n+10,n-10,n%10+10].filter((x,i,a)=>x>0&&x<=20&&x!==n&&a.indexOf(x)===i),random).slice(0,choices-1),all=shuffled([n,...near],random);
     return {word:w,options:all.map(x=>({text:String(x),en:NUM[x-1]})),answer:all.indexOf(n)};
   }
-  const q=wordQuiz(w,'find',pool.filter(x=>!numberOf(x)),random);if(!q)return null;
+  // Benzeyen bir kelimeyle aynı resmi kullananlar da elenir (father ile dad gibi).
+  const near=new Set(pool.filter(x=>x!==w&&alike(x.en,w.en)).map(pictureOf)),q=wordQuiz(w,'find',pool.filter(x=>!numberOf(x)&&(x===w||!near.has(pictureOf(x)))),random);if(!q)return null;
   const right=q.options[q.answer],all=shuffled([right,...q.options.filter(o=>o!==right).slice(0,choices-1)],random);
   return {word:w,options:all.map(o=>({picture:o.picture!,en:o===right?w.en:''})),answer:all.indexOf(right)};
 }

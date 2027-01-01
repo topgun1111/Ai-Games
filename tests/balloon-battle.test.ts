@@ -15,7 +15,7 @@ describe('Balloon Battle',()=>{
   });
   it('soruda tek doğru vardır: doğru resim kelimenindir, ötekiler benzemez; seçenek sayısı balona göredir',()=>{
     for(const u of units){const d=deckOf(u.words);for(const w of d)for(const k of NORMAL){const a=ask(w,KINDS[k].choices,d,rng(w.en.length*97+k.length))!;expect(a,w.en).toBeTruthy();expect(a.options.length,w.en+k).toBeGreaterThanOrEqual(Math.min(3,KINDS[k].choices));expect(a.options.length).toBeLessThanOrEqual(KINDS[k].choices);
-      const n=numberOf(w);if(n)expect(a.options[a.answer].text).toBe(String(n));else{expect(a.options[a.answer].picture).toBe(w.picture);for(const o of a.options)if(o!==a.options[a.answer])for(const x of d.filter(x=>x.picture===o.picture))expect(alike(x.en,w.en),x.en+w.en).toBe(false);}
+      const n=numberOf(w);if(n)expect(a.options[a.answer].text).toBe(String(n));else{expect(a.options[a.answer].picture).toBe(w.picture);for(const o of a.options)if(o!==a.options[a.answer])for(const x of d.filter(x=>x.picture===o.picture))expect(alike(x.en,w.en)||alike(w.en,x.en),JSON.stringify([w.en,a.options,d.filter(y=>y.picture===o.picture).map(y=>y.en)])).toBe(false);}
       expect(new Set(a.options.map(o=>o.text??o.picture)).size).toBe(a.options.length);}}
   });
   it('küçük ve hızlı balon daha çok puan, daha çok seçenek getirir; altın yıldız en çoğudur',()=>{
