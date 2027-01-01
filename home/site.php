@@ -58,7 +58,7 @@ function site_tags(string $path, string $root = ''): void
 }
 
 require_once __DIR__ . '/bots.php';
-bot_watch(preg_replace('~topics/([a-z0-9-]+/)?$~', '', site_folder())); // yalnız botları yazar
+bot_watch(preg_replace('~(topics|turkiye)/([a-z0-9-]+/){0,3}$~', '', site_folder())); // yalnız botları yazar
 
 /** Ziyaretçi sayacının kodu (home/visits.php); sayfanın içindedir, ayrı bir dosya indirilmez. */
 function visit_js(): string
@@ -74,6 +74,54 @@ function site_headers(): void
     header('X-Content-Type-Options: nosniff');
     header('Referrer-Policy: no-referrer');
     header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'self'; script-src 'sha256-" . base64_encode(hash('sha256', visit_js(), true)) . "'; base-uri 'none'; form-action 'none'");
+}
+
+/** Bağlantı paylaşınca (WhatsApp vb.) görünen başlık ve resim. */
+function share_tags(string $title, string $about, string $image): string
+{
+    $url = site()['url'];
+    $tag = static fn(string $k, string $v): string => '<meta property="og:' . $k . '" content="' . e($v) . "\">\n";
+    return $tag('type', 'website') . $tag('site_name', site()['name']) . $tag('title', $title) . $tag('description', $about)
+        . ($url === '' ? '' : $tag('image', $url . '/' . $image) . $tag('image:width', '1200') . $tag('image:height', '630'))
+        . '<meta name="twitter:card" content="summary_large_image">' . "\n";
+}
+
+/** Üst menü her sayfada aynıdır (oyunların içi dışında). Sırası ve adresleri değiştirilmez: docs/ADDRESSES.md */
+const MENU_CSS = '.menu{background:#14213d;color:#fff;font-family:Andika,system-ui,sans-serif}
+.menu>div{display:flex;align-items:center;gap:8px 20px;max-width:1240px;min-height:60px;margin:0 auto;padding:6px 16px}
+.menu a{color:#fff;text-decoration:none}
+.menu .brand{display:flex;align-items:center;min-height:48px;padding-top:4px;font:800 1.3rem/1.1 Grandstander,Andika,system-ui,sans-serif}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li{margin:0}
+.menu .wide{display:none}
+.menu li a{display:flex;align-items:center;min-height:48px;padding:4px 14px;border-radius:8px;font-weight:700}
+.menu li a:hover{text-decoration:underline;text-underline-offset:4px}
+.menu a[aria-current]{background:#fff;color:#14213d}
+.menu :focus-visible{outline:4px solid #ffd166;outline-offset:2px}
+.menu details{margin-left:auto}
+.menu summary{display:flex;align-items:center;min-height:44px;padding:4px 16px;border:2px solid #fff;border-radius:8px;font-weight:700;cursor:pointer;list-style:none}
+.menu summary::-webkit-details-marker{display:none}
+.menu details ul{position:absolute;z-index:9;left:0;right:0;margin-top:8px;padding:8px 12px 14px;background:#14213d;box-shadow:0 10px 18px rgba(20,33,61,.35)}
+@media(min-width:900px){.menu .wide{display:block;flex:1}.menu .wide ul{display:flex;gap:6px}.menu .wide li:last-child{margin-left:auto}.menu details{display:none}}
+@media(min-width:1700px){.menu>div{max-width:none;padding:6px 32px}}
+';
+
+/** $here: açık olan bölüm (games, topics, print, teachers) ya da boş. */
+function site_menu(string $lang, string $root, string $here = ''): void
+{
+    $tr = $lang === 'tr';
+    $items = $tr
+        ? [['games', 'turkiye/', 'Oyunlar', ''], ['print', 'turkiye/kartlar/', 'Kartlar ve Çalışma Kâğıtları', ''], ['teachers', 'turkiye/ogretmenler/', 'Öğretmenler İçin', ''], ['', '', 'English', 'en']]
+        : [['games', '', 'Games', ''], ['topics', 'topics/', 'Topics', ''], ['', 'turkiye/', 'Türkiye', 'tr']];
+    $list = '';
+    foreach ($items as [$key, $path, $text, $other]) {
+        $list .= '<li><a href="' . e($root . $path === '' ? './' : $root . $path) . '"' . ($key !== '' && $key === $here ? ' aria-current="page"' : '')
+            . ($other === '' ? '' : " lang=\"$other\" hreflang=\"$other\"") . '>' . e($text) . "</a></li>\n";
+    }
+    $home = $root . ($tr ? 'turkiye/' : '');
+    echo '<header class="menu"><div><a class="brand" href="', e($home === '' ? './' : $home), '">', e(site()['name']), "</a>\n",
+        '<nav class="wide" aria-label="', $tr ? 'Ana menü' : 'Main menu', "\"><ul>\n$list</ul></nav>\n",
+        '<details><summary>', $tr ? 'Menü' : 'Menu', "</summary><nav><ul>\n$list</ul></nav></details></div></header>\n";
 }
 
 /** Yazıdan oluşan bir sayfanın başı. Sonunda page_end() çağrılır. */
@@ -116,11 +164,12 @@ a{color:#1a55ab;text-underline-offset:3px}
 footer{margin-top:32px;padding-top:12px;border-top:2px solid #c4d9ec}
 footer a{display:inline-block;margin-right:18px;padding:10px 0;color:#4c5b76}
 @media(min-width:1700px){html{font-size:125%}}
+<?= MENU_CSS ?>
 </style>
 </head>
 <body>
+<?php site_menu($lang, $root, str_starts_with($path, 'topics/') ? 'topics' : ($path === 'turkiye/ogretmenler/' ? 'teachers' : '')); ?>
 <main>
-<a class="back" href="<?= e($root) ?>index.php<?= $lang === 'tr' ? '?siniflar=1' : '' ?>"><?= $lang === 'tr' ? 'Oyunlar' : 'All games' ?></a>
 <h1><?= e($title) ?></h1>
 <?php
 }
@@ -137,7 +186,7 @@ function site_links(string $lang = 'en', string $root = '', bool $topics = true)
 {
     $tr = $lang === 'tr';
     if ($tr) {
-        echo '<a href="', e($root), "ogretmenler.php\">Öğretmenler için</a>\n";
+        echo '<a href="', e($root), "turkiye/ogretmenler/\">Öğretmenler için</a>\n";
     }
     if ($topics && !$tr && is_file(dirname(__DIR__) . '/topics/index.php')) { // derleme yazar; bkz. home/topics.php
         echo '<a href="', e($root), "topics/\">Games by topic</a>\n";

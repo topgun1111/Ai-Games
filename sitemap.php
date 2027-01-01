@@ -13,7 +13,11 @@ if ($base === '') {
     $https = ($_SERVER['HTTPS'] ?? 'off') !== 'off' && ($_SERVER['HTTPS'] ?? '') !== '' || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
     $base = ($https ? 'https://' : 'http://') . $host . rtrim(site_folder(), '/');
 }
-$pages = ['', 'about.php', 'privacy.php', 'privacy.php?lang=tr', 'credits.php', 'index.php?siniflar=1', 'ogretmenler.php'];
+$pages = ['', 'about.php', 'privacy.php', 'privacy.php?lang=tr', 'credits.php', 'turkiye/', 'turkiye/ogretmenler/'];
+$print = json_decode((string) @file_get_contents(__DIR__ . '/print/print.json'), true) ?: [];
+if ($print) {
+    $pages[] = 'turkiye/kartlar/';
+}
 if (is_file(__DIR__ . '/topics/index.php')) {
     $pages[] = 'topics/';
     foreach (topics() as $t) {
@@ -43,10 +47,13 @@ foreach (glob(__DIR__ . '/games/*/game.json') ?: [] as $file) {
 }
 ksort($grades);
 foreach ($grades as $g => $units) {
-    $pages[] = "index.php?sinif=$g";
+    $pages[] = "turkiye/$g-sinif/";
     ksort($units);
     foreach ($units as $u => $_) {
-        $pages[] = "index.php?sinif=$g&unite=$u";
+        $pages[] = "turkiye/$g-sinif/$u-unite/";
+        foreach (array_intersect(['kartlar', 'calisma-kagidi'], array_keys($print["$g-$u"] ?? [])) as $kind) {
+            $pages[] = "turkiye/$g-sinif/$u-unite/$kind/";
+        }
     }
 }
 header('Content-Type: application/xml; charset=UTF-8');
@@ -57,7 +64,9 @@ foreach ($pages as $p) {
         $p === '' => $day('index.php', ...$metas),
         str_starts_with($p, 'games/') => $day("{$p}index.html", "{$p}index.php", "{$p}game.json"),
         str_starts_with($p, 'topics/') => $day('home/topics.php', 'home/search.json'),
-        str_starts_with($p, 'index.php') => $day('index.php', 'home/search.json', 'bank/approved.json', ...$metas),
+        $p === 'turkiye/ogretmenler/' => $day('home/ogretmenler.php'),
+        preg_match('~/(kartlar|calisma-kagidi)/$~', $p) === 1 => $day('home/print.php', 'print/print.json'),
+        str_starts_with($p, 'turkiye/') => $day('home/turkiye.php', 'home/search.json', 'bank/approved.json', ...$metas),
         default => $day(strtok($p, '?')),
     };
     echo '<url><loc>', e("$base/$p"), '</loc>', $date === '' ? '' : "<lastmod>$date</lastmod>", "</url>\n";

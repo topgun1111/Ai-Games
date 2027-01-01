@@ -1,0 +1,128 @@
+{
+ "4-4": {
+  "kartlar": {
+   "about": "4. sınıf İngilizce 4. ünite Free Time kelime kartları: 33 resimli kart, ücretsiz PDF. Arkası Türkçe olan çift taraflı baskısı da var.",
+   "intro": "Ünitenin 33 kelimesinin hepsi için resimli kartlar. Bir A4 sayfada 9 kart vardır; kesik çizgilerden kesilir. Son sayfadaki 3 boş kartı kendi kelimelerinizle doldurabilirsiniz.",
+   "files": [
+    {
+     "file": "kelime-kartlari",
+     "title": "Kelime kartları",
+     "text": "4 sayfa, tek taraflı. Resim ve İngilizcesi."
+    },
+    {
+     "file": "kelime-kartlari-arkali",
+     "title": "Arkası Türkçe kartlar",
+     "text": "8 sayfa. Yazıcıda çift taraflı, uzun kenardan çevirmeyi seçin."
+    }
+   ],
+   "pages": [
+    {
+     "title": "Kartlar, 1. sayfa",
+     "text": "9 kart",
+     "picture": "kart-1.webp"
+    },
+    {
+     "title": "1. sayfanın arkası",
+     "text": "Türkçeleri",
+     "picture": "kart-2.webp"
+    },
+    {
+     "title": "Kartlar, 2. sayfa",
+     "text": "9 kart",
+     "picture": "kart-3.webp"
+    },
+    {
+     "title": "Kartlar, 3. sayfa",
+     "text": "9 kart",
+     "picture": "kart-4.webp"
+    },
+    {
+     "title": "Kartlar, 4. sayfa",
+     "text": "6 kart ve 3 boş kart",
+     "picture": "kart-5.webp"
+    }
+   ],
+   "tips": [
+    "Hafıza oyunu: kartlardan iki takım basın, ters çevirip eşlerini bulsunlar.",
+    "Sessiz sinema: bir öğrenci kart çeker ve canlandırır, sınıf tahmin eder.",
+    "Do you like …?: herkes bir kart alır, sınıfta dolaşıp kartındaki etkinliği sorar.",
+    "İki gruba ayırma: kartları “I like” ve “I don't like” diye tahtaya yapıştırsınlar.",
+    "Kalın kâğıda basıp kaplarsanız yıllarca kullanırsınız."
+   ]
+  },
+  "calisma-kagidi": {
+   "about": "4. sınıf İngilizce 4. ünite Free Time çalışma kâğıdı: bulmaca, okuma, dinleme, diyalog, zar oyunu. 9 etkinlik, cevap anahtarı, ücretsiz PDF.",
+   "intro": "Dokuz etkinlik sayfası, bir öğretmen sayfası ve cevap anahtarı. Her sayfada tek bir iş vardır; hepsini basabilir ya da yalnız o günkü dersin sayfasını seçebilirsiniz. Öğretmen sayfasında süreler ve dinleme metni bulunur.",
+   "files": [
+    {
+     "file": "calisma-kagidi",
+     "title": "Çalışma kâğıdı paketi",
+     "text": "11 sayfa: 9 etkinlik, öğretmen sayfası, cevap anahtarı."
+    }
+   ],
+   "pages": [
+    {
+     "title": "1. Free time words",
+     "text": "Resme bakıp kelimeyi yazma, 10 dakika",
+     "picture": "kagit-1.webp"
+    },
+    {
+     "title": "2. Crossword",
+     "text": "Resimli bulmaca, 10 dakika",
+     "picture": "kagit-2.webp"
+    },
+    {
+     "title": "3. Elif and Can",
+     "text": "Okuma, True / False, 15 dakika",
+     "picture": "kagit-3.webp"
+    },
+    {
+     "title": "4. Listening",
+     "text": "Dinleyip yüz çizme, 10 dakika",
+     "picture": "kagit-4.webp"
+    },
+    {
+     "title": "5. I like, I don't like",
+     "text": "Cümle yazma ve -ing, 15 dakika",
+     "picture": "kagit-5.webp"
+    },
+    {
+     "title": "6. Can you say that again?",
+     "text": "Diyalog tamamlama ve canlandırma, 15 dakika",
+     "picture": "kagit-6.webp"
+    },
+    {
+     "title": "7. Find a friend",
+     "text": "Sınıf anketi, 15 dakika",
+     "picture": "kagit-7.webp"
+    },
+    {
+     "title": "8. Free time race",
+     "text": "Zarla konuşma oyunu, 20 dakika",
+     "picture": "kagit-8.webp"
+    },
+    {
+     "title": "9. My free time",
+     "text": "Kendini çizip yazma, 20 dakika",
+     "picture": "kagit-9.webp"
+    },
+    {
+     "title": "Öğretmen sayfası",
+     "text": "Süreler, kullanım ve dinleme metni",
+     "picture": "kagit-10.webp"
+    },
+    {
+     "title": "Cevap anahtarı",
+     "text": "Bulmacanın çözümüyle",
+     "picture": "kagit-11.webp"
+    }
+   ],
+   "tips": [
+    "Üniteye 1. sayfayla başlayın, 9. sayfayı ünite sonuna bırakın.",
+    "Dinleme sayfasında metni öğretmen okur; metin 10. sayfadadır.",
+    "Zar oyunu için 3-4 kişilik gruplar kurun. Zar yoksa telefondaki bir zar uygulaması yeter.",
+    "Sayfaların altındaki karekod bu ünitenin oyunlarını açar; öğrenci evde telefonundan oynayabilir."
+   ]
+  }
+ }
+}

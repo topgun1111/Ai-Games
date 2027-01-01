@@ -3,6 +3,7 @@
 import { copyFile, cp, lstat, mkdir, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { search, site, tags } from './share-tags.mjs';
+import { writeClassPages } from './class-pages.mjs';
 
 const copied = [];
 for (const name of (await readdir('.')).sort()) {
@@ -43,6 +44,15 @@ for (const slug of ['', ...search.topics.map(t => t.slug)]) {
   if (slug && !/^[a-z0-9-]+$/.test(slug)) throw Error('Konu adresi uygun değil: ' + slug);
   await mkdir(join('dist/topics', slug), { recursive: true });
   await writeFile(join('dist/topics', slug, 'index.php'), `<?php\ndeclare(strict_types=1);\nrequire __DIR__ . '/${slug ? '../../' : '../'}home/topics.php';\n${slug ? `topic_page('${slug}')` : 'topic_index()'};\n`);
+}
+// Türkiye sayfaları: sınıflar, üniteler, kartlar (home/turkiye.php, home/print.php).
+await writeClassPages('dist');
+// Yazdırılabilir dosyalar. Uygulamalar yayında .pdf kabul etmez; home/print.php .bin dosyasını PDF olarak gönderir.
+await mkdir('dist/print', { recursive: true });
+await copyFile('print/print.json', 'dist/print/print.json');
+for (const unit of (await readdir('print')).filter(n => /^g\du\d+$/.test(n))) {
+  await mkdir(join('dist/print', unit), { recursive: true });
+  for (const name of await readdir(join('print', unit))) await copyFile(join('print', unit, name), join('dist/print', unit, name.replace(/\.pdf$/, '.bin')));
 }
 // Telefonda "ana ekrana ekle" için ad ve simge.
 await writeFile('dist/home/manifest.json', JSON.stringify({ name: site.name, short_name: site.name, start_url: '../index.php', scope: '../', display: 'standalone',

@@ -48,7 +48,7 @@ test('World • Word Snake has no Turkish choice and goes back to all games',asy
  await expect(page.locator('#menu')).toBeVisible({timeout:60000});await english(page);await dialogs(page,['settings-box','how-box'])
  await expect(page.locator('input[name=mode][value=pic]')).toBeChecked()
  await expect(page.locator('#home')).toHaveAttribute('href',/index\.php$/)
- await page.goto(root+'games/snake/?grade=2&unit=1&quality=low');await expect(page.locator('#home')).toHaveAttribute('href',/index\.php\?sinif=2&unite=1$/)
+ await page.goto(root+'games/snake/?grade=2&unit=1&quality=low');await expect(page.locator('#home')).toHaveAttribute('href',/turkiye\/2-sinif\/1-unite\/$/)
 })
 test('World • Clock Town has levels only',async({page})=>{
  test.setTimeout(60000)

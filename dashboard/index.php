@@ -54,7 +54,12 @@ function page_name(string $page): string
     if ($page === '/') {
         return 'Ana sayfa';
     }
-    if (str_starts_with($page, '/index.php?')) {
+    if (preg_match('~^/turkiye/(?:(kartlar|ogretmenler)/|(\d)-sinif/(?:(\d+)-unite/(?:(kartlar|calisma-kagidi)/)?)?)?$~D', $page, $m)) {
+        $what = ['kartlar' => 'kartlar', 'ogretmenler' => 'öğretmenler için', 'calisma-kagidi' => 'çalışma kâğıdı'];
+        return ($m[1] ?? '') !== '' ? "Türkiye: {$what[$m[1]]}" : (($m[2] ?? '') === '' ? 'Türkiye: sınıflar'
+            : "$m[2]. sınıf" . (($m[3] ?? '') === '' ? '' : ", $m[3]. ünite") . (isset($m[4]) ? ", {$what[$m[4]]}" : ''));
+    }
+    if (str_starts_with($page, '/index.php?')) { // 1 Ocak 2027'den önceki adresler
         parse_str(substr($page, 11), $q);
         return isset($q['sinif']) ? "{$q['sinif']}. sınıf" . (isset($q['unite']) ? ", {$q['unite']}. ünite" : '') : 'Türkiye: sınıflar';
     }

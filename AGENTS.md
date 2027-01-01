@@ -40,6 +40,9 @@ Create an attractive, original ESL browser game site for learners all over the w
 ## Publishing
 The owner wants changes on the site quickly (2026-12-29). Merging to main publishes; see [docs/PIPELINE.md](docs/PIPELINE.md). Update a pull request to the current main before its last test run, then merge soon: the same code is not tested twice. Ledger-only commits do not disturb a release.
 
+## Addresses and menus
+Settled by the owner on 2027-01-01 and not to be changed again: [docs/ADDRESSES.md](docs/ADDRESSES.md). Printed QR codes depend on them.
+
 ## Adding a game
 A new game also needs its place in `home/search.json` ([docs/SEARCH.md](docs/SEARCH.md)), in the same pull request: a search title under `games`, and, if it is a world game, a line in every topic it teaches (or a new topic); a class game gets a line under `class`. Every game also needs its guide in `home/games.json`. The front page and the sitemap pick the game up by themselves. Write only what the game really does.
 

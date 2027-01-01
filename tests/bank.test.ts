@@ -260,8 +260,8 @@ describe('game helpers',()=>{
     expect(isWorld('?world=1')).toBe(true);expect(isWorld('?grade=2&unit=1')).toBe(false);
     // Kısa adres (games/taxi/) dünya sürümüdür; dünya sürümü olmayan oyun hep sınıf sayfasına aittir.
     expect(isWorld('',true)).toBe(true);expect(isWorld('?test=1',true)).toBe(true);expect(isWorld('?grade=2&unit=1',true)).toBe(false);expect(isWorld('?world=0',true)).toBe(false);expect(isWorld('',false)).toBe(false);
-    expect(homeUrl('?world=1')).toBe('../../index.php');expect(homeUrl('')).toBe('../../index.php?siniflar=1');
-    expect(homeUrl('?grade=2&unit=1')).toBe('../../index.php?sinif=2&unite=1');expect(homeUrl('?grade=<b>&unit=1')).toBe('../../index.php?siniflar=1');
+    expect(homeUrl('?world=1')).toBe('../../index.php');expect(homeUrl('')).toBe('../../turkiye/');
+    expect(homeUrl('?grade=2&unit=1')).toBe('../../turkiye/2-sinif/1-unite/');expect(homeUrl('?grade=<b>&unit=1')).toBe('../../turkiye/');
   });
   it('uses the shipped files only as drafts when PHP is missing',async()=>{
     const get=(async(u:string)=>u.includes('api.php')?new Response('<?php'):new Response(readFileSync('bank/seed/grade-2.json')))as unknown as typeof fetch;

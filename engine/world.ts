@@ -13,10 +13,10 @@ if(world)document.documentElement.dataset.world='1';
 /** Settings are kept apart, so a choice made in one door never appears in the other. */
 export const storeKey=(name:string)=>world?name+'-world':name;
 /** The page the player came from: all games, the unit, or the list of grades. */
-export function homeUrl(search:string,root='../../index.php'):string{
-  if(isWorld(search))return root;
+export function homeUrl(search:string):string{
+  if(isWorld(search))return '../../index.php';
   const q=new URLSearchParams(search),g=q.get('grade')??'',u=q.get('unit')??'',n=/^\d{1,2}$/;
-  return root+(n.test(g)?`?sinif=${g}`+(n.test(u)?`&unite=${u}`:''):'?siniflar=1');
+  return '../../turkiye/'+(n.test(g)?`${+g}-sinif/`+(n.test(u)?`${+u}-unite/`:''):'');
 }
 /** What a visitor sees when no words are ready. The teacher's message and buttons stay on the class pages. */
 export function closedNote(box:HTMLElement){

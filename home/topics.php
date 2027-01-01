@@ -33,21 +33,12 @@ function topic_list(array $items): void
     echo "</ul>\n";
 }
 
-function topic_share(string $title, string $about, string $image): string
-{
-    $url = site()['url'];
-    $tag = static fn(string $k, string $v): string => '<meta property="og:' . $k . '" content="' . e($v) . "\">\n";
-    return $tag('type', 'website') . $tag('site_name', site()['name']) . $tag('title', $title) . $tag('description', $about)
-        . ($url === '' ? '' : $tag('image', $url . '/' . $image) . $tag('image:width', '1200') . $tag('image:height', '630'))
-        . '<meta name="twitter:card" content="summary_large_image">' . "\n";
-}
-
 function topic_index(): void
 {
     $root = '../';
     $title = 'English Games by Topic';
     $about = 'Free ESL games for kids by topic: telling the time, numbers, directions, prepositions, food, body parts, sounds and more.';
-    page_start($title, $about, 'topics/', 'en', $root, true, topic_share($title, $about, 'home/share.jpg'));
+    page_start($title, $about, 'topics/', 'en', $root, true, share_tags($title, $about, 'home/share.jpg'));
     echo "<p>Choose what you want to practise. Every page has the games, example sentences and ideas for the lesson.</p>\n<ul>\n";
     foreach (topics() as $t) {
         echo '<li><a href="', e(rawurlencode($t['slug'])), '/">', e($t['name']), "</a></li>\n";
@@ -86,7 +77,7 @@ function topic_page(string $slug): void
             'hasPart' => array_map(static fn($g, $n) => ['@type' => 'VideoGame', 'name' => $g[0], 'url' => "$url/games/$n/"], $games, array_keys($games))],
     ]], JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "</script>\n";
     page_start($t['title'], $t['about'], "topics/$slug/", 'en', $root, true,
-        topic_share($t['title'], $t['about'], $first === null ? 'home/share.jpg' : "games/$first/share.jpg") . $data . TOPIC_STYLE);
+        share_tags($t['title'], $t['about'], $first === null ? 'home/share.jpg' : "games/$first/share.jpg") . $data . TOPIC_STYLE);
     foreach ($t['intro'] as $p) {
         echo '<p>', e($p), "</p>\n";
     }

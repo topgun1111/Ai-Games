@@ -43,7 +43,7 @@ export function gameData(name) {
 }
 // Ev ya da geri düğmesi sol üstte duran oyunlarda "i" düğmesi onun altına gelir.
 const LOWER = new Set(['cowboy', 'match', 'school-life', 'snake', 'taxi', 'wheel']);
-const CLASS = ['<li><a href="../../index.php?siniflar=1">Sınıflar ve üniteler</a></li>', '<li><a href="../../ogretmenler.php">Öğretmenler için</a></li>'];
+const CLASS = ['<li><a href="../../turkiye/">Sınıflar ve üniteler</a></li>', '<li><a href="../../turkiye/ogretmenler/">Öğretmenler için</a></li>'];
 /** Oyunun müfredattaki yeri; öğretmen "i" düğmesinde görür. */
 function unitsOf(m) {
   const names = u => JSON.parse(readFileSync(`bank/seed/grade-${u.grade}.json`, 'utf8')).units.find(x => x.unit === u.unit)?.name;
