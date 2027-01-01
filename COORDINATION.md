@@ -802,3 +802,4 @@ AG-092 • Done • 2027-01-01T14:37:00Z • PR #87 merged as c617edf and on the
 ## AG-093 • Logo goes to the front page; grade covers fit every phone
 Claude • Claimed 2027-01-01T14:40:17Z • claude/AG-093-logo • base 352ae11
 Owner: the logo on Turkish pages stayed in the Turkish part (2027-01-01); it now opens the front page everywhere. Seen in the owner's screenshot: the grade covers were cut off on the right on a phone about 366 px wide. Scope: home/site.php, home/catalogue.php, tests/browser/home.spec.ts, docs/ADDRESSES.md.
+Widened 2027-01-01 (owner: check folding phones too): games/{taxi,monster,echo,freeze}/style.css (start screens only), tests/browser/about.spec.ts.
