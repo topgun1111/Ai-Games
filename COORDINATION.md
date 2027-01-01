@@ -877,3 +877,5 @@ AG-099 • Done • 2027-01-01T23:22:40Z • PR #97 merged as 3932abf and on the
 ## AG-103 • Printables easy to find
 Claude • Claimed 2027-01-01T23:29:02Z • claude/AG-103-find-printables • base fbd7704
 Owner: worksheets are very hard to find on the site (2027-01-02). Links in the pages themselves: front page, /turkiye/, grade page, unit page. Menus and addresses stay. Scope: index.php (one line), home/turkiye.php, home/print.php, home/catalogue.php (styles), tests/browser/home.spec.ts, docs/ADDRESSES.md.
+
+AG-102 • Done • 2027-01-01T23:42:06Z • PR #98 merged as fbd7704 and on the hosting (Hosting run 53216642247). 464 unit tests and all browser tests passed. Seen live: the reading and games feeds (one pin each), the 16 pictures on topics/reading-sentences/, the panel page "Pinler". Not checked: Pinterest reading the feeds. Next: the owner connects each feed at a computer, then starts that board in the panel. Open: pins for the grade 2 printables (`laterUnits` in scripts/pins/scenes.json) and scenes of the 16 older games (`later`); how many is the owner's choice, since one pin a day is given. Rules: docs/PINTEREST.md.
