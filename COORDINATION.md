@@ -819,3 +819,7 @@ AG-094 (copyright notice; the side menu task of PR #90 has the same number and i
 ## AG-095 • Panel icon in the footers, home button in the panel
 Claude • Claimed 2027-01-01T15:58:48Z • claude/AG-095-panel-icon • base b4e2df9
 Owner asked (2027-01-01): show the teacher's panel link as an icon without text, also in the front page footer, and a button back to the front page on the bots page. Scope: home/site.php (panel_link()), home/turkiye.php, index.php, home/catalogue.php (one footer rule), bank/menu.php, bank/dashboard.css, tests/browser/{home,dashboard}.spec.ts, docs/DASHBOARD.md.
+
+## AG-096 • World front page in rows, category pages
+Claude • Claimed 2027-01-01T17:17:33Z • claude/AG-096-categories • base a55d316
+Owner asked for the world games to be sorted by skill and approved the example (2027-01-01); this replaces "the front page is not organised by theme". New addresses, to be kept for good: /vocabulary-games/, /grammar-games/, /listening-games/; later in the same form /spelling-games/, /reading-games/, /phonics-games/ when each has two or three games. No existing address or menu changes. Scope: index.php, home/categories.php (new), home/catalogue.php (style), home/search.json (categories), home/site.php and home/bots.php (address patterns), dashboard/index.php (page names), sitemap.php, scripts/copy-php.mjs, tests, docs/ADDRESSES.md, docs/SEARCH.md, AGENTS.md.
