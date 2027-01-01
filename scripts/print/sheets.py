@@ -136,4 +136,4 @@ pages.append(pg(I['star'],'Cevap anahtarı','Free Time','4. sınıf, 4. ünite',
 <h2>4. Listening</h2><p>{", ".join(f"{i+1} {fc(l)}" for i,(_,l) in enumerate(L1))}.</p><p>Pardon me? <b>3</b>, Slowly, please. <b>1</b>, Can you say that again, please? <b>2</b></p>
 <div class="two"><div><h2>5. I like, I don't like</h2>{"".join(f"<p>{i+1}. {e(sent(w,l))}</p>" for i,(w,l) in enumerate(S5))}</div><div><h2>6. Can you say that again?</h2>{"".join(f"<p>{e(x[2])}</p>" for _,x in D6 if not isinstance(x,str))}</div></div>
 <h2>7, 8, 9</h2><p>Cevaplar öğrenciye göre değişir. 7. sayfada cümlelerin <b>likes</b> ile kurulduğuna bakın.</p>''',who=False,cls='key',t='Cevap anahtarı'))
-open(OUT+'/kagit.html','w').write(H(''.join(pages),CSS2))
+open(OUT+'/kagit.html','w').write(H(''.join(pages),CSS2,'4. Sınıf İngilizce Free Time Çalışma Kâğıdı'))

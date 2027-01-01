@@ -1,6 +1,6 @@
 # Yazdırılabilir kartlar ve çalışma kâğıdı
 
-İlk paket: 4. sınıf 4. ünite. Betikler şimdilik `/tmp` yollarıyla çalışır; çıkan PDF'ler ve 1000x1414 sayfa resimleri `print/g4u4/` klasörüne, metinleri `print/print.json` dosyasına girer. Adresler: docs/ADDRESSES.md
+İlk paket: 4. sınıf 4. ünite. Betikler şimdilik `/tmp` yollarıyla çalışır; çıkan PDF'ler ve 1000x1414 sayfa resimleri ve 360x509 küçükleri (`-kucuk.webp`) `print/g4u4/` klasörüne, metinleri `print/print.json` dosyasına girer. Adresler: docs/ADDRESSES.md
 
 1. Kendi çizimlerimiz baskı boyutunda: `scripts/art` kopyalanır, `words/wk.py` içindeki `start(... 440 ... 22)` yerine `1100` ve `30` yazılır, `only=` ile ünitenin resimleri `/tmp/hd` klasörüne çizilir (iki çekirdekte resim başına yaklaşık 1 dakika).
 2. Emojili kelimeler: `npm pack @iconify-json/fluent-emoji` (`/tmp/em`), sonra `emoji.mjs`. Aynı Microsoft Fluent çizimlerinin vektör hâli.

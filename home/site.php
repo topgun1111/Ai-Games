@@ -202,6 +202,7 @@ function site_links(string $lang = 'en', string $root = '', bool $topics = true)
 function contact(string $before): void
 {
     if (site()['email'] !== '') {
-        echo '<p>', e($before), ' <a href="mailto:', e(site()['email']), '">', e(site()['email']), "</a></p>\n";
+        // email_off: Cloudflare adresi gizleyip yerine "[email protected]" yazmasın; sayfa kuralları onun kodunu çalıştırmaz.
+        echo '<p>', e($before), ' <!--email_off--><a href="mailto:', e(site()['email']), '">', e(site()['email']), "</a><!--/email_off--></p>\n";
     }
 }
