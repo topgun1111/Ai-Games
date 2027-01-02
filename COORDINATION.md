@@ -921,3 +921,7 @@ AG-109 • Done • 2027-01-02T16:32:07Z • PR #105 merged as 4de93f3 and on th
 ## AG-110 • Squish! (working name): clay stop-motion trial, grade 3 appearance
 Claude • Claimed 2027-01-02T17:55:28Z • claude/AG-110-squish • base 916ed0e
 Owner (2027-01-02): a game with stop-motion transitions for the grade 3 appearance words; saw the weak/strong clip and said to go on. First step: a playable trial with two pairs (weak/strong, straight/curly), shown to the owner as a page. Not listed on the site and not merged until the owner has seen it and named it. Scope: games/squish/, scripts/art/squish/, scripts/voices/squish.py.
+
+## AG-111 • The owner's own devices stay out of the visitor count
+Claude • Claimed 2027-01-02T18:08:06Z • claude/AG-111-own-devices • base c2cce7e
+Owner (2027-01-02): two phones and a PC, with changing IP addresses, must not be counted. Signing in to the panel already did this, but only for 30 days. Scope: bank/lib.php (bank_cookie), dashboard/page.php, dashboard/index.php (note), home/visits.php, privacy.php, docs/DASHBOARD.md, tests/visits.test.ts.
