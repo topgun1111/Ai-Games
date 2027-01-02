@@ -883,3 +883,5 @@ AG-102 • Done • 2027-01-01T23:42:06Z • PR #98 merged as fbd7704 and on the
 ## AG-104 • Side menu on open foldable phones
 Claude • Claimed 2027-01-01T23:58:09Z • claude/AG-104-fold-menu • base 442079f
 Owner asked (2027-01-02) that the side menu of the unit pages also shows on an open foldable phone. Scope: home/catalogue.php (styles), tests/browser/home.spec.ts, docs/ADDRESSES.md. Menu contents and addresses stay.
+
+AG-103 • Done • 2027-01-02T00:25:20Z • PR #99 merged as 442079f and on the hosting (Hosting run 53219635726). Green links to the printables on /, /turkiye/, the grade page (under each unit) and at the top of a unit page; all follow print/print.json. Unit and all browser tests passed. Menus and addresses unchanged. Pinterest: the owner started all three boards (feeds show given pins since 2027-01-01T23:39Z-23:49Z); not checked: whether Pinterest took them. Grade 2 pins are still to be made (docs/PINTEREST.md).
