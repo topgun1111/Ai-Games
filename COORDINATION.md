@@ -925,3 +925,5 @@ Owner (2027-01-02): a game with stop-motion transitions for the grade 3 appearan
 ## AG-111 • The owner's own devices stay out of the visitor count
 Claude • Claimed 2027-01-02T18:08:06Z • claude/AG-111-own-devices • base c2cce7e
 Owner (2027-01-02): two phones and a PC, with changing IP addresses, must not be counted. Signing in to the panel already did this, but only for 30 days. Scope: bank/lib.php (bank_cookie), dashboard/page.php, dashboard/index.php (note), home/visits.php, privacy.php, docs/DASHBOARD.md, tests/visits.test.ts.
+
+AG-110 • Checkpoint • 2027-01-02T18:27:48Z • branch claude/AG-110-squish at 047bbca, no pull request. Playable trial: 8 rounds, two clay characters (111 frames), 13 recordings. 3 unit tests and the type check passed; the whole game was played by script in Chrome at 390x844, 844x390, 1280x720 and 1920x1080. Not run: the full test suite; not tried on a real phone or smartboard. Notes: games/squish/NOTES.md. Next: the owner sees the trial and names the game; then the other word pairs, unit entry, search texts and pins.
