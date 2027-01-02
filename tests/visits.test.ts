@@ -31,6 +31,17 @@ describe('ziyaretçi sayacı',()=>{
     expect(today()).toEqual(before);
     await send({p:'/about.php',r:'kötü\tsite<b>.com'});expect(today().from).toEqual(before.from);
   });
+  it('öğretmenin cihazı, girişin süresi bitse de sayılmaz; çıkış yapınca yeniden sayılır',async()=>{
+    const api=(body:unknown,cookie='')=>fetch(url+'bank/api.php',{method:'POST',body:JSON.stringify(body),headers:{'content-type':'application/json','x-word-bank':'1',cookie}});
+    const set=await api({action:'setup',password:'teacher-123'}),cookies=set.headers.getSetCookie();expect(set.status).toBe(200);
+    const own=cookies.find(c=>c.startsWith('own_device='))!,login=cookies.find(c=>c.startsWith('word_bank='))!.split(';')[0]!;
+    expect(own).toMatch(/^own_device=1;.*HttpOnly/i);
+    const before=today(),headers={'cf-connecting-ip':'203.0.113.99'};
+    await send({p:'/games/taxi/'},{...headers,cookie:own.split(';')[0]!});expect(today()).toEqual(before);
+    expect((await fetch(url+'dashboard/',{headers:{cookie:'own_device=1'},redirect:'manual'})).status).toBe(303); // yetki vermez
+    expect((await fetch(url+'dashboard/',{headers:{cookie:login}})).headers.getSetCookie().join()).toMatch(/own_device=1/);
+    expect((await api({action:'logout'},login)).headers.getSetCookie().join()).toMatch(/own_device=deleted/);
+  });
   it('gün bitince satırlar ve anahtar silinir, toplam kalır',async()=>{
     const names=()=>readdirSync(dir).filter(f=>f.startsWith('visits-')),key=()=>readFileSync(join(dir,'visit-key.php'),'utf8'),old=key(),day=names()[0]!;
     call(`visit_add(['p' => '/games/taxi/'], ['HTTP_USER_AGENT' => 'x', 'SCRIPT_NAME' => '/home/visit.php', 'REMOTE_ADDR' => '203.0.113.7'], time() + 86400);`);

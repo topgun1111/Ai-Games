@@ -419,14 +419,31 @@ function bank_logged_in(): bool
         && (int) $m[1] > time() && hash_equals(bank_token($auth, (int) $m[1]), $cookie);
 }
 
+function bank_https(): bool
+{
+    return ($_SERVER['HTTPS'] ?? 'off') !== 'off' && ($_SERVER['HTTPS'] ?? '') !== ''
+        || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https'
+        || str_contains($_SERVER['HTTP_CF_VISITOR'] ?? '', '"https"');
+}
+
+/**
+ * "Bu benim cihazım" işareti: giriş süresi (30 gün) bitse de ziyaret sayılmaz (home/visits.php). Çıkış yapınca silinir.
+ * Yetki vermez. 400 gün tarayıcıların izin verdiği en uzun süredir; panel her açıldığında yenilenir.
+ */
+function bank_own_device(bool $mine): void
+{
+    setcookie('own_device', $mine ? '1' : '', [
+        'expires' => $mine ? time() + 400 * 86400 : 1, 'path' => '/', 'httponly' => true, 'samesite' => 'Strict', 'secure' => bank_https(),
+    ]);
+}
+
 function bank_cookie(bool $login): void
 {
     $expires = $login ? time() + 30 * 86400 : 1;
     setcookie('word_bank', $login ? bank_token(bank_secret_read('auth.php'), $expires) : '', [
         // Sürüm klasörü her güncellemede değişir; giriş bozulmasın diye yol "/".
         'expires' => $expires, 'path' => '/', 'httponly' => true, 'samesite' => 'Strict',
-        'secure' => ($_SERVER['HTTPS'] ?? 'off') !== 'off' && ($_SERVER['HTTPS'] ?? '') !== ''
-            || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https'
-            || str_contains($_SERVER['HTTP_CF_VISITOR'] ?? '', '"https"'),
+        'secure' => bank_https(),
     ]);
+    bank_own_device($login);
 }
