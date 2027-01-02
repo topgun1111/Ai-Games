@@ -7,7 +7,14 @@ declare(strict_types=1);
  * Oyundan sahneler (resim ve cümlesi) pins/pins.json > scenes içinden gelir: Google Görseller bunları bulur. Bkz. docs/PINTEREST.md
  * Yeni konu: search.json içine bir kayıt. Site haritasına ve listeye kendiliğinden girer. Bkz. docs/SEARCH.md
  */
-require_once __DIR__ . '/site.php';
+require_once __DIR__ . '/categories.php';
+
+function topic_side(string $root, string $here): string
+{
+    ob_start();
+    world_side($root, $here);
+    return (string) ob_get_clean();
+}
 
 const TOPIC_STYLE = '<style>
 .card{display:grid;gap:4px 18px;margin:18px 0 26px}
@@ -15,7 +22,7 @@ const TOPIC_STYLE = '<style>
 .card h3{margin:8px 0 0;font:800 1.35rem/1.15 Grandstander,Andika,system-ui,sans-serif}
 .card p{margin:0}
 .go{display:inline-flex;align-items:center;justify-self:start;min-height:48px;margin-top:6px;padding:4px 20px 0;border-radius:8px;background:#1d5fbf;color:#fff;font:800 1.15rem/1.1 Grandstander,Andika,system-ui,sans-serif;text-decoration:none}
-@media(min-width:640px){.card{grid-template-columns:17rem 1fr;align-content:start}.card img{grid-row:1/5}.card h3{margin-top:0}}
+@media(min-width:860px){.card{grid-template-columns:17rem 1fr;align-content:start}.card img{grid-row:1/5}.card h3{margin-top:0}}
 .scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:18px;margin:12px 0 26px;padding:0;list-style:none}
 .scenes figure{margin:0;scroll-margin-top:12px}.scenes img{display:block;width:100%;height:auto;border-radius:10px}
 .scenes figcaption{margin-top:6px;font-weight:700;font-size:1.1rem}
@@ -50,13 +57,13 @@ function topic_index(): void
     $root = '../';
     $title = 'English Games by Topic';
     $about = 'Free ESL games for kids by topic: telling the time, numbers, directions, prepositions, food, body parts, sounds and more.';
-    page_start($title, $about, 'topics/', 'en', $root, true, share_tags($title, $about, 'home/share.jpg'));
+    page_start($title, $about, 'topics/', 'en', $root, true, share_tags($title, $about, 'home/share.jpg'), topic_side($root, 'topics/'));
     echo "<p>Choose what you want to practise. Every page has the games, example sentences and ideas for the lesson.</p>\n<ul>\n";
     foreach (topics() as $t) {
         echo '<li><a href="', e(rawurlencode($t['slug'])), '/">', e($t['name']), "</a></li>\n";
     }
     echo "</ul>\n";
-    page_end('en', $root);
+    page_end('en', $root, true);
 }
 
 function topic_page(string $slug): void
@@ -89,9 +96,12 @@ function topic_page(string $slug): void
             'hasPart' => array_map(static fn($g, $n) => ['@type' => 'VideoGame', 'name' => $g[0], 'url' => "$url/games/$n/"], $games, array_keys($games))],
     ]], JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "</script>\n";
     page_start($t['title'], $t['about'], "topics/$slug/", 'en', $root, true,
-        share_tags($t['title'], $t['about'], $first === null ? 'home/share.jpg' : "games/$first/share.jpg") . $data . TOPIC_STYLE);
+        share_tags($t['title'], $t['about'], $first === null ? 'home/share.jpg' : "games/$first/share.jpg") . $data . TOPIC_STYLE, topic_side($root, "topics/$slug/"));
     foreach ($t['intro'] as $p) {
         echo '<p>', e($p), "</p>\n";
+    }
+    if (isset(world_sheets()[$slug])) {
+        echo '<p><a class="go" href="', $root, 'worksheets/', e($slug), "/\">Worksheets and flashcards (PDF)</a></p>\n";
     }
     echo '<h2>', count($games) === 1 ? 'The game' : 'The games', "</h2>\n";
     foreach ($games as $name => [$title, $text]) {
@@ -124,5 +134,5 @@ function topic_page(string $slug): void
         echo '<li><a href="../', e(rawurlencode($n['slug'])), '/">', e($n['name']), "</a></li>\n";
     }
     echo "<li><a href=\"../\">All topics</a></li>\n</ul>\n";
-    page_end('en', $root);
+    page_end('en', $root, true);
 }

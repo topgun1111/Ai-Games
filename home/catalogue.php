@@ -371,27 +371,13 @@ h1 small{display:block;font-size:.5em;line-height:1.3}
 .lines li{max-width:46rem;padding:6px 0}
 .empty{padding:32px 0;font-size:1.125rem}
 /* Ünite sayfası: solda sınıflar ve üniteler, sağda içerik. Telefonda liste düğmeyle açılır. */
-.grades{display:flex;gap:6px;list-style:none}
-.grades li{flex:1;max-width:64px}
-.grades a,.grades b{display:grid;place-items:center;min-height:48px;padding-top:4px;border-radius:8px;background:#fff;color:var(--ink);font:800 1.25rem/1 Grandstander,Andika,system-ui,sans-serif}
-.grades a:hover{text-decoration:underline;text-underline-offset:3px}
-.grades [aria-current]{background:var(--kap);color:#fff}
-.band .grades{margin-top:14px}.band .grades [aria-current]{background:var(--ink)}
-.side h2,.pick summary{font-family:Grandstander,Andika,system-ui,sans-serif;font-weight:800;color:var(--deep)}
-.side h2{margin:20px 8px 8px;font-size:1.15rem}
-.list a,.list b,.list span{display:flex;gap:10px;align-items:center;min-height:46px;padding:6px 10px;border-radius:8px;font-weight:400;overflow-wrap:anywhere}
-.list i{flex:0 0 1.5rem;font-style:normal;font-weight:700;text-align:right;color:var(--deep)}
-.list a:hover{background:#fff}
-.list [aria-current]{background:var(--kap);color:#fff;font-weight:700}
-.list [aria-current] i{color:#fff}
-.list span{color:var(--soft)}
-.unit{flex:1;background:var(--paper)}
-.side{display:none}
+<?= SIDE_CSS ?>
 .crumbs{color:var(--soft)}
 .crumbs a{display:inline-block;padding:10px 0;text-decoration:underline;text-underline-offset:3px}
 .head h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.25rem);color:var(--deep)}
 .head h1 small{font-size:1.1rem;color:var(--soft)}
 .head p{color:var(--soft)}
+.pick summary{font-family:Grandstander,Andika,system-ui,sans-serif;font-weight:800;color:var(--deep)}
 .pick{margin-top:12px;border:2px solid var(--kap);border-radius:8px}
 .pick summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:6px 14px 2px;font-size:1.1rem;cursor:pointer;list-style:none}
 .pick summary::-webkit-details-marker{display:none}
@@ -403,25 +389,14 @@ h1 small{display:block;font-size:.5em;line-height:1.3}
 .tabs a:hover{color:var(--ink);border-color:var(--rule)}
 .tabs [aria-current]{color:var(--deep);border-color:var(--kap)}
 @media(max-width:480px){.tabs{gap:0 2px}.tabs a{padding:6px 5px;font-size:.95rem}}
-/* Açık katlanır telefon ve tablet: yan menü dar durur ve kaydırınca yerinde kalır. Yan tutulan normal telefon (alçak ekran) düğmeyi kullanır. */
-@media(min-width:600px) and (max-width:999px) and (min-height:480px){
-  .unit{display:grid;grid-template-columns:clamp(10.25rem,26vw,14rem) minmax(0,1fr)}
-  .side{display:block;padding:12px 8px 24px;background:#eef5fb}
-  .side h2{margin:14px 6px 6px;font-size:1rem}
-  .side .list{position:sticky;top:8px}
-  .side .list a,.side .list span{gap:6px;padding:5px 4px;font-size:.9rem;line-height:1.2}
-  .side .list i{flex-basis:1.1rem}
-  .side .grades{flex-wrap:wrap}.side .grades li{flex:1 0 2.6rem}
-  .pick{display:none}
-  .unit>.wrap{padding-inline:16px}
-}
-@media(min-width:1000px){
-  .unit{display:grid;grid-template-columns:19rem minmax(0,1fr)}
-  .side{display:block;padding:20px 16px 32px;background:#eef5fb}
-  .pick{display:none}
-  .unit>.wrap{max-width:1180px;margin:0;padding:14px 32px}
-  .tabs a{padding:6px 18px}
-}
+<?= SIDE_WIDE_CSS ?>
+@media(min-width:540px) and (min-height:480px),(min-width:1000px){.pick{display:none}}
+@media(min-width:1000px){.tabs a{padding:6px 18px}}
+/* Yan menülü liste sayfaları: zemin mavi kalır, içerik dar yere göre dizilir */
+.unit.open{background:none}.unit>.home{padding-top:20px}
+.front .week{min-width:min(100%,17rem)}
+@media(min-width:540px) and (max-width:1199px) and (min-height:480px){.unit .units{grid-template-rows:none;grid-auto-flow:row;grid-auto-columns:auto;--gutter:44px;background:linear-gradient(var(--margin),var(--margin)) var(--gutter) 0/2px 100% no-repeat}.unit .units a,.unit .units .soon{grid-template-columns:var(--gutter) 60px 1fr auto}.unit .units img{width:52px;height:52px}.unit .no{font-size:1.7rem;padding-right:0}.unit .name{font-size:1.2rem}.unit .units .get a{display:flex}}
+@media(min-width:540px) and (max-width:599px) and (min-height:480px){.unit .games{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:1700px){.unit>.wrap{max-width:1500px}}
 
 /* Yazdırılabilir kartlar ve kâğıtlar */
@@ -458,6 +433,7 @@ h1 small{display:block;font-size:.5em;line-height:1.3}
 .gallery strong{display:block;font:800 1.2rem/1.15 Grandstander,Andika,system-ui,sans-serif}
 .gallery span{display:block;font-size:.95rem;line-height:1.3}
 @media(min-width:760px){.gallery{grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:28px 24px}}
+.sheetlink.blue{background:#1d5fbf}.sheets .pack{background:#fff}.prints .kinds{margin:16px 0 0}
 .sheetlink{display:inline-flex;align-items:center;min-height:48px;margin-top:8px;padding:6px 18px 4px;border-radius:10px;background:#12794a;color:#fff;font-weight:700}
 .home .banner{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 18px;padding:14px 16px 14px 20px;border-radius:12px;background:#fff;color:var(--soft);border:3px solid #12794a;overflow:hidden}
 .banner strong{display:block;margin-bottom:4px;color:#12794a;font:800 clamp(1.3rem,1.1rem + 1vw,1.9rem)/1.12 Grandstander,Andika,system-ui,sans-serif}
@@ -472,9 +448,10 @@ h1 small{display:block;font-size:.5em;line-height:1.3}
 .doors b{display:block;width:max-content;max-width:100%;margin-top:8px;padding:6px 10px 4px;border-radius:7px;background:#12794a;color:#fff}
 @media(max-width:519px){.doors a{flex-direction:column;align-items:stretch;gap:8px}.doors img{width:100%;aspect-ratio:3/2.1;object-fit:cover;object-position:top}.doors b{width:auto;text-align:center}}
 /* Yan menünün yanında kalan dar yer (açık katlanır telefon) */
-@media(min-width:600px) and (max-width:799px) and (min-height:480px){.unit .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.unit .games a{grid-template-columns:minmax(0,1fr)}.unit .tabs{gap:0}.unit .tabs a{padding:6px 6px;font-size:.95rem}.doors a{flex-direction:column;align-items:stretch;gap:8px}.doors img{width:100%;aspect-ratio:3/2.1;object-fit:cover;object-position:top}.doors b{width:auto;text-align:center}}
+@media(min-width:600px) and (max-width:799px) and (min-height:480px){.unit .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.unit .games a{grid-template-columns:minmax(0,1fr)}.unit .tabs{gap:0}.unit .tabs a{padding:6px 6px;font-size:.95rem}}
 .prints section{scroll-margin-top:12px}
-.prints section h2{margin:22px 0 10px;font-size:1.6rem;color:var(--deep)}
+.prints section h2{margin:22px 0 10px;font-size:1.6rem;color:var(--deep)}.prints .row h2,.sheets .what h2{margin:0;color:var(--ink)}.prints .row>h2{margin-bottom:12px}
+@media(min-width:540px) and (max-width:799px) and (min-height:480px){.doors a{flex-direction:column;align-items:stretch;gap:8px}.doors img{width:100%;aspect-ratio:3/2.1;object-fit:cover;object-position:top}.doors b{width:auto;text-align:center}}
 .prose{max-width:46rem;margin-top:16px}
 .prose h2{margin:24px 0 6px;font-size:1.5rem;color:var(--deep)}
 .prose ul{list-style:disc;padding-left:1.3rem}

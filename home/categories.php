@@ -39,6 +39,29 @@ function world_cards(array $texts, array $games, string $class = ''): void
     echo "</ul>\n";
 }
 
+/** Dünya sayfalarının yan menüsü: beceriler, kâğıtlar (varsa), konular. $here: açık sayfanın sitenin kökünden adresi. */
+function world_side(string $root, string $here): void
+{
+    $links = [['', 'All games']];
+    foreach (categories() as $c) {
+        if (isset($c['page'])) {
+            $links[] = [$c['page']['slug'] . '/', $c['page']['name']];
+        }
+    }
+    side_list('Games', $links, $root, $here);
+    if (world_sheets()) {
+        side_list('Worksheets', [['worksheets/', 'All worksheets'], ...array_map(static fn(string $slug): array => ["worksheets/$slug/", topic_name($slug)], str_starts_with($here, 'worksheets/') ? array_keys(world_sheets()) : [])], $root, $here);
+    }
+    if (!str_starts_with($here, 'worksheets/')) {
+        side_list('Topics', array_map(static fn(array $t): array => ["topics/{$t['slug']}/", $t['name']], json_decode((string) @file_get_contents(__DIR__ . '/search.json'), true)['topics'] ?? []), $root, $here);
+    }
+}
+
+function topic_name(string $slug): string
+{
+    return array_column(json_decode((string) @file_get_contents(__DIR__ . '/search.json'), true)['topics'] ?? [], 'name', 'slug')[$slug] ?? $slug;
+}
+
 /** Kategori sayfalarına giden düğmeler. */
 function category_links(string $skip = ''): void
 {
@@ -126,7 +149,9 @@ function category_page(string $slug): void
     echo "<body>\n";
     site_menu('en', base(), 'games');
     echo '<div class="kind k-', e($c['id']), '"><div class="wrap"><nav aria-label="You are here"><a href="../">All games</a> <span aria-hidden="true">/</span> ', e($p['name']), "</nav>\n",
-        '<h1>', e($p['title']), '</h1><p>', e($p['intro']), "</p></div></div>\n<main class=\"wrap home world\">\n";
+        '<h1>', e($p['title']), '</h1><p>', e($p['intro']), "</p></div></div>\n<div class=\"unit open\">\n<aside class=\"side\">\n";
+    world_side(base(), "$slug/");
+    echo "</aside>\n<main class=\"wrap home world\">\n";
     world_cards($p['games'], $games, 'large');
     echo "<div class=\"help\">\n";
     foreach ($p['help'] as [$title, $text]) {
@@ -138,5 +163,5 @@ function category_page(string $slug): void
     category_links($slug);
     echo "</section>\n<footer class=\"wrap\">\n";
     site_links('en', base());
-    echo "</footer>\n</main>\n</body>\n</html>\n";
+    echo "</footer>\n</main>\n</div>\n</body>\n</html>\n";
 }

@@ -8,6 +8,8 @@ type Scene={topic:string;game:string;file:string;name:string;say:string;alt:stri
 type Pin={id:string;board:string;file:string;title:string;text:string;link:string;size:number;date:string};
 const {pins,scenes}=JSON.parse(readFileSync('pins/pins.json','utf8')) as {pins:Pin[];scenes:Scene[]};
 const print=JSON.parse(readFileSync('print/print.json','utf8')) as Record<string,Record<string,{files:{file:string;pages:{picture:string}[]}[]}>>;
+type Sheet={skill:string;level:number;text:string;about:string;intro:string;tips:string[];files:{file:string;title:string;text:string;pages:{title:string;text:string;picture:string}[]}[]};
+const world=JSON.parse(readFileSync('print/world.json','utf8')) as Record<string,Sheet>;
 /** JPEG'in genişliği ve yüksekliği. */
 function size(b:Buffer){for(let i=2;i<b.length;){const m=b[i+1]!;if(m>=0xc0&&m<=0xc2)return [b.readUInt16BE(i+7),b.readUInt16BE(i+5)];i+=2+b.readUInt16BE(i+2);}return [];}
 
@@ -24,6 +26,7 @@ it('her pinin resmi, kendine ait adı ve bağlantısı vardır; yazılar Pintere
 it('bağlantılar sitede gerçekten olan oyuna, sayfaya ve resme gider',()=>{
   for(const p of pins){
     if(p.board==='reading'){const [,slug,name]=/^topics\/([a-z-]+)\/\?pin=[a-z]+#([a-z-]+)$/.exec(p.link)??[];if(slug)expect(scenes.some(s=>s.topic===slug&&s.name===name),p.link).toBe(true);else expect(JSON.parse(readFileSync(/^(games\/[a-z-]+\/)\?pin=[a-z]+$/.exec(p.link)![1]+'game.json','utf8')).world).toBeTruthy();continue;}
+    if(p.board==='worksheets'){const m=/^worksheets\/([a-z0-9-]+)\/\?pin=([a-z0-9-]+)-(\d+)#\2-\3$/.exec(p.link);expect(world[m![1]!]?.files.find(f=>f.file===m![2])?.pages[Number(m![3])-1],p.link).toBeTruthy();continue;}
     if(p.board==='games'){expect(JSON.parse(readFileSync(p.link+'game.json','utf8')).world,p.link).toBeTruthy();continue;}
     const m=/^turkiye\/(\d)-sinif\/(\d+)-unite\/(kartlar|calisma-kagidi)\/(?:\?pin=([a-z-]+)-(\d+)#\4-\5)?$/.exec(p.link);
     expect(m,p.link).not.toBeNull();expect(p.board).toBe(`${m![1]}-sinif`);
@@ -36,6 +39,7 @@ it('her oyunun ve her yazdırılabilir ünitenin pini vardır; yeni oyunun sahne
   const plan=JSON.parse(readFileSync('scripts/pins/scenes.json','utf8')),ids=new Set(pins.map(p=>p.id));
   for(const g of readdirSync('games')){if(!JSON.parse(readFileSync(`games/${g}/game.json`,'utf8')).world)continue;expect(ids.has('games/'+g),g+': scripts/pins/texts.json').toBe(true);
     if(!plan.later.includes(g)){expect(plan[g]?.scenes?.length,g+': scripts/pins/scenes.json').toBeGreaterThanOrEqual(4);for(const s of plan[g].scenes)expect(ids.has(`${g}/${s.id}`)).toBe(true);}}
+  for(const d of Object.values(world))for(const f of d.files)for(const i of f.pages.keys())expect(ids.has(`worksheets/${f.file}-${i+1}`),f.file+': scripts/pins/make.py').toBe(true);
   for(const unit of Object.keys(print))if(!plan.laterUnits.includes(unit))expect(pins.some(p=>p.id.startsWith(unit+'/')),unit).toBe(true);
 });
 it('sahnelerin cümlesi oyundakiyle aynıdır, açıklaması ve resmi vardır',()=>{
@@ -120,6 +124,21 @@ describe('RSS ve media ayarı gerçek PHP ile',()=>{
       const away=await fetch(url+'?pdf=kelime-kartlari',{redirect:'manual'});expect(away.status).toBe(302);expect(away.headers.get('location')).toBe(store+'/print/g4u4/kelime-kartlari.pdf');
       expect((await fetch(url+'?pdf=../../print',{redirect:'manual'})).status).toBe(200);
     }finally{php.kill();}
+  });
+  it('dünya kâğıtları: liste boşken hiçbir yerde görünmez; dolunca menüde, sayfasında ve site haritasında PDF ve resimleriyle çıkar; Türkiye kartlarına gitmez',()=>{
+    const file=join(dir,'print/world.json'),real=readFileSync(file,'utf8'),index=join(dir,'worksheets/index.php');cpSync('index.php',join(dir,'index.php'));
+    const home=()=>run('',`require 'index.php';`);
+    try{
+      writeFileSync(file,'{}');const empty=home();expect(empty).not.toMatch(/worksheets\/|turkiye\/kartlar/);expect(empty).toContain('class="side"');expect(run('',`require 'sitemap.php';`)).not.toContain('/worksheets/');
+      const pages=[{title:'Page 1',text:'9 cards',picture:'body-parts-flashcards-1.webp'}];
+      writeFileSync(file,JSON.stringify({'body-parts':{skill:'vocabulary',level:1,text:'9 cards',about:'About.',intro:'Intro.',tips:['Tip.'],files:[{file:'body-parts-flashcards',title:'Flashcards',text:'1 page',pages}]}}));
+      mkdirSync(join(dir,'worksheets'),{recursive:true});writeFileSync(index,'');
+      expect(home()).toContain('href="worksheets/"');expect(home()).not.toContain('turkiye/kartlar');
+      expect(run('',`require 'home/worksheets.php';sheets_index();`)).toContain('href="../worksheets/body-parts/"');
+      const page=run('',`require 'home/worksheets.php';sheets_page('body-parts');`);for(const x of ['Open PDF','print/world/body-parts/body-parts-flashcards-1.webp','aria-label="Close"'])expect(page).toContain(x);expect(page.slice(page.indexOf('<body'))).not.toMatch(/büyüt|Kapat|sayfa/);
+      const map=run('',`require 'sitemap.php';`);for(const x of ['worksheets/</loc>','worksheets/body-parts/</loc>','worksheets/body-parts/?pdf=body-parts-flashcards</loc>','print/world/body-parts/body-parts-flashcards-1.webp</image:loc>'])expect(map).toContain(`${site.url}/${x}`);
+      expect(map).toContain(`${site.url}/turkiye/4-sinif/4-unite/kartlar/?pdf=kelime-kartlari</loc>`);
+    }finally{writeFileSync(file,real);rmSync(join(dir,'worksheets'),{recursive:true,force:true});}
   });
   it('bilinmeyen pano boş döner; bozuk media ayarı yok sayılır',()=>{
     expect(run('',`require 'home/rss.php';rss_page('yok');echo http_response_code();`)).toBe('404');

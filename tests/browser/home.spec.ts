@@ -88,7 +88,7 @@ test('Home • the guide of a shared game is Turkish from a class page, English 
 })
 test('Home • topic pages open from the front page and lead to the games',async({page,request})=>{
   await page.setViewportSize({width:320,height:640})
-  await page.goto(root+'index.php');await menu(page);await page.getByRole('link',{name:'Worksheets',exact:true}).click();await expect(page).toHaveURL(root+'turkiye/kartlar/')
+  await page.goto(root+'index.php');await expect(page.locator('a[href*="turkiye/kartlar"]')).toHaveCount(0);await expect(page.getByRole('link',{name:'Worksheets',exact:true})).toHaveCount(0)
   await page.goto(root+'index.php');await menu(page);await page.getByRole('link',{name:'Topics',exact:true}).click()
   const {topics}=JSON.parse(readFileSync('home/search.json','utf8')) as {topics:{slug:string;title:string;name:string}[]}
   for(const t of topics){
@@ -163,7 +163,7 @@ test('Home • cards and worksheets are one tap away on every class page',async(
  const print=JSON.parse(readFileSync('print/print.json','utf8')) as Record<string,Record<string,unknown>>,two=Object.keys(print).filter(k=>k.startsWith('2-'))
  for(const width of [320,390,1280]){
   await page.setViewportSize({width,height:800})
-  for(const path of ['','turkiye/']){await page.goto(root+path);const link=page.locator('.sheetlink,.banner');await expect(link).toBeInViewport();await link.click();await expect(page).toHaveURL(root+'turkiye/kartlar/')}
+  for(const path of ['turkiye/']){await page.goto(root+path);const link=page.locator('.banner');await expect(link).toBeInViewport();await link.click();await expect(page).toHaveURL(root+'turkiye/kartlar/')}
   await page.goto(root+'turkiye/');expect(await page.locator('.banner>span').first().evaluate(x=>{const r=document.createRange();r.selectNodeContents(x);const f=x.closest('a')!.querySelector('.fan img')!.getBoundingClientRect();return f.width>0&&r.getBoundingClientRect().right>f.left}),'yazı resmin altında').toBe(false)
   await page.goto(root+'turkiye/2-sinif/');await expect(page.locator('.get a')).toHaveCount(two.length*2)
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0)
@@ -198,6 +198,10 @@ test('Home • every kind of page fits folding phones, with the menus closed and
    }
   }
   // Açık katlanır telefonda yan menü görünür; kapalıyken ve yan tutulan normal telefonda düğme vardır.
+  // Yan menü yalnız ünitede değil, oyunların dışındaki her sayfada durur; PC modu (980) da görür (öğretmen, 2.1.2027).
+  for(const path of ['','vocabulary-games/','topics/','topics/body-parts/','turkiye/','turkiye/2-sinif/','turkiye/2-sinif/3-unite/','turkiye/kartlar/','turkiye/ogretmenler/'])for(const [width,height] of [[560,700],[674,800],[980,1100],[1280,800]] as const){
+   await page.setViewportSize({width,height});await page.goto(root+path);await expect(page.locator('.side')).toBeVisible();await expect(page.locator('.side a[href$="turkiye/kartlar/"]')).toHaveCount(path.startsWith('turkiye')?1:0);expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),`${path} ${width}`).toBeLessThanOrEqual(0)
+  }
   await page.goto(root+'turkiye/4-sinif/4-unite/');const side=page.locator('.side'),button=page.locator('.pick')
   for(const [width,height,open] of [[604,681,true],[717,512,true],[841,673,true],[344,882,false],[844,390,false]] as const){
    await page.setViewportSize({width,height});await expect(page.locator('.menu .wide').getByRole('link',{name:'Kartlar ve Çalışma Kâğıtları'})).toBeVisible({visible:open});await expect(side).toBeVisible({visible:open});await expect(button).toBeVisible({visible:!open})

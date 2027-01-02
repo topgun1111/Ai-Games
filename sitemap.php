@@ -2,8 +2,8 @@
 declare(strict_types=1);
 
 /** Arama motorları için sayfa listesi. Adres site.json içindeki "url"den gelir; boşsa isteğin adresi kullanılır. */
-require __DIR__ . '/home/topics.php';
-require __DIR__ . '/home/categories.php';
+require_once __DIR__ . '/home/topics.php';
+require_once __DIR__ . '/home/categories.php';
 $base = site()['url'];
 if ($base === '') {
     $host = (string) ($_SERVER['HTTP_HOST'] ?? '');
@@ -18,6 +18,13 @@ $pages = ['', 'about.php', 'privacy.php', 'privacy.php?lang=tr', 'credits.php', 
 $print = json_decode((string) @file_get_contents(__DIR__ . '/print/print.json'), true) ?: [];
 if ($print) {
     $pages[] = 'turkiye/kartlar/';
+}
+if (is_file(__DIR__ . '/worksheets/index.php')) {
+    $pages[] = 'worksheets/';
+    foreach (world_sheets() as $slug => $set) {
+        $pages[] = "worksheets/$slug/";
+        array_push($pages, ...array_map(static fn($f) => "worksheets/$slug/?pdf={$f['file']}", $set['files']));
+    }
 }
 if (is_file(__DIR__ . '/topics/index.php')) {
     $pages[] = 'topics/';
@@ -59,6 +66,7 @@ foreach ($grades as $g => $units) {
         $pages[] = "turkiye/$g-sinif/$u-unite/";
         foreach (array_intersect(['kartlar', 'calisma-kagidi'], array_keys($print["$g-$u"] ?? [])) as $kind) {
             $pages[] = "turkiye/$g-sinif/$u-unite/$kind/";
+            array_push($pages, ...array_map(static fn($f) => "turkiye/$g-sinif/$u-unite/$kind/?pdf={$f['file']}", $print["$g-$u"][$kind]['files'])); // PDF'ler de aramada bulunsun
         }
     }
 }
@@ -72,7 +80,8 @@ foreach ($pages as $p) {
         str_starts_with($p, 'games/') => $day("{$p}index.html", "{$p}index.php", "{$p}game.json"),
         str_starts_with($p, 'topics/') => $day('home/topics.php', 'home/search.json', ...(topic_scenes(substr($p, 7, -1)) ? ['pins/pins.json'] : [])),
         $p === 'turkiye/ogretmenler/' => $day('home/ogretmenler.php'),
-        preg_match('~/(kartlar|calisma-kagidi)/$~', $p) === 1 => $day('home/print.php', 'print/print.json'),
+        str_starts_with($p, 'worksheets/') => $day('home/worksheets.php', 'print/world.json'),
+        preg_match('~/(kartlar|calisma-kagidi)/(\?pdf=|$)~', $p) === 1 => $day('home/print.php', 'print/print.json'),
         str_starts_with($p, 'turkiye/') => $day('home/turkiye.php', 'home/search.json', 'bank/approved.json', ...$metas),
         default => $day(strtok($p, '?')),
     };
@@ -81,6 +90,11 @@ foreach ($pages as $p) {
     if (preg_match('~^turkiye/(\d+)-sinif/(\d+)-unite/(kartlar|calisma-kagidi)/$~', $p, $m)) {
         foreach (array_unique(array_column(array_merge(...array_column($print["$m[1]-$m[2]"][$m[3]]['files'], 'pages')), 'picture')) as $x) {
             echo '<image:image><image:loc>', e(media("print/g$m[1]u$m[2]/$x", "$base/")), '</image:loc></image:image>';
+        }
+    }
+    if (preg_match('~^worksheets/([a-z0-9-]+)/$~', $p, $m)) {
+        foreach (array_unique(array_column(array_merge(...array_column(world_sheets()[$m[1]]['files'], 'pages')), 'picture')) as $x) {
+            echo '<image:image><image:loc>', e(media("print/world/$m[1]/$x", "$base/")), '</image:loc></image:image>';
         }
     }
     foreach (str_starts_with($p, 'topics/') ? topic_scenes(substr($p, 7, -1)) : [] as $s) {

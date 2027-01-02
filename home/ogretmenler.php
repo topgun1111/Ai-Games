@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /** turkiye/ogretmenler/ : site nedir, hangi müfredata göredir, sınıfta nasıl kullanılır. Üniteler ve oyunlar dosyalardan okunur. */
 require_once __DIR__ . '/site.php';
-require_once __DIR__ . '/print.php';
+require_once __DIR__ . '/turkiye.php';
 
 /** Yalnız belli ünitelere yapılmış oyunlar (her ünitede oynananlar ayrı yazılır). @return array{0:list<array{string,string,int,int}>,1:list<string>} */
 function class_games(): array
@@ -45,7 +45,10 @@ foreach (range(1, 5) as $g) {
 }
 $title = 'İngilizce Öğretmenleri İçin';
 $about = 'Türkiye\'de, müfredattaki ünitelere göre hazırlanan ücretsiz İngilizce oyunları: 1-5. sınıf, akıllı tahtada ve telefonda. Üyelik ve reklam yok.';
-page_start($title, $about, 'turkiye/ogretmenler/', 'tr', $root, true, share_tags($title, $about, 'home/share.jpg'));
+base($root);
+ob_start();
+class_side('turkiye/ogretmenler/', class_tree()[0]);
+page_start($title, $about, 'turkiye/ogretmenler/', 'tr', $root, true, share_tags($title, $about, 'home/share.jpg'), (string) ob_get_clean());
 ?>
 <p><?= e(site()['name']) ?> Türkiye'de hazırlandı. Oyunlar, kelimeler ve cümleler İngilizce dersi müfredatındaki sınıflara ve ünitelere göre dizilidir. Ücretsizdir; üyelik, kurulum ve reklam yoktur.</p>
 
@@ -90,5 +93,5 @@ page_start($title, $about, 'turkiye/ogretmenler/', 'tr', $root, true, share_tags
 <p><a class="back" href="../">Sınıfını seç ve başla</a></p>
 <?php
 contact('Yanlış bir kelime mi gördünüz, öneriniz mi var? Bize yazın:');
-page_end('tr', $root);
+page_end('tr', $root, true);
 }
