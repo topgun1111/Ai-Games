@@ -9,7 +9,8 @@
     "build": "tsc --noEmit && vite build && node scripts/copy-php.mjs",
     "test": "vitest run",
     "test:browser": "playwright test",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "pins": "npm run build && node scripts/pins/shoot.mjs && python3 scripts/pins/make.py"
   },
   "dependencies": {
     "@babylonjs/core": "9.40.0",

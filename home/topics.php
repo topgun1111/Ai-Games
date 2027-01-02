@@ -23,11 +23,7 @@ const TOPIC_STYLE = '<style>
 .card p{margin:0}
 .go{display:inline-flex;align-items:center;justify-self:start;min-height:48px;margin-top:6px;padding:4px 20px 0;border-radius:8px;background:#1d5fbf;color:#fff;font:800 1.15rem/1.1 Grandstander,Andika,system-ui,sans-serif;text-decoration:none}
 @media(min-width:860px){.card{grid-template-columns:17rem 1fr;align-content:start}.card img{grid-row:1/5}.card h3{margin-top:0}}
-.scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:18px;margin:12px 0 26px;padding:0;list-style:none}
-.scenes figure{margin:0;scroll-margin-top:12px}.scenes img{display:block;width:100%;height:auto;border-radius:10px}
-.scenes figcaption{margin-top:6px;font-weight:700;font-size:1.1rem}
-.scenes figure:target img{outline:4px solid #1d5fbf}
-</style>';
+' . SCENE_CSS . '</style>';
 
 /** @return list<array<string,mixed>> */
 function topics(): array
@@ -40,7 +36,7 @@ function topics(): array
 function topic_scenes(string $slug): array
 {
     $data = json_decode((string) @file_get_contents(dirname(__DIR__) . '/pins/pins.json'), true);
-    return array_values(array_filter(is_array($data['scenes'] ?? null) ? $data['scenes'] : [], static fn(array $s): bool => $s['topic'] === $slug));
+    return array_values(array_filter(is_array($data['scenes'] ?? null) ? $data['scenes'] : [], static fn(array $s): bool => ($s['topic'] ?? '') === $slug));
 }
 
 function topic_list(array $items): void
@@ -113,17 +109,13 @@ function topic_page(string $slug): void
         echo '<h2>Levels in ', e($games[$first][0] ?? ''), "</h2>\n";
         topic_list($t['levels']);
     }
-    $group = null;
-    foreach ($scenes = topic_scenes($slug) as $i => $s) {
-        if ($i === 0) {
-            echo "<h2>Read the pages of the book</h2>\n<p>Show a picture on the board and read the sentence together. Who can point to the right thing?</p>\n";
-        }
-        if ($s['group'] !== $group) {
-            echo $group === null ? '' : "</ul>\n", '<h3>', e($group = $s['group']), "</h3>\n<ul class=\"scenes\">\n";
-        }
-        echo '<li><figure id="', e($s['name']), '"><img src="', e(media("pins/{$s['file']}", $root)), '" alt="', e($s['alt']), '" width="1200" height="675" loading="lazy"><figcaption>', e($s['say']), "</figcaption></figure></li>\n";
+    $scenes = topic_scenes($slug);
+    if ($scenes) {
+        $book = array_unique(array_column($scenes, 'game')) === ['paper-book'];
+        echo $book ? "<h2>Read the pages of the book</h2>\n" : "<h2>Pictures from the games</h2>\n", "<p>Show a picture on the board and read the sentence together. Who can point to the right thing?</p>\n";
+        scene_list($scenes, $root);
     }
-    echo $scenes ? "</ul>\n" : '', "<h2>Example sentences</h2>\n";
+    echo "<h2>Example sentences</h2>\n";
     topic_list($t['say']);
     echo "<h2>Ideas for the lesson</h2>\n";
     topic_list($t['tips']);

@@ -256,7 +256,7 @@ test('Home • Pinterest feeds answer, their pictures open and every pin leads t
     const link=/<link>([^<]+)/.exec(i)![1]!,image=/<enclosure url="([^"]+)" length="(\d+)"/.exec(i)!,got=await request.get(here(image[1]!))
     expect(got.headers()['content-type'],image[1]).toBe('image/jpeg');expect((await got.body()).length).toBe(Number(image[2]))
     expect((await request.get(here(link))).status(),link).toBe(200)
-    if(link.includes('/topics/')){await page.goto(here(link));await expect(page.locator('figure:target img'),link).toBeInViewport()}
+    if(/\/topics\/|-unite\/\?/.test(link)){await page.goto(here(link));await expect(page.locator('figure:target img'),link).toBeInViewport()}
     else if(link.includes('#')){await page.goto(here(link));await expect(page.locator('.big:target'),link).toBeVisible();await expect(page.locator('.big:target img')).toBeInViewport()}
    }
   }

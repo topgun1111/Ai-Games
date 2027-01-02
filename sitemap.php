@@ -42,6 +42,7 @@ $day = static function (string ...$files): string {
     $times = array_filter(array_map(static fn($f) => is_file(__DIR__ . "/$f") ? filemtime(__DIR__ . "/$f") : 0, $files));
     return $times ? gmdate('Y-m-d', max($times)) : '';
 };
+$scenes = json_decode((string) @file_get_contents(__DIR__ . '/pins/pins.json'), true)['scenes'] ?? [];
 $metas = [];
 $grades = [];
 foreach (glob(__DIR__ . '/games/*/game.json') ?: [] as $file) {
@@ -97,7 +98,12 @@ foreach ($pages as $p) {
             echo '<image:image><image:loc>', e(media("print/world/$m[1]/$x", "$base/")), '</image:loc></image:image>';
         }
     }
-    foreach (str_starts_with($p, 'topics/') ? topic_scenes(substr($p, 7, -1)) : [] as $s) {
+    $shots = match (true) {
+        str_starts_with($p, 'topics/') => topic_scenes(substr($p, 7, -1)),
+        preg_match('~^turkiye/(\d+)-sinif/(\d+)-unite/$~', $p, $m) === 1 => array_filter($scenes, static fn($s) => ($s['unit'] ?? '') === "$m[1]-$m[2]"),
+        default => [],
+    };
+    foreach ($shots as $s) {
         echo '<image:image><image:loc>', e(media("pins/{$s['file']}", "$base/")), '</image:loc></image:image>';
     }
     echo "</url>\n";

@@ -304,8 +304,26 @@ function unit_page(int $grade, int $unit): void
     } else {
         echo "<p class=\"empty\">Bu ünitenin oyunları yakında eklenecek.</p>\n";
     }
+    show_scenes($grade, $unit);
     show_unit($grade, $unit, $items, $games);
     unit_bottom($grade);
+}
+
+/** Ünitenin oyunlarından resimler ve cümleleri. @return list<array<string,string>> */
+function unit_scenes(int $grade, int $unit): array
+{
+    $data = json_decode((string) @file_get_contents(dirname(__DIR__) . '/pins/pins.json'), true);
+    return array_values(array_filter(is_array($data['scenes'] ?? null) ? $data['scenes'] : [], static fn(array $s): bool => ($s['unit'] ?? '') === "$grade-$unit"));
+}
+
+function show_scenes(int $grade, int $unit): void
+{
+    $scenes = unit_scenes($grade, $unit);
+    if ($scenes) {
+        echo '<section class="study"><h2>Oyunlardan resimler</h2>', "\n<p>Resmi tahtada gösterin, cümleyi birlikte okuyun.</p>\n";
+        scene_list($scenes, base());
+        echo "</section>\n";
+    }
 }
 
 /** Oyunların altındaki bölüm: kelimeler, örnek cümleler, sınıfta kullanım. Onaylı kelime yoksa çıkmaz. */
