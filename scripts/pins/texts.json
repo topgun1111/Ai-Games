@@ -33,6 +33,10 @@
     "kelime-kartlari-arkali-5": "listen to music, paint, collect stamps, puppet show, origami, puzzle, board game, skateboard, karate",
     "kelime-kartlari-arkali-7": "play volleyball, play hide and seek, skip rope, play hopscotch, spinning top, love"
    }
+  },
+  "4-5": {
+   "kartlar": {"lead": "51 resimli kart", "cover": [1]},
+   "calisma-kagidi": {"lead": "11 etkinlik, cevaplı", "cover": [3, 10]}
   }
  },
  "games": {

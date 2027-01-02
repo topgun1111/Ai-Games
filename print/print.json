@@ -1554,5 +1554,232 @@
     "Sayfaların altındaki karekod bu ünitenin oyunlarını açar; öğrenci evde telefonundan oynayabilir."
    ]
   }
+ },
+ "4-5": {
+  "kartlar": {
+   "about": "4. sınıf İngilizce 5. ünite My Day kartları: 51 resimli kelime kartı ve 12 çift cümle kartı, ücretsiz PDF.",
+   "intro": "Ünitenin 51 kelimesi için resimli kartlar, soru ve cevap için cümle kartları. Kesik çizgilerden kesin; boş kartları siz doldurun.",
+   "files": [
+    {
+     "file": "kelime-kartlari",
+     "title": "Kelime kartları",
+     "text": "6 sayfa, 51 kart",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "9 kart",
+       "picture": "4-sinif-ingilizce-my-day-kelime-kartlari-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "9 kart",
+       "picture": "4-sinif-ingilizce-my-day-kelime-kartlari-2.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "9 kart",
+       "picture": "4-sinif-ingilizce-my-day-kelime-kartlari-3.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "9 kart",
+       "picture": "4-sinif-ingilizce-my-day-kelime-kartlari-4.webp"
+      },
+      {
+       "title": "5. sayfa",
+       "text": "9 kart",
+       "picture": "4-sinif-ingilizce-my-day-kelime-kartlari-5.webp"
+      },
+      {
+       "title": "6. sayfa",
+       "text": "6 kart, 3 boş",
+       "picture": "4-sinif-ingilizce-my-day-kelime-kartlari-6.webp"
+      }
+     ]
+    },
+    {
+     "file": "cumle-kartlari",
+     "title": "Cümle kartları",
+     "text": "3 sayfa, 12 soru ve cevap",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "soru ve cevap",
+       "picture": "4-sinif-ingilizce-my-day-cumle-kartlari-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "soru ve cevap",
+       "picture": "4-sinif-ingilizce-my-day-cumle-kartlari-2.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "soru ve cevap",
+       "picture": "4-sinif-ingilizce-my-day-cumle-kartlari-3.webp"
+      }
+     ]
+    },
+    {
+     "file": "kelime-kartlari-arkali",
+     "title": "Arkası Türkçe kartlar",
+     "text": "12 sayfa, çift taraflı baskı",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "ön",
+       "picture": "4-sinif-ingilizce-my-day-kelime-kartlari-1.webp"
+      },
+      {
+       "title": "1. sayfa",
+       "text": "arka",
+       "picture": "4-sinif-ingilizce-my-day-kelime-kartlari-turkce-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "ön",
+       "picture": "4-sinif-ingilizce-my-day-kelime-kartlari-2.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "arka",
+       "picture": "4-sinif-ingilizce-my-day-kelime-kartlari-turkce-2.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "ön",
+       "picture": "4-sinif-ingilizce-my-day-kelime-kartlari-3.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "arka",
+       "picture": "4-sinif-ingilizce-my-day-kelime-kartlari-turkce-3.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "ön",
+       "picture": "4-sinif-ingilizce-my-day-kelime-kartlari-4.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "arka",
+       "picture": "4-sinif-ingilizce-my-day-kelime-kartlari-turkce-4.webp"
+      },
+      {
+       "title": "5. sayfa",
+       "text": "ön",
+       "picture": "4-sinif-ingilizce-my-day-kelime-kartlari-5.webp"
+      },
+      {
+       "title": "5. sayfa",
+       "text": "arka",
+       "picture": "4-sinif-ingilizce-my-day-kelime-kartlari-turkce-5.webp"
+      },
+      {
+       "title": "6. sayfa",
+       "text": "ön",
+       "picture": "4-sinif-ingilizce-my-day-kelime-kartlari-6.webp"
+      },
+      {
+       "title": "6. sayfa",
+       "text": "arka",
+       "picture": "4-sinif-ingilizce-my-day-kelime-kartlari-turkce-6.webp"
+      }
+     ]
+    }
+   ],
+   "tips": [
+    "Cümle kartları: mavi soru kartlarını bir gruba, yeşil cevap kartlarını öbür gruba dağıtın; eşini bulan birlikte okusun.",
+    "Hafıza oyunu: kelime kartlarından iki takım basın, ters çevirip eşlerini bulsunlar.",
+    "Neresi eksik: beş kartı tahtaya asın, sınıf gözünü kapatsın, birini alın; eksik olanı söylesinler.",
+    "Sessiz sinema: bir öğrenci kart çeker ve canlandırır, sınıf tahmin eder.",
+    "Kalın kâğıda basıp kaplarsanız yıllarca kullanırsınız.",
+    "Arkası Türkçe kartlarda yazıcıda “çift taraflı, uzun kenardan çevir” seçeneğini işaretleyin."
+   ]
+  },
+  "calisma-kagidi": {
+   "about": "4. sınıf İngilizce 5. ünite My Day çalışma kâğıdı: okuma, dinleme, diyalog, kes yapıştır, zar oyunu. 11 etkinlik, cevap anahtarı, ücretsiz PDF.",
+   "intro": "Her sayfada tek bir iş vardır: hepsini basın ya da o günkü dersin sayfasını seçin. Süreler ve dinleme metni öğretmen sayfasında.",
+   "files": [
+    {
+     "file": "calisma-kagidi",
+     "title": "My Day çalışma paketi",
+     "text": "11 etkinlik, cevap anahtarı",
+     "pages": [
+      {
+       "title": "1. Every day",
+       "text": "Günlük işleri yazma (15 dk)",
+       "picture": "4-sinif-ingilizce-my-day-calisma-kagidi-1.webp"
+      },
+      {
+       "title": "2. Seven days in a week",
+       "text": "Gün bulmacası (15 dk)",
+       "picture": "4-sinif-ingilizce-my-day-calisma-kagidi-2.webp"
+      },
+      {
+       "title": "3. What time is it?",
+       "text": "Saatleri okuma ve çizme (15 dk)",
+       "picture": "4-sinif-ingilizce-my-day-calisma-kagidi-3.webp"
+      },
+      {
+       "title": "4. Efe’s day",
+       "text": "Okuyup günü sıralama (20 dk)",
+       "picture": "4-sinif-ingilizce-my-day-calisma-kagidi-4.webp"
+      },
+      {
+       "title": "5. Listening",
+       "text": "Dinleyip numaralama ve eşleme (15 dk)",
+       "picture": "4-sinif-ingilizce-my-day-calisma-kagidi-5.webp"
+      },
+      {
+       "title": "6. Ada’s Saturday",
+       "text": "Okuma ve cevap yazma (20 dk)",
+       "picture": "4-sinif-ingilizce-my-day-calisma-kagidi-6.webp"
+      },
+      {
+       "title": "7. Can’s week",
+       "text": "Haftalık plandan cümle yazma (20 dk)",
+       "picture": "4-sinif-ingilizce-my-day-calisma-kagidi-7.webp"
+      },
+      {
+       "title": "8. After school",
+       "text": "Günlük işler diyaloğu (15 dk)",
+       "picture": "4-sinif-ingilizce-my-day-calisma-kagidi-8.webp"
+      },
+      {
+       "title": "9. What time do you …?",
+       "text": "Sınıf anketi (20 dk)",
+       "picture": "4-sinif-ingilizce-my-day-calisma-kagidi-9.webp"
+      },
+      {
+       "title": "10. My day race",
+       "text": "Zarla konuşma oyunu (20 dk)",
+       "picture": "4-sinif-ingilizce-my-day-calisma-kagidi-10.webp"
+      },
+      {
+       "title": "11. My day",
+       "text": "Kendi gününü çizme ve anlatma (25 dk)",
+       "picture": "4-sinif-ingilizce-my-day-calisma-kagidi-11.webp"
+      },
+      {
+       "title": "Öğretmen sayfası",
+       "text": "Süreler, kullanım ve dinleme metni",
+       "picture": "4-sinif-ingilizce-my-day-calisma-kagidi-12.webp"
+      },
+      {
+       "title": "Cevap anahtarı",
+       "text": "Bütün sayfaların cevapları",
+       "picture": "4-sinif-ingilizce-my-day-calisma-kagidi-13.webp"
+      }
+     ]
+    }
+   ],
+   "tips": [
+    "Sayfalar ünitenin sırasına uygundur; 11. sayfa ünite sonu görevidir.",
+    "Dinleme sayfasında metni öğretmen okur; metin 12. sayfadadır.",
+    "Kes yapıştır sayfasını arkasına başka sayfa gelmeyecek şekilde tek taraflı basın.",
+    "Zar oyunu için 3-4 kişilik gruplar kurun. Zar yoksa telefondaki bir zar uygulaması yeter.",
+    "Sayfaların altındaki karekod bu ünitenin oyunlarını açar; öğrenci evde telefonundan oynayabilir."
+   ]
+  }
  }
 }
