@@ -905,3 +905,7 @@ Claude • Claimed 2027-01-02T04:37:26Z • claude/AG-107-auto-pins • base d95
 Owner (2027-01-02): three picture pins from inside each game; screenshots and pins for every future game, worksheet and card made automatically; Claude decides what is best for search. Scope: scripts/pins/, pins/, home/topics.php, home/turkiye.php, sitemap.php, home/pins.php (boards), .github/workflows/pins.yml, tests, docs. Ids, dates and links of the existing pins stay.
 
 AG-107 • Done • 2027-01-02T10:26:19Z • PR #103 merged as 45b47bc and on the hosting (Hosting run 53282789430, second attempt: the first could not reach the FTP server). 239 pins (72 new), 88 scenes. New games, worksheets and cards: `npm run pins` or the "Pictures and pins" workflow on the pull request; look at the pictures before merging. Next: the owner connects the board "3. Sınıf İngilizce" to /rss/3-sinif/ and starts it in the panel.
+
+## AG-108 • Cards and worksheets, grade 4 unit 5 (My Day)
+Claude • Claimed 2027-01-02T14:56:52Z • claude/AG-108-g4u5-print • base beb5d3a
+Owner (2027-01-02): a pack like the grade 2 ones for grade 4 unit 5: word cards, cards with Turkish backs, sentence cards, 11 activities, teacher page, key; words and sentences from bank/seed/grade-4.json (2018 program). Merge and publish without asking, then stop. Scope: scripts/print/, print/g4u5/, print/print.json, pins/, scripts/pins/texts.json.
