@@ -915,3 +915,5 @@ AG-108 • Done • 2027-01-02T15:41:43Z • PR #104 merged as cac7a09 and on th
 ## AG-109 • Cards and worksheets, grade 4 unit 3 (Cartoon Characters), denser pages
 Claude • Claimed 2027-01-02T15:45:28Z • claude/AG-109-g4u3-print • base 628973c
 Owner (2027-01-02): worksheets from now on hold more: several activities on each page. Same pack as AG-108 for grade 4 unit 3. Scope: scripts/print/, print/g4u3/, print/print.json, pins/, scripts/pins/texts.json.
+
+AG-109 • Done • 2027-01-02T16:32:07Z • PR #105 merged as 4de93f3 and on the hosting (Hosting run 53323392873). Grade 4 unit 3: 47 word cards, cards with Turkish backs, 14 pairs of sentence cards, 11 pages with 32 activities, teacher page, key; 19 new pins (old pins unchanged). 467 unit tests and all browser tests passed; worksheet page seen live. Not tried: a real printer. Owner's rule from now on: several activities on each page; example scripts/print/g4u3.py, rule in scripts/print/README.md ("Dolu sayfalar"). Unit 5 (AG-108) and older packs keep one job a page. Next, when the owner says so: grade 4 units 1, 2, 6-10.
