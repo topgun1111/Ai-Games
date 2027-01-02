@@ -897,3 +897,5 @@ Owner asked for the pins of all six grade 2 units (2027-01-02); own board and fe
 Claude • 2027-01-02 • claude/AG-106-side-menu-worksheets • base 3396a2f
 Owner (2027-01-02): the side menu was missing on an open foldable, even in desktop mode (it was only on unit pages); no worksheets on the English side for now; the Turkish printables only on the Türkiye side; a good way to list world worksheets, with PDFs and pictures for Google and Pinterest. Seen as pictures and approved by the owner (2027-01-02).
 Done: side menu on all pages outside the games; `/worksheets/` and its feed are ready and hidden while `print/world.json` is `{}`; PDFs of all printables in the sitemap. Next: the first English pack. Rules: docs/ADDRESSES.md.
+
+AG-106 • Done • 2027-01-02T04:28:34Z • PR #102 merged as ed62b98 and on the hosting (Hosting run 53246870278). 467 unit tests and all browser tests passed. Side menu on every list page; English side has no link to the Turkish printables. Not checked: a real foldable phone. Next: the first English pack (print/world/<topic>/, print/world.json), then make.py and the board "English Worksheets for Kids" with /rss/worksheets/.
