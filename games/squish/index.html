@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Squish!</title>
+<meta name="description" content="Clay characters change before your eyes. Choose the right word!">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header id="top" hidden><button id="again" class="round" aria-label="Listen"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M17.4 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></button><p id="say" aria-live="polite"></p><div id="prog" aria-hidden="true"></div></header>
+<main id="cards" hidden></main>
+<section id="title"><h1>Squish!</h1><button id="play" class="big" disabled>Loading…</button><small>Computer-made voice</small></section>
+<section id="end" hidden><h2>Well done!</h2><p id="stars"></p><button id="more" class="big">Play again</button></section>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
