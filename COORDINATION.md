@@ -888,7 +888,11 @@ AG-103 • Done • 2027-01-02T00:25:20Z • PR #99 merged as 442079f and on the
 
 AG-104 • Done • 2027-01-02T00:45:39Z • PR #100 merged as 4a8a983 and on the hosting (Hosting run 53223892424). 464 unit tests and all browser tests passed. Besides the side menu, the owner asked for: top links visible on an open foldable, menu button far left with the name in the middle, Worksheets in the English top menu. Seen live at 674 and 500 px. Not checked: a real foldable phone.
 
+## AG-105 • Pinterest pins for the grade 2 printables
+Claude • Claimed 2027-01-02T03:13:00Z • claude/AG-105-grade2-pins • base 3396a2f
+Owner asked for the pins of all six grade 2 units (2027-01-02); own board and feed /rss/2-sinif/. Scope: scripts/pins/make.py, texts.json, scenes.json (laterUnits), pins/, tests/pins.test.ts, docs/PINTEREST.md. Ids, dates and links of the existing pins stay.
+
 ## AG-106 • Side menu on every page, world worksheets apart from the Turkish ones
 Claude • 2027-01-02 • claude/AG-106-side-menu-worksheets • base 3396a2f
-Owner (2027-01-02): the side menu was missing on an open foldable, even in desktop mode (it was only on unit pages); no worksheets on the English side for now; the Turkish printables only on the Türkiye side; a good way to list world worksheets, with PDFs and pictures for Google and Pinterest. NOT pushed: the owner wants to see it first.
-Done: side menu on all pages outside the games; `/worksheets/` and its feed are ready and hidden while `print/world.json` is `{}`; PDFs of all printables in the sitemap. Next: the owner's answer, then the first English pack. Rules: docs/ADDRESSES.md.
+Owner (2027-01-02): the side menu was missing on an open foldable, even in desktop mode (it was only on unit pages); no worksheets on the English side for now; the Turkish printables only on the Türkiye side; a good way to list world worksheets, with PDFs and pictures for Google and Pinterest. Seen as pictures and approved by the owner (2027-01-02).
+Done: side menu on all pages outside the games; `/worksheets/` and its feed are ready and hidden while `print/world.json` is `{}`; PDFs of all printables in the sitemap. Next: the first English pack. Rules: docs/ADDRESSES.md.
