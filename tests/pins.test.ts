@@ -83,29 +83,29 @@ describe('RSS ve media ayarı gerçek PHP ile',()=>{
     for(const s of scenes){expect(html).toContain(`id="${s.name}"><img src="../../pins/${s.file}" alt="${s.alt}"`);expect(html).toContain(`<figcaption>${s.say}</figcaption>`);expect(map).toContain(`<image:loc>${site.url}/pins/${s.file}</image:loc>`);}
     expect(run('',`require 'home/topics.php';topic_page('telling-the-time');`)).not.toContain('<figure');
   });
-  it('sıra: başlamadan tek pin görünür; başlayınca günde en çok bir pin verilir, aynı sayfa arka arkaya gelmez, hiçbir pin iki kez verilmez',()=>{
+  it.each([1,3,5])('sıra, günde %i: başlamadan tek pin görünür; başlayınca günlük sınır aşılmaz, aynı sayfa arka arkaya gelmez, hiçbir pin iki kez verilmez',speed=>{
     const boards=[...new Set(pins.map(p=>p.board))],php=`['${boards.join("','")}']`,days=pins.length+60;expect(boards).toContain('2-sinif');
     reset();const items=(b:string)=>(run('',`require 'home/rss.php';rss_page('${b}');`).match(/<item>/g)??[]).length;
     for(const b of boards)for(let i=0;i<3;i++)expect(items(b)).toBe(1);
-    const out=JSON.parse(run('',`require 'home/pins.php';$t=1800000000;foreach(${php} as $b)pins_change('start',$b,$t);$plan=pins_plan(pins_all(),pins_state(),$t);
+    const out=JSON.parse(run('',`require 'home/pins.php';$t=1800000000;pins_change('speed','${speed}');foreach(${php} as $b)pins_change('start',$b,$t);$plan=pins_plan(pins_all(),pins_state(),$t);
       $log=[];for($h=0;$h<24*${days};$h++){$n=count(pins_state()['out']);$s=pins_tick($t+$h*3600);$log[]=count($s['out'])-$n;}echo json_encode([$log,pins_state()['out'],$plan]);`)) as [number[],Record<string,number>,Record<string,number>];
-    expect(Math.max(...out[0])).toBe(1);const order=Object.entries(out[1]).sort((a,b)=>a[1]-b[1]);expect(order).toHaveLength(pins.length);
-    for(let i=boards.length;i<order.length;i++)expect(order[i]![1]-order[i-1]![1]).toBeGreaterThanOrEqual(82800);
+    expect(Math.max(...out[0])).toBe(speed);const order=Object.entries(out[1]).sort((a,b)=>a[1]-b[1]);expect(order).toHaveLength(pins.length);if(speed===3)expect((order.at(-1)![1]-order[0]![1])/86400).toBeLessThan(75);
+    for(let i=Math.max(boards.length,speed);i<order.length;i++)expect(order[i]![1]-order[i-speed]![1]).toBeGreaterThanOrEqual(82800);
     const page=(id:string)=>pins.find(p=>p.id===id)!.link.split(/[?#]/)[0];
     for(const [i,[id,t]] of order.entries())for(const [other,u] of order.slice(0,i))if(page(id)===page(other))expect(t-u,`${id} ${other}`).toBeGreaterThan(2.8*86400);
     // Pinterest günde bir gelirse panelde görünen sıra gerçekte verilen sıradır.
-    reset();const [plan,real]=JSON.parse(run('',`require 'home/pins.php';$t=1800000000;foreach(${php} as $b)pins_change('start',$b,$t);$plan=pins_plan(pins_all(),pins_state(),$t);for($i=1;$i<${days};$i++)pins_tick($t+$i*86400);echo json_encode([$plan,array_slice(pins_state()['out'],${boards.length})]);`));
+    reset();const [plan,real]=JSON.parse(run('',`require 'home/pins.php';$t=1800000000;pins_change('speed','${speed}');foreach(${php} as $b)pins_change('start',$b,$t);$plan=pins_plan(pins_all(),pins_state(),$t);for($i=0;$i<${days};$i++)pins_tick($t+$i*86400);echo json_encode([$plan,array_slice(pins_state()['out'],${boards.length})]);`));
     expect(Object.entries(plan)).toEqual(Object.entries(real));
     expect(new Set(order.slice(boards.length,boards.length*4).map(([id])=>pins.find(p=>p.id===id)!.board)).size).toBe(boards.length);
   });
   it('sıra: uzun aradan sonra birikenler birden verilmez; durdurma, atlama ve öne alma çalışır',()=>{
     reset();const r=JSON.parse(run('',`require 'home/pins.php';$t=1800000000;$D=86400;$n=fn()=>count(pins_state()['out']);
-      pins_change('start','games',$t);$a=[$n()];pins_tick($t+40*$D);pins_tick($t+40*$D+60);$a[]=$n();
+      pins_change('start','games',$t);$a=[$n()];pins_change('speed','1');pins_tick($t+40*$D);pins_tick($t+40*$D+60);$a[]=$n();
       pins_change('stop','all',$t);pins_tick($t+50*$D);$a[]=$n();pins_change('start','games',$t+50*$D);$a[]=$n();
       pins_change('skip','games/wheel');pins_change('first','games/echo');pins_tick($t+51*$D);$a[]=array_key_last(pins_state()['out']);
       for($i=52;$i<120;$i++)pins_tick($t+$i*$D);$s=pins_state();$a[]=isset($s['out']['games/wheel']);$a[]=count($s['out']);
-      try{pins_change('skip','games/echo');$a[]='oldu';}catch(BankError){$a[]='hata';}pins_change('back','games/wheel');$a[]=pins_state()['skip'];echo json_encode($a);`));
-    const games=pins.filter(p=>p.board==='games').length;expect(r).toEqual([1,2,2,2,'games/echo',false,games-1,'hata',[]]);reset();
+      try{pins_change('skip','games/echo');$a[]='oldu';}catch(BankError){$a[]='hata';}pins_change('back','games/wheel');$a[]=pins_state()['skip'];try{pins_change('speed','50');$a[]='oldu';}catch(BankError){$a[]='hata';}echo json_encode($a);`));
+    const games=pins.filter(p=>p.board==='games').length;expect(r).toEqual([1,2,2,2,'games/echo',false,games-1,'hata',[],'hata']);expect(run('',`require 'home/pins.php';echo pins_state()['day'];`)).toBe('1');reset();expect(run('',`require 'home/pins.php';echo pins_state()['day'];`)).toBe('3');
   });
   it('media ayarı PDF adresini ve sayfanın güvenlik kuralını değiştirir, sayfa adresi aynı kalır',async()=>{
     writeFileSync(join(dir,'kart.php'),`<?php require 'home/turkiye.php';print_page(4,4,'kartlar');`);cpSync('print/g4u4/kelime-kartlari.pdf',join(dir,'print/g4u4/kelime-kartlari.bin'));

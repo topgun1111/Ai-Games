@@ -19,10 +19,12 @@ test('Pinler • sıra panelden yönetilir, şifresiz değiştirilemez',async({p
  for(const name of ['English Games for Kids','English Reading for Kids','4. Sınıf İngilizce'])await page.getByRole('button',{name:'Bağladım, başlat: '+name}).click();
  await expect(page.locator('.status')).toContainText('Paylaşım açık');await expect(page.locator('.pins').first().locator('li').first()).toContainText('yaklaşık');
  await expect.poll(()=>page.locator('.pins img').first().evaluate((i:HTMLImageElement)=>i.naturalWidth)).toBe(1000);
+ await expect(page.getByRole('button',{name:'Günde 3 pin'})).toHaveAttribute('aria-pressed','true');await page.getByRole('button',{name:'Günde 1 pin'}).click();await expect(page.getByRole('button',{name:'Günde 1 pin'})).toHaveAttribute('aria-pressed','true');await expect(page.getByText('günde en çok 1 yeni pin')).toBeVisible();
  const title=(await page.locator('.pins').first().locator('h3').nth(3).textContent())!;
  await page.getByRole('button',{name:'Öne al: '+title}).click();await expect(page.locator('.pins').first().locator('h3').first()).toHaveText(title);await expect(page.locator('.pins').first().locator('li').first()).toContainText('öne alındı');
  await page.getByRole('button',{name:'Atla: '+title}).click();await expect(page.getByRole('button',{name:'Sıraya geri koy: '+title})).toBeVisible();
- for(const b of ['games','reading','4-sinif'])expect(await feed(b),b).toHaveLength(1);
+ // İlk başlayan pano günün üç pinini alır; sonra başlayanlar yalnız ilk pinini.
+ for(const [b,n] of [['games',3],['reading',1],['4-sinif',1]] as const)expect(await feed(b),b).toHaveLength(n);
  for(const width of [320,360,1280]){await page.setViewportSize({width,height:800});expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),String(width)).toBeLessThanOrEqual(0);if(process.env.SHOTS)await page.screenshot({path:join(process.env.SHOTS,`pinler-${width}.png`)})}
  await page.getByRole('button',{name:'Hepsini durdur'}).click();await expect(page.locator('.status')).toContainText('Paylaşım kapalı');expect(errors).toEqual([]);
 });

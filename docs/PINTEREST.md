@@ -11,12 +11,12 @@ Owner's decisions (2027-01-02): every printable page is a pin, one feed for each
 
 Printables are not on the English board: their pages and notes are in Turkish. A new grade gets its own board and feed (`/rss/2-sinif/`); the build makes the address by itself.
 
-## One new pin a day (AG-102)
+## Three new pins a day (AG-102, AG-105)
 The owner wants this to run by itself and not to look like spam. `home/pins.php` decides what a feed shows:
-- At most **one new pin a day**, all boards together. Boards take turns; two pins that lead to the same page are three days apart. After a long silence pins are not given all at once.
+- At most **three new pins a day**, all boards together; 1, 3 or 5 is chosen in the panel. The owner found one a day too slow (2027-01-02). Boards take turns; two pins that lead to the same page are three days apart. After a long silence pins are not given all at once.
 - A pin is given when a feed is read or the panel is opened (no timer is needed). Given pins stay in the feed.
 - A board that is not started shows one pin only, because Pinterest may refuse an empty feed. **Start a board in the panel after its feed is connected**, otherwise its pins pile up unseen.
-- Panel: `dashboard/pins.php` ("Pinler"): start and stop a board, stop all, move a pin up, skip it. It shows what was offered; only Pinterest shows what it took.
+- Panel: `dashboard/pins.php` ("Pinler"): pins a day, start and stop a board, stop all, move a pin up, skip it. It shows what was offered; only Pinterest shows what it took.
 - State: `data/word-bank/pins.php` on the hosting. If it is lost, the boards are off and the queue starts again from the first pin.
 - Order inside a board is the order in `pins.json`: put the strongest first.
 
