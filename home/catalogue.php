@@ -403,6 +403,18 @@ h1 small{display:block;font-size:.5em;line-height:1.3}
 .tabs a:hover{color:var(--ink);border-color:var(--rule)}
 .tabs [aria-current]{color:var(--deep);border-color:var(--kap)}
 @media(max-width:480px){.tabs{gap:0 2px}.tabs a{padding:6px 5px;font-size:.95rem}}
+/* Açık katlanır telefon ve tablet: yan menü dar durur ve kaydırınca yerinde kalır. Yan tutulan normal telefon (alçak ekran) düğmeyi kullanır. */
+@media(min-width:600px) and (max-width:999px) and (min-height:480px){
+  .unit{display:grid;grid-template-columns:clamp(10.25rem,26vw,14rem) minmax(0,1fr)}
+  .side{display:block;padding:12px 8px 24px;background:#eef5fb}
+  .side h2{margin:14px 6px 6px;font-size:1rem}
+  .side .list{position:sticky;top:8px}
+  .side .list a,.side .list span{gap:6px;padding:5px 4px;font-size:.9rem;line-height:1.2}
+  .side .list i{flex-basis:1.1rem}
+  .side .grades{flex-wrap:wrap}.side .grades li{flex:1 0 2.6rem}
+  .pick{display:none}
+  .unit>.wrap{padding-inline:16px}
+}
 @media(min-width:1000px){
   .unit{display:grid;grid-template-columns:19rem minmax(0,1fr)}
   .side{display:block;padding:20px 16px 32px;background:#eef5fb}
@@ -459,6 +471,8 @@ h1 small{display:block;font-size:.5em;line-height:1.3}
 .doors strong{display:block;color:var(--ink);font:800 1.2rem/1.12 Grandstander,Andika,system-ui,sans-serif}
 .doors b{display:block;width:max-content;max-width:100%;margin-top:8px;padding:6px 10px 4px;border-radius:7px;background:#12794a;color:#fff}
 @media(max-width:519px){.doors a{flex-direction:column;align-items:stretch;gap:8px}.doors img{width:100%;aspect-ratio:3/2.1;object-fit:cover;object-position:top}.doors b{width:auto;text-align:center}}
+/* Yan menünün yanında kalan dar yer (açık katlanır telefon) */
+@media(min-width:600px) and (max-width:799px) and (min-height:480px){.unit .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.unit .games a{grid-template-columns:minmax(0,1fr)}.unit .tabs{gap:0}.unit .tabs a{padding:6px 6px;font-size:.95rem}.doors a{flex-direction:column;align-items:stretch;gap:8px}.doors img{width:100%;aspect-ratio:3/2.1;object-fit:cover;object-position:top}.doors b{width:auto;text-align:center}}
 .prints section{scroll-margin-top:12px}
 .prints section h2{margin:22px 0 10px;font-size:1.6rem;color:var(--deep)}
 .prose{max-width:46rem;margin-top:16px}

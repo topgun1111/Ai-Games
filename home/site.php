@@ -100,9 +100,9 @@ function share_tags(string $title, string $about, string $image): string
 
 /** Üst menü her sayfada aynıdır (oyunların içi dışında). Sırası ve adresleri değiştirilmez: docs/ADDRESSES.md */
 const MENU_CSS = '.menu{background:#14213d;color:#fff;font-family:Andika,system-ui,sans-serif}
-.menu>div{display:flex;align-items:center;gap:8px 20px;max-width:1240px;min-height:60px;margin:0 auto;padding:6px 16px}
+.menu>div{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(0,1fr);align-items:center;gap:8px 12px;max-width:1240px;min-height:60px;margin:0 auto;padding:6px 16px}
 .menu a{color:#fff;text-decoration:none}
-.menu .brand{display:flex;align-items:center;min-height:48px;padding-top:4px;font:800 1.3rem/1.1 Grandstander,Andika,system-ui,sans-serif}
+.menu .brand{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding-top:4px;font:800 1.3rem/1.1 Grandstander,Andika,system-ui,sans-serif}
 .menu ul{list-style:none;margin:0;padding:0}
 .menu li{margin:0}
 .menu .wide{display:none}
@@ -110,11 +110,14 @@ const MENU_CSS = '.menu{background:#14213d;color:#fff;font-family:Andika,system-
 .menu li a:hover{text-decoration:underline;text-underline-offset:4px}
 .menu a[aria-current]{background:#fff;color:#14213d}
 .menu :focus-visible{outline:4px solid #ffd166;outline-offset:2px}
-.menu details{margin-left:auto}
+.menu details{justify-self:start}
 .menu summary{display:flex;align-items:center;min-height:44px;padding:4px 16px;border:2px solid #fff;border-radius:8px;font-weight:700;cursor:pointer;list-style:none}
 .menu summary::-webkit-details-marker{display:none}
 .menu details ul{position:absolute;z-index:9;left:0;right:0;margin-top:8px;padding:8px 12px 14px;background:#14213d;box-shadow:0 10px 18px rgba(20,33,61,.35)}
-@media(min-width:900px){.menu .wide{display:block;flex:1}.menu .wide ul{display:flex;gap:6px}.menu .wide li:last-child{margin-left:auto}.menu details{display:none}}
+@media(max-width:339px){.menu>div{gap:8px;padding-inline:10px}.menu .brand{font-size:1.1rem}.menu summary{padding-inline:12px}}
+@media(min-width:900px){.menu>div{display:flex;gap:8px 20px}.menu .wide{display:block;flex:1}.menu .wide ul{display:flex;gap:6px}.menu .wide li:last-child{margin-left:auto}.menu details{display:none}}
+/* Açık katlanır telefon: bağlantılar düğmede saklanmaz, adın altında ikinci satırda durur. */
+@media(min-width:600px) and (max-width:899px) and (min-height:480px){.menu>div{display:flex;flex-wrap:wrap;gap:0;padding-block:4px 6px}.menu .brand{flex:1 0 100%}.menu .wide{display:block;flex:1}.menu .wide ul{display:flex;margin-inline:-9px}.menu .wide li a{padding:4px 9px;font-size:.95rem;white-space:nowrap}.menu .wide li:last-child{margin-left:auto}.menu details{display:none}}
 @media(min-width:1700px){.menu>div{max-width:none;padding:6px 32px}}
 ';
 
@@ -124,15 +127,16 @@ function site_menu(string $lang, string $root, string $here = ''): void
     $tr = $lang === 'tr';
     $items = $tr
         ? [['games', 'turkiye/', 'Oyunlar', ''], ['print', 'turkiye/kartlar/', 'Kartlar ve Çalışma Kâğıtları', ''], ['teachers', 'turkiye/ogretmenler/', 'Öğretmenler İçin', ''], ['', '', 'English', 'en']]
-        : [['games', '', 'Games', ''], ['topics', 'topics/', 'Topics', ''], ['', 'turkiye/', 'Türkiye', 'tr']];
+        : [['games', '', 'Games', ''], ['topics', 'topics/', 'Topics', ''], ['print', 'turkiye/kartlar/', 'Worksheets', ''], ['', 'turkiye/', 'Türkiye', 'tr']];
     $list = '';
     foreach ($items as [$key, $path, $text, $other]) {
         $list .= '<li><a href="' . e($root . $path === '' ? './' : $root . $path) . '"' . ($key !== '' && $key === $here ? ' aria-current="page"' : '')
             . ($other === '' ? '' : " lang=\"$other\" hreflang=\"$other\"") . '>' . e($text) . "</a></li>\n";
     }
-    echo '<header class="menu"><div><a class="brand" href="', e($root === '' ? './' : $root), '">', e(site()['name']), "</a>\n",
-        '<nav class="wide" aria-label="', $tr ? 'Ana menü' : 'Main menu', "\"><ul>\n$list</ul></nav>\n",
-        '<details><summary>', $tr ? 'Menü' : 'Menu', "</summary><nav><ul>\n$list</ul></nav></details></div></header>\n";
+    // Telefonda düğme en solda, ad ortada durur (öğretmen, 2.1.2027). Geniş ekranda düğme yoktur, ad soldadır.
+    echo '<header class="menu"><div><details><summary>', $tr ? 'Menü' : 'Menu', "</summary><nav><ul>\n$list</ul></nav></details>\n",
+        '<a class="brand" href="', e($root === '' ? './' : $root), '">', e(site()['name']), "</a>\n",
+        '<nav class="wide" aria-label="', $tr ? 'Ana menü' : 'Main menu', "\"><ul>\n$list</ul></nav></div></header>\n";
 }
 
 /** Yazıdan oluşan bir sayfanın başı. Sonunda page_end() çağrılır. */
