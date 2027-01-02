@@ -11,7 +11,7 @@ Yeni ünite: print.json'a girdikten sonra texts.json > units içine yazılır. Y
 Oyundan sahneler (AG-102): scripts/pins/scenes.json; önce shoot.mjs resimleri çeker. Sahneden iki resim çıkar: pin ve konu sayfası için geniş .webp.
 Pinterest yayınlanmış pini değiştirmez: resimlere, akışa girmeden önce tek tek bakılır. Bkz. docs/PINTEREST.md
 """
-import html, json, os, sys
+import html, json, os, re, sys
 from datetime import datetime, timedelta, timezone
 from io import BytesIO
 from pathlib import Path
@@ -45,7 +45,10 @@ FREE = '<footer>playtownenglish.com<span>Ücretsiz PDF</span></footer>'
 def unit_pins(key, sets, text):
     """Bir ünitenin pinleri: her türün kapağı, sonra her sayfası."""
     g, u = key.split('-')
-    name = next(x['name'] for x in read(f'bank/seed/grade-{g}.json')['units'] if x['unit'] == int(u))
+    unit = next(x for x in read(f'bank/seed/grade-{g}.json')['units'] if x['unit'] == int(u))
+    name, count = unit['name'], len(unit['words'])
+    words = lambda i: text['words'][f'kelime-kartlari-arkali-{i + 1}'] if 'words' in text else ', '.join(w['en'] for w in unit['words'][i // 2 * 9:i // 2 * 9 + 9])
+    long = len(name) > 18 # uzun ünite adı kendi satırında küçülür
     where, folder = f'{g}. sınıf İngilizce, {u}. ünite', f'{URL}print/g{g}u{u}/'
     board, pins = f'{g}-sinif', []
     def add(slug, title, about, link, colour, body):
@@ -56,7 +59,7 @@ def unit_pins(key, sets, text):
             continue
         files, lead, covers = sets[kind]['files'], text[kind]['lead'], text[kind]['cover']
         sheet = lambda n: folder + files[0]['pages'][n - 1]['picture']
-        head = f'<h1 style="font-size:{104 if kind == "kartlar" else 96}px">{esc(name)}<br>{what}</h1><p style="top:292px;white-space:nowrap">{where}. {esc(lead)}</p>'
+        head = (f'<h1 class="fit" style="font-size:72px;white-space:nowrap;top:62px">{esc(name)}</h1><h1 class="fit" style="font-size:110px;white-space:nowrap;top:156px">{what}</h1>' if long else f'<h1 style="font-size:{104 if kind == "kartlar" else 96}px">{esc(name)}<br>{what}</h1>') + f'<p style="top:292px;white-space:nowrap">{where}. {esc(lead)}</p>'
         add(f'{kind}-kapak', f'{name} {what} | {g}. Sınıf İngilizce {u}. Ünite (Ücretsiz PDF)', sets[kind]['about'], f'{kind}/',
             YELLOW if kind == 'kartlar' else GREEN,
             head + (f'<div class="crop s" style="left:60px;top:372px;width:880px;height:968px"><img src="{sheet(covers[0])}" style="width:960px;left:-40px;top:-34px"></div>' if kind == 'kartlar'
@@ -66,20 +69,32 @@ def unit_pins(key, sets, text):
         if both:
             for i in range(0, len(both['pages']), 2):
                 front, back = both['pages'][i:i + 2]
+                if 'words' not in text and count - i // 2 * 9 < 5: # neredeyse boş yaprak pin olmaz
+                    continue
                 anchor, n, of = f"{both['file']}-{i + 1}", i // 2 + 1, len(both['pages']) // 2
                 add(f'kelime-kartlari-{n}', f'{name} Kelime Kartları {n}/{of} | {g}. Sınıf İngilizce {u}. Ünite',
-                    f"Önü resimli İngilizce, arkası Türkçe kelime kartları: {text['words'][anchor]}. {g}. sınıf İngilizce {u}. ünite {name}, ücretsiz PDF.",
+                    f"Önü resimli İngilizce, arkası Türkçe kelime kartları: {words(i)}. {g}. sınıf İngilizce {u}. ünite {name}, ücretsiz PDF.",
                     f'{kind}/?pin={anchor}#{anchor}', SHEETS[(n - 2) % 5],
-                    f'<h1 style="font-size:88px;top:60px">{esc(name)}<br>Kelime Kartları {n}</h1><p style="top:254px">{where}. Arkası Türkçe</p>'
+                    (f'<h1 class="fit" style="font-size:64px;white-space:nowrap;top:64px">{esc(name)}</h1><h1 style="font-size:88px;top:148px">Kelime Kartları {n}</h1>' if long else f'<h1 style="font-size:88px;top:60px">{esc(name)}<br>Kelime Kartları {n}</h1>') + f'<p style="top:254px">{where}. Arkası Türkçe</p>'
                     f'<img class="s" src="{folder}{back["picture"]}" style="width:640px;left:324px;top:330px"><img class="s" src="{folder}{front["picture"]}" style="width:640px;left:36px;top:446px">')
+            talk = next((f for f in files if f['file'] == 'cumle-kartlari'), None)
+            if talk:
+                one, two = talk['pages'][0], talk['pages'][1]
+                add('cumle-kartlari-1', f'{name} Cümle Kartları | {g}. Sınıf İngilizce {u}. Ünite (Ücretsiz PDF)',
+                    f"Soru ve cevap kartları: kesin, karıştırın, eşini bulsunlar. {talk['text']}. {where} {name}, ücretsiz PDF.", f'{kind}/?pin=cumle-kartlari-1#cumle-kartlari-1', '#9bd0f5',
+                    (f'<h1 class="fit" style="font-size:64px;white-space:nowrap;top:64px">{esc(name)}</h1><h1 style="font-size:88px;top:148px">Cümle Kartları</h1>' if long else f'<h1 style="font-size:88px;top:60px">{esc(name)}<br>Cümle Kartları</h1>') + f'<p style="top:254px">{where}. Soru ve cevap</p>'
+                    f'<img class="s" src="{folder}{two["picture"]}" style="width:640px;left:324px;top:330px"><img class="s" src="{folder}{one["picture"]}" style="width:640px;left:36px;top:446px">')
             continue
         f = files[0]
         for i, p in enumerate(f['pages'], 1):
-            title = p['title'].split('. ', 1)[-1]
-            add(f"{f['file']}-{i}", f'{title} | {name} Çalışma Kâğıdı, {g}. Sınıf İngilizce {u}. Ünite',
-                f"{p['text']}. {g}. sınıf İngilizce {u}. ünite {name} çalışma kâğıdı, ücretsiz PDF. Yazdırıp derste kullanın; cevap anahtarı içinde.",
+            if 'words' not in text and not p['title'][0].isdigit(): # öğretmen sayfası ve cevap anahtarı pin olmaz
+                continue
+            title, about = p['title'].split('. ', 1)[-1], re.sub(r' \(\d+ dk\)$', '', p['text'])
+            full = f'{title} | {name} Çalışma Kâğıdı, {g}. Sınıf İngilizce {u}. Ünite'
+            add(f"{f['file']}-{i}", full if len(full) <= 100 else full.replace(' Çalışma Kâğıdı', ''), # Pinterest sınırı 100 harf
+                f"{about}. {g}. sınıf İngilizce {u}. ünite {name} çalışma kâğıdı, ücretsiz PDF. Yazdırıp derste kullanın; cevap anahtarı içinde.",
                 f"{kind}/?pin={f['file']}-{i}#{f['file']}-{i}", SHEETS[(i - 1) % 5],
-                f'<h1 class="fit" style="font-size:84px;top:58px;white-space:nowrap">{esc(title)}</h1><p style="top:158px;font-size:36px">{esc(p["text"])}<br>{where}: {esc(name)}</p>'
+                f'<h1 class="fit" style="font-size:84px;top:58px;white-space:nowrap">{esc(title)}</h1><p style="top:158px;font-size:36px">{esc(about)}<br>{where}{"" if long else ": " + esc(name)}</p>'
                 f'<img class="s" src="{folder}{p["picture"]}" style="width:752px;left:124px;top:276px">')
     return pins
 
@@ -99,6 +114,22 @@ def sheet_pins(slug, d):
                 f'<img class="s" src="{URL}print/world/{slug}/{p["picture"]}" style="width:752px;left:124px;top:288px">'
                 '<footer>playtownenglish.com<span>Free PDF</span></footer>')))
     return pins
+
+
+def mixed(units):
+    """Bir panonun üniteleri: önce kapaklar, sonra bir etkinlik, bir kart; her adımda bütün üniteler sırayla."""
+    rows = []
+    for pins in units:
+        part = lambda *k: [p for p in pins if p['id'].split('/')[1].rsplit('-', 1)[0] in k]
+        covers, rest = [p for p in pins if p['id'].endswith('-kapak')][::-1], []
+        work, cards = part('calisma-kagidi'), part('cumle-kartlari') + part('kelime-kartlari')
+        work = [p for p in work if not p['id'].endswith('-kapak')]
+        while work or cards:
+            rest += work[:1] + cards[:1]
+            work, cards = work[1:], cards[1:]
+        rows.append(covers + rest)
+        assert len(rows[-1]) == len(pins)
+    return [row[i] for i in range(max(map(len, rows))) for row in rows if i < len(row)]
 
 
 def slug_of(name):
@@ -159,8 +190,11 @@ def main(redo):
     for game, d in read('scripts/pins/scenes.json').items():
         if isinstance(d, dict):
             pins += scene_pins(game, d, scenes)
+    grades = {}
     for key, t in texts['units'].items():
-        pins += unit_pins(key, prints[key], t)
+        grades.setdefault(key.split('-')[0], []).append(unit_pins(key, prints[key], t))
+    for units in grades.values():
+        pins += mixed(units) if len(units) > 1 else units[0]
     for slug, d in read('print/world.json').items():
         pins += sheet_pins(slug, d)
     file = OUT / 'pins.json'

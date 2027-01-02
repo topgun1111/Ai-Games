@@ -246,7 +246,7 @@ test('Home • printable cards and worksheets open as PDF from the menu and from
 })
 test('Home • Pinterest feeds answer, their pictures open and every pin leads to its page',async({page,request})=>{
   const site=(JSON.parse(readFileSync('site.json','utf8')) as {url:string}).url,here=(u:string)=>root+u.replace(/&amp;/g,'&').slice(site.length+1)
-  // Site günde bir pin verir (tests/pins.test.ts); burada hepsine bakmak için hepsi verilmiş sayılır.
+  // Site her gün birkaç pin verir (tests/pins.test.ts); burada hepsine bakmak için hepsi verilmiş sayılır.
   const pins=(JSON.parse(readFileSync('pins/pins.json','utf8')) as {pins:{id:string;board:string}[]}).pins
   writeFileSync(join(dir,'pins.php'),'<?php exit; ?>\n'+JSON.stringify({on:[],out:Object.fromEntries(pins.map(p=>[p.id,1800000000])),skip:[],first:[]}))
   for(const board of ['games','reading','4-sinif']){ // kalıcı adresler: Pinterest'e yapıştırıldı

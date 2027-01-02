@@ -3,7 +3,7 @@ declare(strict_types=1);
 require __DIR__ . '/page.php';
 require dirname(__DIR__) . '/home/pins.php';
 
-/** Pinterest sırası: site günde en çok bir pin verir; buradan durdurulur, atlanır, öne alınır (home/pins.php). */
+/** Pinterest sırası: buradan hızı seçilir, durdurulur, atlanır, öne alınır (home/pins.php). */
 $error = '';
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['do']) && bank_logged_in()) {
     try {
@@ -35,10 +35,11 @@ if ($error !== '') {
     echo '<p class="error" role="alert">', e($error), "</p>\n";
 }
 ?>
-<p>Site Pinterest'e günde en çok bir yeni pin verir. Panoları ve oyunları karıştırır, aynı sayfaya giden iki pinin arasına üç gün koyar. Öne alınan pin de bu üç günü bekler.</p>
+<p>Site Pinterest'e günde en çok <?= $state['day'] ?> yeni pin verir. Panoları ve oyunları karıştırır, aynı sayfaya giden iki pinin arasına üç gün koyar. Öne alınan pin de bu üç günü bekler.</p>
 <form method="post">
 <section aria-labelledby="h-boards"><h2 id="h-boards">Panolar</h2>
 <p class="status"><?= $state['on'] ? 'Paylaşım açık. ' . ($plan ? 'Sıradaki pin: ' . e($date(reset($plan))) . '.' : 'Sırada pin kalmadı.') : 'Paylaşım kapalı. Pinterest\'e yeni pin verilmiyor.' ?></p>
+<p class="buttons" role="group" aria-label="Hız"><span>Günde kaç pin?</span> <?php foreach (PIN_SPEEDS as $n): ?><button name="do" value="speed:<?= $n ?>" aria-pressed="<?= $n === $state['day'] ? 'true' : 'false' ?>" aria-label="Günde <?= $n ?> pin"><?= $n ?></button><?php endforeach; ?></p>
 <?php if ($state['on']): ?><p><?= $button('stop', 'all', 'Hepsini durdur', 'bütün panolar', 'danger') ?></p><?php endif; ?>
 <ul class="boards">
 <?php foreach ($boards as $b):
@@ -53,7 +54,7 @@ if ($error !== '') {
 <?php endforeach; ?>
 </ul>
 <details><summary>Pinterest'e nasıl bağlanır?</summary>
-<ol><li>Pinterest'te panoyu aynı adla aç.</li><li>Bilgisayarda Ayarlar &gt; Toplu Pin oluştur &gt; Otomatik yayınla bölümüne gir, akış adresini yapıştır ve panoyu seç.</li><li>Buraya dönüp o panonun "Bağladım, başlat" düğmesine bas.</li></ol>
+<ol><li>Pinterest'te panoyu aynı adla aç.</li><li>pinterest.com'da (telefonda "Masaüstü sitesi" açıkken) Ayarlar &gt; İçeriği içe aktar &gt; Otomatik yayınla bölümüne gir, akış adresini yapıştır ve panoyu seç.</li><li>Buraya dönüp o panonun "Bağladım, başlat" düğmesine bas.</li></ol>
 <p>Başlatmadan önce akışta yalnız bir pin görünür. Yayınlanmış bir pini silmek Pinterest'te yapılır; burası yalnız sıradakileri yönetir. Pinterest'in pini gerçekten alıp almadığı da orada görünür.</p></details>
 </section>
 <section aria-labelledby="h-next"><h2 id="h-next">Sıradakiler</h2>

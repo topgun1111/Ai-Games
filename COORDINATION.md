@@ -890,6 +890,7 @@ AG-104 • Done • 2027-01-02T00:45:39Z • PR #100 merged as 4a8a983 and on th
 
 ## AG-105 • Pinterest pins for the grade 2 printables
 Claude • Claimed 2027-01-02T03:13:00Z • claude/AG-105-grade2-pins • base 3396a2f
+**Done 2027-01-02.** PR #101, merge e961eea, Hosting run 53243496183 succeeded. 117 new pins (167 in all), feed /rss/2-sinif/. The queue now gives up to three pins a day; 1, 3 or 5 is chosen in the panel (home/pins.php, `day` in the state). Teacher pages, answer keys and card sheets with under five words have no pin. 466 unit tests and all browser tests passed. Next: the owner opens the board "2. Sınıf İngilizce", connects the feed and starts it in the panel.
 Owner asked for the pins of all six grade 2 units (2027-01-02); own board and feed /rss/2-sinif/. Scope: scripts/pins/make.py, texts.json, scenes.json (laterUnits), pins/, tests/pins.test.ts, docs/PINTEREST.md. Ids, dates and links of the existing pins stay.
 
 ## AG-106 • Side menu on every page, world worksheets apart from the Turkish ones

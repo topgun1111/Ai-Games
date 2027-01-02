@@ -2,15 +2,16 @@
 declare(strict_types=1);
 
 /**
- * Pin sırası (AG-102): site Pinterest'e günde en çok BİR yeni pin verir. Bkz. docs/PINTEREST.md
+ * Pin sırası (AG-102): site Pinterest'e günde en çok 3 yeni pin verir; hız panelden seçilir (AG-105). Bkz. docs/PINTEREST.md
  * Pinler pins/pins.json içindedir. Öğretmenin seçimleri ve verilenler: data/word-bank/pins.php
- *   {on: [pano], out: {pin: zaman}, skip: [pin], first: [pin]}
- * Pin, akış okununca ya da panel açılınca verilir; kimse okumazsa birikmez, çünkü iki pin arası en az bir gündür.
+ *   {on: [pano], out: {pin: zaman}, skip: [pin], first: [pin], day: günde kaç pin}
+ * Pin, akış okununca ya da panel açılınca verilir; uzun aradan sonra da bir günde verilen sayı aşılmaz.
  */
 require_once __DIR__ . '/site.php';
 require_once dirname(__DIR__) . '/bank/lib.php';
 
-const PIN_GAP = 86400 - 3600;   // iki pin arası (bir saat pay: Pinterest her gün tam aynı saatte gelmez)
+const PIN_SPEEDS = [1, 3, 5];    // günde kaç pin; seçilmemişse 3
+const PIN_GAP = 86400 - 3600;   // bir "gün" (bir saat pay: Pinterest her gün tam aynı saatte gelmez)
 const PIN_SAME_PAGE = 3 * 86400; // aynı sayfaya giden iki pin arası
 
 /** @return array{string,string,string,string} pano adı, dil, tanıtım, bağlantı */
@@ -34,7 +35,7 @@ function pins_all(): array
 
 function pins_state(): array
 {
-    return (bank_secret_read('pins.php') ?? []) + ['on' => [], 'out' => [], 'skip' => [], 'first' => []];
+    return (bank_secret_read('pins.php') ?? []) + ['on' => [], 'out' => [], 'skip' => [], 'first' => [], 'day' => 3];
 }
 
 /** Sıradaki pin. Önce öne alınanlar; sonra en uzun süredir pin almayan pano. Aynı sayfaya giden pinler ayrı günlere düşer. */
@@ -67,21 +68,30 @@ function pins_give(array $state, string $id, int $now): array
     return $state;
 }
 
-/** Günü geldiyse bir pin verir. Kayıt yazılamazsa akış eskisi gibi kalır. */
+/** Son bir günde verilenler sınırın altındaysa sınıra kadar pin verir. */
+function pins_day(array $pins, array $state, int $now): array
+{
+    $left = $state['on'] ? $state['day'] - count(array_filter($state['out'], static fn(int $t): bool => $now - $t < PIN_GAP)) : 0;
+    while ($left-- > 0 && ($id = pins_next($pins, $state, $now)) !== null) {
+        $state = pins_give($state, $id, $now);
+    }
+    return $state;
+}
+
+/** Günü geldiyse pinleri verir. Kayıt yazılamazsa akış eskisi gibi kalır. */
 function pins_tick(?int $now = null): array
 {
     $now ??= time();
-    $due = static fn(array $s): bool => $s['on'] && $now - ($s['out'] ? max($s['out']) : 0) >= PIN_GAP;
     try {
+        $pins = pins_all();
         $state = pins_state();
-        if (!$due($state)) {
+        if (pins_day($pins, $state, $now) === $state) {
             return $state;
         }
-        return bank_locked(static function () use ($now, $due) {
-            $state = pins_state();
-            $id = $due($state) ? pins_next(pins_all(), $state, $now) : null;
-            if ($id !== null) {
-                $state = pins_give($state, $id, $now);
+        return bank_locked(static function () use ($now, $pins) {
+            $old = pins_state();
+            $state = pins_day($pins, $old, $now);
+            if ($state !== $old) {
                 bank_secret_write('pins.php', $state);
             }
             return $state;
@@ -95,12 +105,14 @@ function pins_tick(?int $now = null): array
 function pins_plan(array $pins, array $state, int $now): array
 {
     $plan = [];
-    $t = max($now, ($state['out'] ? max($state['out']) : 0) + 86400);
+    $recent = array_values($state['out']);
+    rsort($recent);
+    $t = max($now, ($recent[$state['day'] - 1] ?? 0) + 86400); // sınır dolduysa en eskisinin günü geçince
     for ($i = 0; $i < 1000 && $state['on']; $i++, $t += 86400) {
-        $id = pins_next($pins, $state, $t);
-        if ($id !== null) {
-            $plan[$id] = $t;
-            $state = pins_give($state, $id, $t);
+        $new = pins_day($pins, $state, $t);
+        if ($new['out'] !== $state['out']) {
+            $plan += array_diff_key($new['out'], $state['out']);
+            $state = $new;
         } elseif (!array_filter($pins, static fn(array $p): bool => in_array($p['board'], $state['on'], true) && !isset($state['out'][$p['id']]) && !in_array($p['id'], $state['skip'], true))) {
             break;
         }
@@ -126,6 +138,8 @@ function pins_change(string $do, string $what, ?int $now = null): void
             $s['on'] = array_values(array_diff($s['on'], [$what]));
         } elseif ($do === 'stop' && $what === 'all') {
             $s['on'] = [];
+        } elseif ($do === 'speed' && in_array((int) $what, PIN_SPEEDS, true)) {
+            $s['day'] = (int) $what;
         } elseif ($do === 'skip' && $waiting) {
             $s['skip'] = array_values(array_unique([...$s['skip'], $what]));
             $s['first'] = array_values(array_diff($s['first'], [$what]));
