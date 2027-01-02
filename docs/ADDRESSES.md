@@ -24,8 +24,8 @@ The owner approved this on 2027-01-01 and wants it settled once: **do not rename
 - Old addresses (`index.php?siniflar=1`, `index.php?sinif=4&unite=4`, `ogretmenler.php`) redirect for good (301, `index.php`). The first printed sheets carry `index.php?sinif=4&unite=4`. Never remove these redirects.
 
 ## Menus
-- Top menu, the same on every page (`site_menu()` in `home/site.php`). Turkish: Oyunlar, Kartlar ve Çalışma Kâğıtları, Öğretmenler İçin, English. English: Games, Topics, Türkiye (a "Printables" entry may join after Topics). On phones it opens with a button. The logo opens the front page `/` from every page (owner, 2027-01-01).
-- Side menu with grades and units on unit pages from 1000 px; on phones the button "4. Sınıf üniteleri" opens the same list. The grade page is that list itself, so it has only the grade numbers.
+- Top menu, the same on every page (`site_menu()` in `home/site.php`). Turkish: Oyunlar, Kartlar ve Çalışma Kâğıtları, Öğretmenler İçin, English. English: Games, Topics, Worksheets (the Turkish page of all printables; owner, 2027-01-02), Türkiye. On phones it opens with a button at the far left and the name is in the middle (owner, 2027-01-02); on an open foldable phone (600 px and wider, 480 px and higher) the links stand in a second row under the name (owner, 2027-01-02). The logo opens the front page `/` from every page (owner, 2027-01-01).
+- Side menu with grades and units on unit pages from 600 px if the screen is at least 480 px high, so also on an open foldable phone (owner, 2027-01-02); on phones the button "4. Sınıf üniteleri" opens the same list. The grade page is that list itself, so it has only the grade numbers.
 - Tabs on a unit: Oyunlar, Kelimeler, Kartlar, Çalışma kâğıdı. The last two show only when the unit has them.
 - Printables are also linked from the pages themselves (AG-103, the owner could not find them): a button on `/`, a banner on `/turkiye/`, buttons under each unit on the grade page, two picture links at the top of a unit page. All follow `print/print.json`.
 - No menu inside games: the whole screen belongs to the game. Their way back is `homeUrl` in `engine/world.ts`.

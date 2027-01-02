@@ -88,6 +88,7 @@ test('Home • the guide of a shared game is Turkish from a class page, English 
 })
 test('Home • topic pages open from the front page and lead to the games',async({page,request})=>{
   await page.setViewportSize({width:320,height:640})
+  await page.goto(root+'index.php');await menu(page);await page.getByRole('link',{name:'Worksheets',exact:true}).click();await expect(page).toHaveURL(root+'turkiye/kartlar/')
   await page.goto(root+'index.php');await menu(page);await page.getByRole('link',{name:'Topics',exact:true}).click()
   const {topics}=JSON.parse(readFileSync('home/search.json','utf8')) as {topics:{slug:string;title:string;name:string}[]}
   for(const t of topics){
@@ -196,6 +197,15 @@ test('Home • every kind of page fits folding phones, with the menus closed and
     for(const name of ['.menu summary','.pick summary']){const b=page.locator(name);if(await b.isVisible()){await b.click();await fits(`${width}x${height} ${name}`);await b.click()}}
    }
   }
+  // Açık katlanır telefonda yan menü görünür; kapalıyken ve yan tutulan normal telefonda düğme vardır.
+  await page.goto(root+'turkiye/4-sinif/4-unite/');const side=page.locator('.side'),button=page.locator('.pick')
+  for(const [width,height,open] of [[604,681,true],[717,512,true],[841,673,true],[344,882,false],[844,390,false]] as const){
+   await page.setViewportSize({width,height});await expect(page.locator('.menu .wide').getByRole('link',{name:'Kartlar ve Çalışma Kâğıtları'})).toBeVisible({visible:open});await expect(side).toBeVisible({visible:open});await expect(button).toBeVisible({visible:!open})
+   if(open){await expect(side.locator('[aria-current]').last()).toHaveText('4Free Time');if(process.env.SHOTS)await page.screenshot({path:join(process.env.SHOTS,`yan-${width}.png`)})}
+  }
+  // Telefonda Menü düğmesi en solda, sitenin adı ortadadır.
+  for(const width of [280,320,360,412]){await page.setViewportSize({width,height:700});const b=(await page.locator('.menu summary').boundingBox())!,n=await page.locator('.menu .brand').evaluate(e=>{const r=document.createRange();r.selectNodeContents(e);const x=r.getBoundingClientRect();return [x.left,x.right]})
+   expect(b.x).toBeLessThan(20);expect(n[0],`${width}`).toBeGreaterThan(b.x+b.width);expect(Math.abs((n[0]!+n[1]!)/2-width/2),`${width}`).toBeLessThan(width<380?50:6)}
   // Büyütülmüş sayfa her tutuşta okunur: dar ekranda ekran kadar, yan tutuşta en az 600 px geniş ve kaydırılır.
   await page.goto(root+'turkiye/4-sinif/4-unite/calisma-kagidi/#calisma-kagidi-3');const big=page.locator('.big:target')
   for(const [width,height,least] of [[280,653,250],[882,344,600],[653,280,600],[604,681,380]] as const){
