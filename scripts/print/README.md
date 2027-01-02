@@ -11,7 +11,7 @@ Yeni ünite siteye girerken Pinterest pinleri de çizilir: docs/PINTEREST.md
 `menu/mockup.py`: üst ve yan menü önerisinin resmi.
 
 ## Öğretmenin istekleri (1 Ocak 2027)
-- Sayıdan çok kalite: gerçek bir öğretmenin derste kullanacağı sayfalar. Her sayfada tek iş, büyük yazı.
+- Sayıdan çok kalite: gerçek bir öğretmenin derste kullanacağı sayfalar. Her sayfada tek iş, büyük yazı. (2 Ocak 2027'de değişti: aşağıdaki "Dolu sayfalar".)
 - Her sayfanın altında büyük ve kırmızı site adresi, yanında karekod.
 - Kartlar ve kâğıtlar sitede ayrı bir menüde durur.
 - Karekod kâğıda basılır, içindeki adres hiç değişmez. Dinleme sayfasının karekodu `dinleme/` adresidir; ses kaydı sonradan eklenirse eski kâğıtlar da çalışır.
@@ -28,3 +28,6 @@ Kurallar (TYMM, 2. sınıf): öğrenci kelime ve kısa cümleyi örnekten kopyal
 ## 4. sınıf 5. ünite, My Day (AG-108)
 `g4u5.py`, 2. sınıf paketleriyle aynı düzende ve sırayla: `python3 g4u5.py`, `node svgpng.mjs /tmp/print/g4u5/img clk` (saatler), `node pdf2.mjs g4u5`, `python3 publish.py g4u5`. Ek resim yoktur; `k_ela`, `k_efe`, `k_ada`, `k_can` `n_grade2.py` içindedir.
 4. sınıf 2018 programındadır: bu ünitede yalnız tam saatler ve "I" ile cümleler vardır; buçuk, çeyrek ve "-s" takısı yoktur.
+
+## Dolu sayfalar (AG-109, öğretmenin isteği, 2 Ocak 2027)
+Yeni ünitelerde her sayfaya daha çok etkinlik sığar: 11 sayfa kalır, her sayfada A, B, C (gerekirse D) bölümleri vardır, yazı 14,5 punto. **Yeni ünitenin örneği `g4u3.py`** (32 etkinlik). `page(..., cls='ds')`, `part('A', başlık, Türkçesi)` ve `finish(K, etkinlik sayısı)` kullanılır; sitedeki yazılar bu sayıyı gösterir. Sayfa sonunda 15 mm'den çok boşluk kalmasın (`pdf2.mjs` yazar).

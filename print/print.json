@@ -1391,6 +1391,238 @@
    ]
   }
  },
+ "4-3": {
+  "kartlar": {
+   "about": "4. sınıf İngilizce 3. ünite Cartoon Characters kartları: 47 resimli kelime kartı ve 14 çift cümle kartı, ücretsiz PDF.",
+   "intro": "Ünitenin 47 kelimesi için resimli kartlar, soru ve cevap için cümle kartları. Kesik çizgilerden kesin; boş kartları siz doldurun.",
+   "files": [
+    {
+     "file": "kelime-kartlari",
+     "title": "Kelime kartları",
+     "text": "6 sayfa, 47 kart",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "9 kart",
+       "picture": "4-sinif-ingilizce-cartoon-characters-kelime-kartlari-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "9 kart",
+       "picture": "4-sinif-ingilizce-cartoon-characters-kelime-kartlari-2.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "9 kart",
+       "picture": "4-sinif-ingilizce-cartoon-characters-kelime-kartlari-3.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "9 kart",
+       "picture": "4-sinif-ingilizce-cartoon-characters-kelime-kartlari-4.webp"
+      },
+      {
+       "title": "5. sayfa",
+       "text": "9 kart",
+       "picture": "4-sinif-ingilizce-cartoon-characters-kelime-kartlari-5.webp"
+      },
+      {
+       "title": "6. sayfa",
+       "text": "2 kart, 7 boş",
+       "picture": "4-sinif-ingilizce-cartoon-characters-kelime-kartlari-6.webp"
+      }
+     ]
+    },
+    {
+     "file": "cumle-kartlari",
+     "title": "Cümle kartları",
+     "text": "4 sayfa, 14 soru ve cevap",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "soru ve cevap",
+       "picture": "4-sinif-ingilizce-cartoon-characters-cumle-kartlari-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "soru ve cevap",
+       "picture": "4-sinif-ingilizce-cartoon-characters-cumle-kartlari-2.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "soru ve cevap",
+       "picture": "4-sinif-ingilizce-cartoon-characters-cumle-kartlari-3.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "soru ve cevap",
+       "picture": "4-sinif-ingilizce-cartoon-characters-cumle-kartlari-4.webp"
+      }
+     ]
+    },
+    {
+     "file": "kelime-kartlari-arkali",
+     "title": "Arkası Türkçe kartlar",
+     "text": "12 sayfa, çift taraflı baskı",
+     "pages": [
+      {
+       "title": "1. sayfa",
+       "text": "ön",
+       "picture": "4-sinif-ingilizce-cartoon-characters-kelime-kartlari-1.webp"
+      },
+      {
+       "title": "1. sayfa",
+       "text": "arka",
+       "picture": "4-sinif-ingilizce-cartoon-characters-kelime-kartlari-turkce-1.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "ön",
+       "picture": "4-sinif-ingilizce-cartoon-characters-kelime-kartlari-2.webp"
+      },
+      {
+       "title": "2. sayfa",
+       "text": "arka",
+       "picture": "4-sinif-ingilizce-cartoon-characters-kelime-kartlari-turkce-2.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "ön",
+       "picture": "4-sinif-ingilizce-cartoon-characters-kelime-kartlari-3.webp"
+      },
+      {
+       "title": "3. sayfa",
+       "text": "arka",
+       "picture": "4-sinif-ingilizce-cartoon-characters-kelime-kartlari-turkce-3.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "ön",
+       "picture": "4-sinif-ingilizce-cartoon-characters-kelime-kartlari-4.webp"
+      },
+      {
+       "title": "4. sayfa",
+       "text": "arka",
+       "picture": "4-sinif-ingilizce-cartoon-characters-kelime-kartlari-turkce-4.webp"
+      },
+      {
+       "title": "5. sayfa",
+       "text": "ön",
+       "picture": "4-sinif-ingilizce-cartoon-characters-kelime-kartlari-5.webp"
+      },
+      {
+       "title": "5. sayfa",
+       "text": "arka",
+       "picture": "4-sinif-ingilizce-cartoon-characters-kelime-kartlari-turkce-5.webp"
+      },
+      {
+       "title": "6. sayfa",
+       "text": "ön",
+       "picture": "4-sinif-ingilizce-cartoon-characters-kelime-kartlari-6.webp"
+      },
+      {
+       "title": "6. sayfa",
+       "text": "arka",
+       "picture": "4-sinif-ingilizce-cartoon-characters-kelime-kartlari-turkce-6.webp"
+      }
+     ]
+    }
+   ],
+   "tips": [
+    "Cümle kartları: mavi soru kartlarını bir gruba, yeşil cevap kartlarını öbür gruba dağıtın; eşini bulan birlikte okusun.",
+    "Hafıza oyunu: kelime kartlarından iki takım basın, ters çevirip eşlerini bulsunlar.",
+    "Neresi eksik: beş kartı tahtaya asın, sınıf gözünü kapatsın, birini alın; eksik olanı söylesinler.",
+    "Sessiz sinema: bir öğrenci kart çeker ve canlandırır, sınıf tahmin eder.",
+    "Kalın kâğıda basıp kaplarsanız yıllarca kullanırsınız.",
+    "Arkası Türkçe kartlarda yazıcıda “çift taraflı, uzun kenardan çevir” seçeneğini işaretleyin."
+   ]
+  },
+  "calisma-kagidi": {
+   "about": "4. sınıf İngilizce 3. ünite Cartoon Characters çalışma kâğıdı: okuma, dinleme, diyalog, kes yapıştır, zar oyunu. 32 etkinlik, cevap anahtarı, ücretsiz PDF.",
+   "intro": "Her sayfada birkaç bölüm (A, B, C) vardır: hepsini basın ya da o günkü dersin sayfasını seçin. Süreler ve dinleme metni öğretmen sayfasında.",
+   "files": [
+    {
+     "file": "calisma-kagidi",
+     "title": "Cartoon Characters çalışma paketi",
+     "text": "11 sayfa, 32 etkinlik, cevap anahtarı",
+     "pages": [
+      {
+       "title": "1. Action!",
+       "text": "Hareketleri yazma ve eşleme (25 dk)",
+       "picture": "4-sinif-ingilizce-cartoon-characters-calisma-kagidi-1.webp"
+      },
+      {
+       "title": "2. The cartoon band",
+       "text": "Çalgı avı, can / can’t cümleleri (25 dk)",
+       "picture": "4-sinif-ingilizce-cartoon-characters-calisma-kagidi-2.webp"
+      },
+      {
+       "title": "3. Can you …?",
+       "text": "Tablo okuma ve sınıf anketi (30 dk)",
+       "picture": "4-sinif-ingilizce-cartoon-characters-calisma-kagidi-3.webp"
+      },
+      {
+       "title": "4. Who’s who?",
+       "text": "Karakter bulmacası ve bilmeceler (25 dk)",
+       "picture": "4-sinif-ingilizce-cartoon-characters-calisma-kagidi-4.webp"
+      },
+      {
+       "title": "5. Listening",
+       "text": "Dört bölümlü dinleme (20 dk)",
+       "picture": "4-sinif-ingilizce-cartoon-characters-calisma-kagidi-5.webp"
+      },
+      {
+       "title": "6. Cartoon heroes",
+       "text": "Oku, kes, yapıştır, yaz (30 dk)",
+       "picture": "4-sinif-ingilizce-cartoon-characters-calisma-kagidi-6.webp"
+      },
+      {
+       "title": "7. Whose is this?",
+       "text": "Kimin? Çizgi takibi ve my / your / his (25 dk)",
+       "picture": "4-sinif-ingilizce-cartoon-characters-calisma-kagidi-7.webp"
+      },
+      {
+       "title": "8. Is this your guitar?",
+       "text": "Diyalog ve cümle sıralama (25 dk)",
+       "picture": "4-sinif-ingilizce-cartoon-characters-calisma-kagidi-8.webp"
+      },
+      {
+       "title": "9. My favourite cartoon",
+       "text": "Okuma, tablo ve sorular (30 dk)",
+       "picture": "4-sinif-ingilizce-cartoon-characters-calisma-kagidi-9.webp"
+      },
+      {
+       "title": "10. Can you do it?",
+       "text": "Zarla konuşma oyunu (25 dk)",
+       "picture": "4-sinif-ingilizce-cartoon-characters-calisma-kagidi-10.webp"
+      },
+      {
+       "title": "11. My cartoon hero",
+       "text": "Kahramanını çizme ve tanıtma (30 dk)",
+       "picture": "4-sinif-ingilizce-cartoon-characters-calisma-kagidi-11.webp"
+      },
+      {
+       "title": "Öğretmen sayfası",
+       "text": "Süreler, kullanım ve dinleme metni",
+       "picture": "4-sinif-ingilizce-cartoon-characters-calisma-kagidi-12.webp"
+      },
+      {
+       "title": "Cevap anahtarı",
+       "text": "Bütün sayfaların cevapları",
+       "picture": "4-sinif-ingilizce-cartoon-characters-calisma-kagidi-13.webp"
+      }
+     ]
+    }
+   ],
+   "tips": [
+    "Sayfalar ünitenin sırasına uygundur; 11. sayfa ünite sonu görevidir.",
+    "Dinleme sayfasında metni öğretmen okur; metin 12. sayfadadır.",
+    "Kes yapıştır sayfasını arkasına başka sayfa gelmeyecek şekilde tek taraflı basın.",
+    "Zar oyunu için 3-4 kişilik gruplar kurun. Zar yoksa telefondaki bir zar uygulaması yeter.",
+    "Sayfaların altındaki karekod bu ünitenin oyunlarını açar; öğrenci evde telefonundan oynayabilir."
+   ]
+  }
+ },
  "4-4": {
   "kartlar": {
    "about": "4. sınıf İngilizce 4. ünite Free Time kelime kartları: 33 resimli kart, ücretsiz PDF. Arkası Türkçe olan çift taraflı baskısı da var.",

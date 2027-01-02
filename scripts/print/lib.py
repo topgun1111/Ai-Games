@@ -186,6 +186,13 @@ ACT += """
 .faces{display:flex;justify-content:space-around}.faces .o,.o{display:inline-block;width:15mm;height:15mm;border:.6mm solid #14213d;border-radius:50%}
 .tf{display:grid;grid-template-columns:1fr 20mm 20mm;gap:2mm 3mm;align-items:center}.tf u{text-decoration:none;border:.5mm solid #14213d;border-radius:3mm;text-align:center;font-weight:700;font-size:15pt}
 """
+# Dolu sayfalar (öğretmenin isteği, 2 Ocak 2027): bir sayfada A, B, C bölümleri. page(..., cls='ds') ve part('A', ...)
+ACT += """
+.ds{font-size:14.5pt;line-height:1.3}.ds header{margin-bottom:1.5mm}.ds header>img{width:14mm;height:14mm}.ds h1{font-size:24pt}.ds .q{font-size:13.5pt}.ds .q small{font-size:11.5pt}.ds .who{margin-bottom:2mm}.ds h2{font-size:15pt;margin:3.5mm 0 1.5mm}.ds h2 u{text-decoration:none;display:inline-grid;place-items:center;width:7mm;height:7mm;border-radius:50%;background:var(--kap);color:#fff;font-size:13pt;padding-top:.8mm;margin-right:1mm}.ds h2 small{font-size:11.5pt}
+.ds .ln{height:9.5mm}.ds .ln::after{bottom:4mm}.ds .bank{padding:1.5mm 4mm;gap:.5mm 6mm}.ds .say2 .ln,.ds .say .ln{height:9.5mm}.ds .say p{margin-top:1mm}.ds .cw{margin:0 auto 1mm}.ds .cw i{width:11.5mm;height:11.5mm}.ds .cw i.c{font-size:17pt}.ds .d p{font-size:15pt}.ds .d{margin-bottom:1mm}.ds .bd{grid-auto-rows:28.5mm}.ds .bd .p{height:24mm}
+.q2{display:grid;grid-template-columns:1fr 1fr;gap:.5mm 8mm}.pq{display:grid;gap:1.5mm 4mm;text-align:center}.pq img{object-fit:contain;display:block;margin:auto}.yn td,.yn th{text-align:center;padding:.9mm 1mm .3mm;font-size:14pt}.yn td img{object-fit:contain;display:block;margin:auto}.yn td:first-child{text-align:left;padding-left:3mm;font-weight:700}
+"""
+def part(k, t, tr=''): return h2(f'<u>{k}</u>{t}', tr)
 AR = '<svg viewBox="0 0 20 20" style="width:5mm;height:5mm;display:inline;vertical-align:-.6mm;margin:0{}"><path d="M2 10h14M11 4l6 6-6 6" fill="none" stroke="#d1121f" stroke-width="3"/></svg>'
 def crossword(CW, seeds=4000, maxw=13):
     """CW: {KELİME: resim}. (boş bulmaca, ipuçları, çözüm)"""
@@ -264,9 +271,9 @@ def teacher(K, T, script):
     K.P.append(K.page(K.emo('open-book'), 'Öğretmen sayfası', e(K.name), f'{K.g}. sınıf, {K.u}. ünite. Sayfalar ayrı ayrı da kullanılabilir.', f'<table><tr><th>No</th><th>Sayfa</th><th>Süre</th><th>Derste nasıl kullanılır?</th></tr>{"".join(f'<tr><td>{i + 1}</td><td><b>{a}</b></td><td style="white-space:nowrap">{b}</td><td>{c}</td></tr>' for i, (a, b, c, _) in enumerate(T))}</table><h2>Dinleme metni (5. sayfa)</h2><div class="two">' + ''.join(f'<div><p><b>{t}</b></p><ol>{"".join(f"<li>{x}</li>" for x in L)}</ol></div>' for t, L in script) + '</div>', who=False, cls='tr', t='Öğretmen sayfası'))
 def key(K, blocks):
     K.P.append(K.page(K.emo('star'), 'Cevap anahtarı', e(K.name), f'{K.g}. sınıf, {K.u}. ünite', ''.join(f'<h2{" style=margin-top:0" if i == 0 else ""}>{t}</h2>{x if x.startswith("<") else f"<p>{x}</p>"}' for i, (t, x) in enumerate(blocks)), who=False, cls='key', t='Cevap anahtarı'))
-def finish(K):
-    """Sayfaları ve sitenin okuyacağı listeyi yazar."""
+def finish(K, acts=None):
+    """Sayfaları ve sitenin okuyacağı listeyi yazar. acts: dolu sayfalarda bölümlerin toplam sayısı."""
     assert len(K.meta) == 11 and len(K.P) == 13, (len(K.meta), len(K.P))
     K.write('calisma-kagidi', 'Çalışma Kâğıdı', K.P, ACT)
-    json.dump(dict(name=K.name, words=len(K.words), pairs=K.pairs, pages=[(a, b, d) for a, b, _, d in K.meta]), open(K.out + '/meta.json', 'w'), ensure_ascii=False)
+    json.dump(dict(name=K.name, acts=acts, words=len(K.words), pairs=K.pairs, pages=[(a, b, d) for a, b, _, d in K.meta]), open(K.out + '/meta.json', 'w'), ensure_ascii=False)
     print(K.g, K.u, 'taslak resim:', len(set(K.draft)), sorted(set(K.draft)))

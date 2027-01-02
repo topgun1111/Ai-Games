@@ -59,7 +59,7 @@ def unit_pins(key, sets, text):
             continue
         files, lead, covers = sets[kind]['files'], text[kind]['lead'], text[kind]['cover']
         sheet = lambda n: folder + files[0]['pages'][n - 1]['picture']
-        head = (f'<h1 class="fit" style="font-size:72px;white-space:nowrap;top:62px">{esc(name)}</h1><h1 class="fit" style="font-size:110px;white-space:nowrap;top:156px">{what}</h1>' if long else f'<h1 style="font-size:{104 if kind == "kartlar" else 96}px">{esc(name)}<br>{what}</h1>') + f'<p style="top:292px;white-space:nowrap">{where}. {esc(lead)}</p>'
+        head = (f'<h1 class="fit" style="font-size:72px;white-space:nowrap;top:62px">{esc(name)}</h1><h1 class="fit" style="font-size:110px;white-space:nowrap;top:156px">{what}</h1>' if long or len(name) > 15 else f'<h1 style="font-size:{104 if kind == "kartlar" else 96}px">{esc(name)}<br>{what}</h1>') + f'<p style="top:292px;white-space:nowrap">{where}. {esc(lead)}</p>'
         add(f'{kind}-kapak', f'{name} {what} | {g}. Sınıf İngilizce {u}. Ünite (Ücretsiz PDF)', sets[kind]['about'], f'{kind}/',
             YELLOW if kind == 'kartlar' else GREEN,
             head + (f'<div class="crop s" style="left:60px;top:372px;width:880px;height:968px"><img src="{sheet(covers[0])}" style="width:960px;left:-40px;top:-34px"></div>' if kind == 'kartlar'

@@ -24,6 +24,10 @@
    "kartlar": {"lead": "57 resimli kart", "cover": [1]},
    "calisma-kagidi": {"lead": "11 etkinlik, cevaplı", "cover": [1, 4]}
   },
+  "4-3": {
+   "kartlar": {"lead": "47 resimli kart", "cover": [1]},
+   "calisma-kagidi": {"lead": "32 etkinlik, cevaplı", "cover": [4, 10]}
+  },
   "4-4": {
    "kartlar": {"lead": "33 resimli kart", "cover": [1]},
    "calisma-kagidi": {"lead": "9 etkinlik, cevaplı", "cover": [2, 8]},
