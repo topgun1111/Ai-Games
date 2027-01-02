@@ -24,3 +24,7 @@ Ortak parçalar `lib.py` içinde; her ünitenin kendi dosyası vardır (`g2u1.py
 4. `python3 publish.py g2u1 ...`: PDF, sayfa resimleri ve `print/print.json`.
 
 Kurallar (TYMM, 2. sınıf): öğrenci kelime ve kısa cümleyi örnekten kopyalar, resim etiketler; uzun yazma yok. Her ünitede programın sesleri (1: a b, 2: c d, 4: k-p ve o, 5: q-w, 6: u w x y z), dinleme, konuşma ve ünite sonu görevi vardır. 3. ünitenin harfleri (e-j) program sayfasında yazmıyor, aradaki harflerden çıkarıldı. Resim cümleye uymalı (renk, kişi, sayı); aynı resim iki kelimede kullanılmaz.
+
+## 4. sınıf 5. ünite, My Day (AG-108)
+`g4u5.py`, 2. sınıf paketleriyle aynı düzende ve sırayla: `python3 g4u5.py`, `node svgpng.mjs /tmp/print/g4u5/img clk` (saatler), `node pdf2.mjs g4u5`, `python3 publish.py g4u5`. Ek resim yoktur; `k_ela`, `k_efe`, `k_ada`, `k_can` `n_grade2.py` içindedir.
+4. sınıf 2018 programındadır: bu ünitede yalnız tam saatler ve "I" ile cümleler vardır; buçuk, çeyrek ve "-s" takısı yoktur.
