@@ -205,6 +205,6 @@ bars('Cihazlar', $devices);
 bars('Diğer sayfalar', $pages);
 ?>
 </div>
-<p class="muted small">Kişiler tanınmaz ve IP adresi saklanmaz. Aynı kişi bir günde bir kez sayılır, başka bir gün gelirse yeniden sayılır. Aynı okuldaki aynı model tahtalar tek ziyaretçi görünebilir. Bu panele giriş yaptığınız tarayıcı sayılmaz.</p>
+<p class="muted small">Kişiler tanınmaz ve IP adresi saklanmaz. Aynı kişi bir günde bir kez sayılır, başka bir gün gelirse yeniden sayılır. Aynı okuldaki aynı model tahtalar tek ziyaretçi görünebilir. Bu panele giriş yaptığınız tarayıcı, girişin süresi bitse de sayılmaz; Çıkış düğmesine basarsanız yeniden sayılır.</p>
 <?php
 panel_end();

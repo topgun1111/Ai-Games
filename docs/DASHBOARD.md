@@ -9,8 +9,8 @@
 ## Ziyaretçi sayacı
 - `home/visit.js` (yaklaşık 0,8 KB) sayfanın içine yazılır; ek dosya inmez. Sayfa yüklendikten 1,5 saniye sonra, tarayıcı boşken `home/visit.php` adresine arka planda bir istek gönderir. Sayfa gizlenince açık kaldığı saniyeyi de gönderir. Sayfanın açılışını bekletmez; sunucu cevap vermese de oyun çalışır.
 - Oyun sayfalarına derlemede (`scripts/share-tags.mjs`), PHP sayfalarına `site_tags()` ile eklenir. PHP sayfalarının CSP başlığında kodun özeti bulunur; kod değişince kendiliğinden değişir.
-- Kayıt ve gizlilik kuralları `home/visits.php` başında yazılıdır. Çerez yok, IP yazılmaz, kişi ertesi gün tanınmaz. Kural değişirse `privacy.php` de değişir.
-- Sayılmayanlar: botlar, panele giriş yapmış tarayıcı, Global Privacy Control açık olanlar, otomatik test tarayıcıları (`navigator.webdriver`).
+- Kayıt ve gizlilik kuralları `home/visits.php` başında yazılıdır. Ziyaretçiye çerez yok, IP yazılmaz, kişi ertesi gün tanınmaz. Kural değişirse `privacy.php` de değişir.
+- Sayılmayanlar: botlar, panele giriş yapmış tarayıcı (`own_device` çerezi; giriş 30 günde bitse de 400 gün sürer, panel açıldıkça yenilenir, Çıkış düğmesi siler), Global Privacy Control açık olanlar, otomatik test tarayıcıları (`navigator.webdriver`).
 - Ülke, Cloudflare'in `CF-IPCountry` başlığından gelir; başlık yoksa "Bilinmiyor".
 - Her sunucu kendi ziyaretlerini sayar: playtownenglish.com ile PC'deki kopya ayrıdır.
 - `data/word-bank/` dışına yazılmaz; yeni sürüm gelince silinmez.

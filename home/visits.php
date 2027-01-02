@@ -7,7 +7,7 @@ declare(strict_types=1);
  * Sayfayı yavaşlatmaz: home/visit.js sayfanın içine yazılır (ayrı dosya inmez), sayfa açılıp bittikten sonra
  * arka planda tek bir küçük istek gönderir; sayfa kapanırken de kaç saniye açık kaldığını.
  *
- * Kimseyi tanımaz: çerez yok, IP adresi yazılmaz. IP ile tarayıcı adı, her gün değişen gizli bir anahtarla özetlenir;
+ * Kimseyi tanımaz: ziyaretçiye çerez yok, IP adresi yazılmaz. IP ile tarayıcı adı, her gün değişen gizli bir anahtarla özetlenir;
  * eski anahtar silindiği için aynı kişi ertesi gün tanınamaz. Gün bitince özetler de silinir, yalnız toplamlar kalır.
  *   data/word-bank/visits-YYYY-MM-DD.php : bugünün satırları (saat, özet, sayfa, saniye, geldiği site, ülke, cihaz)
  *   data/word-bank/visit-days.json       : biten günlerin toplamları
@@ -56,7 +56,7 @@ function visit_device(string $agent): string
 function visit_add(array $in, array $server, int $now): void
 {
     $agent = substr((string) ($server['HTTP_USER_AGENT'] ?? ''), 0, 600);
-    if ($agent === '' || bot_find($agent) !== null || bank_logged_in()) { // öğretmenin kendi ziyareti sayılmaz
+    if ($agent === '' || bot_find($agent) !== null || ($_COOKIE['own_device'] ?? '') === '1' || bank_logged_in()) { // öğretmenin kendi cihazları sayılmaz
         return;
     }
     $root = rtrim(str_replace('\\', '/', dirname((string) ($server['SCRIPT_NAME'] ?? '/home/visit.php'), 2)), '/') . '/';

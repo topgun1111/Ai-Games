@@ -13,7 +13,7 @@ page_start('Gizlilik', 'Sitenin hangi bilgileri sakladığı ve saklamadığı.'
 <h2>Cihazda saklananlar</h2>
 <p>Oyunlar seçtiğiniz seviye, ses ayarı ve en yüksek puan gibi ayarları tarayıcının kendi belleğinde tutar. Bunlar cihazdan çıkmaz, bize gönderilmez. Tarayıcının site verilerini silerseniz silinir.</p>
 <h2>Çerezler</h2>
-<p>Oyuncular için çerez kullanılmaz. Yalnız yönetim paneline giriş yapan öğretmende, girişin açık kalması için bir çerez bulunur; süresi 30 gündür.</p>
+<p>Oyuncular için çerez kullanılmaz. Yalnız yönetim paneline giriş yapan öğretmende, girişin açık kalması için bir çerez bulunur; süresi 30 gündür. İkinci bir çerez, öğretmenin kendi cihazının ziyaretleri sayılmasın diye o cihazı işaretler; en çok 400 gün kalır, çıkış yapınca silinir.</p>
 <h2>Sunucu kayıtları</h2>
 <p>Her sitede olduğu gibi, siteyi barındıran sunucu ziyaretin IP adresini, saatini ve açılan sayfayı güvenlik için kayda geçirebilir. Biz bu kayıtları oyuncuları tanımak ya da izlemek için kullanmayız.</p>
 <h2>Ziyaret sayımı</h2>
@@ -25,7 +25,7 @@ page_start('Gizlilik', 'Sitenin hangi bilgileri sakladığı ve saklamadığı.'
 <?php
 contact('Sorularınız için:');
 ?>
-<p>Son değişiklik: 31 Aralık 2026</p>
+<p>Son değişiklik: 2 Ocak 2027</p>
 <?php
 page_end('tr');
 else:
@@ -36,7 +36,7 @@ page_start('Privacy', 'What this site stores and what it does not. No accounts o
 <h2>What stays on your device</h2>
 <p>The games keep settings such as your level, sound and best score in the browser’s own storage. They stay on the device and are not sent to us. Clearing the site’s data in your browser removes them.</p>
 <h2>Cookies</h2>
-<p>Players get no cookies. Only a teacher who signs in to the teacher dashboard gets one, so that they stay signed in. It lasts 30 days.</p>
+<p>Players get no cookies. Only a teacher who signs in to the teacher dashboard gets one, so that they stay signed in. It lasts 30 days. A second one marks that teacher’s device so that its visits are not counted; it lasts up to 400 days and signing out deletes it.</p>
 <h2>Server records</h2>
 <p>As on any website, the server that hosts the site may record the IP address, the time and the page of a visit for security. We do not use these records to identify or follow players.</p>
 <h2>Counting visits</h2>
@@ -48,7 +48,7 @@ page_start('Privacy', 'What this site stores and what it does not. No accounts o
 <?php
 contact('Questions:');
 ?>
-<p>Last changed: 31 December 2026</p>
+<p>Last changed: 2 January 2027</p>
 <?php
 page_end();
 endif;
