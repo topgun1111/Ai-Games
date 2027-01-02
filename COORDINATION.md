@@ -909,3 +909,5 @@ AG-107 • Done • 2027-01-02T10:26:19Z • PR #103 merged as 45b47bc and on th
 ## AG-108 • Cards and worksheets, grade 4 unit 5 (My Day)
 Claude • Claimed 2027-01-02T14:56:52Z • claude/AG-108-g4u5-print • base beb5d3a
 Owner (2027-01-02): a pack like the grade 2 ones for grade 4 unit 5: word cards, cards with Turkish backs, sentence cards, 11 activities, teacher page, key; words and sentences from bank/seed/grade-4.json (2018 program). Merge and publish without asking, then stop. Scope: scripts/print/, print/g4u5/, print/print.json, pins/, scripts/pins/texts.json.
+
+AG-108 • Done • 2027-01-02T15:41:43Z • PR #104 merged as cac7a09 and on the hosting (Hosting run 53317837160). 51 word cards, cards with Turkish backs, 12 pairs of sentence cards, 11 activities, teacher page, key; 20 new pins for the board "4. Sınıf İngilizce" (old pins unchanged). Unit tests and all browser tests passed; worksheet page seen live. Not tried: a real printer. Only whole hours and "I" sentences (2018 program). Listening text is read by the teacher; no recording at dinleme/. Next, when the owner says so: the other grade 4 units (1-3, 6-10), copying scripts/print/g4u5.py.
