@@ -1,5 +1,29 @@
 {
  "units": {
+  "2-1": {
+   "kartlar": {"lead": "41 resimli kart", "cover": [1]},
+   "calisma-kagidi": {"lead": "11 etkinlik, cevaplı", "cover": [2, 10]}
+  },
+  "2-2": {
+   "kartlar": {"lead": "74 resimli kart", "cover": [1]},
+   "calisma-kagidi": {"lead": "11 etkinlik, cevaplı", "cover": [1, 10]}
+  },
+  "2-3": {
+   "kartlar": {"lead": "54 resimli kart", "cover": [1]},
+   "calisma-kagidi": {"lead": "11 etkinlik, cevaplı", "cover": [8, 4]}
+  },
+  "2-4": {
+   "kartlar": {"lead": "29 resimli kart", "cover": [1]},
+   "calisma-kagidi": {"lead": "11 etkinlik, cevaplı", "cover": [1, 9]}
+  },
+  "2-5": {
+   "kartlar": {"lead": "47 resimli kart", "cover": [1]},
+   "calisma-kagidi": {"lead": "11 etkinlik, cevaplı", "cover": [6, 3]}
+  },
+  "2-6": {
+   "kartlar": {"lead": "57 resimli kart", "cover": [1]},
+   "calisma-kagidi": {"lead": "11 etkinlik, cevaplı", "cover": [1, 4]}
+  },
   "4-4": {
    "kartlar": {"lead": "33 resimli kart", "cover": [1]},
    "calisma-kagidi": {"lead": "9 etkinlik, cevaplı", "cover": [2, 8]},
