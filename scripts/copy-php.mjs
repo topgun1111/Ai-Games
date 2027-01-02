@@ -57,14 +57,22 @@ await writeClassPages('dist');
 // Yazdırılabilir dosyalar. Uygulamalar yayında .pdf kabul etmez; home/print.php .bin dosyasını PDF olarak gönderir.
 await mkdir('dist/print', { recursive: true });
 await copyFile('print/print.json', 'dist/print/print.json');
-for (const unit of (await readdir('print')).filter(n => /^g\du\d+$/.test(n))) {
+await copyFile('print/world.json', 'dist/print/world.json');
+const world = Object.keys(JSON.parse(await readFile('print/world.json', 'utf8')));
+for (const unit of [...(await readdir('print')).filter(n => /^g\du\d+$/.test(n)), ...world.map(slug => 'world/' + slug)]) {
   await mkdir(join('dist/print', unit), { recursive: true });
   for (const name of await readdir(join('print', unit))) await copyFile(join('print', unit, name), join('dist/print', unit, name.replace(/\.pdf$/, '.bin')));
+}
+// Dünya için kâğıtlar: /worksheets/ ve /worksheets/<konu>/ (home/worksheets.php). Liste boşken hiçbiri yazılmaz.
+for (const slug of world.length ? ['', ...world] : []) {
+  if (slug && !search.topics.some(t => t.slug === slug)) throw Error('print/world.json: konu yok: ' + slug);
+  await mkdir(join('dist/worksheets', slug), { recursive: true });
+  await writeFile(join('dist/worksheets', slug, 'index.php'), `<?php\ndeclare(strict_types=1);\nrequire __DIR__ . '/${slug ? '../../' : '../'}home/worksheets.php';\n${slug ? `sheets_page('${slug}')` : 'sheets_index()'};\n`);
 }
 // Pinterest: pin resimleri ve pano başına bir RSS (home/rss.php). RSS adresleri değişmez: docs/ADDRESSES.md
 await cp('pins', 'dist/pins', { recursive: true });
 for (const board of new Set(JSON.parse(await readFile('pins/pins.json', 'utf8')).pins.map(p => p.board))) {
-  if (!/^(?:games|reading|\d-sinif)$/.test(board)) throw Error('RSS adresi uygun değil: ' + board);
+  if (!/^(?:games|reading|worksheets|\d-sinif)$/.test(board)) throw Error('RSS adresi uygun değil: ' + board);
   await mkdir(join('dist/rss', board), { recursive: true });
   await writeFile(join('dist/rss', board, 'index.php'), `<?php\ndeclare(strict_types=1);\nrequire __DIR__ . '/../../home/rss.php';\nrss_page('${board}');\n`);
 }

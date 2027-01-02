@@ -887,3 +887,8 @@ Owner asked (2027-01-02) that the side menu of the unit pages also shows on an o
 AG-103 • Done • 2027-01-02T00:25:20Z • PR #99 merged as 442079f and on the hosting (Hosting run 53219635726). Green links to the printables on /, /turkiye/, the grade page (under each unit) and at the top of a unit page; all follow print/print.json. Unit and all browser tests passed. Menus and addresses unchanged. Pinterest: the owner started all three boards (feeds show given pins since 2027-01-01T23:39Z-23:49Z); not checked: whether Pinterest took them. Grade 2 pins are still to be made (docs/PINTEREST.md).
 
 AG-104 • Done • 2027-01-02T00:45:39Z • PR #100 merged as 4a8a983 and on the hosting (Hosting run 53223892424). 464 unit tests and all browser tests passed. Besides the side menu, the owner asked for: top links visible on an open foldable, menu button far left with the name in the middle, Worksheets in the English top menu. Seen live at 674 and 500 px. Not checked: a real foldable phone.
+
+## AG-106 • Side menu on every page, world worksheets apart from the Turkish ones
+Claude • 2027-01-02 • claude/AG-106-side-menu-worksheets • base 3396a2f
+Owner (2027-01-02): the side menu was missing on an open foldable, even in desktop mode (it was only on unit pages); no worksheets on the English side for now; the Turkish printables only on the Türkiye side; a good way to list world worksheets, with PDFs and pictures for Google and Pinterest. NOT pushed: the owner wants to see it first.
+Done: side menu on all pages outside the games; `/worksheets/` and its feed are ready and hidden while `print/world.json` is `{}`; PDFs of all printables in the sitemap. Next: the owner's answer, then the first English pack. Rules: docs/ADDRESSES.md.

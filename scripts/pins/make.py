@@ -84,6 +84,23 @@ def unit_pins(key, sets, text):
     return pins
 
 
+def sheet_pins(slug, d):
+    """Dünya için kâğıtlar (print/world.json): her PDF'in her sayfası bir pin, İngilizce. Akış: /rss/worksheets/"""
+    name = next(t['name'] for t in read('home/search.json')['topics'] if t['slug'] == slug)
+    pins = []
+    for f in d['files']:
+        for i, p in enumerate(f['pages'], 1):
+            anchor = f"{f['file']}-{i}"
+            title = p['title'] if not p['title'].startswith('Page ') else f"{f['title']} {i}"
+            pins.append(dict(id=f'worksheets/{anchor}', board='worksheets', file=f'worksheets/{slug}/{anchor}-pin.jpg',
+                title=f'{name}: {title} | Free English Worksheets (PDF)'[:100], text=f"{title}: {p['text']}. {d['about']}"[:500],
+                link=f'worksheets/{slug}/?pin={anchor}#{anchor}', html=(SHEETS[(i - 1) % 5],
+                f'<h1 class="fit" style="font-size:88px;top:58px;white-space:nowrap">{esc(name)}</h1><p style="top:164px">{esc(title)}<br>{esc(p["text"])}. Level {d["level"]}</p>'
+                f'<img class="s" src="{URL}print/world/{slug}/{p["picture"]}" style="width:752px;left:124px;top:288px">'
+                '<footer>playtownenglish.com<span>Free PDF</span></footer>')))
+    return pins
+
+
 def slug_of(name):
     return '-'.join(name.lower().replace('&', 'and').split())
 
@@ -144,6 +161,8 @@ def main(redo):
             pins += scene_pins(game, d, scenes)
     for key, t in texts['units'].items():
         pins += unit_pins(key, prints[key], t)
+    for slug, d in read('print/world.json').items():
+        pins += sheet_pins(slug, d)
     file = OUT / 'pins.json'
     old = {p['id']: p for p in json.loads(file.read_text('utf8'))['pins']} if file.exists() else {}
     now, fresh = datetime.now(timezone.utc).replace(microsecond=0), [p for p in pins if p['id'] not in old]

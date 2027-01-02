@@ -121,13 +121,65 @@ const MENU_CSS = '.menu{background:#14213d;color:#fff;font-family:Andika,system-
 @media(min-width:1700px){.menu>div{max-width:none;padding:6px 32px}}
 ';
 
+/** Yan menü: oyunların içi dışında her sayfada solda durur (öğretmen, 2.1.2027). Telefonda gizlidir; orada üstteki düğme ve ünite listesi vardır. */
+const SIDE_CSS = '.grades{display:flex;gap:6px;list-style:none}
+.grades li{flex:1;max-width:64px}
+.grades a,.grades b{display:grid;place-items:center;min-height:48px;padding-top:4px;border-radius:8px;background:#fff;color:var(--ink,#14213d);font:800 1.25rem/1 Grandstander,Andika,system-ui,sans-serif}
+.grades a:hover{text-decoration:underline;text-underline-offset:3px}
+.grades [aria-current]{background:var(--kap,#1d5fbf);color:#fff}
+.band .grades{margin-top:14px}.band .grades [aria-current]{background:var(--ink,#14213d)}
+.side h2{color:var(--deep,#1a55ab);font-family:Grandstander,Andika,system-ui,sans-serif;font-weight:800;line-height:1.12;margin:20px 8px 8px;font-size:1.15rem}
+.list a,.list b,.list span{display:flex;gap:10px;align-items:center;min-height:46px;padding:6px 10px;border-radius:8px;font-weight:400;overflow-wrap:anywhere}
+.list i{flex:0 0 1.5rem;font-style:normal;font-weight:700;text-align:right;color:var(--deep,#1a55ab)}
+.list a:hover{background:#fff}
+.list [aria-current]{background:var(--kap,#1d5fbf);color:#fff;font-weight:700}
+.list [aria-current] i{color:#fff}
+.list span{color:var(--soft,#4c5b76)}
+.unit{flex:1;background:var(--paper,#fff)}
+.side{display:none}
+.side ul{list-style:none;margin:0;padding:0}.side li{margin:0}.side a{color:inherit;text-decoration:none}.side a:hover{text-decoration:underline;text-underline-offset:3px}';
+const SIDE_WIDE_CSS = '/* Açık katlanır telefon ve tablet: yan menü dar durur ve kaydırınca yerinde kalır. Yan tutulan normal telefon (alçak ekran) düğmeyi kullanır. */
+@media(min-width:540px) and (max-width:999px) and (min-height:480px){
+  .unit{display:grid;grid-template-columns:clamp(10.25rem,26vw,14rem) minmax(0,1fr)}
+  .side{display:block;padding:12px 8px 24px;background:#eef5fb}
+  .side h2{margin:14px 6px 6px;font-size:1rem}
+  .side .list{position:sticky;top:8px}
+  .side .list a,.side .list span{gap:6px;padding:5px 4px;font-size:.9rem;line-height:1.2}
+  .side .list i{flex-basis:1.1rem}
+  .side .grades{flex-wrap:wrap}.side .grades li{flex:1 0 2.6rem}
+  .unit>.wrap{padding-inline:16px}
+}
+@media(min-width:1000px){
+  .unit{display:grid;grid-template-columns:19rem minmax(0,1fr)}
+  .side{display:block;padding:20px 16px 32px;background:#eef5fb}
+  .unit>.wrap{max-width:1180px;margin:0;padding:14px 32px}
+}';
+
+/** Dünya için yazdırılabilir kâğıtlar: print/world.json, [konu => paket]. Boşsa menüde, ana sayfada ve site haritasında hiçbir iz yoktur. @return array<string,array<string,mixed>> */
+function world_sheets(): array
+{
+    static $all = null;
+    $all ??= json_decode((string) @file_get_contents(dirname(__DIR__) . '/print/world.json'), true);
+    return is_array($all) ? $all : [];
+}
+
+/** Yan menünün bir bölümü. $links: [[sitenin kökünden adres, ad, numara]], $here: açık sayfanın adresi. */
+function side_list(string $title, array $links, string $root, ?string $here): void
+{
+    echo $title === '' ? '' : '<h2>' . e($title) . "</h2>\n", '<nav aria-label="', e($title), "\"><ul class=\"list\">\n";
+    foreach ($links as [$path, $text]) {
+        echo '<li><a href="', e($root . $path === '' ? './' : $root . $path), '"', $path === $here ? ' aria-current="page"' : '', '>', e($text), "</a></li>\n";
+    }
+    echo "</ul></nav>\n";
+}
+
 /** $here: açık olan bölüm (games, topics, print, teachers) ya da boş. */
 function site_menu(string $lang, string $root, string $here = ''): void
 {
     $tr = $lang === 'tr';
     $items = $tr
         ? [['games', 'turkiye/', 'Oyunlar', ''], ['print', 'turkiye/kartlar/', 'Kartlar ve Çalışma Kâğıtları', ''], ['teachers', 'turkiye/ogretmenler/', 'Öğretmenler İçin', ''], ['', '', 'English', 'en']]
-        : [['games', '', 'Games', ''], ['topics', 'topics/', 'Topics', ''], ['print', 'turkiye/kartlar/', 'Worksheets', ''], ['', 'turkiye/', 'Türkiye', 'tr']];
+        : [['games', '', 'Games', ''], ['topics', 'topics/', 'Topics', ''], ...(world_sheets() ? [['print', 'worksheets/', 'Worksheets', '']] : []), ['', 'turkiye/', 'Türkiye', 'tr']];
     $list = '';
     foreach ($items as [$key, $path, $text, $other]) {
         $list .= '<li><a href="' . e($root . $path === '' ? './' : $root . $path) . '"' . ($key !== '' && $key === $here ? ' aria-current="page"' : '')
@@ -140,7 +192,7 @@ function site_menu(string $lang, string $root, string $here = ''): void
 }
 
 /** Yazıdan oluşan bir sayfanın başı. Sonunda page_end() çağrılır. */
-function page_start(string $title, string $about, string $path, string $lang = 'en', string $root = '', bool $index = true, string $more = ''): void
+function page_start(string $title, string $about, string $path, string $lang = 'en', string $root = '', bool $index = true, string $more = '', string $side = ''): void
 {
     site_headers();
     $name = site()['name'];
@@ -180,20 +232,22 @@ footer{margin-top:32px;padding-top:12px;border-top:2px solid #c4d9ec}
 footer a{display:inline-block;margin-right:18px;padding:10px 0;color:#4c5b76}
 @media(min-width:1700px){html{font-size:125%}}
 <?= MENU_CSS ?>
+<?= $side === '' ? '' : SIDE_CSS . "\n" . SIDE_WIDE_CSS . "\n.unit{background:none}.unit>main{width:100%;padding-inline:20px}.side h2{font-size:1.15rem}" ?>
 </style>
 </head>
 <body>
 <?php site_menu($lang, $root, str_starts_with($path, 'topics/') ? 'topics' : ($path === 'turkiye/ogretmenler/' ? 'teachers' : '')); ?>
+<?= $side === '' ? '' : "<div class=\"unit\">\n<aside class=\"side\">\n$side</aside>\n" ?>
 <main>
 <h1><?= e($title) ?></h1>
 <?php
 }
 
-function page_end(string $lang = 'en', string $root = ''): void
+function page_end(string $lang = 'en', string $root = '', bool $side = false): void
 {
     echo "<footer>\n";
     site_links($lang, $root);
-    echo "</footer>\n</main>\n</body>\n</html>\n";
+    echo "</footer>\n</main>\n", $side ? "</div>\n" : '', "</body>\n</html>\n";
 }
 
 /** $topics: konu listesine bağlantı; ana sayfada yukarıda durduğu için altta yazılmaz. */

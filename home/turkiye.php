@@ -91,6 +91,19 @@ function page_bottom(): void
     site_links('tr', base());
 }
 
+/** Türkiye sayfalarının yan menüsü: sınıflar, yazdırılabilirler, öğretmenler. $here: açık sayfanın sitenin kökünden adresi. */
+function class_side(string $here, array $grades): void
+{
+    side_list('Sınıflar', array_map(static fn(int $g): array => [class_path($g), "$g. Sınıf"], array_keys($grades)), base(), $here);
+    class_side_more($here);
+}
+
+/** Her Türkiye sayfasının yan menüsünün sonu: kartlar, çalışma kâğıtları ve öğretmen sayfası. */
+function class_side_more(string $here = ''): void
+{
+    side_list('Öğretmenler', [...(print_units() ? [['turkiye/kartlar/', 'Kartlar ve çalışma kâğıtları']] : []), ['turkiye/ogretmenler/', 'Öğretmenler için']], base(), $here);
+}
+
 /** turkiye/ : sınıflar */
 function grades_page(): void
 {
@@ -102,6 +115,10 @@ function grades_page(): void
     ?>
 <body>
 <?php site_menu('tr', base(), 'games'); ?>
+<div class="unit open">
+<aside class="side">
+<?php class_side(class_path(), $grades); ?>
+</aside>
 <main class="wrap home">
 <h1>İngilizce Oyunları</h1>
 <p class="hello">Türkiye'de, İngilizce dersi müfredatındaki ünitelere göre hazırlandı. <a href="ogretmenler/">Öğretmenler için</a></p>
@@ -133,6 +150,7 @@ function grades_page(): void
 <?php panel_link('tr', base()); ?>
 </footer>
 </main>
+</div>
 </body>
 </html>
 <?php
@@ -170,6 +188,10 @@ function grade_page(int $grade): void
 <?php if ($program !== ''): ?><p class="from">Müfredata göre, Türkiye'de hazırlandı</p><?php endif; ?>
 <?php grade_numbers($grades, $grade); ?>
 </div></div>
+<div class="unit">
+<aside class="side">
+<?php class_side(class_path($grade), $grades); ?>
+</aside>
 <main class="inside"><div class="wrap">
 <ol class="units" style="--rows:<?= (int) ceil(count($grades[$grade]) / 2) ?>">
 <?php foreach ($grades[$grade] as $u => [$unitName, $unitTr]):
@@ -191,6 +213,7 @@ function grade_page(int $grade): void
 <?php page_bottom(); ?>
 </footer>
 </main>
+</div>
 </body>
 </html>
 <?php
@@ -229,6 +252,7 @@ function unit_top(int $grade, int $unit, string $h1, string $here = ''): void
 <nav aria-label="<?= $grade ?>. Sınıf üniteleri">
 <?php unit_list($grades[$grade], $tree[$grade] ?? [], $grade, $unit); ?>
 </nav>
+<?php class_side_more(); ?>
 </aside>
 <main class="wrap">
 <div class="head">

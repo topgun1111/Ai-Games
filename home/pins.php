@@ -20,6 +20,7 @@ function pin_board(string $board): array
     return match ($board) {
         'games' => ['English Games for Kids', 'en', 'Free online games for learning English: words, listening and sentences.', ''],
         'reading' => ['English Reading for Kids', 'en', 'Free reading cards and reading games for children who learn English.', 'topics/reading-sentences/'],
+        'worksheets' => ['English Worksheets for Kids', 'en', 'Free printable English worksheets and flashcards for children who learn English.', 'worksheets/'],
         default => ["$g. Sınıf İngilizce", 'tr', "$g. sınıf İngilizce kelime kartları ve çalışma kâğıtları, ücretsiz PDF.", 'turkiye/kartlar/'],
     };
 }

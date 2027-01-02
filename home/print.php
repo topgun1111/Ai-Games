@@ -27,21 +27,21 @@ function print_kinds(int $grade, int $unit): array
     return array_intersect_key(PRINT_KINDS, print_units()["$grade-$unit"] ?? []);
 }
 
-/** İstenen PDF varsa gönderir ve true döner. */
-function print_send(int $grade, int $unit, array $set): bool
+/** İstenen PDF varsa gönderir ve true döner. $name: inen dosyanın adının başı. */
+function print_send(string $folder, string $name, array $set): bool
 {
     $want = $_GET['pdf'] ?? null;
     foreach ($set['files'] as $f) {
         if ($want === $f['file'] && site()['media'] !== '') { // dosyalar ayrı depodaysa oraya yollar; bu adres hep aynı kalır
             header('Cache-Control: no-cache');
-            header('Location: ' . media("print/g{$grade}u$unit/{$f['file']}.pdf"), true, 302);
+            header('Location: ' . media("$folder{$f['file']}.pdf"), true, 302);
             return true;
         }
-        $file = dirname(__DIR__) . "/print/g{$grade}u$unit/{$f['file']}.bin";
+        $file = dirname(__DIR__) . "/$folder{$f['file']}.bin";
         if ($want === $f['file'] && is_file($file)) {
             header('Content-Type: application/pdf');
             header('Content-Length: ' . filesize($file));
-            header("Content-Disposition: inline; filename=\"$grade-sinif-$unit-unite-{$f['file']}.pdf\"");
+            header("Content-Disposition: inline; filename=\"$name{$f['file']}.pdf\"");
             header('Cache-Control: public, max-age=3600');
             header('X-Content-Type-Options: nosniff');
             readfile($file);
@@ -61,21 +61,22 @@ function print_small(string $picture): string
  * Bir PDF'in kutusu: adı, düğmesi ve sayfalarının galerisi. Küçük resme dokununca sayfa büyür (CSS :target; kod yok),
  * geri tuşu da kapatır.
  */
-function print_pack(string $folder, string $about, array $f): void
+function print_pack(string $folder, string $about, array $f, bool $tr = true): void
 {
+    [$open, $pages, $larger, $shut, $back, $next] = $tr ? ['PDF aç', 'sayfalar', 'büyüt', 'Kapat', 'Önceki sayfa', 'Sonraki sayfa'] : ['Open PDF', 'pages', 'larger', 'Close', 'Previous page', 'Next page'];
     $id = $f['file'];
     $last = count($f['pages']);
-    echo '<section class="pack" id="', e($id), '"><div class="what"><h2>', e($f['title']), '</h2><span>', e($f['text']), '</span></div><a class="pdf" href="?pdf=', e(rawurlencode($id)), '" aria-label="', e("{$f['title']}: PDF aç"), "\">PDF aç</a>\n<ul class=\"strip\" tabindex=\"0\" aria-label=\"", e("{$f['title']}: sayfalar"), "\">\n";
+    echo '<section class="pack" id="', e($id), '"><div class="what"><h2>', e($f['title']), '</h2><span>', e($f['text']), '</span></div><a class="pdf" href="?pdf=', e(rawurlencode($id)), '" aria-label="', e("{$f['title']}: $open"), "\">$open</a>\n<ul class=\"strip\" tabindex=\"0\" aria-label=\"", e("{$f['title']}: $pages"), "\">\n";
     foreach ($f['pages'] as $i => $p) {
         $n = $i + 1;
-        echo "<li><a href=\"#", e("$id-$n"), '"><img src="', e(media($folder . print_small($p['picture']), base())), '" alt="', e("{$p['title']}, büyüt"), '" width="360" height="509"', $i < 4 ? '' : ' loading="lazy"', '><strong>', e($p['title']), '</strong><span>', e($p['text']), "</span></a></li>\n";
+        echo "<li><a href=\"#", e("$id-$n"), '"><img src="', e(media($folder . print_small($p['picture']), base())), '" alt="', e("{$p['title']}, $larger"), '" width="360" height="509"', $i < 4 ? '' : ' loading="lazy"', '><strong>', e($p['title']), '</strong><span>', e($p['text']), "</span></a></li>\n";
     }
     echo "</ul>\n";
     foreach ($f['pages'] as $i => $p) {
         $n = $i + 1;
         $go = static fn(int $to, string $class, string $text, string $sign): string => $to < 1 || $to > $last ? "<i class=\"$class\"></i>" : '<a class="' . $class . '" href="#' . e("$id-$to") . "\" aria-label=\"$text\">$sign</a>";
-        echo '<figure class="big" id="', e("$id-$n"), '"><a class="shut" href="#', e($id), '" aria-label="Kapat"><img loading="lazy" src="', e(media($folder . $p['picture'], base())), '" alt="', e("$about {$f['title']}: {$p['title']}"), '" width="1000" height="1414"></a><figcaption>',
-            $go($n - 1, 'prev', 'Önceki sayfa', '‹'), '<b>', e($p['title']), "<small>$n / $last</small></b>", $go($n + 1, 'next', 'Sonraki sayfa', '›'), '<a class="x" href="#', e($id), "\">Kapat</a></figcaption></figure>\n";
+        echo '<figure class="big" id="', e("$id-$n"), '"><a class="shut" href="#', e($id), '" aria-label="', $shut, '"><img loading="lazy" src="', e(media($folder . $p['picture'], base())), '" alt="', e("$about {$f['title']}: {$p['title']}"), '" width="1000" height="1414"></a><figcaption>',
+            $go($n - 1, 'prev', $back, '‹'), '<b>', e($p['title']), "<small>$n / $last</small></b>", $go($n + 1, 'next', $next, '›'), '<a class="x" href="#', e($id), "\">$shut</a></figcaption></figure>\n";
     }
     echo "</section>\n";
 }
@@ -126,7 +127,7 @@ function print_page(int $grade, int $unit, string $kind): void
         class_missing();
         return;
     }
-    if (print_send($grade, $unit, $set)) {
+    if (print_send("print/g{$grade}u$unit/", "$grade-sinif-$unit-unite-", $set)) {
         return;
     }
     $cards = $kind === 'kartlar';
@@ -167,7 +168,9 @@ function print_index(): void
         }
     }
     ksort($units);
-    echo '<main class="wrap home prints"><h1>', e($title), "</h1>\n<p>Ünitelere göre, ücretsiz PDF. Yeni üniteler eklendikçe burada görünür.</p>\n";
+    echo "<div class=\"unit open\">\n<aside class=\"side\">\n";
+    class_side('turkiye/kartlar/', $grades);
+    echo "</aside>\n", '<main class="wrap home prints"><h1>', e($title), "</h1>\n<p>Ünitelere göre, ücretsiz PDF. Yeni üniteler eklendikçe burada görünür.</p>\n";
     if (count($units) > 1) {
         echo "<nav aria-label=\"Sınıflar\"><ul class=\"grades\">\n";
         foreach (array_keys($units) as $g) {
@@ -187,7 +190,7 @@ function print_index(): void
         echo "</ul></section>\n";
     }
     page_bottom();
-    echo "</footer>\n</main>\n</body>\n</html>\n";
+    echo "</footer>\n</main>\n</div>\n</body>\n</html>\n";
 }
 
 /** Basılı dinleme sayfasındaki karekod buraya gelir. Ses kaydı eklenince bu sayfa kaydı çalar; adres hep aynı kalır. */
