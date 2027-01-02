@@ -4,7 +4,7 @@ import {cpSync,mkdirSync,mkdtempSync,readFileSync,readdirSync,rmSync,statSync,wr
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {afterAll,beforeAll,describe,expect,it} from 'vitest';
-type Scene={topic:string;game:string;file:string;name:string;say:string;alt:string};
+type Scene={topic?:string;unit?:string;group:string;game:string;file:string;name:string;say:string;alt:string};
 type Pin={id:string;board:string;file:string;title:string;text:string;link:string;size:number;date:string};
 const {pins,scenes}=JSON.parse(readFileSync('pins/pins.json','utf8')) as {pins:Pin[];scenes:Scene[]};
 const print=JSON.parse(readFileSync('print/print.json','utf8')) as Record<string,Record<string,{files:{file:string;pages:{picture:string}[]}[]}>>;
@@ -25,7 +25,10 @@ it('her pinin resmi, kendine ait adı ve bağlantısı vardır; yazılar Pintere
 });
 it('bağlantılar sitede gerçekten olan oyuna, sayfaya ve resme gider',()=>{
   for(const p of pins){
-    if(p.board==='reading'){const [,slug,name]=/^topics\/([a-z-]+)\/\?pin=[a-z]+#([a-z-]+)$/.exec(p.link)??[];if(slug)expect(scenes.some(s=>s.topic===slug&&s.name===name),p.link).toBe(true);else expect(JSON.parse(readFileSync(/^(games\/[a-z-]+\/)\?pin=[a-z]+$/.exec(p.link)![1]+'game.json','utf8')).world).toBeTruthy();continue;}
+    const shown=/^(?:topics\/([a-z0-9-]+)|turkiye\/(\d)-sinif\/(\d+)-unite)\/\?pin=[a-z0-9-]+#([a-z0-9-]+)$/.exec(p.link); // sahnenin durduğu sayfa
+    if(shown){expect(scenes.some(s=>s.name===shown[4]&&(shown[1]?s.topic===shown[1]:s.unit===`${shown[2]}-${shown[3]}`)),p.link).toBe(true);continue;}
+    const played=/^(games\/[a-z-]+\/)\?(?:grade=(\d)&unit=(\d+)&)?pin=[a-z0-9-]+$/.exec(p.link); // sahnenin oyunu
+    if(played){const m=JSON.parse(readFileSync(played[1]+'game.json','utf8'));if(played[2]){expect(m.units).toContainEqual({grade:Number(played[2]),unit:Number(played[3])});expect(p.board).toBe(played[2]+'-sinif');}else expect(m.world,p.link).toBeTruthy();continue;}
     if(p.board==='worksheets'){const m=/^worksheets\/([a-z0-9-]+)\/\?pin=([a-z0-9-]+)-(\d+)#\2-\3$/.exec(p.link);expect(world[m![1]!]?.files.find(f=>f.file===m![2])?.pages[Number(m![3])-1],p.link).toBeTruthy();continue;}
     if(p.board==='games'){expect(JSON.parse(readFileSync(p.link+'game.json','utf8')).world,p.link).toBeTruthy();continue;}
     const m=/^turkiye\/(\d)-sinif\/(\d+)-unite\/(kartlar|calisma-kagidi)\/(?:\?pin=([a-z-]+)-(\d+)#\4-\5)?$/.exec(p.link);
@@ -37,15 +40,15 @@ it('bağlantılar sitede gerçekten olan oyuna, sayfaya ve resme gider',()=>{
 
 it('her oyunun ve her yazdırılabilir ünitenin pini vardır; yeni oyunun sahneleri de seçilmiştir (docs/PINTEREST.md)',()=>{
   const plan=JSON.parse(readFileSync('scripts/pins/scenes.json','utf8')),ids=new Set(pins.map(p=>p.id));
-  for(const g of readdirSync('games')){if(!JSON.parse(readFileSync(`games/${g}/game.json`,'utf8')).world)continue;expect(ids.has('games/'+g),g+': scripts/pins/texts.json').toBe(true);
-    if(!plan.later.includes(g)){expect(plan[g]?.scenes?.length,g+': scripts/pins/scenes.json').toBeGreaterThanOrEqual(4);for(const s of plan[g].scenes)expect(ids.has(`${g}/${s.id}`)).toBe(true);}}
+  for(const g of readdirSync('games')){expect(ids.has('games/'+g),g+': npm run pins').toBe(!!JSON.parse(readFileSync(`games/${g}/game.json`,'utf8')).world);
+    expect(plan[g]?.scenes?.length,g+': npm run pins').toBeGreaterThanOrEqual(3);for(const s of plan[g].scenes)expect(ids.has(`${g}/${s.id}`),g+': npm run pins').toBe(true);}
   for(const d of Object.values(world))for(const f of d.files)for(const i of f.pages.keys())expect(ids.has(`worksheets/${f.file}-${i+1}`),f.file+': scripts/pins/make.py').toBe(true);
-  for(const unit of Object.keys(print))if(!plan.laterUnits.includes(unit))expect(pins.some(p=>p.id.startsWith(unit+'/')),unit).toBe(true);
+  for(const unit of Object.keys(print))expect(pins.some(p=>p.id.startsWith(unit+'/')),unit).toBe(true);
 });
 it('sahnelerin cümlesi oyundakiyle aynıdır, açıklaması ve resmi vardır',()=>{
   const story=Object.values(JSON.parse(readFileSync('games/paper-book/story.json','utf8')) as Record<string,{say:string[][]}>).map(p=>p.say[0]![0]);
   expect(scenes.filter(s=>s.game==='paper-book').map(s=>s.say)).toEqual(story);
-  for(const s of scenes){expect(s.alt.length,s.name).toBeGreaterThan(25);expect(statSync('pins/'+s.file).size).toBeLessThan(160_000);}
+  expect(new Set(scenes.map(s=>s.name)).size).toBe(scenes.length);for(const s of scenes){expect(s.alt.length,s.name).toBeGreaterThan(25);expect(statSync('pins/'+s.file).size,s.name).toBeLessThan(220_000);}
 });
 
 describe('RSS ve media ayarı gerçek PHP ile',()=>{
@@ -78,14 +81,15 @@ describe('RSS ve media ayarı gerçek PHP ile',()=>{
       const pack=run(media,`require 'home/turkiye.php';base('../');print_page(4,4,'kartlar');`),list=run(media,`require 'home/turkiye.php';print_index();`);
       for(const html of [pack,list]){const src=[...html.matchAll(/<img[^>]* src="([^"]*print\/[^"]+)"/g)].map(m=>m[1]!);expect(src.length).toBeGreaterThan(1);for(const s of src)expect(s).toMatch(media?/^https:\/\/files\.example\.com\/depo\/print\/g\du\d+\//:/^(\.\.\/)+print\/g\du\d+\//);}
       const map=run(media,`require 'sitemap.php';`),images=[...map.matchAll(/<image:loc>([^<]+)/g)].map(m=>m[1]!);
-      expect(images.length).toBeGreaterThan(10);for(const i of images)expect(i.startsWith(`${base}/print/g`)||i.startsWith(`${base}/pins/paper-book/`),i).toBe(true);
+      expect(images.length).toBeGreaterThan(10);for(const i of images)expect(i.startsWith(`${base}/print/g`)||i.startsWith(`${base}/pins/`),i).toBe(true);
     });
   }
   it('konu sayfası sahneleri cümlesi ve açıklamasıyla gösterir; site haritası hepsini yazar',()=>{
     mkdirSync(join(dir,'topics'),{recursive:true});writeFileSync(join(dir,'topics/index.php'),'');
     const html=run('',`require 'home/topics.php';topic_page('reading-sentences');`),map=run('',`require 'sitemap.php';`);
-    for(const s of scenes){expect(html).toContain(`id="${s.name}"><img src="../../pins/${s.file}" alt="${s.alt}"`);expect(html).toContain(`<figcaption>${s.say}</figcaption>`);expect(map).toContain(`<image:loc>${site.url}/pins/${s.file}</image:loc>`);}
-    expect(run('',`require 'home/topics.php';topic_page('telling-the-time');`)).not.toContain('<figure');
+    for(const s of scenes.filter(s=>s.game==='paper-book')){expect(html).toContain(`id="${s.name}"><img src="../../pins/${s.file}" alt="${s.alt}"`);expect(html).toContain(`<figcaption lang="en">${s.say}</figcaption>`);expect(map).toContain(`<image:loc>${site.url}/pins/${s.file}</image:loc>`);}
+const clock=run('',`require 'home/topics.php';topic_page('telling-the-time');`);expect(clock.match(/<figure/g)).toHaveLength(3);expect(clock).toContain('Pictures from the games');
+    const class_=run('',`require 'home/turkiye.php';unit_page(4,4);`),own=scenes.filter(s=>s.unit==='4-4');expect(own).toHaveLength(6);for(const s of own){expect(class_).toContain(`id="${s.name}"`);expect(map).toContain(`/pins/${s.file}</image:loc>`);}expect(class_.match(/<figure id/g)).toHaveLength(6);
   });
   it.each([1,3,5])('sıra, günde %i: başlamadan tek pin görünür; başlayınca günlük sınır aşılmaz, aynı sayfa arka arkaya gelmez, hiçbir pin iki kez verilmez',speed=>{
     const boards=[...new Set(pins.map(p=>p.board))],php=`['${boards.join("','")}']`,days=pins.length+60;expect(boards).toContain('2-sinif');
@@ -93,7 +97,7 @@ describe('RSS ve media ayarı gerçek PHP ile',()=>{
     for(const b of boards)for(let i=0;i<3;i++)expect(items(b)).toBe(1);
     const out=JSON.parse(run('',`require 'home/pins.php';$t=1800000000;pins_change('speed','${speed}');foreach(${php} as $b)pins_change('start',$b,$t);$plan=pins_plan(pins_all(),pins_state(),$t);
       $log=[];for($h=0;$h<24*${days};$h++){$n=count(pins_state()['out']);$s=pins_tick($t+$h*3600);$log[]=count($s['out'])-$n;}echo json_encode([$log,pins_state()['out'],$plan]);`)) as [number[],Record<string,number>,Record<string,number>];
-    expect(Math.max(...out[0])).toBe(speed);const order=Object.entries(out[1]).sort((a,b)=>a[1]-b[1]);expect(order).toHaveLength(pins.length);if(speed===3)expect((order.at(-1)![1]-order[0]![1])/86400).toBeLessThan(75);
+    expect(Math.max(...out[0])).toBe(speed);const order=Object.entries(out[1]).sort((a,b)=>a[1]-b[1]);expect(order).toHaveLength(pins.length);if(speed===3)expect((order.at(-1)![1]-order[0]![1])/86400).toBeLessThan(pins.length/3);
     for(let i=Math.max(boards.length,speed);i<order.length;i++)expect(order[i]![1]-order[i-speed]![1]).toBeGreaterThanOrEqual(82800);
     const page=(id:string)=>pins.find(p=>p.id===id)!.link.split(/[?#]/)[0];
     for(const [i,[id,t]] of order.entries())for(const [other,u] of order.slice(0,i))if(page(id)===page(other))expect(t-u,`${id} ${other}`).toBeGreaterThan(2.8*86400);

@@ -121,6 +121,26 @@ const MENU_CSS = '.menu{background:#14213d;color:#fff;font-family:Andika,system-
 @media(min-width:1700px){.menu>div{max-width:none;padding:6px 32px}}
 ';
 
+/** Oyunların içinden sahneler (pins/pins.json > scenes): konu ve ünite sayfalarında. Bkz. docs/PINTEREST.md */
+const SCENE_CSS = '.scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:18px;margin:12px 0 26px;padding:0;list-style:none}.scenes li{margin:0}
+.scenes figure{margin:0;scroll-margin-top:12px}.scenes img{display:block;width:100%;height:auto;border-radius:10px}
+.scenes figcaption{margin-top:6px;font-weight:700;font-size:1.1rem}
+.scenes figure:target img{outline:4px solid #1d5fbf}
+';
+
+/** @param list<array<string,string>> $scenes */
+function scene_list(array $scenes, string $root): void
+{
+    $group = null;
+    foreach ($scenes as $s) {
+        if ($s['group'] !== $group) {
+            echo $group === null ? '' : "</ul>\n", '<h3>', e($group = $s['group']), "</h3>\n<ul class=\"scenes\">\n";
+        }
+        echo '<li><figure id="', e($s['name']), '"><img src="', e(media("pins/{$s['file']}", $root)), '" alt="', e($s['alt']), '" width="1200" height="675" loading="lazy"><figcaption lang="en">', e($s['say']), "</figcaption></figure></li>\n";
+    }
+    echo $scenes ? "</ul>\n" : '';
+}
+
 /** Yan menü: oyunların içi dışında her sayfada solda durur (öğretmen, 2.1.2027). Telefonda gizlidir; orada üstteki düğme ve ünite listesi vardır. */
 const SIDE_CSS = '.grades{display:flex;gap:6px;list-style:none}
 .grades li{flex:1;max-width:64px}

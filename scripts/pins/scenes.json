@@ -1,4 +1,5 @@
 {
+ "//": "Her oyundan üç sahne (AG-107). Yeni oyun yazılmasa da olur: shoot.mjs kendisi üç sahne ekler. \"see\": ekranda görünmesi gereken yazı. play: scripts/pins/play.mjs",
  "paper-book": {
   "topic": "reading-sentences",
   "board": "reading",
@@ -154,25 +155,994 @@
    }
   ]
  },
- "//later": "Sahneleri daha seçilmemiş eski oyunlar. Yeni oyun buraya YAZILMAZ: sahneleri oyunla birlikte seçilir (4-8 tane; her sahne başka bir şey öğretiyorsa daha çok).",
- "later": [
-  "snake",
-  "match",
-  "wheel",
-  "cowboy",
-  "monster",
-  "clock",
-  "taxi",
-  "food-truck",
-  "moving",
-  "champions",
-  "freeze",
-  "train",
-  "echo",
-  "crane",
-  "detective",
-  "luggage"
- ],
- "//laterUnits": "Pinleri daha çizilmemiş yazdırılabilir üniteler; çizilince buradan silinir.",
- "laterUnits": []
+ "champions": {
+  "topic": "comparatives-and-superlatives",
+  "board": "games",
+  "title": "Comparatives and Superlatives Game for Kids",
+  "scenes": [
+   {
+    "id": "s1",
+    "name": "who-is-taller-the-turtle-or-the-lion",
+    "say": "Who is taller, the turtle or the lion?",
+    "see": "Who is taller, the turtle or the lion?",
+    "alt": "A lion and a turtle on a running track",
+    "play": {
+     "level": 1,
+     "seed": 7
+    }
+   },
+   {
+    "id": "s2",
+    "name": "who-is-shorter-the-elephant-or-the-lion",
+    "say": "Who is shorter, the elephant or the lion?",
+    "see": "Who is shorter, the elephant or the lion?",
+    "alt": "An elephant and a lion on a running track",
+    "play": {
+     "level": 2,
+     "seed": 21
+    }
+   },
+   {
+    "id": "s3",
+    "name": "who-is-the-tallest",
+    "say": "Who is the tallest?",
+    "see": "Who is the tallest?",
+    "alt": "A kangaroo, a rabbit and a giraffe on a running track",
+    "play": {
+     "level": 3,
+     "seed": 5
+    }
+   }
+  ]
+ },
+ "clock": {
+  "topic": "telling-the-time",
+  "board": "games",
+  "title": "Telling the Time Game for ESL Kids",
+  "scenes": [
+   {
+    "id": "s1",
+    "name": "i-wake-up-at-seven-oclock",
+    "say": "I wake up at seven o'clock.",
+    "see": "I wake up at seven o'clock.",
+    "alt": "A toy town with a big clock that shows seven o'clock",
+    "play": {
+     "level": 1,
+     "at": 0
+    }
+   },
+   {
+    "id": "s2",
+    "name": "i-walk-the-dog-at-half-past-eleven",
+    "say": "I walk the dog at half past eleven.",
+    "see": "I walk the dog at half past eleven.",
+    "alt": "A toy town with a big clock that shows half past eleven",
+    "play": {
+     "level": 2,
+     "at": 3
+    }
+   },
+   {
+    "id": "s3",
+    "name": "what-time-do-they-have-dinner",
+    "say": "What time do they have dinner?",
+    "see": "What time do they have dinner?",
+    "alt": "A toy town in the evening, a big clock that shows quarter past seven and a family at the table",
+    "play": {
+     "level": 3,
+     "at": 5
+    }
+   }
+  ]
+ },
+ "crane": {
+  "topic": "colours-and-sizes",
+  "board": "games",
+  "title": "Colours and Sizes Listening Game",
+  "scenes": [
+   {
+    "id": "s1",
+    "name": "pick-up-the-green-box",
+    "say": "Pick up the green box.",
+    "see": "Pick up the green box.",
+    "alt": "A yellow crane by the sea with green and red boxes and red, green and blue balls",
+    "play": {
+     "level": 1,
+     "seed": 7
+    }
+   },
+   {
+    "id": "s2",
+    "name": "pick-up-the-small-orange-ball",
+    "say": "Pick up the small orange ball.",
+    "see": "Pick up the small orange ball.",
+    "alt": "A yellow crane by the sea with big and small orange and purple balls and toy cars",
+    "play": {
+     "level": 2,
+     "seed": 14
+    }
+   },
+   {
+    "id": "s3",
+    "name": "pick-up-the-spotted-orange-box",
+    "say": "Pick up the spotted orange box.",
+    "see": "Pick up the spotted orange box.",
+    "alt": "A yellow crane by the sea with striped and spotted orange and purple toys",
+    "play": {
+     "level": 3,
+     "seed": 21
+    }
+   }
+  ]
+ },
+ "detective": {
+  "topic": "describing-people",
+  "board": "games",
+  "title": "Describing People Game: Hair, Eyes and Clothes",
+  "scenes": [
+   {
+    "id": "s1",
+    "name": "shes-wearing-a-purple-jumper",
+    "say": "She's wearing a purple jumper.",
+    "see": "She's wearing a purple jumper.",
+    "alt": "Party guests in purple, green and orange jumpers next to a cake",
+    "play": {
+     "level": 1,
+     "seed": 7
+    }
+   },
+   {
+    "id": "s2",
+    "name": "shes-wearing-a-scarf",
+    "say": "She's wearing a scarf.",
+    "see": "She's wearing a scarf.",
+    "alt": "Party guests with hats and colourful scarves next to a cake",
+    "play": {
+     "level": 2,
+     "seed": 14
+    }
+   },
+   {
+    "id": "s3",
+    "name": "she-isnt-wearing-an-orange-jumper",
+    "say": "She isn't wearing an orange jumper.",
+    "see": "She isn't wearing an orange jumper.",
+    "alt": "Seven party guests in different hats and jumpers next to a cake",
+    "play": {
+     "level": 3,
+     "seed": 21
+    }
+   }
+  ]
+ },
+ "echo": {
+  "topic": "minimal-pairs",
+  "board": "games",
+  "title": "Minimal Pairs Game for ESL Kids",
+  "scenes": [
+   {
+    "id": "s1",
+    "name": "goat-or-coat",
+    "say": "Goat or coat?",
+    "see": "Goat or coat?",
+    "alt": "A bat in a cave between two tunnels with the signs goat and coat",
+    "play": {
+     "level": 1,
+     "seed": 7
+    }
+   },
+   {
+    "id": "s2",
+    "name": "bag-or-bat",
+    "say": "Bag or bat?",
+    "see": "Bag or bat?",
+    "alt": "A bat in a cave between two tunnels with the signs bag and bat",
+    "play": {
+     "level": 2,
+     "seed": 3
+    }
+   },
+   {
+    "id": "s3",
+    "name": "bean-or-bin",
+    "say": "Bean or bin?",
+    "see": "Bean or bin?",
+    "alt": "A bat in a cave between two tunnels with the signs bean and bin",
+    "play": {
+     "level": 3,
+     "seed": 11
+    }
+   }
+  ]
+ },
+ "food-truck": {
+  "topic": "food-and-ordering",
+  "board": "games",
+  "title": "Ordering Food Game for ESL Kids",
+  "scenes": [
+   {
+    "id": "s1",
+    "name": "id-like-a-pancake-with-bananas-please",
+    "say": "I'd like a pancake with bananas, please.",
+    "see": "I'd like a pancake with bananas, please.",
+    "alt": "A customer at a food truck and pancakes with bananas on a plate",
+    "play": {
+     "level": 1,
+     "seed": 7
+    }
+   },
+   {
+    "id": "s2",
+    "name": "id-like-a-sandwich-with-three-tomatoes-please",
+    "say": "I'd like a sandwich with three tomatoes, please.",
+    "see": "I'd like a sandwich with three tomatoes, please.",
+    "alt": "A customer at a food truck and a sandwich with tomatoes on a plate",
+    "play": {
+     "level": 2,
+     "seed": 14
+    }
+   },
+   {
+    "id": "s3",
+    "name": "id-like-a-hamburger-with-two-tomatoes-and-one",
+    "say": "I'd like a hamburger with two tomatoes and one egg, please.",
+    "see": "I'd like a hamburger with two tomatoes and one egg, please.",
+    "alt": "A customer at a food truck and a hamburger with tomatoes and an egg on a plate",
+    "play": {
+     "level": 3,
+     "seed": 33
+    }
+   }
+  ]
+ },
+ "freeze": {
+  "topic": "present-continuous",
+  "board": "games",
+  "title": "Present Continuous Game for ESL Kids",
+  "scenes": [
+   {
+    "id": "s1",
+    "name": "the-dinosaur-is-drawing",
+    "say": "The dinosaur is drawing.",
+    "see": "The dinosaur is drawing.",
+    "alt": "A museum at night: a torch shines on a dinosaur statue that is drawing a house",
+    "play": {
+     "level": 1,
+     "seed": 2,
+     "click": [
+      "#hall-2"
+     ]
+    }
+   },
+   {
+    "id": "s2",
+    "name": "the-queen-is-doing-karate",
+    "say": "The queen is doing karate.",
+    "see": "The queen is doing karate.",
+    "alt": "A museum at night: a torch shines on a queen statue that is doing karate",
+    "play": {
+     "level": 1,
+     "seed": 3,
+     "click": [
+      "#hall-3"
+     ]
+    }
+   },
+   {
+    "id": "s3",
+    "name": "the-mummy-is-fishing",
+    "say": "The mummy is fishing.",
+    "see": "The mummy is fishing.",
+    "alt": "A museum at night: a torch shines on a mummy statue with a fishing rod",
+    "play": {
+     "level": 1,
+     "seed": 4,
+     "click": [
+      "#hall-4"
+     ]
+    }
+   }
+  ]
+ },
+ "luggage": {
+  "topic": "colours-and-sizes",
+  "board": "games",
+  "title": "Describing Things Game: Size, Colour, Pattern",
+  "scenes": [
+   {
+    "id": "s1",
+    "name": "my-suitcase-is-blue",
+    "say": "My suitcase is blue.",
+    "see": "My suitcase is blue.",
+    "alt": "A luggage belt at the airport with blue, orange, purple and black bags and boxes",
+    "play": {
+     "level": 1,
+     "seed": 7
+    }
+   },
+   {
+    "id": "s2",
+    "name": "my-backpack-is-big-and-blue",
+    "say": "My backpack is big and blue.",
+    "see": "My backpack is big and blue.",
+    "alt": "A luggage belt at the airport with backpacks, suitcases and boxes in different sizes",
+    "play": {
+     "level": 2,
+     "seed": 14
+    }
+   },
+   {
+    "id": "s3",
+    "name": "its-a-big-black-suitcase-with-yellow-stars",
+    "say": "It's a big black suitcase with yellow stars.",
+    "see": "It's a big black suitcase with yellow stars.",
+    "alt": "A luggage belt at the airport with suitcases with stars and flowers",
+    "play": {
+     "level": 3,
+     "seed": 21
+    }
+   }
+  ]
+ },
+ "monster": {
+  "topic": "body-parts",
+  "board": "games",
+  "title": "Body Parts and Have Got Game",
+  "scenes": [
+   {
+    "id": "s1",
+    "name": "its-got-three-legs",
+    "say": "It's got three legs.",
+    "see": "It's got three legs.",
+    "alt": "A purple monster with three yellow legs in a laboratory",
+    "play": {
+     "level": 1,
+     "seed": 7
+    }
+   },
+   {
+    "id": "s2",
+    "name": "its-got-four-legs-and-orange-hair",
+    "say": "It's got four legs and orange hair.",
+    "see": "It's got four legs and orange hair.",
+    "alt": "A blue monster with four green legs and orange hair in a laboratory",
+    "play": {
+     "level": 2,
+     "seed": 14
+    }
+   },
+   {
+    "id": "s3",
+    "name": "its-got-three-big-green-ears",
+    "say": "It's got three big green ears.",
+    "see": "It's got three big green ears.",
+    "alt": "A purple monster with three big green ears in a laboratory",
+    "play": {
+     "level": 3,
+     "seed": 21
+    }
+   }
+  ]
+ },
+ "moving": {
+  "topic": "prepositions-of-place",
+  "board": "games",
+  "title": "Prepositions of Place Game for Kids",
+  "scenes": [
+   {
+    "id": "s1",
+    "name": "put-the-clock-on-the-table-please",
+    "say": "Put the clock on the table, please.",
+    "see": "Put the clock on the table, please.",
+    "alt": "A dolls' house living room with a clock on the table",
+    "play": {
+     "level": 1,
+     "seed": 7
+    }
+   },
+   {
+    "id": "s2",
+    "name": "put-the-picture-in-front-of-the-armchair-please",
+    "say": "Put the picture in front of the armchair, please.",
+    "see": "Put the picture in front of the armchair, please.",
+    "alt": "A dolls' house living room with a picture in front of the armchair",
+    "play": {
+     "level": 2,
+     "seed": 14
+    }
+   },
+   {
+    "id": "s3",
+    "name": "put-the-plant-between-the-armchair-and-the-basket",
+    "say": "Put the plant between the armchair and the basket, please.",
+    "see": "Put the plant between the armchair and the basket, please.",
+    "alt": "A dolls' house living room with a plant between the armchair and the basket",
+    "play": {
+     "level": 3,
+     "seed": 21
+    }
+   }
+  ]
+ },
+ "taxi": {
+  "topic": "giving-directions",
+  "board": "games",
+  "title": "Giving Directions Game for ESL Kids",
+  "scenes": [
+   {
+    "id": "s1",
+    "name": "turn-left-at-the-post-office",
+    "say": "Turn left at the post office.",
+    "see": "Turn left at the post office.",
+    "alt": "A yellow taxi on a street in a small town",
+    "play": {
+     "level": 2,
+     "seed": 14
+    }
+   },
+   {
+    "id": "s2",
+    "name": "go-straight-turn-right-at-the-school-and-stop",
+    "say": "Go straight, turn right at the school and stop in front of the castle.",
+    "see": "Go straight, turn right at the school and stop in front of the castle.",
+    "alt": "A yellow taxi and the library on a street in a small town",
+    "play": {
+     "level": 3,
+     "seed": 21
+    }
+   },
+   {
+    "id": "s3",
+    "name": "turn-right",
+    "say": "Turn right.",
+    "see": "Turn right.",
+    "alt": "A yellow taxi on a street in a small town with a hospital",
+    "play": {
+     "level": 1,
+     "seed": 7
+    }
+   }
+  ]
+ },
+ "train": {
+  "topic": "word-order",
+  "board": "games",
+  "title": "Sentence Building Game: English Word Order",
+  "scenes": [
+   {
+    "id": "s1",
+    "name": "do-you-like-mushrooms",
+    "say": "Do you like mushrooms?",
+    "see": "Do you like mushrooms?",
+    "alt": "A train with the word wagons Do, you and like; the wagon mushrooms is waiting",
+    "play": {
+     "level": 1,
+     "seed": 7
+    }
+   },
+   {
+    "id": "s2",
+    "name": "hes-wearing-boots",
+    "say": "He's wearing boots.",
+    "see": "He's wearing boots.",
+    "alt": "A train with the word wagons He's and wearing; the wagon boots is waiting",
+    "play": {
+     "level": 2,
+     "seed": 14
+    }
+   },
+   {
+    "id": "s3",
+    "name": "put-the-big-green-box-on-the-train",
+    "say": "Put the big green box on the train.",
+    "see": "Put the big green box on the train.",
+    "alt": "A long train with word wagons that make a sentence",
+    "play": {
+     "level": 3,
+     "seed": 21
+    }
+   }
+  ]
+ },
+ "cowboy": {
+  "topic": "numbers-1-to-100",
+  "board": "games",
+  "title": "Numbers 1 to 100 Game for ESL Kids",
+  "scenes": [
+   {
+    "id": "s1",
+    "name": "find-the-number-nine",
+    "say": "Find the number nine.",
+    "see": "nine",
+    "alt": "Three round targets with the numbers 8, 9 and 19 in a western town",
+    "play": {
+     "at": 0
+    }
+   },
+   {
+    "id": "s2",
+    "name": "find-the-number-twenty-seven",
+    "say": "Find the number twenty-seven.",
+    "see": "twenty-seven",
+    "alt": "Three round targets with the numbers 26, 27 and 37 in a western town",
+    "play": {
+     "test": 4,
+     "click": [
+      "#level input[value=\"2\"] + span"
+     ]
+    }
+   },
+   {
+    "id": "s3",
+    "name": "find-the-number-twenty-one",
+    "say": "Find the number twenty-one.",
+    "see": "twenty-one",
+    "alt": "Three round targets with the numbers 31, 20 and 21 in a western town",
+    "play": {
+     "test": 9,
+     "click": [
+      "#level input[value=\"3\"] + span"
+     ]
+    }
+   }
+  ]
+ },
+ "match": {
+  "topic": "vocabulary",
+  "board": "games",
+  "title": "English Vocabulary Matching Game",
+  "scenes": [
+   {
+    "id": "s1",
+    "name": "match-the-word-and-the-picture-goldfish",
+    "say": "Match the word and the picture: goldfish.",
+    "see": "goldfish",
+    "alt": "Open clams under the sea with the word goldfish and a picture of a goldfish",
+    "play": {
+     "seed": 7
+    }
+   },
+   {
+    "id": "s2",
+    "name": "match-the-word-and-the-picture-teacher",
+    "say": "Match the word and the picture: teacher.",
+    "see": "teacher",
+    "alt": "Open clams under the sea with the words teacher and lemonade and their pictures",
+    "play": {
+     "seed": 52000,
+     "pairs": 2
+    }
+   },
+   {
+    "id": "s3",
+    "name": "match-the-word-and-the-picture-blue",
+    "say": "Match the word and the picture: blue.",
+    "see": "blue",
+    "alt": "Open clams under the sea with the words blue, house and rectangle and their pictures",
+    "play": {
+     "seed": 1900,
+     "pairs": 3
+    }
+   }
+  ]
+ },
+ "snake": {
+  "topic": "vocabulary",
+  "board": "games",
+  "title": "English Vocabulary Snake Game",
+  "scenes": [
+   {
+    "id": "s1",
+    "name": "find-the-kiwi",
+    "say": "Find the kiwi.",
+    "see": "Find the kiwi.",
+    "alt": "A green snake in a jungle with a kiwi and other pictures on fruit",
+    "play": {
+     "seed": 52000
+    }
+   },
+   {
+    "id": "s2",
+    "name": "find-the-candle",
+    "say": "Find the candle.",
+    "see": "Find the candle.",
+    "alt": "A green snake in a jungle with a candle and other pictures on fruit",
+    "play": {
+     "seed": 7
+    }
+   },
+   {
+    "id": "s3",
+    "name": "find-the-car",
+    "say": "Find the car.",
+    "see": "Find the car.",
+    "alt": "A green snake in a jungle with a car and other pictures on fruit",
+    "play": {
+     "seed": 7777
+    }
+   }
+  ]
+ },
+ "wheel": {
+  "topic": "vocabulary",
+  "board": "games",
+  "title": "Spin the Wheel English Quiz Game",
+  "scenes": [
+   {
+    "id": "s1",
+    "name": "spin-the-wheel",
+    "say": "Spin the wheel!",
+    "see": "Spin",
+    "alt": "A big wooden wheel with points, BONUS and BANKRUPT, and two teams",
+    "play": {
+     "seed": 7,
+     "wheel": true
+    }
+   },
+   {
+    "id": "s2",
+    "name": "which-word-is-it-grape-onion-pepper-or-ice",
+    "say": "Which word is it: grape, onion, pepper or ice cream?",
+    "see": "ice cream",
+    "alt": "A quiz question with a picture of an ice cream and four words",
+    "play": {
+     "seed": 52000
+    }
+   },
+   {
+    "id": "s3",
+    "name": "which-word-is-it-truck-backpack-boat-or-car",
+    "say": "Which word is it: truck, backpack, boat or car?",
+    "see": "boat",
+    "alt": "A quiz question with a picture of a boat and four words",
+    "play": {
+     "seed": 190000
+    }
+   }
+  ]
+ },
+ "achoo": {
+  "unit": "2-3",
+  "board": "2-sinif",
+  "title": "Vücudun Bölümleri Oyunu: 2. Sınıf İngilizce",
+  "scenes": [
+   {
+    "id": "s1",
+    "name": "where-is-my-foot",
+    "say": "Where is my foot?",
+    "see": "Where is my foot?",
+    "alt": "Body Detective oyununda ayakları eksik oyuncak çocuk ve vücut parçaları",
+    "play": {
+     "at": 4,
+     "seed": 20,
+     "set": {
+      "figure": "body"
+     }
+    }
+   },
+   {
+    "id": "s2",
+    "name": "where-is-my-mouth",
+    "say": "Where is my mouth?",
+    "see": "Where is my mouth?",
+    "alt": "Body Detective oyununda ağzı eksik oyuncak çocuk ve vücut parçaları",
+    "play": {
+     "seed": 57,
+     "at": 4
+    }
+   },
+   {
+    "id": "s3",
+    "name": "where-is-my-nose",
+    "say": "Where is my nose?",
+    "see": "Where is my nose?",
+    "alt": "Body Detective oyununda burnu eksik oyuncak çocuk ve vücut parçaları",
+    "play": {
+     "seed": 31,
+     "at": 4
+    }
+   }
+  ]
+ },
+ "balloon-battle": {
+  "unit": "2-6",
+  "board": "2-sinif",
+  "title": "2 Kişilik Balon Patlatma Kelime Oyunu: 2. Sınıf",
+  "scenes": [
+   {
+    "id": "s1",
+    "name": "pop-the-balloon-cherry-water-honey",
+    "say": "Pop the balloon: cherry, water, honey!",
+    "see": "cherry",
+    "alt": "Balloon Battle oyununda yiyecek ve içecek kelimeleri yazan balonlar",
+    "play": {}
+   },
+   {
+    "id": "s2",
+    "name": "pop-the-balloon-ruler-crayon-brown",
+    "say": "Pop the balloon: ruler, crayon, brown!",
+    "see": "ruler",
+    "alt": "Balloon Battle oyununda sınıf eşyaları ve renkler yazan balonlar",
+    "play": {
+     "unit": "2-2"
+    }
+   },
+   {
+    "id": "s3",
+    "name": "pop-the-balloon-cap-shirt-candle",
+    "say": "Pop the balloon: cap, shirt, candle!",
+    "see": "candle",
+    "alt": "Balloon Battle oyununda kıyafet ve parti kelimeleri yazan balonlar",
+    "play": {
+     "unit": "2-3"
+    }
+   }
+  ]
+ },
+ "body-words": {
+  "unit": "2-3",
+  "board": "2-sinif",
+  "title": "Vücut Kelimeleri Oyunu: 2. ve 3. Sınıf İngilizce",
+  "scenes": [
+   {
+    "id": "s1",
+    "name": "ive-got-a-big-mouth",
+    "say": "I've got a big mouth.",
+    "see": "I've got a big mouth.",
+    "alt": "Body Words oyununda Elif'in yüzü ve hair, ear, eye, nose, mouth kelimeleri",
+    "play": {
+     "at": 5,
+     "set": {
+      "part": "face"
+     }
+    }
+   },
+   {
+    "id": "s2",
+    "name": "ive-got-ten-fingers",
+    "say": "I've got ten fingers.",
+    "see": "I've got ten fingers.",
+    "alt": "Body Words oyununda Elif ve head, arm, hand, finger, body kelimeleri",
+    "play": {
+     "at": 5,
+     "set": {
+      "part": "body"
+     }
+    }
+   },
+   {
+    "id": "s3",
+    "name": "hes-got-two-legs",
+    "say": "He's got two legs.",
+    "see": "He's got two legs.",
+    "alt": "Body Words oyununda Can ve shoulder, elbow, arm, hand, finger, leg kelimeleri",
+    "play": {
+     "at": 6,
+     "unit": "3-3",
+     "set": {
+      "part": "body"
+     }
+    }
+   }
+  ]
+ },
+ "crazy-weather": {
+  "unit": "3-3",
+  "board": "3-sinif",
+  "title": "Kıyafetler ve Hava Oyunu: 2. ve 3. Sınıf İngilizce",
+  "scenes": [
+   {
+    "id": "s1",
+    "name": "put-on-your-jumper",
+    "say": "Put on your jumper!",
+    "see": "Put on your jumper!",
+    "alt": "Crazy Weather oyununda karda Can ile Elif ve askıda kazak, kaban, şort, güneş gözlüğü",
+    "play": {
+     "at": 3,
+     "calm": true,
+     "set": {
+      "scene": 3,
+      "mode": "listen"
+     }
+    }
+   },
+   {
+    "id": "s2",
+    "name": "i-havent-got-a-button",
+    "say": "I haven't got a button!",
+    "see": "I haven't got a button!",
+    "alt": "Crazy Weather oyununda yağmurda Can ile Elif, sarı yağmurluk ve askıda düğme",
+    "play": {
+     "at": 2,
+     "calm": true,
+     "set": {
+      "scene": 1,
+      "mode": "listen"
+     }
+    }
+   },
+   {
+    "id": "s3",
+    "name": "put-on-your-sunglasses",
+    "say": "Put on your sunglasses!",
+    "see": "Put on your sunglasses!",
+    "alt": "Crazy Weather oyununda plajda Can ile Elif ve askıda güneş gözlüğü, kazak, kaban, bere",
+    "play": {
+     "at": 2,
+     "calm": true,
+     "set": {
+      "scene": 4,
+      "mode": "listen"
+     }
+    }
+   }
+  ]
+ },
+ "free-time": {
+  "unit": "4-4",
+  "board": "4-sinif",
+  "title": "Free Time Oyunu: 4. Sınıf İngilizce",
+  "scenes": [
+   {
+    "id": "s1",
+    "name": "i-like-doing-origami",
+    "say": "I like doing origami.",
+    "see": "I like doing origami.",
+    "alt": "Free Time Club oyununda origami, gitar, yapboz ve müzik resimli baloncuklar",
+    "play": {
+     "seed": 7
+    }
+   },
+   {
+    "id": "s2",
+    "name": "i-like-playing-board-games-but-i-dont-like",
+    "say": "I like playing board games, but I don't like reading comics.",
+    "see": "I like playing board games, but I don't like reading comics.",
+    "alt": "Free Time Club oyununda I like ve I don't like kutuları ve etkinlik resimleri",
+    "play": {
+     "seed": 7,
+     "set": {
+      "mode": "listen"
+     }
+    }
+   },
+   {
+    "id": "s3",
+    "name": "i-like-doing-origami-but-i-dont-like-riding",
+    "say": "I like doing origami, but I don't like riding a bike.",
+    "see": "I like doing origami, but I don't like riding a bike.",
+    "alt": "Free Time Club oyununda origami ve bisiklet resimleri, sıraya dizilen kelimeler",
+    "play": {
+     "seed": 9000,
+     "set": {
+      "mode": "build",
+      "level": "easy"
+     }
+    }
+   }
+  ]
+ },
+ "hot-or-cold": {
+  "unit": "3-3",
+  "board": "3-sinif",
+  "title": "Hava Durumu ve Kıyafetler Oyunu: 3. Sınıf İngilizce",
+  "scenes": [
+   {
+    "id": "s1",
+    "name": "put-on-your-raincoat-its-raining",
+    "say": "Put on your raincoat! It's raining!",
+    "see": "Put on your raincoat! It's raining!",
+    "alt": "Hot or Cold oyununda sarı yağmurluk giyen çocuk ve dört hava durumu resmi",
+    "play": {
+     "at": 4,
+     "calm": true
+    }
+   },
+   {
+    "id": "s2",
+    "name": "hes-wearing-his-gloves-its-cold",
+    "say": "He's wearing his gloves. It's cold!",
+    "see": "He's wearing his gloves. It's cold!",
+    "alt": "Hot or Cold oyununda eldiven giyen çocuk ve dört hava durumu resmi",
+    "play": {
+     "at": 7,
+     "calm": true
+    }
+   },
+   {
+    "id": "s3",
+    "name": "put-on-your-jumper-its-cloudy",
+    "say": "Put on your jumper! It's cloudy!",
+    "see": "Put on your jumper! It's cloudy!",
+    "alt": "Hot or Cold oyununda kazak giyen çocuk ve dört hava durumu resmi",
+    "play": {
+     "at": 8,
+     "calm": true
+    }
+   }
+  ]
+ },
+ "school-life": {
+  "unit": "2-1",
+  "board": "2-sinif",
+  "title": "1-5. Sınıf İngilizce Kelime Oyunu",
+  "scenes": [
+   {
+    "id": "s1",
+    "name": "what-day-is-it-today",
+    "say": "What day is it today?",
+    "see": "today",
+    "alt": "Schoolyard Express oyununda gökkuşağı yolunda yarışan tilki ve today kelimesi",
+    "play": {
+     "route": 3
+    }
+   },
+   {
+    "id": "s2",
+    "name": "who-is-the-school-nurse",
+    "say": "Who is the school nurse?",
+    "see": "school nurse",
+    "alt": "Schoolyard Express oyununda okul yolunda yarışan tilki ve school nurse kelimesi",
+    "play": {
+     "route": 1
+    }
+   },
+   {
+    "id": "s3",
+    "name": "where-is-the-toilet",
+    "say": "Where is the toilet?",
+    "see": "toilet",
+    "alt": "Schoolyard Express oyununda okul koridorunda yarışan tilki ve toilet kelimesi",
+    "play": {
+     "route": 2
+    }
+   }
+  ]
+ },
+ "secret-friend": {
+  "unit": "4-4",
+  "board": "4-sinif",
+  "title": "Do You Like Soru Oyunu: 4. Sınıf Free Time",
+  "scenes": [
+   {
+    "id": "s1",
+    "name": "do-you-like-camping",
+    "say": "Do you like camping?",
+    "see": "Do you like camping?",
+    "alt": "Secret Friend oyununda altı çocuk, etkinlik kartları ve Yes, I do. cevabı",
+    "play": {
+     "set": {
+      "level": "six"
+     }
+    }
+   },
+   {
+    "id": "s2",
+    "name": "do-you-like-playing-hopscotch",
+    "say": "Do you like playing hopscotch?",
+    "see": "Do you like playing hopscotch?",
+    "alt": "Secret Friend oyununda on iki çocuk, etkinlik kartları ve No, I don't. cevabı",
+    "play": {
+     "seed": 9,
+     "set": {
+      "level": "twelve"
+     }
+    }
+   },
+   {
+    "id": "s3",
+    "name": "do-you-like-playing-the-guitar",
+    "say": "Do you like playing the guitar?",
+    "see": "Do you like playing the guitar?",
+    "alt": "Secret Friend oyununda perdeleri kapanan çocuklar ve No, I don't. cevabı",
+    "play": {
+     "seed": 52000,
+     "set": {
+      "level": "six"
+     },
+     "asked": 2
+    }
+   }
+  ]
+ }
 }

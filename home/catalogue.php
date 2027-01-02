@@ -399,6 +399,9 @@ h1 small{display:block;font-size:.5em;line-height:1.3}
 @media(min-width:540px) and (max-width:599px) and (min-height:480px){.unit .games{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:1700px){.unit>.wrap{max-width:1500px}}
 
+<?= SCENE_CSS ?>
+.study h3{margin:16px 0 0;font:800 1.25rem/1.15 Grandstander,Andika,system-ui,sans-serif}
+
 /* Yazdırılabilir kartlar ve kâğıtlar */
 .lead{max-width:46rem;margin:18px 0 4px}
 .pdf{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:4px 18px 0;border-radius:8px;background:var(--kap);color:#fff;font:800 1.1rem/1.1 Grandstander,Andika,system-ui,sans-serif;white-space:nowrap}

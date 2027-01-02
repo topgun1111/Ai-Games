@@ -1,0 +1,42 @@
+name: Pictures and pins
+# Yeni oyun, kart ya da çalışma kâğıdı gelince oyunun içinden resimleri çeker, Pinterest pinlerini çizer ve aynı dala ekler (AG-107).
+# Eksik bir şey yoksa hiçbir şey yapmaz. Resimler birleştirmeden önce istekte görünür. Bkz. docs/PINTEREST.md
+on:
+  pull_request:
+    paths: ['games/**', 'print/**', 'home/search.json', 'home/games.json', 'scripts/pins/**']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: pins-${{ github.head_ref }}
+  cancel-in-progress: true
+jobs:
+  draw:
+    # Başkasının çatalına yazılmaz.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: pip install --break-system-packages playwright pillow
+      - run: npm run pins
+        env:
+          CHROME: /usr/bin/google-chrome
+      - name: Add the new pictures to this branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          git add pins scripts/pins/scenes.json
+          if git diff --cached --quiet; then echo "Nothing is missing."; exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Pictures and pins for the new content'
+          git push origin "HEAD:refs/heads/$BRANCH"
+          # Bu itme testleri kendiliğinden başlatmaz; yeni hâl elle başlatılan bir çalışmayla denetlenir.
+          gh workflow run engine.yml --ref "$BRANCH"

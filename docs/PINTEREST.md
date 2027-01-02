@@ -4,9 +4,10 @@ Owner's decisions (2027-01-02): every printable page is a pin, one feed for each
 
 | Board | Feed | Pins |
 |---|---|---|
-| English Games for Kids | `https://playtownenglish.com/rss/games/` | one for each world game, English |
+| English Games for Kids | `https://playtownenglish.com/rss/games/` | a cover and three scenes for each world game, English |
 | English Reading for Kids | `https://playtownenglish.com/rss/reading/` | scenes of the reading games with their sentence, English |
 | 2. Sınıf İngilizce | `https://playtownenglish.com/rss/2-sinif/` | covers, activities, word and sentence cards of the six grade 2 units, Turkish (AG-105) |
+| 3. Sınıf İngilizce | `https://playtownenglish.com/rss/3-sinif/` | scenes of the grade 3 games, Turkish (AG-107); not connected yet |
 | 4. Sınıf İngilizce | `https://playtownenglish.com/rss/4-sinif/` | covers and every page of the grade 4 printables, Turkish |
 
 Printables are not on the English board: their pages and notes are in Turkish. A new grade gets its own board and feed (`/rss/2-sinif/`); the build makes the address by itself.
@@ -20,12 +21,20 @@ The owner wants this to run by itself and not to look like spam. `home/pins.php`
 - State: `data/word-bank/pins.php` on the hosting. If it is lost, the boards are off and the queue starts again from the first pin.
 - Order inside a board is the order in `pins.json`: put the strongest first.
 
-## Scenes from inside the games: Pinterest and Google (AG-102)
-One scene gives two pictures with the same name in `pins/<game>/`: `walk-over-the-bridge-pin.jpg` (1000x1500, sentence on it, for Pinterest) and `walk-over-the-bridge.webp` (1200x675, for the topic page). Redrawing replaces them; there are never copies with other names.
-- `scripts/pins/scenes.json` holds the choice: sentence, description of the picture, words, topic page, board and the order of the pins. Choose 4 to 8 scenes, more only if every scene teaches something else. Write only what is really in the picture.
-- `scripts/pins/shoot.mjs` opens the game and takes the pictures (needs `vite` on port 5199, and one line for the game); then `make.py <game>` draws. `make.py` refuses empty pictures and pictures that look the same. **Still look at each one.**
-- Google: nothing is sent. The topic page (`home/topics.php`) shows the wide pictures with their sentence and `alt` text, and `sitemap.php` lists them. Printables already do the same on their own pages.
-- A new world game or unit without pins, or a new game without scenes, fails `tests/pins.test.ts`. Old games whose scenes are not chosen yet are in `later`; do not add new games there.
+## Everything is made by one command: `npm run pins` (AG-102, AG-107)
+Owner (2027-01-02): three pictures from inside every game, and pictures and pins for every future game, worksheet and card made automatically.
+
+**A new game, unit or world worksheet needs nothing here.** `.github/workflows/pins.yml` runs the command on the pull request and adds the pictures to the same branch, then starts the tests. Or run `npm run pins` before pushing (needs PHP, Chrome in `CHROME`, `pip install playwright pillow`). It makes only what is missing. `tests/pins.test.ts` fails while a game has fewer than three scenes or a unit has no pins.
+
+1. `scripts/pins/shoot.mjs` opens the built site, plays the game to a good moment and takes two pictures from that one moment: 1200x675 and 1000x930. Randomness is fixed, so a scene is the same every time. If the sentence on the screen is not the one in `scenes.json` (`see`), it stops.
+2. `scripts/pins/make.py` draws: `name.webp` for the topic or unit page (Google) and `name-pin.jpg` (1000x1500, sentence on it, Pinterest).
+
+- **How a game is played** is in `scripts/pins/play.mjs`. A game with the usual test hook (`?test=1` gives `window.<name>.state` with `screen`, `busy` and `text`, buttons `#play` and `#level-N`) needs no line there. Write an `act` for a better moment: hands set on the clock, the monster built.
+- **Which scenes** is in `scripts/pins/scenes.json`: three for each game, each with its sentence (`say`), description (`alt`), and how to reach it (`play`: level, seed, settings, unit). For a game without an entry the command writes one: levels 1 to 3, sentence from the screen. Better words can be put in before the merge; redraw with `node scripts/pins/shoot.mjs <game>` and `python3 scripts/pins/make.py <game>`.
+- **Look at each new picture in the pull request.** No weapon in a picture (the cowboy's is hidden), no "Touch my body!" kind of sentence on a pin, no half-empty faces.
+- **Where they go.** World games: their topic page, "Pictures from the games" (`scene_list` in `home/site.php`), board "English Games for Kids". Türkiye games: the page of their unit, "Oyunlardan resimler", board of the grade. `sitemap.php` lists all of them for Google Images. Of the three pins two open that page at the picture and one opens the game, so each page gets visitors.
+- Order: on the English board a cover and a scene take turns; on the grade boards one game picture comes after every three printables.
+- Covers and words of a game or unit without an entry in `texts.json` are chosen from the first pages and the game's own description.
 
 ## How it works
 - `scripts/pins/make.py` draws the pictures (1000x1500 JPEG, at most 260 KB) into `pins/` and writes `pins/pins.json`. `home/rss.php` makes the feeds from that list.

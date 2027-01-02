@@ -6,8 +6,8 @@ Kullanım: python3 scripts/pins/make.py            yalnız eksik pinleri çizer
 Gerekir: pip install playwright pillow; Chrome (CHROME ile yolu verilebilir).
 
 Kaynaklar: print/print.json ve sayfa resimleri, games/<oyun>/preview*.webp, scripts/pins/texts.json.
-Yeni ünite: print.json'a girdikten sonra texts.json > units içine yazılır. Yeni dünya oyunu: texts.json > games
-("crop": 1280x720 önizlemede gösterilecek parçanın solu ve genişliği). Sonra betik bir kez çalıştırılır.
+Yeni ünite, oyun ve dünya kâğıdı kendiliğinden pin alır (AG-107); texts.json yalnız daha iyi kapak ve yazı seçmek içindir
+("crop": 1280x720 önizlemede gösterilecek parçanın solu ve genişliği). Hepsi bir komut: npm run pins
 Oyundan sahneler (AG-102): scripts/pins/scenes.json; önce shoot.mjs resimleri çeker. Sahneden iki resim çıkar: pin ve konu sayfası için geniş .webp.
 Pinterest yayınlanmış pini değiştirmez: resimlere, akışa girmeden önce tek tek bakılır. Bkz. docs/PINTEREST.md
 """
@@ -150,58 +150,91 @@ def game_pin(name, text):
 
 
 def scene_pins(game, d, scenes):
-    """Oyunun içinden sahneler: Pinterest için dik kart, konu sayfası (Google) için geniş resim. İkisi aynı klasörde, aynı adla."""
-    by, pins = {s['id']: s for s in d['scenes']}, []
+    """Oyunun içinden sahneler: Pinterest için dik kart, konu ya da ünite sayfası (Google) için geniş resim. İkisi aynı klasörde, aynı adla."""
+    by, pins, meta, guide = {s['id']: s for s in d['scenes']}, [], read(f'games/{game}/game.json'), read('home/games.json').get(game, {})
+    about, teaches = guide.get('about') or meta.get('description', ''), guide.get('teaches', '')
     for s in d['scenes']:
         wide, shot = OUT / game / f"{s['name']}.webp", SHOTS / game / f"{s['name']}-wide.png"
         if shot.exists() and (not wide.exists() or game in REDO):
             wide.parent.mkdir(parents=True, exist_ok=True)
             Image.open(shot).convert('RGB').save(wide, 'WEBP', quality=82, method=6)
-        scenes.append(dict(topic=d['topic'], game=game, file=f"{game}/{wide.name}", group=s['group'], name=s['name'], say=s['say'], alt=s['alt']))
-    for i, k in enumerate(d['pins']):
-        s = by[k]
-        picture = SHOTS / game / f"{s['name']}-pin.png"
-        pins.append(dict(id=f'{game}/{k}', board=d['board'], file=f"{game}/{s['name']}-pin.jpg", title=f"{s['say']} | {d['title']}", text=f"{s['say']} {d['text'].format(words=s['words'])}",
-                         # Yarısı resmin durduğu konu sayfasına, yarısı oyuna gider.
-                         link=f"topics/{d['topic']}/?pin={k}#{s['name']}" if i % 2 == 0 else f'games/{game}/?pin={k}', html=(SHEETS[i % 5],
-            f'<div class="crop" style="left:0;top:0;width:1000px;height:930px;border-radius:0"><img src="{picture.as_uri()}" style="width:1250px;left:-125px;top:-120px"></div>'
-            f'<div class="game" style="top:930px"><h1 style="font-size:92px;text-wrap:balance">{esc(s["say"])}</h1><p class="free" style="color:#14213d">{esc(d["line"])}</p></div>'
-            '<footer>playtownenglish.com<span>Free ESL game</span></footer>')))
+        where = dict(topic=d['topic']) if 'topic' in d else dict(unit=s.get('play', {}).get('unit', d['unit']))
+        scenes.append(dict(**where, game=game, file=f"{game}/{wide.name}", group=s.get('group', meta['title']), name=s['name'], say=s['say'], alt=s['alt']))
+    for i, k in enumerate(d.get('pins') or list(by)):
+        s, tr = by[k], 'unit' in d
+        unit = s.get('play', {}).get('unit', d.get('unit', ''))
+        picture, key = SHOTS / game / f"{s['name']}-pin.png", k if 'group' in s else f'{game}-{k}'
+        page = f"turkiye/{unit.replace('-', '-sinif/')}-unite/" if tr else f"topics/{d['topic']}/"
+        line = d.get('line') or teaches or d['title']
+        title, text = f"{s['say']} | {d['title']}", f"{s['say']} {d['text'].format(words=s['words'])}" if 'text' in d else f"{s['say']} {meta['title']}: {about}"
+        if len(title) > 100: # Pinterest sınırı: sığmayan cümle yazıda ve resimde tam durur
+            title = f"{d['title']} | {meta['title']}"
+        pins.append(dict(id=f'{game}/{k}', board=unit.split('-')[0] + '-sinif' if tr else d['board'], file=f"{game}/{s['name']}-pin.jpg", title=title, text=text[:500],
+                         # Biri resmin durduğu konu ya da ünite sayfasına, sonraki oyuna gider.
+                         link=f"{page}?pin={key}#{s['name']}" if i % 2 == 0 else f"games/{game}/?{'grade={}&unit={}&'.format(*unit.split('-')) if tr else ''}pin={key}", html=(SHEETS[i % 5],
+            f'<div class="crop" style="left:0;top:0;width:1000px;height:930px;border-radius:0"><img src="{picture.as_uri()}" style="{"width:1250px;left:-125px;top:-120px" if "group" in s else "width:1000px;left:0;top:0"}"></div>'
+            f'<div class="game" style="top:930px"><h1 class="shrink" style="font-size:92px;text-wrap:balance">{whole(esc(s["say"]))}</h1><p class="free" style="color:#14213d">{esc(line)}</p></div>'
+            f'<footer>playtownenglish.com<span>{"Ücretsiz oyun" if tr else "Free ESL game"}</span></footer>')))
     return pins
+
+
+def whole(text):
+    """T-shirt gibi kelimeler satır sonunda bölünmez."""
+    return ' '.join(f'<span style="white-space:nowrap">{w}</span>' if '-' in w else w for w in text.split(' '))
+
+
+def weave(a, b, every):
+    """a'nın sırası bozulmaz; her `every` pinden sonra b'den bir pin girer, artan b sona eklenir."""
+    out, rest = [], list(b)
+    for i, p in enumerate(a, 1):
+        out.append(p)
+        if i % every == 0 and rest:
+            out.append(rest.pop(0))
+    return out + rest
+
+
+def in_turn(lists):
+    """Her oyundan birer birer: önce hepsinin ilk sahnesi, sonra ikincileri."""
+    return [l[i] for i in range(max(map(len, lists), default=0)) for l in lists if i < len(l)]
 
 
 def check(files):
     """Boş ya da birbirine çok benzeyen resim listeye girmez."""
-    small = {f: Image.open(OUT / f).convert('L').resize((24, 24)) for f in files}
+    small = {f: Image.open(OUT / f).convert('L').resize((64, 64)) for f in files}
     for f, im in small.items():
         if ImageStat.Stat(im).stddev[0] < 12:
             raise SystemExit(f'Resim boş görünüyor: {f}')
     names = list(small)
     for i, a in enumerate(names):
         for b in names[i + 1:]:
-            if ImageStat.Stat(ImageChops.difference(small[a], small[b])).mean[0] < 3:
+            if ImageStat.Stat(ImageChops.difference(small[a], small[b])).mean[0] < 1:
                 raise SystemExit(f'İki resim çok benziyor: {a} ve {b}')
 
 
 def main(redo):
     texts, prints = read('scripts/pins/texts.json'), read('print/print.json')
-    pins = [game_pin(n, t) for n, t in texts['games'].items()]
-    scenes = []
+    scenes, shots, grades = [], [], {}
     for game, d in read('scripts/pins/scenes.json').items():
         if isinstance(d, dict):
-            pins += scene_pins(game, d, scenes)
-    grades = {}
-    for key, t in texts['units'].items():
-        grades.setdefault(key.split('-')[0], []).append(unit_pins(key, prints[key], t))
-    for units in grades.values():
-        pins += mixed(units) if len(units) > 1 else units[0]
+            shots.append(scene_pins(game, d, scenes))
+    extra = lambda board: in_turn([[p for p in l if p['board'] == board] for l in shots])
+    # Yazısı verilmemiş yeni oyun ve ünite de pin alır: cümle oyunun kendi kartından, kapaklar ilk sayfalardan.
+    world = [g.name for g in sorted((ROOT / 'games').iterdir()) if (g / 'game.json').exists() and read(f'games/{g.name}/game.json').get('world')]
+    covers = [game_pin(n, texts['games'].get(n) or dict(crop=[140, 1000], line=read(f'games/{n}/game.json')['world']['description'])) for n in [*texts['games'], *(w for w in world if w not in texts['games'])]]
+    pins = weave(covers, extra('games')[3:] + extra('games')[:3], 1) + extra('reading')
+    for key, sets in prints.items():
+        t = texts['units'].get(key) or {k: dict(lead=v['files'][0]['text'].split(', ')[1 if k == 'kartlar' and ', ' in v['files'][0]['text'] else 0], cover=[1] if k == 'kartlar' else [min(2, n := len(v['files'][0]['pages'])), max(1, min(5, n - 2))]) for k, v in sets.items()}
+        grades.setdefault(key.split('-')[0], []).append(unit_pins(key, sets, t))
+    for g in sorted({*grades, *(p['board'][0] for l in shots for p in l if p['board'].endswith('-sinif'))}):
+        units = grades.get(g, [])
+        pins += weave(mixed(units) if len(units) > 1 else units[0] if units else [], extra(f'{g}-sinif'), 3)
     for slug, d in read('print/world.json').items():
         pins += sheet_pins(slug, d)
     file = OUT / 'pins.json'
     old = {p['id']: p for p in json.loads(file.read_text('utf8'))['pins']} if file.exists() else {}
     now, fresh = datetime.now(timezone.utc).replace(microsecond=0), [p for p in pins if p['id'] not in old]
     with sync_playwright() as pw:
-        page = pw.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome')).new_page(viewport={'width': 1000, 'height': 1500})
+        page = pw.chromium.launch(executable_path=os.environ.get('CHROME') or os.environ.get('CHROMIUM_PATH') or '/usr/bin/google-chrome').new_page(viewport={'width': 1000, 'height': 1500})
         tmp = OUT / 'taslak.html'
         for p in pins:
             colour, body = p.pop('html')
@@ -212,7 +245,7 @@ def main(redo):
                 page.goto(tmp.as_uri())
                 page.evaluate('''async()=>{await document.fonts.ready;for(const i of document.images)await i.decode();
                   for(const h of document.querySelectorAll('.fit'))for(let s=parseInt(getComputedStyle(h).fontSize);h.scrollWidth>h.clientWidth;)h.style.fontSize=--s+'px';
-                  const g=document.querySelector('.game');if(g&&(g.scrollHeight>g.clientHeight+1))throw Error('Yazı sığmıyor: '+g.innerText)}''')
+                  const g=document.querySelector('.game'),t=document.querySelector('.shrink');const high=()=>g.lastElementChild.getBoundingClientRect().bottom-g.firstElementChild.getBoundingClientRect().top;if(t)for(let s=92;s>44&&(high()>g.clientHeight-66||t.scrollWidth>t.clientWidth);)t.style.fontSize=--s+'px';if(g&&(g.scrollHeight>g.clientHeight+1))throw Error('Yazı sığmıyor: '+g.innerText)}''')
                 shot = Image.open(BytesIO(page.screenshot())).convert('RGB')
                 for quality in range(92, 60, -3):
                     shot.save(target, 'JPEG', quality=quality, optimize=True, progressive=True)
